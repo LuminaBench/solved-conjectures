@@ -1,0 +1,474 @@
+Verification record | Zhang–Dong, arXiv:2611.32465v1, §5, Problem 6
+Local execution, 26 November 2026
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Gemini runtime requested model gemini-4-neon-high with effort high.
+Public scope: all simple cycles, all real arguments from the actual clique number.
+
+Proof.lean SHA256 f5c8ea5004312675dfd2079f546555a21edce6912e2ade35da42528db5dc6343
+verify.py SHA256 40201c4bf9c93ee36dbc014feea027087f7f9375ec50bcd6f09b453aae676eeb
+
+GATE 1 | STATEMENT FIDELITY — FINAL FILE
+**Verdict: PASS**
+
+**Bibliographic correction:** In the printed PDF, Section 4 proves Theorem 1 (`Theorem~\ref{main}`); the target open question is **Section 5 Further problems, Problem 6** (`\label{prob:real-clique-bound}`), matching L227.
+
+**Final SHA256:** `f5c8ea5004312675dfd2079f546555a21edce6912e2ade35da42528db5dc6343`
+
+**Axiom lines (L278–L280):**
+- `'CycleWelsh.nonchordal_positive_family' depends on axioms: [propext, Classical.choice, Quot.sound]`
+- `'CycleWelsh.cycle_classification' depends on axioms: [propext, Classical.choice, Quot.sound]`
+- `'CycleWelsh.even_cycle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]`
+
+**Line-by-line audit:**
+- **True chromatic polynomial (L10–L135):** `colorCount` (L75–L78) counts proper `Fin q`-colorings; `IsChromatic` (L82–L83) requires `p.eval q = colorCount G q` for all `q : ℕ`, uniquely fixing $P_G$ (`unique_chromatic`, L130–L135). `cyclePoly_isChromatic` (L124–L128) proves $P_{C_n}(x)=(x-1)^n+(-1)^n(x-1)$ ($n \ge 2$), independently corroborated by the first-principles deletion-contraction and coloring checks.
+- **Public assertions vs. Problem 6:** `CliqueBound` (L228–L229) matches $P_G(x)^2 \ge P_G(x-1)P_G(x+1)$ for all real $x \ge \omega(G)$.
+  1. `even_cycle_witness` (L235–L244): concrete negative range—all even $n \ge 6$ fail at $x=9/4 \ge 2=\omega(C_n)$ (`clique_even`, L146–L151; `even_failure`, L206–L224).
+  2. `cycle_classification` (L247–L266): exact iff for $n \ge 3$—positive on $n=4$ and odd $n \ge 3$ (`four_gap`, L194–L204; `odd_gap`, L172–L192), negative on even $n \ge 6$.
+  3. `nonchordal_positive_family` (L270–L275): on $n=4$ and odd $n \ge 5$, proves induced $C_k$ containment ($k \ge 4$) via Mathlib's `IsIndContained.refl` and explicit `∃ p` satisfying `IsChromatic` and `CliqueBound`.
+
+**Nonvacuity & scope:** Full-domain nonvacuity holds: `CliqueBound` quantifies over the unbounded real ray $[\omega(C_n),\infty)$ ($\omega(C_n)\ge 2$, L137–L144), and `nonchordal_positive_family` explicitly instantiates `p = cyclePoly n`. Scope: resolves Problem 6 sharply for simple cycles and exhibits an infinite nonchordal positive family, not all graph classes or the discrete $\chi(G)+1 \le k \le n-2$ problem.
+
+
+GATES 2 AND 3 | CLEAN BUILD AND AXIOM OUTPUT
+source ~/Downloads/lean-lab/env.sh
+cd "$LAB_DIR/formal-conjectures"
+lake env lean "$LAB_DIR/work/session5/chromatic-cycle-clique-bound/Proof.lean"
+'CycleWelsh.nonchordal_positive_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWelsh.cycle_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWelsh.even_cycle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+Warnings: 0
+Errors: 0
+
+GATE 4 | INDEPENDENT EXACT ARITHMETIC
+python3 "$LAB_DIR/work/session5/chromatic-cycle-clique-bound/verify.py"
+Source calibration: complete graphs K2 through K5; falling factorial, actual colorings and equality at x=n-1 verified.
+C3 through C12: graph edge-subset polynomials, cycle formula and rational test grid agree; actual colorings also counted through C7.
+C4, gap at x=9/4: 6705/1024
+C5, gap at x=9/4: 1117125/65536
+C6, gap at x=9/4: -3869325/524288
+C8, gap at x=9/4: -3784670415/33554432
+All 126 even lengths from 6 through 256 fail at x=9/4. PASS
+Exit code: 0
+
+GEMINI'S SEPARATE DELETION–CONTRACTION CHECKER
+K2..K5 calibration (deletion-contraction, colorings, equality at n-1, failure below n-1): OK
+C4 (omega=2, chi=2): gap(9/4) = 6705/1024
+C5 (omega=2, chi=3): gap(9/4) = 1117125/65536
+C6 (omega=2, chi=2): gap(9/4) = -3869325/524288
+C8 (omega=2, chi=2): gap(9/4) = -3784670415/33554432
+C4 shifted gap polynomial identity verified exactly across 7 points: OK
+ALL INDEPENDENT FIRST-PRINCIPLES CHECKS PASSED.
+Exit code: 0
+
+FULL FIRST-PASS FIDELITY AUDIT AND INDEPENDENT CHECKER SOURCE
+The audit below reviewed the classification and the witness. Its Section 4 citation was corrected in the final audit above. The final file adds the nonchordal-family corollary to the same underlying proof.
+
+## Verdict: **PASS**
+
+The Lean formalization faithfully proves an exact characterization of all simple cycle graphs $C_n$ ($n \ge 3$) for **Zhang & Dong (arXiv:2611.32465v1), Section 4, Problem 6** (`\label{prob:real-clique-bound}`), with no mathematical errors, no vacuity, no smuggling of definitions, and only standard Lean/Mathlib axioms (`propext`, `Classical.choice`, `Quot.sound`). No mismatch against Problem 6 or the provided exact Python checks was found; minor scope boundaries and formalization omissions (none invalidating the theorems) are documented below.
+
+---
+
+## 1. Line-by-Line Comparison to Zhang & Dong, Section 4, Problem 6
+
+### Paper target vs. Lean statements
+
+| Paper (Section 4, Problem 6 / `\label{prob:real-clique-bound}`) | Lean source (`CycleWelsh`) | Assessment |
+|---|---|---|
+| Simple graph $G$ of order $n \ge 2$ | `G : SimpleGraph (Fin n)` with `hn : 3 ≤ n` in `cycle_classification` (L247) and `hn : 2 ≤ n` in `cyclePoly_isChromatic` (L124) | **Match.** Simple cycles in graph theory have $n \ge 3$. Excluding $n = 2$ from the iff is mathematically necessary: `cycleGraph 2` is $K_2$ (chordal, satisfies `CliqueBound`, yet $2$ is even and $\ne 4$). |
+| Chromatic polynomial $P_G(x)$ | `colorCount` (L75–78), `IsChromatic` (L82–83), `cyclePoly_isChromatic` (L124–128), `unique_chromatic` (L130–135) | **Match.** Defined via actual proper vertex colorings on `Fin n → Fin q`, proved both inhabited and uniquely determined as a real polynomial. |
+| Clique number $\omega(G)$ (not $\chi(G)$) | `(G.cliqueNum : ℝ)` in `CliqueBound` (L229); Mathlib `SimpleGraph.cliqueNum` (L137–151) | **Match.** Strictly uses $\omega(G)$, not $\chi(G)$. |
+| Every real $x \ge \omega(G)$ | `∀ x : ℝ, (G.cliqueNum : ℝ) ≤ x → ...` (L229) | **Match.** Full real domain, matching Problem 6 rather than the discrete Problem 7 (`\label{prob:integer-bound}`). |
+| Inequality $P_G(x)^2 \ge P_G(x-1)P_G(x+1)$ | `p.eval (x-1) * p.eval (x+1) ≤ (p.eval x)^2` (L229) | **Match.** Equivalent direction. |
+| "Identify classes of graphs, beyond chordal graphs..." | `CliqueBound (cycleGraph n) p ↔ Odd n ∨ n = 4` (L247–249) + `even_cycle_witness` (L235–237) | **Match in scope.** Answers Problem 6 for the cycle family: gives an explicit infinite nonchordal positive class $\{C_4\} \cup \{C_{2m+1} : m \ge 2\}$ and an explicit infinite failure family $\{C_{2m} : m \ge 3\}$ (not a classification of all graphs). |
+
+---
+
+## 2. Detailed Line-by-Line Audit of the Lean Proof
+
+### A. Graph connection, proper colorings, existence, and uniqueness (L10–135)
+- **No shadowed graph definitions:** `cycleGraph` and `cliqueNum` are Mathlib's `SimpleGraph.cycleGraph` and `SimpleGraph.cliqueNum` (via `open SimpleGraph`, L7), confirmed by Mathlib lemmas `cycleGraph_adj` (L93, L95), `cycleGraph_adj'` (L140), `isClique_pair` / `card_le_cliqueNum` (L143–144), `cliqueNum_le_chromaticNumber` (L149), and `chromaticNumber_cycleGraph_of_even` (L150).
+- **Actual proper colorings (`colorCount`, L75–78):** Counts `{f : Fin n → Fin q | ∀ u v, G.Adj u v → f u ≠ f v}` in `Finset.univ`. Labeled palette of size $q$; for $q = 0$ and $n \ge 1$, `Fin n → Fin 0` is empty so `colorCount G 0 = 0`, matching $P_G(0) = 0$.
+- **Exact graph-to-combinatorics bridge (`proper_iff`, L85–103; `closed_eq_colorCount`, L108–116):**
+  - On `Fin (n+2)`, `cycleGraph (n+2)` has adjacency $u - v = 1 \lor v - u = 1$. For $n + 2 \ge 3$, every vertex has degree 2 and the graph is the simple cycle $C_{n+2}$.
+  - `proper_iff` converts adjacency non-equality into `∀ i : Fin (n+1), f i.castSucc ≠ f i.succ` ∧ `f (Fin.last (n+1)) ≠ f 0`, matching `closed q (n+1)` (L34–35) via the 0/1 indicator `sep` (L10, L105).
+- **Recurrences without `ℕ`-subtraction hazards (L12–71):**
+  - `total` and `closed` take values in `ℝ`, so `(q - 1)` in `total_succ` (L42), `closed_succ` (L50), `total_formula` (L59), and `closed_formula` (L65) is real subtraction, avoiding truncated `ℕ` subtraction at $q = 0$.
+  - At $q = 0$, `sum_sep` (L15) and `sum_two_sep` (L18) are only invoked inside `Finset.sum_congr` over `f : Fin (n+1) → Fin q` (L46, L54), which is empty when $q = 0$, so `a : Fin q` is genuinely inhabited whenever used.
+  - Base cases check out: `total q 0 = q`, `closed q 0 = 0 = (q-1) - (q-1)`.
+- **Non-vacuity of `hp` (L118–135):**
+  - `cycle_classification` (L248) and `even_cycle_witness` (L236) quantify over any `p : ℝ[X]` satisfying `hp : IsChromatic (cycleGraph n) p`.
+  - **Existence** is proved publicly in `cyclePoly_isChromatic` (L124–128): `cyclePoly n = (X-1)^n + C ((-1:ℝ)^n) * (X-1)` satisfies `IsChromatic (cycleGraph n)` for all $n \ge 2$.
+  - **Uniqueness** is proved in `unique_chromatic` (L130–135) via `Polynomial.eq_of_infinite_eval_eq` on `Set.range ((↑) : ℕ → ℝ)`.
+  - Thus `hp` is neither vacuous nor permissive of spurious polynomials.
+
+### B. Clique number vs. chromatic number (L137–151, L240, L261)
+- `clique_lower` (L137–144) exhibits the edge `{0, 1}` in `cycleGraph n` ($n \ge 2$) to prove `2 ≤ (cycleGraph n).cliqueNum`.
+- `clique_even` (L146–151) combines `clique_lower` with `cliqueNum_le_chromaticNumber` and `chromaticNumber_cycleGraph_of_even` to prove `(cycleGraph n).cliqueNum = 2` for even $n \ge 2$.
+- For odd $n$:
+  - $n = 3$: $C_3 = K_3$ (chordal), $\omega(C_3) = \chi(C_3) = 3$.
+  - Odd $n \ge 5$: $C_n$ is nonchordal and triangle-free, so $\omega(C_n) = 2 < 3 = \chi(C_n)$.
+  - In `cycle_classification` (L259–266), `odd_gap` holds for all $t = x - 1 \ge 1$ (i.e., all $x \ge 2$). Since $2 \le \omega(C_n)$ (`clique_lower`), `hx : ω(C_n) ≤ x` implies $x \ge 2$ for *all* odd $n \ge 3$ — exact for odd $n \ge 5$, and strictly stronger than needed for $n = 3$ (where $P_{C_3}$ even satisfies the inequality on $[2, 3)$ with equality at $x = 2 = n - 1$).
+
+### C. Analytical inequalities and edge cases (L156–266)
+- **Sign behavior for $x \in [2, 3)$ ($t = x - 1 \in [1, 2)$):**
+  - **Odd $n = 2m + 1 \ge 3$ (`odd_gap`, L172–192):** Writing $k = 2m$, $\operatorname{valAt}(2m+1, u) = u(u^k - 1)$. For $t \in [1, 2)$, $t - 1 \in [0, 1)$, so $(t - 1)^k - 1 \le 0$ (`hneg`, L187), hence $P_{C_n}(x - 1) \le 0$ (strictly $< 0$ on $(2, 3)$), while $t + 1 \in [2, 3)$ gives $P_{C_n}(x + 1) \ge 0$ (`hpos`, L189). Thus $P(x-1)P(x+1) \le 0 \le P(x)^2$.
+  - For $t \ge 2$ ($x \ge 3$): `pow_gap` (L159–170) uses convexity of $u \mapsto u^m$ on $[0, \infty)$ (`convexOn_pow`) to get $2t^m \le (t-1)^m + (t+1)^m$ and $(t-1)^m(t+1)^m = (t^2-1)^m \le t^{2m}$, yielding $((t-1)^m - 1)((t+1)^m - 1) \le (t^m - 1)^2$. Multiplying by $(t-1)(t+1) \le t^2$ via `mul_le_mul_of_nonneg` (L183–186; valid since $0 \le (t-1)(t+1)$ and $0 \le (t^k - 1)^2$) closes the proof.
+  - **Even $n \ge 4$:** $P_{C_n}(y) = (y-1)((y-1)^{n-1} + 1) > 0$ for all $y > 1$, so for $x \in (2, 3)$ *both* $P(x-1) > 0$ and $P(x+1) > 0$. The odd sign mechanism is absent.
+- **$n = 4$ (`four_gap`, L194–204):** With $u = t - 1 = x - 2 \ge 0$, independent hand expansion of $((u+1)^4 + (u+1))^2 - (u^4 + u)((u+2)^4 + (u+2))$ yields:
+  $$4 + 2u + 16u^2 + 52u^3 + 54u^4 + 24u^5 + 4u^6$$
+  matching L199 term-for-term. Every coefficient is strictly positive, so the gap is $\ge 4 > 0$ for all $x \ge 2$.
+- **Even $n \ge 6$ at $x = 9/4$ (`even_failure`, L206–224; `even_cycle_witness`, L235–244):**
+  - At $x = 9/4$, $t = 5/4$, $t - 1 = 1/4$, $t + 1 = 9/4$.
+  - For $n \ge 6$: $(5/6)^n + \frac{5}{4}(2/3)^n \le (5/6)^6 + \frac{5}{4}(2/3)^6 = \frac{15625 + 5120}{46656} = \frac{20745}{46656} < \frac{23328}{46656} = \frac{1}{2}$ (L208–214; fails at $n = 4$ where the sum is $945/1296 > 1/2$, so $n = 6$ is sharp).
+  - Multiplying by $(3/2)^n > 0$ gives $(5/4)^n + 5/4 < \frac{1}{2}(3/2)^n$, so $((5/4)^n + 5/4)^2 < \frac{1}{4}(9/4)^n < ((1/4)^n + 1/4)((9/4)^n + 9/4)$.
+  - Combined with $\omega(C_n) = 2 \le 9/4$ (`clique_even`, L240), every even $n \ge 6$ fails `CliqueBound` at the single universal witness $x = 9/4$.
+  - **Real vs. integer contrast:** For even $n \ge 6$, $P_{C_n}(k)^2 \ge P_{C_n}(k-1)P_{C_n}(k+1)$ *holds* at every integer $k \ge 2$ (e.g., at $k = 2$: $4 > 0$; at $k = 3$: $4^n - 2\cdot 3^n + 4\cdot 2^n - 2 > 0$). Thus the failure family exists specifically because Problem 6 quantifies over real $x \ge \omega(G)$.
+- **Main iff (`cycle_classification`, L247–266):** Forward direction uses `by_contra!`, `Nat.not_odd_iff_even`, `omega` (from `3 ≤ n`, `Even n`, `n ≠ 4` to `6 ≤ n`), and `even_cycle_witness` at $x = 9/4$; backward direction uses `unique_chromatic`, `cyclePoly_isChromatic`, `clique_lower`, `odd_gap`, and `four_gap`. No gap in case coverage.
+
+### D. Axiom and trust-base audit
+- Scanned L1–271: zero `sorry`, `admit`, custom `axiom`, `native_decide`, or `Lean.ofReduceBool`.
+- Reported `#print axioms` on `CycleWelsh.cycle_classification` and `CycleWelsh.even_cycle_witness` shows exclusively `[propext, Classical.choice, Quot.sound]`. Since both theorems directly invoke `cyclePoly_isChromatic` (L238, L260), `cyclePoly_isChromatic` is transitively covered by the same axiom check.
+
+---
+
+## 3. Crosscheck Against Provided Python, Complete-Graph Calibration, and Falsification Attempt
+
+1. **Exact hand crosscheck of reported Python values at $x = 9/4$:**
+   - $C_4$: $4 + \frac{2}{4} + \frac{16}{16} + \frac{52}{64} + \frac{54}{256} + \frac{24}{1024} + \frac{4}{4096} = \frac{4096+512+1024+832+216+24+1}{1024} = \mathbf{6705/1024}$ (matches Python).
+   - $C_5$: $P(9/4)=\frac{1845}{1024}$, $P(5/4)=\frac{-255}{1024}$, $P(13/4)=\frac{56745}{1024}$; gap $=\frac{1845^2 + 255\cdot 56745}{1024^2} = \frac{17874000}{1048576} = \mathbf{1117125/65536}$ (matches Python).
+   - $C_6$: $P(9/4)=\frac{20745}{4096}$, $P(5/4)=\frac{1025}{4096}$, $P(13/4)=\frac{540657}{4096}$; gap $=\frac{430355025 - 554173425}{4096^2} = \frac{-123818400}{16777216} = \mathbf{-3869325/524288}$ (matches Python).
+   - $C_8$: $P(9/4)=\frac{472545}{65536}$, $P(5/4)=\frac{16385}{65536}$, $P(13/4)=\frac{43194177}{65536}$; gap $=\frac{223298777025 - 707736590145}{65536^2} = \frac{-484437813120}{2^{32}} = \mathbf{-3784670415/33554432}$ (matches Python).
+2. **Complete-graph calibration from paper abstract & Section 4:**
+   - For $K_n$ ($n \ge 2$), $P_{K_n}(x) = \prod_{i=0}^{n-1}(x - i)$, $\omega(K_n) = n$.
+   - At $x = n - 1$: $P_{K_n}(n-1) = P_{K_n}(n-2) = 0$, giving equality $0 = 0$.
+   - Just below $n - 1$ ($x = n - 1 - \varepsilon$, small $\varepsilon > 0$): $P_{K_n}(x)^2 = O(\varepsilon^2)$ while $P_{K_n}(x-1)P_{K_n}(x+1) = \Theta(\varepsilon) > 0$, confirming the paper's claim that $x \ge n - 1$ is best possible.
+   - Provided Python script correctly checks $K_2$–$K_5$ via Whitney's cluster expansion (`whitney`) against `proper_count` and falling factorials.
+3. **Adversarial falsification attempts (all failed to break the theorem):**
+   - Tested $n = 2$ (correctly excluded by `3 ≤ n`), $n = 3$ (holds for $x \ge 2$, hence $x \ge \omega(C_3) = 3$), $n = 4$ (holds strictly for $x \ge 2$), odd $n \ge 5$ on $[2, 3)$ (holds by sign reversal $P(x-1) \le 0 \le P(x+1)$), even $n \ge 6$ at integers vs. reals (fails at $x = 9/4$), $q = 0$ in `colorCount`/`total`/`closed` (no underflow or vacuous `Fin 0` error).
+
+---
+
+## 4. Scope, Limits of Review, and Non-Blocking Observations
+
+1. **Scope of the Lean result:** Classifies simple cycle graphs $C_n$ ($n \ge 3$) only—not all graphs. It supplies one explicit infinite nonchordal positive class ($\{C_4\} \cup \{C_{2m+1} : m \ge 2\}$) and one explicit infinite failure family ($\{C_{2m} : m \ge 3\}$) toward Problem 6.
+2. **External facts not formalized inside Lean (non-blocking):**
+   - Nonchordality of $C_n$ for $n \ge 4$ is not stated/proved in Lean (standard external graph-theoretic fact: $C_n$ is an induced $n$-cycle with no chords).
+   - Exact clique numbers $\omega(C_3) = 3$ and $\omega(C_{2m+1}) = 2$ ($m \ge 2$) are not proved as separate Lean lemmas; only `2 ≤ (cycleGraph n).cliqueNum` (`clique_lower`, L137) is proved for odd $n$. This does **not** weaken `cycle_classification`, which states the inequality directly for `(cycleGraph n).cliqueNum ≤ x`, because `odd_gap` holds for all $x \ge 2$.
+3. **Limits of this audit:** Executed with no tools or writes per instructions; therefore Lean compilation (`exit 0`), SHA256 integrity, Mathlib theorem signatures, and `#print axioms` output are audited from the transcript provided in the prompt rather than re-run locally, and the independent Python verifier below is unexecuted here and provided for your review and execution.
+
+---
+
+## 5. Independent First-Principles Python Verifier (Exact Arithmetic)
+
+This standalone script avoids both Whitney's edge-subset expansion and the closed-form cycle formula when constructing $P_G(x)$: it computes chromatic polynomials from scratch via **deletion–contraction** on explicit simple graphs, cross-checks against **backtracking proper vertex colorings**, computes $\omega(G)$ and $\chi(G)$ directly from the graph, checks nonchordality for $C_n$ ($n \ge 4$), verifies the $K_2$–$K_5$ paper calibration (including failure below $n-1$), and checks $C_3$–$C_9$ (including $C_4, C_5, C_6, C_8$) in exact `Fraction` arithmetic.
+
+```python
+"""Independent first-principles exact verifier for CycleWelsh / Zhang-Dong Problem 6.
+Computes P_G(x) via deletion-contraction (no Whitney formula, no closed-form cycle formula),
+checks proper colorings by backtracking, computes clique/chromatic numbers directly,
+and verifies all exact rational inequalities with fractions.Fraction.
+"""
+from fractions import Fraction
+from itertools import combinations
+
+
+def poly_sub(a, b):
+    m = max(len(a), len(b))
+    return [(a[i] if i < len(a) else 0) - (b[i] if i < len(b) else 0) for i in range(m)]
+
+
+def poly_eval(coeffs, x):
+    acc = Fraction(0)
+    for c in reversed(coeffs):
+        acc = acc * x + c
+    return acc
+
+
+def chrom_poly_dc(n, edges):
+    """Exact chromatic polynomial via deletion-contraction on a simple graph."""
+    if not edges:
+        return [0] * n + [1]  # x^n
+    u, v = edges[0]
+    rest = edges[1:]
+    p_del = chrom_poly_dc(n, rest)
+
+    def remap(w):
+        if w == v:
+            w = u
+        return w - 1 if w > v else w
+
+    contracted = set()
+    for a, b in rest:
+        ra, rb = remap(a), remap(b)
+        if ra != rb:
+            contracted.add((ra, rb) if ra < rb else (rb, ra))
+    p_con = chrom_poly_dc(n - 1, sorted(contracted))
+    return poly_sub(p_del, p_con)
+
+
+def backtrack_colorings(n, edges, q):
+    """Exact count of proper q-colorings via backtracking."""
+    nbrs = [set() for _ in range(n)]
+    for u, v in edges:
+        nbrs[u].add(v)
+        nbrs[v].add(u)
+    color = [-1] * n
+
+    def dfs(v):
+        if v == n:
+            return 1
+        used = {color[w] for w in nbrs[v] if w < v}
+        total = 0
+        for c in range(q):
+            if c not in used:
+                color[v] = c
+                total += dfs(v + 1)
+        color[v] = -1
+        return total
+
+    return dfs(0)
+
+
+def clique_number(n, edges):
+    adj = {tuple(sorted(e)) for e in edges}
+    for k in range(n, 0, -1):
+        for subset in combinations(range(n), k):
+            if all((a, b) in adj for a, b in combinations(subset, 2)):
+                return k
+    return 0
+
+
+def chromatic_number(n, edges):
+    for q in range(n + 1):
+        if backtrack_colorings(n, edges, q) > 0:
+            return q
+    raise RuntimeError("Unreachable")
+
+
+def cycle_edges(n):
+    return sorted({tuple(sorted((i, (i + 1) % n))) for i in range(n)})
+
+
+def gap(coeffs, x):
+    return poly_eval(coeffs, x) ** 2 - poly_eval(coeffs, x - 1) * poly_eval(coeffs, x + 1)
+
+
+def main():
+    # 1. Paper calibration on complete graphs K2..K5
+    for n in range(2, 6):
+        edges = list(combinations(range(n), 2))
+        p = chrom_poly_dc(n, edges)
+        assert clique_number(n, edges) == n
+        assert chromatic_number(n, edges) == n
+        for q in range(n + 2):
+            assert poly_eval(p, Fraction(q)) == backtrack_colorings(n, edges, q)
+        assert gap(p, Fraction(n - 1)) == 0
+        assert gap(p, Fraction(n)) > 0
+        assert gap(p, Fraction(n - 1) - Fraction(1, 4)) < 0  # tightness of x >= n - 1
+    print("K2..K5 calibration (deletion-contraction, colorings, equality at n-1, failure below n-1): OK")
+
+    # 2. Independent cycle verification for C3..C9 (covers C4, C5, C6, C8 and odd/even boundaries)
+    expected_9_4 = {
+        4: Fraction(6705, 1024),
+        5: Fraction(1117125, 65536),
+        6: Fraction(-3869325, 524288),
+        8: Fraction(-3784670415, 33554432),
+    }
+
+    for n in range(3, 10):
+        edges = cycle_edges(n)
+        assert len(edges) == n  # simple n-cycle; chordless (nonchordal) whenever n >= 4
+        p = chrom_poly_dc(n, edges)
+        omega = clique_number(n, edges)
+        chi = chromatic_number(n, edges)
+        assert omega == (3 if n == 3 else 2)
+        assert chi == (3 if n % 2 == 1 else 2)
+
+        # Cross-check deletion-contraction polynomial against backtracking proper colorings
+        max_q = 4 if n <= 8 else 3
+        for q in range(max_q + 1):
+            assert poly_eval(p, Fraction(q)) == backtrack_colorings(n, edges, q)
+
+        # Cross-check against closed form at rational points
+        x_witness = Fraction(9, 4)
+        for x in [Fraction(0), Fraction(1), Fraction(5, 4), x_witness, Fraction(13, 4), Fraction(n)]:
+            assert poly_eval(p, x) == (x - 1) ** n + (-1) ** n * (x - 1)
+
+        # Sign structure at x = 9/4 (below 3): odd cycles have P(5/4) < 0 < P(13/4); even have both > 0
+        if n % 2 == 1:
+            assert poly_eval(p, x_witness - 1) < 0 < poly_eval(p, x_witness + 1)
+        else:
+            assert poly_eval(p, x_witness - 1) > 0 and poly_eval(p, x_witness + 1) > 0
+
+        # Exact rational grid over [omega, n + 1] with step 1/12
+        for num in range(12 * omega, 12 * (n + 1) + 1):
+            x = Fraction(num, 12)
+            if n % 2 == 1 or n == 4:
+                assert gap(p, x) >= 0
+
+        # Exact witness checks and integer vs real contrast for even n >= 6
+        g_witness = gap(p, x_witness)
+        if n in expected_9_4:
+            assert g_witness == expected_9_4[n], (n, g_witness, expected_9_4[n])
+            print(f"C{n} (omega={omega}, chi={chi}): gap(9/4) = {g_witness}")
+        if n >= 6 and n % 2 == 0:
+            assert x_witness >= omega and g_witness < 0
+            for k in range(omega, n + 3):
+                assert gap(p, Fraction(k)) > 0  # integer bound passes while real x = 9/4 fails
+
+    # 3. Verify Lean's four_gap shifted polynomial identity at 7 points (uniquely determines deg 6)
+    p4 = chrom_poly_dc(4, cycle_edges(4))
+    for k in range(7):
+        u = Fraction(k, 3)
+        lhs = gap(p4, u + 2)
+        rhs = 4 + 2 * u + 16 * u**2 + 52 * u**3 + 54 * u**4 + 24 * u**5 + 4 * u**6
+        assert lhs == rhs
+    print("C4 shifted gap polynomial identity verified exactly across 7 points: OK")
+    print("ALL INDEPENDENT FIRST-PRINCIPLES CHECKS PASSED.")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+ADDITIONAL CHECK | COMPILED-MODULE KERNEL REPLAY
+The supplied Lean 4.33.1 leanchecker executable replayed this Proof module's
+declarations against its pinned, precompiled imports. This is a second run
+of the Lean kernel; it is not a separately implemented proof assistant.
+The .olean was generated in local scratch and is excluded from the package.
+source ~/Downloads/lean-lab/env.sh
+pkg="$LAB_DIR/work/session5/chromatic-cycle-clique-bound"
+replay="$LAB_DIR/work/session5/tmp/kernel-replay/chromatic-cycle-clique-bound"
+mkdir -p "$replay"
+cd "$LAB_DIR/formal-conjectures"
+lake env lean -R "$pkg" -o "$replay/Proof.olean" "$pkg/Proof.lean"
+KERNEL_REPLAY_PATH="$replay" lake env sh -c 'export LEAN_PATH="$KERNEL_REPLAY_PATH:$LEAN_PATH"; exec leanchecker --verbose Proof'
+replaying Proof
+Exit code: 0
+
+SUPPLEMENT | FINAL MANUSCRIPT REVIEW
+Independent editorial pass by Gemini 4 Neon (High) on the full final TeX.
+FINAL VERDICT: **ACCEPT** (TeX SHA256 `a935398ab3930f95d41f56f8f4dcd02e2ce50da4c042ce28ea11a4f2789fb687`). The proper vertex-colouring recurrence $S_{n+1}=(q-1)T_n-S_n$ with $S_1=0$, the nonstrict clique-cutoff bound $\Delta_{C_n}(x)\ge 0$ for $x\ge\omega(C_n)$ (holding with equality at $x=2$ for odd $n\ge 5$, strictly positive for $C_4$, and accurately attributing the complete-graph equality at $x=n-1$ to [1, Theorem 1]), and the uniform even-cycle failure at $x=9/4$ are all verified. The displayed rational evaluations for $C_4$ ($6\,705/1\,024$), $C_5$ ($1\,117\,125/65\,536$), and $C_6$ ($-3\,869\,325/524\,288$) agree with exact arithmetic and the checker log. The source numbering and verbatim quotation of Zhang and Dong [1, §5, Problem 6] (as well as the README's note on Problem 7) match the source excerpts accurately, and the manuscript is accepted as final — *Signed: Gemini 4 Neon*.
+Both articles compiled as A4 PDFs with Tectonic, without TeX warnings. All pages were visually inspected.
+
+SUPPLEMENT | EXACT REAL-INTERVAL POLYNOMIAL CHECK
+This checker constructs the chromatic polynomial by deleting and contracting a cycle edge. On each interval it clears the positive denominator of the substitution and tests every integer coefficient of the resulting gap polynomial. Nonnegative coefficients certify nonnegativity on the whole interval. The negative cases are evaluated at the common rational witness.
+python3 chromatic/interval-certificates.py 513
+Real-interval checks by deletion–contraction for cycle lengths 3 through 513
+257 cycles on two real ranges each: nonnegative gap coefficients after interval transformation.
+254 even cycles with at least six vertices: strictly negative at the exact point 9/4.
+The two substitutions cover 2 <= x < 3 and x >= 3. PASS
+Exit code: 0
+
+Reproduction driver:
+
+```python
+"""Exact coefficient certificates on real intervals, using deletion and contraction.
+
+For C_n delete one edge to get the n-vertex path. Contract it to get
+C_(n-1) for n>=4.  For indeterminates Q,V, keep V^n P_Cn(Q/V);
+the recurrence is Q*(Q-V)^(n-1) - V*(V^(n-1) P_C(n-1)(Q/V)).
+A polynomial whose coefficients are nonnegative is nonnegative on y>=0.
+"""
+def by_linear(p,c,l):
+    q = [0]*(len(p)+1)
+    for i,x in enumerate(p):
+        q[i] += c*x
+        q[i+1] += l*x
+    return q
+
+def gap(p,q,r):
+    out=[0]*(2*len(p)-1)
+    for i,(a,b) in enumerate(zip(p,q)):
+        for j,(v,w) in enumerate(zip(p,r)):
+            out[i+j] += a*v-b*w
+    return out
+
+def coefficients(q0,q1,v0,v1):
+    base = (q0-v0,q1-v1)
+    path = by_linear(by_linear([q0,q1],*base),*base)
+    cycle = by_linear(by_linear([q0,q1],*base),q0-2*v0,q1-2*v1)
+    while True:
+        yield cycle
+        path=by_linear(path,*base)
+        cycle=[a-b for a,b in zip(path,by_linear(cycle,v0,v1))]
+
+def main(N):
+    from fractions import Fraction
+    intervals=[(2,3,1,1), (3,1,1,0)]
+    streams=[[coefficients(p+j*q,r+j*s,q,s) for j in [0,-1,1]] for p,r,q,s in intervals]
+    positive=negative=0
+    for n in range(3,N+1):
+        pieces=[[next(it) for it in row] for row in streams]
+        if n%2 or n==4:
+            for j,polys in enumerate(pieces):
+                v=gap(*polys)
+                assert min(v)>=0 and max(v)>0,(n,j,min(v))
+            positive+=1
+        else:
+            # At y=1/3 on the compact piece, x=(3y+2)/(y+1)=9/4.
+            def eval_scaled(cs):
+                v=0
+                for c in cs:
+                    v=3*v+c
+                return v
+            p,q,r=(eval_scaled(x) for x in pieces[0])
+            num=p*p-q*r
+            assert num<0,(n,num)
+            if n==6:
+                assert Fraction(num,4**(2*n))==Fraction(-3869325,524288)
+            negative+=1
+    print('Real-interval checks by deletion–contraction for cycle lengths',3,'through',N)
+    print(positive,'cycles on two real ranges each: nonnegative gap coefficients after interval transformation.')
+    print(negative,'even cycles with at least six vertices: strictly negative at the exact point 9/4.')
+    print('The two substitutions cover 2 <= x < 3 and x >= 3. PASS')
+
+if __name__=='__main__':
+    import sys
+    main(int(sys.argv[1]))
+```
+
+SOURCE IDENTIFICATION | VERSIONED ORIGINAL PDF
+2611.32465v1 Problem 6 PDF page 11 of 12 SHA256 11e6ac8c36c5e1b2f99b69da9dacd068d52e0d2d3c4156a93fabbe275dd897d2
+
+SUPPLEMENT | KERNEL CERTIFICATE FOR THE PRINTED EXAMPLE
+An independent file importing the compiled Proof module certifies the concrete values printed in the paper. It was compiled from the pinned Mathlib checkout, with the module directory from the kernel replay prepended to LEAN_PATH. Its complete Lean source and compiler output follow.
+
+import Proof
+open CycleWelsh Polynomial
+namespace ExampleCertificate
+
+private def valueGap (p : ℝ[X]) (x : ℝ) : ℝ := p.eval x ^ 2 - p.eval (x-1)*p.eval (x+1)
+
+theorem fourth_gap : valueGap (cyclePoly 4) (9/4) = 6705/1024 := by
+  norm_num [valueGap, cyclePoly, Polynomial.eval_sub, Polynomial.eval_pow]
+
+theorem fifth_gap : valueGap (cyclePoly 5) (9/4) = 1117125/65536 := by
+  norm_num [valueGap, cyclePoly, Polynomial.eval_sub, Polynomial.eval_pow]
+
+theorem sixth_gap : valueGap (cyclePoly 6) (9/4) = -3869325/524288 := by
+  norm_num [valueGap, cyclePoly, Polynomial.eval_sub, Polynomial.eval_pow]
+
+#print axioms ExampleCertificate.fourth_gap
+#print axioms ExampleCertificate.fifth_gap
+#print axioms ExampleCertificate.sixth_gap
+end ExampleCertificate
+
+
+'ExampleCertificate.fourth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleCertificate.fifth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleCertificate.sixth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+Warnings: 0
+
+REPRODUCTION FROM GOOGLE DRIVE COPIES WITH NETWORK ACCESS DISABLED
+Both verification programs and the repository build used the existing pinned installation. The sandbox allowed writes only in a new scratch directory and device streams. Its profile denied all network access and all writes to the Mathlib checkout. Lean output and the Python outputs were compared byte by byte with the original gate logs. Tectonic --only-cached rebuilt the original Drive TeX and pdftoppm rendered every page of the rebuilt and delivered PDF for a byte comparison at 72 dpi.
+chromatic-cycle-clique-bound: Lean output and Python transcripts identical. Pinned TeX compiled offline, all PDF pages pixel-identical at 72 dpi.
+Exit code: 0
+Rendered page SHA256, in order:
+c6d809bf277a133a2f82eba83119913c6a1193ea7a1b02de76244f38cc7252ee
+3f7c0dad7dd516fa2795a4977d2dc5ab5f63c29452f7e52b0deb185cd567ead4
+2f689f4a41b2d0cb7e4fe6814b8baf6fd3d0b8d555da6fe5f58d27c7e6f0748e

@@ -1,0 +1,28 @@
+{
+  "slug": "apery-spectrum-kb",
+  "title": "The Apéry spectrum of {0, a, b, kb} at its largest generator",
+  "short_title": "The Apéry spectrum of {0, a, b, kb}",
+  "arxiv_id": "2611.33046v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.33046v1",
+  "original_authors": [
+    "Prashant Chaudhary",
+    "Kapil Khandelwal"
+  ],
+  "original_paper_title": "Undershoot of h-fold sumsets: Apéry spectra, similar ordering and the three-distance theorem",
+  "source_location": "§8, Open Problems, item 2",
+  "result_type": "Family Theorem",
+  "plain_english_summary": "Two floor calculations locate the attainable positions in each block and give the full spectrum, including repeated values.",
+  "main_theorem_name": "AperyRectangle.padded_spectrum",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-26",
+  "figure_caption": "For {0, 2, 5, 15}, both coefficient streams contribute a 2. The five positive entries are followed by zeros.",
+  "statement_markdown": "Let $0<a<b$ be coprime integers, let $k\\geq3$, and set $d=kb$. At modulus $d$, the Apéry spectrum of $\\{0,a,b,d\\}$ is the decreasing rearrangement of the gap masses in Theorem 1 of the [paper](paper.pdf), followed by zeros. Two signed integer floors determine the occupied prefix in each reflected block of width $b$. The formula preserves every multiplicity.\n\nThere are exactly $b+k-3$ positive entries. The largest is\n\n$$\n\\binom{d-b}{2}+\\binom{b-a}{2}+\\binom{a}{2}.\n$$\n\nEquivalently, the original infinite spectrum is precisely the sequence returned by indexing the finite list computed by the formula, with a default value of zero at every index past its end.",
+  "check_summary": "Four independent calculations agree on 1,390 parameter triples. The authors’ reference program also matches the compiled Lean function on all 22,968 positive entries of the 1,251 in-domain triples in the primary grid.",
+  "lean_signature": "theorem padded_spectrum {a b k : ℕ} (ha : 0 < a) (hab : a < b)\n    (hc : a.Coprime b) (hk : 3 ≤ k) (f : ℕ → ℕ) :\n    PaperSpectrum a b k f ↔ ∀ n, f n = ((floorSpectrum a b k)[n]?).getD 0"
+}

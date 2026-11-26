@@ -1,0 +1,12 @@
+[
+  {
+    "repository": "google-deepmind/formal-conjectures",
+    "number": 8339,
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/8339",
+    "title": "Alon’s 12-point example",
+    "context": "Ben Green’s Open Problem 75",
+    "result_type": "Upstream Formalization",
+    "theorem": "Green75.green_75.variants.alon",
+    "scope": "Formalizes the known example. Green’s main question remains open."
+  }
+]

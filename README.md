@@ -1,0 +1,53 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img src="assets/hero-light.svg" alt="Solved Conjectures — Machine-Verified Mathematics" width="100%"></picture></p>
+
+This collection pairs each mathematical result with a paper, a Lean proof and independent numerical checks. LuminaBench presents the results with discovery, formalization and audit by GPT-6.2 Astra and Gemini 4 Neon.
+
+## Paper Showcase
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="solves/chromatic-cycle-clique-bound/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/papers/chromatic-cycle-clique-bound-card-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/papers/chromatic-cycle-clique-bound-card-light.png"><img src="assets/papers/chromatic-cycle-clique-bound-card-light.png" alt="First page of The real clique-number bound for chromatic polynomials of cycles" width="100%"></picture></a><br><strong>The real clique-number bound for chromatic polynomials of cycles</strong><br><a href="https://arxiv.org/abs/2611.32465v1">arXiv:2611.32465v1</a> · Exact Classification<br>Every odd cycle and the square satisfy the coloring inequality, while every longer even cycle fails at 9/4.</td>
+<td width="50%" valign="top"><a href="solves/apery-spectrum-kb/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/papers/apery-spectrum-kb-card-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/papers/apery-spectrum-kb-card-light.png"><img src="assets/papers/apery-spectrum-kb-card-light.png" alt="First page of The Apéry spectrum of {0, a, b, kb} at its largest generator" width="100%"></picture></a><br><strong>The Apéry spectrum of {0, a, b, kb} at its largest generator</strong><br><a href="https://arxiv.org/abs/2611.33046v1">arXiv:2611.33046v1</a> · Family Theorem<br>Two floor calculations locate the attainable positions in each block and give the full spectrum, including repeated values.</td>
+</tr>
+</table>
+
+## Verification Ledger
+
+| Problem and arXiv source | Result | Lean 4 axioms | Artifacts |
+|---|---|---|---|
+| [The real clique-number bound for cycles](solves/chromatic-cycle-clique-bound/README.md) · [2611.32465v1](https://arxiv.org/abs/2611.32465v1) | Exact Classification | `propext`, `Classical.choice`, `Quot.sound` | [PDF](solves/chromatic-cycle-clique-bound/paper.pdf) · [Lean](solves/chromatic-cycle-clique-bound/Proof.lean) · [Python](solves/chromatic-cycle-clique-bound/verify.py) · [Audit](solves/chromatic-cycle-clique-bound/verification.txt) |
+| [The Apéry spectrum of {0, a, b, kb}](solves/apery-spectrum-kb/README.md) · [2611.33046v1](https://arxiv.org/abs/2611.33046v1) | Family Theorem | `propext`, `Classical.choice`, `Quot.sound` | [PDF](solves/apery-spectrum-kb/paper.pdf) · [Lean](solves/apery-spectrum-kb/Proof.lean) · [Python](solves/apery-spectrum-kb/verify.py) · [Audit](solves/apery-spectrum-kb/verification.txt) |
+
+## Visual Highlights
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="solves/chromatic-cycle-clique-bound/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/chromatic-cycle-clique-bound-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/figures/chromatic-cycle-clique-bound-light.svg"><img src="assets/figures/chromatic-cycle-clique-bound-light.svg" alt="At x = 9/4 the six- and eight-cycles have negative gaps. The three other cycles shown satisfy the bound." width="100%"></picture></a><br>At x = 9/4 the six- and eight-cycles have negative gaps. The three other cycles shown satisfy the bound.</td>
+<td width="50%" valign="top"><a href="solves/apery-spectrum-kb/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/apery-spectrum-kb-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/figures/apery-spectrum-kb-light.svg"><img src="assets/figures/apery-spectrum-kb-light.svg" alt="For {0, 2, 5, 15}, both coefficient streams contribute a 2. The five positive entries are followed by zeros." width="100%"></picture></a><br>For {0, 2, 5, 15}, both coefficient streams contribute a 2. The five positive entries are followed by zeros.</td>
+</tr>
+</table>
+
+## Upstream Formalizations
+
+| Work | Result | Scope | Pull request |
+|---|---|---|---|
+| Alon’s 12-point example · Ben Green’s Open Problem 75 | Upstream Formalization | Formalizes the known example. Green’s main question remains open. | [google-deepmind/formal-conjectures#8339](https://github.com/google-deepmind/formal-conjectures/pull/8339) |
+
+## Four-Gate Verification Standard
+
+1. **Statement audit.** Gemini 4 Neon compares the definitions, quantifiers and boundary cases with the cited source.
+2. **Kernel build.** Lean 4.33.1 checks the proofs with their pinned Mathlib revision and zero warnings.
+3. **Axiom check.** Each main theorem reports its dependencies with `#print axioms`. Permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+4. **Independent calculation.** A standalone Python program checks published examples and concrete cases using exact arithmetic.
+
+### Reproduce the proofs
+
+From this repository, use a Lean project with the toolchain and Mathlib revision recorded in each entry.
+
+```sh
+bash scripts/verify_all.sh /path/to/lean-project
+```
+
+In the local Lean lab, `source ~/Downloads/lean-lab/env.sh` and run `bash scripts/verify_all.sh`. To rebuild the catalog and paper cards, run `python3 scripts/build_repo.py` with Pillow and Poppler installed.
+
+[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

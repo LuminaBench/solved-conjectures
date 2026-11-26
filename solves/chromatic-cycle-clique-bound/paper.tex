@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The real clique-number bound for chromatic polynomials of cycles},pdfauthor={Luke Michael Ayre}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\om}{\omega}
+\newcommand{\gap}{\Delta}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\pagestyle{plain}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries The real clique-number bound for\\[3pt]
+chromatic polynomials of cycles\par}
+\vspace{10pt}
+{\large Luke Michael Ayre\par}
+\vspace{3pt}
+{\small\itshape With autonomous mathematical discovery and Lean 4 formalization\\
+by GPT-6.2 Astra and Gemini 4 Neon\par}
+\vspace{5pt}
+{\small 26 November 2026\par}
+\end{center}
+
+\begin{abstract}
+Zhang and Dong ask which graphs beyond the chordal class satisfy a real
+log-concavity inequality for their chromatic polynomials from the clique
+number onwards (arXiv:2611.32465v1, Problem~6). We give an exact classification
+of the simple cycles. Every odd cycle and the four-cycle satisfy the bound.
+Every even cycle on at least six vertices violates it at the same argument,
+$x=9/4$. The Lean~4 proof derives the cycle polynomial by counting proper
+vertex colourings. The classification and the uniform counterexamples are
+verified by the Lean kernel.
+\end{abstract}
+
+\section{The question and the classification}
+For a finite simple graph $G$, its chromatic polynomial $P_G$ counts the
+proper colourings with $q$ labelled colours when evaluated at a
+nonnegative integer $q$. Write $\om(G)$ for the largest size of a clique.
+Zhang and Dong [1, \S5, Problem~6] ask
+\begin{quote}\itshape
+Identify classes of graphs, beyond chordal graphs, for which
+\[
+P_G(x)^2\geq P_G(x-1)P_G(x+1)
+\qquad \text{for every real }x\geq\om(G).
+\]
+\end{quote}
+Put $\gap_G(x)=P_G(x)^2-P_G(x-1)P_G(x+1)$ and write $C_n$ for the
+simple cycle on $n\ge3$ vertices.
+
+\begin{theorem}\label{thm:cycle}
+$\gap_{C_n}(x)\ge0$ for every real $x\ge\om(C_n)$ if and only if $n$ is odd
+or $n=4$. For every even $n\ge6$, $\gap_{C_n}(9/4)<0$.
+\end{theorem}
+
+Each $C_n$ with $n\ge4$ is an induced cycle of length at least four.
+Thus $C_4,C_5,C_7,C_9,\ldots$ supply the requested nonchordal examples.
+An even cycle of length at least six has clique number two, placing $9/4$
+inside the stipulated range.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cycle & $\om(C_n)$ & $\gap_{C_n}(9/4)$ \\
+\midrule
+$C_4$ & 2 & $6\,705/1\,024$\\
+$C_5$ & 2 & $1\,117\,125/65\,536$\\
+$C_6$ & 2 & $-3\,869\,325/524\,288$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Proof}
+Set $t=x-1$ and $F_n(t)=P_{C_n}(1+t)$. We first recall the cycle formula
+and give the counting argument used in the formal proof:
+\begin{equation}\label{eq:cycle}
+F_n(t)=t^n+(-1)^n t .
+\end{equation}
+With $q$ colours, an $n$-vertex path has $T_n=q(q-1)^{n-1}$ proper
+colourings. Let $S_n$ count those whose endpoints have different colours.
+After appending one vertex, there are $(q-1)T_n$ proper extensions.
+Exactly $S_n$ extensions give the new endpoint the colour of the first
+vertex. Hence $S_{n+1}=(q-1)T_n-S_n$, with $S_1=0$. Solving the recurrence
+gives $S_n=(q-1)^n+(-1)^n(q-1)$. Closing the path into a cycle imposes
+precisely the endpoint condition. Polynomial uniqueness now gives
+\eqref{eq:cycle} at every real argument.
+
+\paragraph{Odd cycles.} Put $m=n-1$, so $F_n(t)=t(t^m-1)$. We prove the
+inequality for $t\ge1$, which covers $x\ge\om(C_n)$ since every cycle has an edge. If $1\le t\le2$, then $F_n(t-1)\le0$ and
+$F_n(t+1)\ge0$. For $t\ge2$, set $H(t)=t^m-1$. Expanding gives
+\begin{align*}
+H(t)^2-H(t-1)H(t+1)
+ &=t^{2m}-(t^2-1)^m\\
+ &\quad +(t-1)^m+(t+1)^m-2t^m \ \ge 0.
+\end{align*}
+The first difference is nonnegative by monotonicity, and the last three
+terms have nonnegative sum by convexity of $u^m$ on $[0,\infty)$.
+All factors $H(t-1),H(t),H(t+1)$ are nonnegative. Multiplication by
+$(t-1)(t+1)\le t^2$ gives the assertion for $F_n$.
+
+\paragraph{The square.} Since $\om(C_4)=2$, put $u=x-2\ge0$. Direct expansion yields
+\[
+\gap_{C_4}(2+u)=4+2u+16u^2+52u^3+54u^4+24u^5+4u^6>0 .
+\]
+
+\paragraph{Even cycles with $n\ge6$.} Here $F_n(t)=t^n+t$. At $x=9/4$
+the three arguments for $F_n$ are $1/4,5/4,9/4$. Since both bases are
+less than one,
+\[
+ (5/6)^n+\tfrac54(2/3)^n
+ \le (5/6)^6+\tfrac54(2/3)^6 < \tfrac12 .
+\]
+Multiplying by $(3/2)^n$ gives $F_n(5/4)<\tfrac12(3/2)^n$. Consequently
+\[
+ F_n(5/4)^2<\tfrac14(9/4)^n
+ \le F_n(1/4)F_n(9/4).
+\]
+The cycle is bipartite and has an edge, so its clique number is two.
+This proves the stated failure. \hfill$\square$
+
+\newpage
+\section{Formal verification}
+Mathlib supplies the cycle graph on $n$ vertices. The predicate
+\texttt{IsChromatic} requires the polynomial to count proper vertex
+colourings for every nonnegative integer palette size. The file constructs this polynomial
+and proves uniqueness. The formal predicate \texttt{CliqueBound} uses the
+actual clique number of the graph and quantifies over every real argument
+at or above it.
+
+\medskip\noindent\textbf{Main theorem.} In namespace
+\texttt{CycleWelsh}, the public statement is
+\begin{flushleft}\small\ttfamily
+theorem cycle\_classification (n : \(\mathbb{N}\)) (hn : 3 \(\le\) n) (p : \(\mathbb{R}\)[X])\\
+\hspace*{2em}(hp : IsChromatic (cycleGraph n) p) :\\
+\hspace*{2em}CliqueBound (cycleGraph n) p \(\leftrightarrow\) Odd n \(\lor\) n = 4
+\end{flushleft}
+The companion theorems \texttt{even\_cycle\_witness} and
+\texttt{nonchordal\_positive\_family} certify the common failing argument
+and the existence of nonchordal graphs satisfying the bound.
+
+\medskip\noindent\textbf{Kernel certificate.} Lean~4.33.1, Mathlib revision
+\begin{center}\small\ttfamily 0df444a360eaa60ab8c11dca51a86af692955474\end{center}
+\noindent The source builds with exit code 0 and zero warnings. For each of
+the three public theorems, \texttt{\#print axioms} returns the same list.
+The output for the classification is
+\begin{center}\small\ttfamily
+'CycleWelsh.cycle\_classification' depends on axioms:\par
+[propext, Classical.choice, Quot.sound]
+\end{center}
+
+\medskip\noindent\textbf{Reproduction.} Use the local package copy with the existing Mathlib environment. The Python command then checks the graph counts and rational evaluations.
+\begin{verbatim}
+source ~/Downloads/lean-lab/env.sh
+pkg="$LAB_DIR/work/session5/chromatic-cycle-clique-bound"
+(cd "$LAB_DIR/formal-conjectures" && lake env lean "$pkg/Proof.lean")
+python3 "$pkg/verify.py"
+\end{verbatim}
+The checker constructs polynomials from edge subsets and enumerates actual
+colourings on small graphs. It reproduces the complete-graph equality from
+[1, Theorem~1], compares exact rational values for $C_3$ through $C_{12}$,
+and checks the counterexample point for every even length from 6 to 256.
+An independently implemented deletion--contraction checker also confirms
+the displayed fractions. The kernel proves the statement for arbitrary $n$.
+
+\begin{thebibliography}{1}\raggedright
+\bibitem{zd} M. Zhang and F. Dong, \emph{A sharp form of Welsh's
+log-concavity inequality for chromatic polynomials}, arXiv:2611.32465v1
+(24 November 2026), \S5, Problem~6.
+\href{https://arxiv.org/abs/2611.32465v1}{\texttt{arxiv.org/abs/2611.32465v1}}.
+\end{thebibliography}
+\end{document}

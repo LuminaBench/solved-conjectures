@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Apery spectrum of a four-element sumset family},pdfauthor={Luke Michael Ayre}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\br}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.25em}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Ap\'ery spectrum of $\{0,a,b,kb\}$\\[3pt]
+at its largest generator\par}
+\vspace{10pt}
+{\large Luke Michael Ayre\par}
+\vspace{3pt}
+{\small\itshape With autonomous mathematical discovery and Lean 4 formalization\\
+by GPT-6.2 Astra and Gemini 4 Neon\par}
+\vspace{5pt}
+{\small 26 November 2026\par}
+\end{center}
+
+\begin{abstract}
+Chaudhary and Khandelwal ask for the Ap\'ery spectrum at modulus $d=kb$
+of the four-element sets $\{0,a,b,kb\}$, where $0<a<b$ are coprime and
+$k\ge3$ (arXiv:2611.33046v1, \S8, item 2). We compute every entry for
+every member of this family. In each block of width $b$ the occupied
+residues form a prefix of a single modular progression. Two integer floors
+give its length on the reflected side, where $b$ can itself be a gap.
+We obtain $b+k-3$ positive spectral entries and a closed expression for
+the largest. The full sequence, its multiplicities and its zero tail
+are verified in Lean~4 from the original Ap\'ery thresholds.
+\end{abstract}
+
+\section{The problem}
+For $\A=\{0,a,b,d\}$ write $h\A$ for the sums of $h$ elements of $\A$,
+with repetition allowed. Some integers between $0$ and $hd$ are
+missing. A run of $L$ consecutive missing integers contributes
+$1+2+\cdots+L$ to the total distance down to the preceding attainable
+sum. Chaudhary and Khandelwal attach a spectrum to this problem.
+In their list of open problems [1, \S8, item~2] they ask:
+\begin{quote}\itshape
+Compute the spectrum at the modulus $d$ of other complete-intersection
+families, such as $\{0,a,b,kb\}$ with $0<a<b$ coprime and $k\ge3$\,\ldots
+\end{quote}
+
+Let $S_1=\langle a,b,d\rangle$ and $S_2=\langle d-a,d-b,d\rangle$ be the
+sets of nonnegative integer combinations of the indicated generators.
+The Ap\'ery element $w^{(j)}_r$ is the least element of $S_j$ in residue
+class $r$ modulo $d$. For $0\le s<d$ define
+\[
+ u_s=(s+w^{(1)}_{-s})/d,\qquad v_s=(w^{(2)}_s-s)/d .
+\]
+For a subset $H$ of $\{1,\ldots,d-1\}$ let $f(H)$ count the nonempty
+integer intervals contained in $H$. The coefficient streams are
+\[
+ \beta_{h+1}=f\{s:u_s>h+1\},\qquad
+ \gamma_h=f\{s:v_s>h\},\qquad h=0,1,\ldots .
+\]
+The spectrum is their decreasing rearrangement, retaining multiplicities
+and padded by zeros. Our answer is at $d=kb$ throughout. The source's
+three-distance formula for $k=2$ uses the smaller modulus $b$.
+For $k\ge3$, $b$ is absent from $S_2$, so that modulus is unavailable.
+
+\newpage
+\section{An explicit formula}
+For any integer $x$ write $[x]_b\in\{0,\ldots,b-1\}$ for its residue.
+For $M\ge0$ put
+\begin{align}
+ L(M)&=\min\!\left\{b,1+\br{\frac{(M+1)b-1}{a}}\right\},\qquad
+ n=\br{\frac{Mb+a-1}{d-a}},                                      \label{eq:L}\\
+ F_1&=\br{\frac{(nk-M)b}{a}},\qquad
+ F_2=\br{\frac{(M+1-(n+1)(k-1))b-1}{b-a}},                       \label{eq:F}\\
+ R(M)&=\min\{b,\max\{0,1+\max(F_1,F_2)\}\}.                       \label{eq:R}
+\end{align}
+The right length can vanish. In particular the floors in~\eqref{eq:F}
+apply to negative numerators as written.
+
+For $h\ge0$ divide a block of width $d$ into $k$ pieces indexed by
+$0\le t<k$, and set $M=hk+t$ within piece $t$. Form the following two
+sets of marked positions, adjoining $0,d$ to each:
+\begin{align}
+ E_h^-&=\{\,d-tb-[ia]_b : 0\le t<k,\ 0\le i<L(hk+t)\,\}\cup\{0,d\},
+                                                                  \label{eq:left}\\
+ E_h^+&=\{\,tb+[-ia]_b : 0\le t<k,\ 0\le i<R(hk+t)\,\}\cup\{0,d\}.
+                                                                  \label{eq:right}
+\end{align}
+For $E=\{0=e_0<\cdots<e_m=d\}$ write
+$\mass(E)=\sum_{\nu=1}^{m}\binom{e_\nu-e_{\nu-1}}{2}$.
+Consecutive marks may be in different pieces.
+
+\begin{theorem}\label{thm:full}
+For all coprime integers $0<a<b$ and $k\ge3$, at modulus $d=kb$,
+\[
+  \beta_{h+1}=\mass(E_h^-),\qquad\gamma_h=\mass(E_h^+).
+\]
+Put $B=\lfloor(a+k-2)/k\rfloor$ and $G=b+k-3-B$. The full positive
+spectrum is the decreasing rearrangement of
+\[
+  \bigl(\mass(E_h^-):0\le h<B\bigr)
+  \;\mathbin{\|}\;
+  \bigl(\mass(E_h^+):0\le h<G\bigr),
+\]
+where $\|$ denotes concatenation. Its length is $b+k-3$ and its
+largest entry is
+\begin{equation}
+  \binom{d-b}{2}+\binom{b-a}{2}+\binom a2.                        \label{eq:max}
+\end{equation}
+\end{theorem}
+
+For instance, $(a,b,k)=(2,5,3)$ gives spectrum
+$(49,16,7,2,2,0,\ldots)$. The two copies of $2$ come from different
+streams. Section~\ref{sec:example} gives the underlying marks.
+
+\newpage
+\section{Proof}
+\paragraph{The rectangle.}
+Rectangular Ap\'ery sets are classical in the study of complete intersections
+[2]. Here the two rectangles follow from elementary reductions.
+For $0\le i<b$, $0\le j<k$ put
+\[
+ p_{ij}=ia+jb,\qquad q_{ij}=i(d-a)+j(d-b).
+\]
+Every element of $S_1$ is $p_{ij}+zd$ with $z\ge0$: replace $b$ copies
+of $a$ by $a$ copies of $b$, then $k$ copies of $b$ by $d$. On the right
+the corresponding reductions are
+\[
+ b(d-a)=a(d-b)+(b-a)d,\qquad k(d-b)=(k-1)d .
+\]
+They give $q_{ij}+zd$ for $S_2$. Congruence of two $p_{ij}$ modulo $d$
+first forces the same $i$ modulo $b$, by coprimality, then the same $j$
+modulo $k$. The $bk$ indices cover all residues. Since
+$p_{ij}+q_{ij}=(i+j)d$, the right residues are their negatives.
+Thus $p_{ij},q_{ij}$ are the Ap\'ery elements of the paired classes.
+
+This also proves the intersection criterion at every level. If
+$0\le z_0\le hd$, $z_0\in S_1$ and $hd-z_0\in S_2$, write
+$z_0=p_{ij}+zd$ and $hd-z_0=q_{ij}+z'd$. Their sum gives
+$h=i+j+z+z'$, so $i$ copies of $a$, $j$ of $b$, $z$ of $d$ and
+$z'$ zeros realize $z_0$ in $h\A$. For the converse, replace each of the $h$
+summands $x$ by $d-x$ to represent $hd-z_0$ in $S_2$.
+
+\paragraph{The left progression.}
+In $[Mb,(M+1)b)$ the residue $[ia]_b$ is present in $S_1$ precisely if
+$ia<(M+1)b$. This follows from reduction modulo $b$ and the availability
+of $b$ as a generator. The valid canonical indices start at zero and
+number $L(M)$. Reflection produces~\eqref{eq:left}.
+
+\paragraph{The right progression.}
+For $0\le i<b$, put $m_i=\lceil ia/b\rceil$ and $x_i=m_i b-ia=[-ia]_b$.
+Then $i(d-a)=(ik-m_i)b+x_i$. The normal form gives
+\[
+ Mb+x_i\in S_2
+ \quad\Longleftrightarrow\quad
+ M=ik-m_i+j(k-1)+zk\quad\text{for some } j,z\ge0.
+\]
+Set $N=i+j+z$. Solving for the coefficients gives
+$j=Nk-M-m_i$ and $z=M-N(k-1)-(i-m_i)$. Their nonnegativity is equivalent to
+\begin{equation}
+ ia\le (Nk-M)b,\qquad i(b-a)<(M+1-N(k-1))b .                    \label{eq:strip}
+\end{equation}
+Conversely any integer $N$ satisfying~\eqref{eq:strip} yields those
+nonnegative coefficients. In particular, for fixed $M$ the acceptable
+$i$ form an initial segment, which is allowed to be empty.
+
+\newpage
+\paragraph{Why just two floors suffice.}
+The upper bounds on $i$ in~\eqref{eq:strip}, before taking
+floors, come from the increasing line $(Nk-M)b/a$ and the decreasing
+line $((M+1-N(k-1))b-1)/(b-a)$. With $n$ as in~\eqref{eq:L},
+\[
+ n(d-a)\le Mb+a-1,\qquad (n+1)(d-a)\ge Mb+a .
+\]
+Multiplying out shows the increasing line is the smaller at $n$,
+and the decreasing line is the smaller at $n+1$. All integers $N\le n$
+are therefore dominated by $n$, and all $N\ge n+1$ by $n+1$. The
+indices meeting~\eqref{eq:strip} for some $N$ are precisely those with
+$i\le\max(F_1,F_2)$. Counting them in $0\le i<b$ gives~\eqref{eq:R}, even when the set is empty.
+
+\paragraph{Support and extremal entry.}
+In the source definitions, $u_s\le h+1$ is equivalent to
+$(h+1)d-s\in S_1$, and $v_s\le h$ to $hd+s\in S_2$. Hence the
+holes in each stream are the unmarked interior positions. A gap of
+width $g$ contains $g-1$ holes and exactly $\binom g2$ nonempty
+intervals. This proves the coefficient formulas, including gaps across
+sub-block boundaries.
+
+Let $P=p_{b-1,k-1}$ and $Q=q_{b-1,k-1}$. These are the largest
+rectangular representatives. Both occupy nonzero residues because
+$P\equiv-a\pmod b$. The number of positive left and right blocks
+is respectively $\lfloor P/d\rfloor$ and $\lfloor Q/d\rfloor$:
+a block has a missing residue until its upper boundary passes the
+largest representative. Now $P=b(a+k-2)+(b-a)$ and
+$P+Q=(b+k-2)d$, giving $B$ and $G$ as stated. For $h=0$ the right
+marks are exactly $0,d-b,d-a,d$, giving~\eqref{eq:max}; two positive
+generators already sum to more than $d$. At every level $hd+(d-b),hd+(d-a)\in S_2$ and $hd+b,hd+a\in S_1$, so both sets of marks contain $d-b,d-a$. Adding marks can only split gaps and decrease their mass. Thus every entry is at most $\gamma_0$, which is positive since $d-b\ge4$.
+
+\section{A worked spectrum}\label{sec:example}
+Take $\A=\{0,2,5,15\}$. Here $B=1$, $G=4$, and $\beta_1=2$.
+The right sub-block lengths and masses are
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$h$ & $R(3h)$ & $R(3h+1)$ & $R(3h+2)$ & $\gamma_h$\\
+\midrule
+0 & 1 & 0 & 2 & 49\\
+1 & 1 & 2 & 3 & 16\\
+2 & 2 & 4 & 3 & 7\\
+3 & 4 & 5 & 4 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $h=0$ the marks $0,10,13,15$ have gap widths $10,3,2$, whose
+binomial contributions total $49$. The empty middle sub-block belongs
+to the first gap. The first four spectral entries sum to $74$; direct
+enumeration gives total undershoot $75$ at level four.
+
+\newpage
+\section{Formal verification}
+The kernel checked the standalone file with Lean~4.33.1.
+The Mathlib revision was
+\begin{center}\small\ttfamily 0df444a360eaa60ab8c11dca51a86af692955474.\end{center}
+The public theorem in namespace \texttt{AperyRectangle} has the signature
+\begin{quote}\small
+\texttt{theorem padded\_spectrum} $\{a\ b\ k:\Nat\}$\\
+\hspace*{1em}$(ha:0<a)\ (hab:a<b)\ (hc:a.\mathrm{Coprime}\ b)$\\
+\hspace*{1em}$(hk:3\le k)\ (f:\Nat\to\Nat)\ :$\\
+\hspace*{1em}\texttt{PaperSpectrum} $a\ b\ k\ f\ \leftrightarrow\ \forall n,\ f(n)=$\\
+\hspace*{2em}\texttt{((floorSpectrum a b k)[n]?).getD 0}.
+\end{quote}
+The index $n=0$ denotes the first spectral value. \texttt{PaperSpectrum}
+uses the least actual semigroup member in each residue and the two
+thresholds of [1]. \texttt{floorSpectrum} uses the two clipped prefix lengths.
+A separate theorem computes the spectrum from the Ap\'ery rectangles.
+Other declarations verify the support, maximum, sorted gap formula,
+and membership in the literal $h$-fold sumset.
+
+\smallskip\noindent\textbf{Kernel certificate.} The build exited with code zero
+and zero warnings. The command
+\texttt{\#print axioms AperyRectangle.padded\_spectrum} returned
+\begin{quote}\small\ttfamily
+'AperyRectangle.padded\_spectrum' depends on axioms:\par
+[propext, Classical.choice, Quot.sound]
+\end{quote}
+The accompanying transcript gives the exact output for all twelve
+exported checks and Gemini 4 Neon's audit of the final source.
+
+\paragraph{Reproduction.}
+From a lab with the specified Mathlib checkout:
+\begin{verbatim}
+source ~/Downloads/lean-lab/env.sh
+pkg="$LAB_DIR/work/session5/apery-spectrum-kb"
+(cd "$LAB_DIR/formal-conjectures" && lake env lean "$pkg/Proof.lean")
+python3 "$pkg/verify.py"
+python3 "$pkg/verify.py" --extended
+\end{verbatim}
+The standalone program compares shortest paths in both residue graphs
+with the rectangular and two-floor formulas. It reproduces the published
+modulus-14 spectrum $(32,16,8,5,3,1)$ and compares 1,390 parameter
+triples ($1,251$ in the stated family and $139$ calibration cases with $k=2$). A separate bitset check tests both semigroups on 295,222,208
+positions each across 13,700 triples. Gemini's independently implemented
+dynamic program also checks the primary examples by direct formation of
+$h\A$ and literal interval counting.
+
+\begin{thebibliography}{2}\raggedright
+\bibitem{ck} P. Chaudhary and K. Khandelwal, \emph{Undershoot of $h$-fold
+sumsets: Ap\'ery spectra, similar ordering and the three-distance theorem},
+arXiv:2611.33046v1 (2026), \S\S2, 8.
+\href{https://arxiv.org/abs/2611.33046v1}{\texttt{arxiv.org/abs/2611.33046v1}}.
+\bibitem{dms} M. D'Anna, V. Micale and A. Sammartano, \emph{Classes of
+complete intersection numerical semigroups}, arXiv:1304.4290 (2013).
+\href{https://arxiv.org/abs/1304.4290}{\texttt{arxiv.org/abs/1304.4290}}.
+\end{thebibliography}
+\end{document}

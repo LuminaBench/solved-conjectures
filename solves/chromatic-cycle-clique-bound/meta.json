@@ -1,0 +1,28 @@
+{
+  "slug": "chromatic-cycle-clique-bound",
+  "title": "The real clique-number bound for chromatic polynomials of cycles",
+  "short_title": "The real clique-number bound for cycles",
+  "arxiv_id": "2611.32465v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.32465v1",
+  "original_authors": [
+    "Meiqiao Zhang",
+    "Fengming Dong"
+  ],
+  "original_paper_title": "A sharp form of Welsh’s log-concavity inequality for chromatic polynomials",
+  "source_location": "§5, Problem 6",
+  "result_type": "Exact Classification",
+  "plain_english_summary": "Every odd cycle and the square satisfy the coloring inequality, while every longer even cycle fails at 9/4.",
+  "main_theorem_name": "CycleWelsh.cycle_classification",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-26",
+  "figure_caption": "At x = 9/4 the six- and eight-cycles have negative gaps. The three other cycles shown satisfy the bound.",
+  "statement_markdown": "For the simple cycle $C_n$ on $n\\geq3$ vertices, let $P_{C_n}$ denote its chromatic polynomial and $\\omega(C_n)$ its largest clique size. Write\n\n$$\n\\Delta_{C_n}(x)=P_{C_n}(x)^2-P_{C_n}(x-1)P_{C_n}(x+1).\n$$\n\nThen $\\Delta_{C_n}(x)\\geq0$ for every real $x\\geq\\omega(C_n)$ if and only if $n$ is odd or $n=4$. For every even $n\\geq6$, $\\Delta_{C_n}(9/4)<0$. This gives an infinite family of nonchordal examples for Problem 6.",
+  "check_summary": "The checker builds chromatic polynomials from graph edges and checks all 126 even cycle lengths from 6 through 256. The six-cycle gap at 9/4 is exactly −3,869,325/524,288.",
+  "lean_signature": "theorem cycle_classification (n : ℕ) (hn : 3 ≤ n) (p : ℝ[X])\n    (hp : IsChromatic (cycleGraph n) p) :\n    CliqueBound (cycleGraph n) p ↔ Odd n ∨ n = 4"
+}
