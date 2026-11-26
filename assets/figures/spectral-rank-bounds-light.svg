@@ -1,0 +1,54 @@
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img">
+  <title id="title">Adjacency matrix of the 102-vertex counterexample</title>
+  <desc id="desc">Four cells of sizes 34, 17, 17 and 34 define a block matrix. Only consecutive cells are completely joined. Its rank is four and its second eigenvalue is seventeen.</desc>
+  <rect x="0" y="0" width="760" height="500" fill="#fafcfd" />
+  <text font-size="34" font-family="Georgia, Liberation Serif, serif" text-anchor="start" x="32" y="51" fill="#182735">The four-cell adjacency matrix</text>
+  <text font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" x="34" y="83" fill="#445667">102 vertices arranged by cell size</text>
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" x="127.0" y="126" fill="#445667">34</text>
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" x="62" y="193.0" fill="#445667">34</text>
+  <rect x="77" y="137" width="100" height="100" fill="#e9eef2" />
+  <rect x="177" y="137" width="50" height="100" fill="#327783" />
+  <rect x="227" y="137" width="50" height="100" fill="#e9eef2" />
+  <rect x="277" y="137" width="100" height="100" fill="#e9eef2" />
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" x="202.0" y="126" fill="#445667">17</text>
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" x="62" y="268.0" fill="#445667">17</text>
+  <rect x="77" y="237" width="100" height="50" fill="#327783" />
+  <rect x="177" y="237" width="50" height="50" fill="#e9eef2" />
+  <rect x="227" y="237" width="50" height="50" fill="#327783" />
+  <rect x="277" y="237" width="100" height="50" fill="#e9eef2" />
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" x="252.0" y="126" fill="#445667">17</text>
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" x="62" y="318.0" fill="#445667">17</text>
+  <rect x="77" y="287" width="100" height="50" fill="#e9eef2" />
+  <rect x="177" y="287" width="50" height="50" fill="#327783" />
+  <rect x="227" y="287" width="50" height="50" fill="#e9eef2" />
+  <rect x="277" y="287" width="100" height="50" fill="#327783" />
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" x="327.0" y="126" fill="#445667">34</text>
+  <text font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" x="62" y="393.0" fill="#445667">34</text>
+  <rect x="77" y="337" width="100" height="100" fill="#e9eef2" />
+  <rect x="177" y="337" width="50" height="100" fill="#e9eef2" />
+  <rect x="227" y="337" width="50" height="100" fill="#327783" />
+  <rect x="277" y="337" width="100" height="100" fill="#e9eef2" />
+  <line x1="77" y1="137" x2="77" y2="437" stroke="#9eafb9" />
+  <line x1="77" y1="137" x2="377" y2="137" stroke="#9eafb9" />
+  <line x1="177" y1="137" x2="177" y2="437" stroke="#9eafb9" />
+  <line x1="77" y1="237" x2="377" y2="237" stroke="#9eafb9" />
+  <line x1="227" y1="137" x2="227" y2="437" stroke="#9eafb9" />
+  <line x1="77" y1="287" x2="377" y2="287" stroke="#9eafb9" />
+  <line x1="277" y1="137" x2="277" y2="437" stroke="#9eafb9" />
+  <line x1="77" y1="337" x2="377" y2="337" stroke="#9eafb9" />
+  <line x1="377" y1="137" x2="377" y2="437" stroke="#9eafb9" />
+  <line x1="77" y1="437" x2="377" y2="437" stroke="#9eafb9" />
+  <text font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" x="431" y="156" fill="#445667">Real adjacency rank</text>
+  <text font-size="58" font-family="Georgia, Liberation Serif, serif" text-anchor="start" x="429" y="211" fill="#182735">4</text>
+  <line x1="431" y1="232" x2="719" y2="232" stroke="#9eafb9" />
+  <text font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" x="431" y="267" fill="#445667">Second eigenvalue</text>
+  <text font-size="58" font-family="Georgia, Liberation Serif, serif" text-anchor="start" x="429" y="322" fill="#182735">17</text>
+  <line x1="431" y1="343" x2="719" y2="343" stroke="#9eafb9" />
+  <text font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" x="431" y="379" fill="#445667">Both proposed bounds</text>
+  <text font-size="35" font-family="Georgia, Liberation Serif, serif" text-anchor="start" x="429" y="430" fill="#182735">2⁴ = 4² = 16</text>
+  <rect x="77" y="462" width="15" height="15" fill="#327783" />
+  <text font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" x="100" y="476" fill="#445667">Edge</text>
+  <rect x="181" y="462" width="15" height="15" fill="#e9eef2" />
+  <rect x="181" y="462" width="15" height="15" fill="none" stroke="#9eafb9" />
+  <text font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" x="204" y="476" fill="#445667">No edge</text>
+</svg>

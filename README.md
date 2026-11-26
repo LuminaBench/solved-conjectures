@@ -6,8 +6,12 @@ This collection pairs each mathematical result with a paper, a Lean proof and in
 
 <table>
 <tr>
+<td width="50%" valign="top"><a href="solves/spectral-rank-bounds/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/papers/spectral-rank-bounds-card-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/papers/spectral-rank-bounds-card-light.png"><img src="assets/papers/spectral-rank-bounds-card-light.png" alt="First page of A rank-four counterexample to two spectral graph conjectures" width="100%"></picture></a><br><strong>A rank-four counterexample to two spectral graph conjectures</strong><br><a href="https://arxiv.org/abs/2611.03879v1">arXiv:2611.03879v1</a> · Disproved<br>One graph on 102 vertices has second adjacency eigenvalue 17. Its rank is 4, so both conjectures predict a maximum of 16.</td>
 <td width="50%" valign="top"><a href="solves/chromatic-cycle-clique-bound/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/papers/chromatic-cycle-clique-bound-card-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/papers/chromatic-cycle-clique-bound-card-light.png"><img src="assets/papers/chromatic-cycle-clique-bound-card-light.png" alt="First page of The real clique-number bound for chromatic polynomials of cycles" width="100%"></picture></a><br><strong>The real clique-number bound for chromatic polynomials of cycles</strong><br><a href="https://arxiv.org/abs/2611.32465v1">arXiv:2611.32465v1</a> · Exact Classification<br>Every odd cycle and the square satisfy the coloring inequality, while every longer even cycle fails at 9/4.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="solves/apery-spectrum-kb/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/papers/apery-spectrum-kb-card-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/papers/apery-spectrum-kb-card-light.png"><img src="assets/papers/apery-spectrum-kb-card-light.png" alt="First page of The Apéry spectrum of {0, a, b, kb} at its largest generator" width="100%"></picture></a><br><strong>The Apéry spectrum of {0, a, b, kb} at its largest generator</strong><br><a href="https://arxiv.org/abs/2611.33046v1">arXiv:2611.33046v1</a> · Family Theorem<br>Two floor calculations locate the attainable positions in each block and give the full spectrum, including repeated values.</td>
+<td width="50%"></td>
 </tr>
 </table>
 
@@ -15,6 +19,7 @@ This collection pairs each mathematical result with a paper, a Lean proof and in
 
 | Problem and arXiv source | Result | Lean 4 axioms | Artifacts |
 |---|---|---|---|
+| [Two spectral rank bounds](solves/spectral-rank-bounds/README.md) · [2611.03879v1](https://arxiv.org/abs/2611.03879v1) | Disproved | `propext`, `Classical.choice`, `Quot.sound` | [PDF](solves/spectral-rank-bounds/paper.pdf) · [Lean](solves/spectral-rank-bounds/Proof.lean) · [Python](solves/spectral-rank-bounds/verify.py) · [Audit](solves/spectral-rank-bounds/verification.txt) |
 | [The real clique-number bound for cycles](solves/chromatic-cycle-clique-bound/README.md) · [2611.32465v1](https://arxiv.org/abs/2611.32465v1) | Exact Classification | `propext`, `Classical.choice`, `Quot.sound` | [PDF](solves/chromatic-cycle-clique-bound/paper.pdf) · [Lean](solves/chromatic-cycle-clique-bound/Proof.lean) · [Python](solves/chromatic-cycle-clique-bound/verify.py) · [Audit](solves/chromatic-cycle-clique-bound/verification.txt) |
 | [The Apéry spectrum of {0, a, b, kb}](solves/apery-spectrum-kb/README.md) · [2611.33046v1](https://arxiv.org/abs/2611.33046v1) | Family Theorem | `propext`, `Classical.choice`, `Quot.sound` | [PDF](solves/apery-spectrum-kb/paper.pdf) · [Lean](solves/apery-spectrum-kb/Proof.lean) · [Python](solves/apery-spectrum-kb/verify.py) · [Audit](solves/apery-spectrum-kb/verification.txt) |
 
@@ -22,8 +27,12 @@ This collection pairs each mathematical result with a paper, a Lean proof and in
 
 <table>
 <tr>
+<td width="50%" valign="top"><a href="solves/spectral-rank-bounds/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/spectral-rank-bounds-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/figures/spectral-rank-bounds-light.svg"><img src="assets/figures/spectral-rank-bounds-light.svg" alt="Each filled block joins two consecutive cells completely. The four cell sizes are 34, 17, 17 and 34." width="100%"></picture></a><br>Each filled block joins two consecutive cells completely. The four cell sizes are 34, 17, 17 and 34.</td>
 <td width="50%" valign="top"><a href="solves/chromatic-cycle-clique-bound/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/chromatic-cycle-clique-bound-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/figures/chromatic-cycle-clique-bound-light.svg"><img src="assets/figures/chromatic-cycle-clique-bound-light.svg" alt="At x = 9/4 the six- and eight-cycles have negative gaps. The three other cycles shown satisfy the bound." width="100%"></picture></a><br>At x = 9/4 the six- and eight-cycles have negative gaps. The three other cycles shown satisfy the bound.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="solves/apery-spectrum-kb/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/apery-spectrum-kb-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/figures/apery-spectrum-kb-light.svg"><img src="assets/figures/apery-spectrum-kb-light.svg" alt="For {0, 2, 5, 15}, both coefficient streams contribute a 2. The five positive entries are followed by zeros." width="100%"></picture></a><br>For {0, 2, 5, 15}, both coefficient streams contribute a 2. The five positive entries are followed by zeros.</td>
+<td width="50%"></td>
 </tr>
 </table>
 

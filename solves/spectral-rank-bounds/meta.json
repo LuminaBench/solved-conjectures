@@ -1,0 +1,28 @@
+{
+  "slug": "spectral-rank-bounds",
+  "title": "A rank-four counterexample to two spectral graph conjectures",
+  "short_title": "Two spectral rank bounds",
+  "arxiv_id": "2611.03879v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.03879v1",
+  "original_authors": [
+    "Elie Duhamel",
+    "Tristan Cazenave"
+  ],
+  "original_paper_title": "Lemmas and Conjectures in Spectral Graph Theory",
+  "source_location": "§8, entries 631 and 642 in the Duhamel–Cazenave registry accompanying Cazenave’s report",
+  "result_type": "Disproved",
+  "plain_english_summary": "One graph on 102 vertices has second adjacency eigenvalue 17. Its rank is 4, so both conjectures predict a maximum of 16.",
+  "main_theorem_name": "SpectralRankBounds.witness_invariants",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-26",
+  "figure_caption": "Each filled block joins two consecutive cells completely. The four cell sizes are 34, 17, 17 and 34.",
+  "statement_markdown": "For a finite simple undirected connected graph with at least two vertices, let $A$ be its ordinary adjacency matrix, $r$ its real rank, and $\\lambda_2$ its second largest eigenvalue counted with multiplicity. Entry **631** conjectures $\\lambda_2\\le 2^r$. Entry **642** conjectures $\\lambda_2\\le r^2$. Both rows are marked *ouverte* in the [authors’ registry](https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip).\n\nTake four independent sets of sizes 34, 17, 17 and 34. Join every vertex to every vertex of the next set along the path. The graph has 1,445 edges and spectrum $34,17,0^{(98)},-17,-34$. Thus $r=4$ and $17>16=2^4=4^2$. The Lean theorems `SpectralRankBounds.disprove631` and `SpectralRankBounds.disprove642` separately negate the two universal claims.\n\nThe construction uses the classical scaling of adjacency eigenvalues under a uniform graph blow-up. The result here is the verified disposition of these two numbered corpus entries. [Oliveira, de Lima and Nikiforov, Proposition 1](https://arxiv.org/abs/1412.0319).",
+  "check_summary": "The independent checker verifies eight complete graphs and the three-vertex path, builds the full 102 × 102 matrix, and recovers its rank and characteristic polynomial by rational elimination and integer traces.",
+  "lean_signature": "theorem witness_invariants : witnessGraph.Connected ∧ (witnessGraph.adjMatrix ℝ).rank = 4 ∧\n    second witnessGraph (by decide) = 17"
+}

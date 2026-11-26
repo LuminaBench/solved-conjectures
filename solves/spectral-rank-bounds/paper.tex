@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{A rank-four counterexample to two spectral graph conjectures}
+\author{Luke Michael Ayre}
+\makeatletter
+\hypersetup{pdftitle={\@title},pdfauthor={\@author}}
+\makeatother
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lam}{\lambda_2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A rank-four counterexample to two\\[3pt]spectral graph conjectures\par}
+\vspace{10pt}
+\makeatletter{\large\@author\par}\makeatother
+\vspace{3pt}
+{\small\itshape Mathematical discovery and verification with GPT-6.2 Astra and Gemini 4 Neon\par}
+\vspace{5pt}
+{\small 26 November 2026\par}
+\end{center}
+
+\begin{abstract}
+Conjectures 631 and 642 in the Duhamel--Cazenave corpus bound the second
+adjacency eigenvalue of a connected graph in terms of its adjacency rank.
+A path with four independent vertex classes of sizes \(34,17,17,34\)
+disproves both. Its rank is \(4\), its second eigenvalue is \(17\), and
+both proposed bounds are \(16\). A Lean~4 proof certifies the two negated
+universal statements. An independent integer and rational calculation
+recovers the entire characteristic polynomial from the adjacency matrix.
+\end{abstract}
+
+\section{Two bounds and one graph}
+Let \(A\) be the ordinary adjacency matrix of a finite, simple, undirected,
+connected graph on \(n\ge2\) vertices. Write \(r=\rank_{\mathbb R} A\), and
+order its real eigenvalues as \(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n\),
+with multiplicity. The two entries in the archive accompanying Cazenave's
+report~\cite{registry} assert, respectively,
+\[
+  \text{\#631}\quad \lambda_2\le 2^r
+  \qquad\text{and}\qquad
+  \text{\#642}\quad \lambda_2\le r^2 .
+\]
+Construct \(G\) from four disjoint independent sets \(C_1,\ldots,C_4\).
+Join each vertex of \(C_i\) to every vertex of \(C_{i+1}\), for \(i=1,2,3\).
+These three complete bipartite joins are the entire edge set.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Cell & \(C_1\) & \(C_2\) & \(C_3\) & \(C_4\)\\
+\midrule
+Vertices & 34 & 17 & 17 & 34\\
+Degree of each vertex & 17 & 51 & 51 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four sets are nonempty, so \(G\) is connected. It has 102 vertices
+and \(34\cdot17+17^2+17\cdot34=1{,}445\) edges.
+
+\paragraph{Result.}
+The adjacency spectrum of \(G\) is \(34,17,0^{(98)},-17,-34\), where
+the superscript denotes multiplicity. Hence
+\[
+ \boxed{\quad\lambda_2(G)=17>16=2^{\rank A}=(\rank A)^2.\quad}
+\]
+Duhamel--Cazenave corpus conjectures 631 and 642 are both false.
+
+\newpage
+\section{Spectral certificate}
+A vector constant on each cell is determined by four coordinates.
+On these coordinates adjacency acts by
+\[
+  Q=17
+  \begin{pmatrix}
+     0&1&0&0\\ 2&0&1&0\\ 0&1&0&2\\ 0&0&1&0
+  \end{pmatrix}.
+\]
+Direct multiplication gives four cell-constant eigenvectors:
+\[
+\begin{array}{c@{\qquad}r@{\hspace{1.4cm}}c@{\qquad}r}
+(1,2,2,1)&34 &(1,-1,-1,1)&-17\\
+(1,1,-1,-1)&17 &(1,-2,2,-1)&-34 .
+\end{array}
+\]
+Every vector whose coordinates sum to zero separately on each cell is
+annihilated by \(A\). This subspace has dimension \(102-4=98\).
+The four displayed eigenvalues are distinct and nonzero, so their
+eigenvectors and this kernel account for all 102 dimensions. In particular,
+\[
+ \det(xI-A)=x^{98}(x^2-1156)(x^2-289).
+\]
+
+The same calculation with cell sizes \(2t,t,t,2t\) gives nonzero eigenvalues
+\(2t,t,-t,-2t\) for every positive integer \(t\). This is also the uniform
+\(t\)-fold blow-up of the six-vertex graph with cell sizes \(2,1,1,2\).
+The scaling law for adjacency spectra under uniform blow-ups is
+classical~\cite[Prop.~1]{blowup}. Here it supplies a certificate for the
+two numbered entries in the conjecture archive.
+
+\section{Verification and reproduction}
+Lean constructs the graph on \(\mathrm{Fin}\,102\), proves connectivity,
+and counts the nonzero entries in Mathlib's ordered Hermitian spectrum.
+It proves the exact rank and second eigenvalue and then refutes each
+universal claim. The independent Python checker builds the full adjacency
+matrix, computes its rank over the rationals, and uses integer traces and
+Newton's identities to determine the characteristic polynomial. Controls
+include the complete graphs \(K_2,\ldots,K_9\) and the path \(P_3\)
+from the source's Section~1, fact (F6).
+
+From the repository root, set \texttt{LEAN\_PROJECT} to a checkout with
+the Lean and Mathlib revisions in \texttt{meta.json}, then run
+\begin{verbatim}
+entry=solves/spectral-rank-bounds
+proof="$PWD/$entry/Proof.lean"
+(cd "$LEAN_PROJECT" && lake env lean -DwarningAsError=true "$proof")
+python3 "$entry/verify.py"
+\end{verbatim}
+
+\begin{thebibliography}{9}\small
+\bibitem{registry} T.~Cazenave, \emph{Lemmas and Conjectures in Spectral Graph
+Theory}, 2026, \href{https://arxiv.org/abs/2611.03879v1}{arXiv:2611.03879v1},
+\S\S1, 8. E.~Duhamel and T.~Cazenave,
+\href{https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip}{companion conjecture registry},
+entries 631 and 642.
+\bibitem{blowup} C.~Oliveira, L.~de Lima, and V.~Nikiforov,
+\emph{Spectra of the blow-up graphs}, 2014,
+\href{https://arxiv.org/abs/1412.0319}{arXiv:1412.0319}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,71 @@
+Duhamel–Cazenave conjecture registry | entries 631 and 642
+26 November 2026 | LuminaBench
+Source  https://arxiv.org/abs/2611.03879v1  (sections 1 and 8)
+Registry  https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip
+Registry ZIP SHA256 aa113f4a64c0a05260e381987de19c8ad7d66f8c372639f2543f1dd08c6ed500
+index_conjectures.csv SHA256 0fe17238cd725ea6237bb24d18c6da48e9d17488b26d79c682ed8c8bcad46aec
+Original prefix formulas also checked in Conjectures.zip, max.txt, IDs 631 and 642.
+The registry records both as ouverte, verifiee_lean=non, with no counterexample.
+631  <= large-2 eigen Adj ^ 2 rank Adj
+642  <= large-2 eigen Adj ^ rank Adj 2
+
+Lean 4.33.1 | Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Proof.lean SHA256 6dccf39b920ea8ddf513f02394e21db18a3ff014d0c53f077d685d2cb07f8e00
+verify.py SHA256 f12846aa372e99bad662d858b21c05c6c820cc1241ded6af44229e1da2014c1c
+
+GATE 1 | Source fidelity
+Independent reviewer: Gemini 4 Neon (High), gemini-4-neon-high, high effort.
+Inputs: numbered full proof, source sections 1 and 8, original invariant definitions
+and the two full CSV rows. Reviewer's verbatim output follows.
+
+### Gate 1 Adversarial Audit Verdict
+
+- **Proof file SHA-256:** `6dccf39b920ea8ddf513f02394e21db18a3ff014d0c53f077d685d2cb07f8e00`
+- **Conjecture 631 (`disprove631`):** **Gate 1 PASS**
+- **Conjecture 642 (`disprove642`):** **Gate 1 PASS**
+- **`witness_invariants` exactness:** **YES** — proves the **exact** real adjacency rank (`= 4`) and **exact** second largest eigenvalue (`= 17`).
+
+---
+
+### Audit Findings (by Criterion & Line Range)
+
+1. **Statement Match vs. Source & `SpectralLean/Invariants.lean` (L016–018, L170–183):**
+   - **Domain & hypotheses:** Both `disprove631` (L170–171) and `disprove642` (L178–179) quantify universally over `(n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hn : 2 ≤ n), G.Connected → ...` before negating. This matches Cazenave §1/§8 (simple, undirected, connected graph on `Fin n` with $n \ge 2$) and `SpectralLean/Invariants.lean` verbatim. Including `[DecidableRel G.Adj]` inside a negated `∀` is non-weakening (the witness supplies a decidable instance at L033–034).
+   - **Second eigenvalue $\lambda_2$ (L016–018):** `second G h` is `(G.isHermitian_adjMatrix ℝ).eigenvalues₀ ⟨1, by simp; omega⟩`, matching `Invariants.ofGraph.l2` (`adjEig G ⟨1, ...⟩`) — adjacency matrix over `ℝ`, eigenvalues with multiplicity in decreasing (`Antitone`) order, zero-based index `1`.
+   - **Real rank & exponent order:**
+     - **631 (L171):** `second G hn ≤ (2 : ℝ) ^ ((G.adjMatrix ℝ).rank : ℝ)` matches `λ2 ≤ (2 ^ rank(A))` and `<= large-2 eigen Adj ^ 2 rank Adj` (base `2`, exponent `rank(A)` over `ℝ`).
+     - **642 (L179):** `second G hn ≤ ((G.adjMatrix ℝ).rank : ℝ) ^ 2` matches `λ2 ≤ (rank(A) ^ 2)` and `<= large-2 eigen Adj ^ rank Adj 2` (base `rank(A)` over `ℝ`, exponent `2`).
+
+2. **Witness Construction & Connectivity (L020–052):**
+   - `witnessGraph : SimpleGraph (Fin 102)` (L020, L028–031) uses `Fin 6 × Fin 17 ≃ Fin 102` (actual 102 vertices) mapped via `kind := ![0, 0, 1, 2, 3, 3]` into four independent cells of sizes $34, 17, 17, 34$ joined along $P_4$ (`near`, L024). Symmetry and looplessness are proved directly (L030–031).
+   - `connected` (L041–052) proves reachability from `vertex 2 0` (cell 1) to every `vertex i j` in 1 step (`i ∈ {0,1,3}`) or 2 steps via `vertex 3 0` (`i ∈ {2,4,5}`).
+
+3. **Exact Rank and Second Eigenvalue Proof (`witness_invariants`, L054–167):**
+   - **Upper bound (`rank ≤ 4`, L054–060):** Factors `witnessGraph.adjMatrix ℝ = base.submatrix cell cell` over `Fin 4`, giving `rank ≤ 4`.
+   - **Four exact nonzero eigenvalues (L062–134):** `adj_action`/`action` reduce the adjacency action on cell-constant vectors to the $4 \times 4$ quotient equation `cellEquation` with matrix rows $[0,17,0,0]$, $[34,0,17,0]$, $[0,17,0,34]$, $[0,0,17,0]$. The four non-zero lifted eigenvectors yield distinct eigenvalues $34, 17, -17, -34$ in `range H.eigenvalues₀` (L083–094, L110–129), strictly ordered $a < b < c < d$ by `eigenvalues₀_antitone` (L130–134).
+   - **Exactness (L096–102, L135–167):** `rank_counts_sorted` equates real rank to the cardinality of nonzero entries in `eigenvalues₀`. Since `{a, b, c, d} ⊆ support` and `support.card = rank ≤ 4 = {a, b, c, d}.card`, we get `support = {a, b, c, d}` and **exact `rank = 4`** (L145–147). Any index `i < b` has `E i ≥ E b = 17 > 0`, forcing `i ∈ {a, b, c, d}` and hence `i = a` (`before_b`, L148–154). Thus `b` cannot be `0` or `≥ 2`, forcing `b = ⟨1, _⟩` and **exact `second witnessGraph _ = 17`** (L155–167).
+   - **Refutations (L170–183):** Instantiating at `witnessGraph` yields $17 \le 2^4 = 16$ (631) and $17 \le 4^2 = 16$ (642), both false.
+
+4. **Proof Hygiene (L001–189):**
+   - Zero `axiom`, `sorry`, `admit`, `native_decide`, `Lean.ofReduceBool`, or delegated hypotheses. (`decide` and `norm_num (config := {decide := true})` use kernel reduction, not `native_decide`.) `#print axioms` checks all three theorems (L187–189).
+
+GATE 2 | Lean 4 kernel build
+Command in the pinned project: lake env lean -DwarningAsError=true <entry>/Proof.lean
+Exit code 0. No warnings. The complete compiler output is recorded in Gate 3.
+
+GATE 3 | Dependencies
+'SpectralRankBounds.witness_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralRankBounds.disprove631' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralRankBounds.disprove642' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GATE 4 | Independent exact-arithmetic checker
+Command: python3 <entry>/verify.py
+Exit code 0. Uses the full adjacency matrix with standard-library rational row
+elimination, powers of the integer matrix and Newton's identities. Nullity gives
+the trailing zero coefficients of the characteristic polynomial.
+
+Source controls (section 1, F6): K_2 through K_9 and P_3 passed.
+Witness: connected simple graph, 102 vertices, 1445 edges, rank 4.
+Exact characteristic polynomial: x^98 (x^2 - 1156) (x^2 - 289).
+Ordered spectrum: 34, 17, 0 (98 times), -17, -34.
+631: 17 > 2^4 = 16.  642: 17 > 4^2 = 16.
