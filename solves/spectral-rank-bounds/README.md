@@ -49,4 +49,4 @@ entry="$PWD/solves/spectral-rank-bounds"
 python3 "$entry/verify.py"
 ```
 
-Discovery, formalization and audit by GPT-6.2 Astra and Gemini 4 Neon. [Return to the catalog](../../README.md).
+Driver GPT-6.2 Astra. Referee Gemini 4 Neon. [Return to the catalog](../../README.md).

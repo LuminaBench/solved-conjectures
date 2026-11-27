@@ -1,0 +1,16 @@
+{
+  "target_id": "2505.02767#4.6",
+  "title": "A family of polynomials and related congruences and series",
+  "direction": "disprove",
+  "locator": "Zhi-Wei Sun, arXiv:2505.02767v4, §4, Conjecture 4.6(i)–(ii); polynomial in (1.1).",
+  "html_url": "https://arxiv.org/html/2505.02767v4#S4.Thmconjecture6",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 4.6. Let p be an odd prime. (i) We have \\displaystyle\\sum_{k=0}^{p-1}16^{k}S_{k}^{(2)}\\left(\\frac{3}{8}\\right)\\equiv\\sum_{k=0}^{p-1}81^{k}S_{k}^{(2)}\\left(\\frac{8}{9}\\right) \\displaystyle\\equiv \\displaystyle\\begin{cases}(\\frac{p}{3})(4x^{2}-2p)\\ ({\\rm{mod}}\\ p^{2})&\\text{if}\\ p=x^{2}+2y^{2}\\ \\text{with}\\ x,y\\in\\mathbb{Z},\\\\ 0\\ ({\\rm{mod}}\\ p^{2})&\\text{if}\\ p\\equiv 5,7\\ ({\\rm{mod}}\\ 8).\\end{cases} If p\\not=5 , then \\displaystyle\\sum_{k=0}^{p-1}S_{k}^{(2)}\\left(\\frac{12}{5}\\right)\\equiv \\displaystyle\\begin{cases}(\\frac{p}{3})(4x^{2}-2p)\\ ({\\rm{mod}}\\ p^{2})&\\text{if}\\ p=x^{2}+2y^{2}\\ \\text{with}\\ x,y\\in\\mathbb{Z},\\\\ 0\\ ({\\rm{mod}}\\ p^{2})&\\text{if}\\ p\\equiv 5,7\\ ({\\rm{mod}}\\ 8).\\end{cases} (ii) When p\\equiv 1,3\\ ({\\rm{mod}}\\ 8) , we have \\sum_{k=0}^{p-1}(480k+377)81^{k}S_{k}^{(2)}\\left(\\frac{8}{9}\\right)\\equiv 122p\\ ({\\rm{mod}}\\ p^{2}). If p>3 and n\\in\\mathbb{Z}^{+} , then \\frac{1}{(pn)^{2}}\\bigg(\\sum_{k=0}^{pn-1}(32k+23)16^{k}S_{k}^{(2)}\\left(\\frac{3}{8}\\right)-p\\sum_{k=0}^{n-1}(32k+23)16^{k}S_{k}^{(2)}\\left(\\frac{3}{8}\\right)\\bigg)\\in\\mathbb{Z}_{p}. If p\\not=5 and n\\in\\mathbb{Z}^{+} , then \\frac{1}{(pn)^{2}}\\bigg(\\sum_{k=0}^{pn-1}(104k+69)S_{k}^{(2)}\\left(\\frac{12}{5}\\right)-p\\sum_{k=0}^{n-1}(104k+69)S_{k}^{(2)}\\left(\\frac{12}{5}\\right)\\bigg)\\in\\mathbb{Z}_{p}.",
+  "examples": {
+    "f": {
+      "locator": "Remark immediately following Conjecture 4.2, third entry (index 2)",
+      "published": "S_{0}^{(2)}(-1),\\ldots,S_{9}^{(2)}(-1) take the values 1, 1, 9, 73, 361, 5001, 35001, 348489, 3693033, 31360681, respectively.",
+      "assertion": "f 2 (-1) = 9"
+    }
+  }
+}

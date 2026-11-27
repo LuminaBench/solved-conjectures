@@ -1,0 +1,28 @@
+{
+  "slug": "sun-prime-three-counterexample",
+  "title": "A prime-three counterexample to Sun’s Conjecture 4.6",
+  "short_title": "Sun’s prime-three boundary case",
+  "arxiv_id": "2505.02767v4",
+  "arxiv_url": "https://arxiv.org/abs/2505.02767v4",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "A family of polynomials and related congruences and series",
+  "source_location": "§4, Conjecture 4.6(ii), last assertion",
+  "result_type": "Counterexample",
+  "plain_english_summary": "At the allowed prime 3 and positive integer 1, the final weighted sum gives a reduced fraction whose denominator is divisible by 3.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-27",
+  "statement_markdown": "Sun’s Conjecture 4.6(ii) asserts that a normalized difference of weighted binomial sums is a $p$-adic integer for every odd prime $p\\ne5$ and every positive integer $n$. At $p=3$, $n=1$, the expression reduces to $43696784/1875$. The numerator is $2$ modulo $3$ and the denominator is $3\\cdot 5^4$, so the expression has $3$-adic valuation $-1$. This refutes the conjunction as printed. The example concerns its final assertion.",
+  "check_summary": "Python independently applies Vandermonde’s identity to evaluate the polynomial as a sum of squares. The normalized difference reduces to 43696784/1875.",
+  "lean_signature": "theorem result :\n  ¬ (∀ p : ℕ, p.Prime → Odd p →\n    let w := fun (N : ℕ) (c x a b : ℚ) =>\n      ∑ k ∈ Finset.range N, (a * k + b) * c ^ k * f k x\n    let congr := fun (u v : ℚ) => ((p : ℤ) ^ 2) ∣ (u - v).num\n    let value := fun (u : ℚ) =>\n      (∀ x y : ℤ, (p : ℤ) = x ^ 2 + 2 * y ^ 2 →\n        congr u ((jacobiSym (p : ℤ) 3 : ℚ) * (4 * (x : ℚ) ^ 2 - 2 * p))) ∧\n      (p % 8 = 5 ∨ p % 8 = 7 → congr u 0)\n    let integral := fun (z : ℚ) => ¬ p ∣ z.den\n    congr (w p 16 (3/8) 0 1) (w p 81 (8/9) 0 1) ∧\n    value (w p 81 (8/9) 0 1) ∧\n    (p ≠ 5 → value (w p 1 (12/5) 0 1)) ∧\n    ((p % 8 = 1 ∨ p % 8 = 3) → congr (w p 81 (8/9) 480 377) (122 * p)) ∧\n    (3 < p → ∀ n : ℕ, 0 < n →\n      integral ((w (p*n) 16 (3/8) 32 23 - p * w n 16 (3/8) 32 23) /\n        ((p : ℚ) * n) ^ 2)) ∧\n    (p ≠ 5 → ∀ n : ℕ, 0 < n →\n      integral ((w (p*n) 1 (12/5) 104 69 - p * w n 1 (12/5) 104 69) /\n        ((p : ℚ) * n) ^ 2)))",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

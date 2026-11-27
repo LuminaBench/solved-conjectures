@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=24mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdftitle={A prime-three counterexample to Sun's Conjecture 4.6}}
+\title{\bfseries A prime-three counterexample to\\Sun's Conjecture 4.6}
+\author{Luke Michael Ayre}
+\date{27 November 2026}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\maketitle
+\begin{center}\small
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\end{center}
+
+The last assertion of Zhi-Wei Sun's Conjecture~4.6(ii) applies to an odd prime $p\ne5$ and a positive integer $n$. In the case $p=3$ and $n=1$, its rational expression has $3$-adic valuation $-1$. This gives a counterexample to the conjecture as printed in version~4.
+
+\paragraph{The expression.} Put
+\[
+S_k(x)=\sum_{i,j=0}^{k}\binom{k}{i}^{\!2}\binom{k}{j}^{\!2}
+                      \binom{i+j}{i}x^{i+j},\qquad
+T_m=\sum_{k=0}^{m-1}(104k+69)S_k(12/5).
+\]
+The assertion is $(T_{pn}-pT_n)/(pn)^2\in\mathbb Z_p$.
+The preceding assertion in the paper assumes $p>3$. The last assertion specifies $p\ne5$, which admits $3$.
+
+\paragraph{Evaluation.} The three terms needed for $T_3$ are
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad}r@{\qquad}r}
+\toprule
+$k$ & $S_k(12/5)$ & $(104k+69)S_k(12/5)$ & residue modulo $9$\\
+\midrule
+0 & $1$ & $69$ & 6\\
+1 & $433/25$ & $74909/25$ & 8\\
+2 & $466801/625$ & $129303877/625$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their sum is $131219727/625$. Since $T_1=69$,
+\[
+\frac{T_3-3T_1}{9}
+=\frac{131090352}{5625}
+=\frac{43696784}{1875}.
+\]
+The numerator is $2$ modulo $3$ and the denominator is $3\cdot5^4$.
+A rational number lies in $\mathbb Z_3$ precisely when its reduced denominator is prime to $3$. This fraction therefore violates the last assertion. The example leaves the assertions for larger primes open.
+
+\paragraph{Verification.} The accompanying Lean theorem negates the complete conjunction in Conjecture~4.6. Its proof specializes the last implication. The independent checker evaluates $S_k$ as a sum of squares using $\binom{i+j}{i}=\sum_d\binom{i}{d}\binom{j}{d}$.
+
+\small\textbf{Source.} Z.-W. Sun, \emph{A family of polynomials and related congruences and series}, Conjecture~4.6, \href{https://arxiv.org/abs/2505.02767v4}{arXiv:2505.02767v4}.
+\end{document}
