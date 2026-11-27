@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{An infinite range of Lucas zero counts that omits two}
+\author{Luke Michael Ayre}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Benfield and Lippard conjectured that every positive integer occurs infinitely often as a zero count for each recurrence in case (vi) of their classification. We give a recurrence whose zero counts are unbounded but never equal two. We also give infinitely many positive, nondegenerate parameter pairs whose counts are at most one at every modulus.
+\end{abstract}
+
+\section{A missing value in an infinite range}
+Let $U_0=0$, $U_1=1$, and $U_{k+2}=aU_{k+1}+bU_k$. Modulo $m>0$, the pairs $(U_k,U_{k+1})$ follow a deterministic orbit on $m^2$ states. Its eventual cycle contains one state for each position of the shortest recurring period. Write $\omega_{a,b}(m)$ for the number of these states whose first coordinate is zero. This convention includes a zero count when the entire cycle avoids zero. Conjecture~5.4 of \cite{BL} predicts infinitely many moduli realizing each count whenever the parameters fall under case (vi) of Conjecture~5.3.
+
+Take $(a,b)=(0,-2)$. The even-index states are $(0,(-2)^j)$ and the odd-index states are $((-2)^j,0)$. Write $m=2^s d$ with $d$ odd. For $d>1$ the even-index states eventually have second coordinate zero modulo $2^s$ and a unit modulo $d$. Their number in the cycle is precisely the multiplicative order of $-2$ modulo $d$, and the odd-index states contribute no zeros. When $d=1$, the orbit instead reaches $(0,0)$ and has one zero. If $(-2)^2=1\bmod d$, then $d\mid3$ and $-2=1\bmod d$. An order of exactly two is therefore impossible.
+
+The counts are unbounded. For each $B\ge0$ choose $m=4^{B+1}-1$. The powers $1,4,\ldots,4^B$ are distinct residues below $m$ and recur periodically as successors of zero. Hence $\omega_{0,-2}(m)\ge B+1$. This witness defeats the conjecture even when membership of case (vi) is read as requiring an infinite range.
+
+\newpage
+\section{A family with positive parameters}
+Let $t\ge2$, $c=-t$, $a=c+c^2$ and $b=-c^3$. Thus $a=t^2-t$ and $b=t^3$ are positive, and these pairs avoid the exceptional parameter conditions in cases (i)--(v). The roots of the characteristic polynomial are $c$ and $c^2$. They are distinct and their ratio has absolute value different from one.
+
+Two identities, obtained by induction from the recurrence, are
+\[
+ U_{j+1}-cU_j=c^{2j},\qquad
+ U_{j+1}-c^2U_j=c^j.
+\]
+At a zero state $(0,y)$ they imply $y=y^2\bmod m$. If $(0,x)$ and $(0,y)$ lie on the eventual cycle, iterating the recurrence from $(0,x)$ to $(0,y)$ shows $x\mid y$ in $\mathbb Z/m\mathbb Z$ by homogeneity. Continuing around the cycle gives $y\mid x$. An idempotent $x$ acts as the identity on its multiples, so $xy=y$ and $yx=x$. Thus $x=y$, and $\omega_{a,b}(m)\le1$ for every $m$. The first pair is $(2,8)$.
+
+\section{Verification and context}
+The Lean proof counts distinct pairs in a window of $m^2$ successive states after an initial $m^2$ steps. A finite-orbit lemma proves that the window contains exactly the eventual cycle. The formal missing-order proof works in $\mathbb Z/m\mathbb Z$ directly, including noninvertible moduli. The independent checker finds the first repeated pair, compares the zero count with the odd-part order and checks the explicit large-order construction.
+
+Renault developed the period, rank and multiplier theory for Lucas recurrences \cite{R}. The multiplicative orders of $-2$ are classical; for example, OEIS A392946 lists odd moduli for which that order is odd \cite{OEIS}. The conclusion here concerns the missing value and its consequence for the conjecture, together with the positive-parameter family.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BL} B. Benfield and O. Lippard, \emph{Connecting zeros in Pisano periods to prime factors of $K$-Fibonacci numbers}, \href{https://arxiv.org/abs/2407.20048v2}{arXiv:2407.20048v2}, Conjectures 5.3--5.4.
+\bibitem{R} M. Renault, \emph{The period, rank, and order of the $(a,b)$-Fibonacci sequence mod $m$}, Math. Mag. 86 (2013), 372--380. \href{https://doi.org/10.4169/math.mag.86.5.372}{DOI}.
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A392946}{A392946}.
+\end{thebibliography}
+\end{document}

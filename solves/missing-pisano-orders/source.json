@@ -1,0 +1,20 @@
+{
+  "target_id": "2407.20048#5.4",
+  "title": "Connecting Zeros in Pisano Periods to Prime Factors of K-Fibonacci Numbers",
+  "locator": "Section 5, Conjecture 5.4, with the cases of Conjecture 5.3 and the eventual period convention",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/2407.20048v2#S5.Thmtheorem4",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 5.4. Choose an (a,b) -Fibonacci sequence that falls under (vi) of Conjecture 5.3. For all natural numbers n , there exists infinitely many positive integers m such that \\omega_{(a,b)}(m)=n .",
+  "supporting_quotes": [
+    "Conjecture 5.3. For an (a,b) -Fibonacci sequence, the range of \\omega_{(a,b)}(m) for m>1 is given by (i) \\{1\\} if (a,b)\\in\\{(0,1),(1,0),(-1,-1),(\\pm 2,-1)\\} , or if m=2 and (a,b)\\in\\{(-1,0),(1,-1),(0,-1)\\} , (ii) {2} if m>2 and (a,b)\\in\\{(-1,0),(1,-1),(0,-1)\\} , (iii) \\{1,2,4\\} if b=1 and a\\neq 0 , (iv) \\{1,2\\} if b=-1 and a\\not\\in\\{-2,-1,0,1,2\\} , (v) \\{0,1,2\\} if b\\neq\\pm 1 and |a|-|b|=1 , (vi) infinite in all other cases.",
+    "For illustrative purposes, define the order to be zero if the sequence is eventually periodic modulo m and this period contains no multiples of m ;"
+  ],
+  "examples": {
+    "f": {
+      "locator": "Section 5, repeating three-term cycle at a=b=-1, specialized to m=3",
+      "published": "Similarly, if a=-1 , then a^{2}-4b=-3 , and the sequence is a repeating three-term cycle: 0,1,-1,\\ldots . For all m>1 , \\omega_{(-1,-1)}=1 .",
+      "assertion": "f (-1) (-1) 3 = 1"
+    }
+  }
+}

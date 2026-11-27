@@ -1,0 +1,29 @@
+{
+  "slug": "missing-pisano-orders",
+  "title": "An infinite range of Lucas zero counts that omits two",
+  "short_title": "A missing Lucas zero count",
+  "arxiv_id": "2407.20048v2",
+  "arxiv_url": "https://arxiv.org/abs/2407.20048v2",
+  "original_authors": [
+    "Brennan Benfield",
+    "Oliver Lippard"
+  ],
+  "original_paper_title": "Connecting Zeros in Pisano Periods to Prime Factors of K-Fibonacci Numbers",
+  "source_location": "Conjecture 5.4, with case (vi) of Conjecture 5.3",
+  "result_type": "Disproof",
+  "plain_english_summary": "One recurrence has arbitrarily many zeros in its repeating period but never exactly two. Infinitely many positive parameter pairs have at most one zero for every modulus.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-27",
+  "statement_markdown": "For the recurrence $U_0=0$, $U_1=1$, $U_{k+2}=aU_{k+1}+bU_k$, count the zeros in its shortest eventual period modulo $m$. Conjecture 5.4 predicts that each positive count occurs at infinitely many moduli for every parameter pair in case (vi). The pair $(0,-2)$ has unbounded counts and omits two. Every pair $(t^2-t,t^3)$ with $t\\ge2$ gives at most one zero at every modulus.",
+  "check_summary": "First-repeat cycle detection checks 5,500 positive-parameter cases. An independent odd-part order calculation matches 1,200 moduli. All 81 explicit large-count constructions pass.",
+  "lean_signature": "theorem result :\n  ¬ (∀ a b : ℤ, b ≠ 1 → b ≠ -1 → |a| - |b| ≠ 1 →\n    ∀ n : ℕ, 0 < n → Set.Infinite {m : ℕ | 0 < m ∧ f a b m = n})",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high"
+}
