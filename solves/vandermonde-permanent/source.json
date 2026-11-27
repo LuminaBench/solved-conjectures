@@ -1,0 +1,16 @@
+{
+  "target_id": "1811.10503#4.2",
+  "title": "On permutations of {1,\u2026,n} and related topics",
+  "direction": "disprove",
+  "locator": "Conjecture 4.2(ii), with the common hypotheses printed before part (i); Remark 4.2",
+  "verbatim": "Conjecture 4.2 Let n>1 be an integer with n\\not\\equiv 2\\pmod{4} . (i) We have \\roman{per}[i^{j-1}]_{1\\leqslant i,j\\leqslant n-1}\\equiv 0\\pmod{n}. 4.1 (ii) If n\\equiv 1\\pmod{3} , then \\roman{per}[i^{j-1}]_{1\\leqslant i,j\\leqslant n-1}\\equiv 0\\pmod{n^{2}}. 4.2",
+  "html_url": "https://arxiv.org/html/1811.10503v6",
+  "mathml_alttext_only": true,
+  "examples": {
+    "f": {
+      "locator": "Remark 4.2 verifies all eligible integers through 17, in particular n=4",
+      "published": "We have checked this conjecture via computing \\roman{per}[i^{j-1}]_{1\\leqslant i,j\\leqslant n-1} modulo n^{2} for n\\leqslant 17 .",
+      "assertion": "f 4 % 16 = 0"
+    }
+  }
+}

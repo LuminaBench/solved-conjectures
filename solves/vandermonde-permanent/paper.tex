@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathOperator{\per}{per}
+\title{A prime-square counterexample for the permanent of a Vandermonde matrix}
+\author{Luke Michael Ayre}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For the $36$-by-$36$ matrix $A_{ij}=i^{j-1}$ with $1\le i,j\le36$,
+we obtain $\per A\equiv1110\pmod{1369}$. This gives a counterexample
+at $n=37$ to Zhi-Wei Sun's Conjecture 4.2(ii). A first-order expansion
+reduces the calculation to a Fourier minor over $\mathbb F_{37}$.
+A factorization into triples of columns makes the remaining coefficient
+small enough to certify in Lean.
+\end{abstract}
+\section*{The counterexample}
+Put $P(n)=\per[i^{j-1}]_{1\le i,j<n}$. Sun conjectured that
+$n^2\mid P(n)$ when $n>1$, $n\not\equiv2\pmod4$ and
+$n\equiv1\pmod3$~[1, Conjecture~4.2(ii)]. The integer 37 satisfies
+all three hypotheses and $P(37)\equiv30\cdot37\pmod{37^2}$.
+The weaker divisibility $n\mid P(n)$ was proved by Jiang and Sun~[2].
+The earlier example at $n=29$ in Alekseyev's answer~[3] has
+$29\equiv2\pmod3$.
+
+\section*{Reduction modulo the prime square}
+In $R=\mathbb Z/37^2\mathbb Z$, put $t_i=i^{37}$ for $1\le i\le36$.
+The $t_i$ run through the lifts of the nonzero field elements with
+$t_i^{36}=1$. Write $i=t_i(1+37d_i)$ in $R$. Since $37^2=0$ in $R$,
+multilinearity expands $\per A$ into the permanent on the lifted grid
+and its first-order terms. Multiplying the grid nodes by the lift of 2
+permutes its rows and negates its permanent, so that permanent vanishes.
+Cycling the columns and then the rows reduces the first-order terms
+to a single cofactor. In the formal calculation
+\texttt{PrimeSquare.source\_minor} gives $P(37)=222C$ in $R$, with $C$
+the cofactor obtained by removing the row at $t_1=1$ and the column of
+exponent zero. Since $222=6\cdot37$, only $C\bmod37$ is required.
+Reindexing the remaining nodes as powers of 2 gives
+\[
+ C\bmod37=\per\bigl[2^{ij}\bigr]_{1\le i,j\le35}\quad\text{in }\mathbb F_{37}.
+\]
+\newpage
+\section*{A certificate for the Fourier minor}
+For a matrix $B$, the coefficient of $X_1\cdots X_{35}$ in the product
+of its column linear forms is $\per B$. Group row exponents according to
+their residues modulo 3. Each triple of columns $b,b+12,b+24$,
+$1\le b\le11$, contributes one cubic. Indeed, with
+$\omega=2^{12}\bmod37$ and the three row-group forms $u,v,w$, that cubic is
+\[
+(u+v+w)(u+\omega v+\omega^2w)(u+\omega^2v+\omega w)
+=u^3+v^3+w^3-3uvw .
+\]
+The two columns $12,24$ give $u^2+v^2+w^2-uv-uw-vw$.
+The required row degrees are $11,12,12$. In each full group of 12 rows,
+a cyclic permutation preserves the desired coefficient, forcing the sum
+of the selected column exponents to vanish modulo 12 whenever the
+coefficient is nonzero.
+
+Split the twelve factors in half. The first half has $6\cdot4^5=6144$
+choices and the second has $4^6=4096$. Sorting by degrees and the
+two residue conditions leaves 5762 compatible pairs. The kernel
+checks both the sorting permutation and the bounds of every matching
+interval. For each surviving product it checks the three local
+coefficients against a table containing 3395 distinct entries.
+
+To verify a local $d$-by-$d$ permanent, substitute
+$X_i=B^{2^i}$ for rows $0\le i<d$, with $B=2^{108}$.
+The product of the column sums is strictly below $B$, so no
+coefficient carries into the next digit. A selection of $d$ row
+indices has exponent sum $2^d-1$ exactly when it uses each row
+once: binary carries strictly decrease the number of set bits.
+This identifies one digit of an ordinary integer product with
+the desired permanent. The certified sum of least nonnegative
+term residues is $89064\equiv5\pmod{37}$, giving
+$222C\equiv222\cdot5=1110\pmod{1369}$.
+
+\section*{Independent calculation and sources}
+The accompanying checker computes the original permanent modulo $1369$
+by a paired-sign calculation and separately computes the minor modulo
+37. An optional full-sign run enumerates all $2^{35}$ normalized sign
+vectors and obtains a signed sum of 555 modulo 1369.
+\begin{enumerate}
+\item Z.-W. Sun, \emph{On permutations of $\{1,\ldots,n\}$ and related
+topics}, Conjecture 4.2 and Remark 4.2, \href{https://arxiv.org/abs/1811.10503v6}{arXiv:1811.10503v6}.
+\item B. Jiang and Z.-W. Sun, \emph{Some new results on determinants
+and permanents}, Theorem 1.3, \href{https://arxiv.org/abs/2606.03970v1}{arXiv:2606.03970v1}.
+\item M. Alekseyev, \href{https://mathoverflow.net/a/380476}{MathOverflow answer 380476};
+see also \href{https://oeis.org/A322363}{OEIS A322363}.
+\end{enumerate}
+\end{document}
