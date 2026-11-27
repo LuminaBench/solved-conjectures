@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Th}{\vartheta}
+\DeclareMathOperator{\coeff}{coeff}
+\title{Strict ratio monotonicity for sums of cubed trinomial coefficients}
+\author{Luke Michael Ayre}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let \(a_n\) be the sum of the cubes of all multinomial coefficients with three parts and total \(n\). We prove that \(a_{n+1}/a_n\) increases strictly to \(27\), while the ratios of successive positive-index roots \(a_{n+1}^{1/(n+1)}/a_n^{1/n}\) decrease strictly to \(1\). This proves Conjecture~4.2 of Zhi-Wei Sun. The proof derives an existing recurrence from the defining sum and bounds its successive ratios between two rational functions. The accompanying Lean proof checks every index, including the initial comparisons.
+\end{abstract}
+
+\section{The sequence and the claim}
+For \(n\ge0\) put
+\[
+ a_n=\sum_{\substack{i,j,k\ge0\\i+j+k=n}}
+           \left(\frac{n!}{i!\,j!\,k!}\right)^3,\qquad
+ r_n=\frac{a_n}{a_{n-1}}\quad(n\ge1).
+\]
+In Sun's notation \(a_n=S_3^{(3)}(n)\) \cite{Sun}. All \(a_n\) are positive. The summand at \((0,0,n)\) alone equals one. The first values are \(1,3,27,381,6219\).
+
+\medskip
+\noindent\textbf{Theorem.}
+The sequence \(r_n\) is strictly increasing for \(n\ge1\) and converges to \(27\). If \(H_n=(\log a_n)/n\) for \(n\ge1\), then
+\(\exp(H_{n+1}-H_n)\) is strictly decreasing for \(n\ge1\) and converges to \(1\).
+
+\medskip
+The two limits already follow from the asymptotic \(a_n\sim 9\cdot27^n/(4\pi^2 n^2)\) recorded by V. Kotesovec in OEIS A141057 \cite{OEIS}. Our argument obtains them from the same inequalities that prove strictness. A. P. Heinz recorded the recurrence used below in 2013, and P. D. Hanna recorded the generating function in 2011 \cite{OEIS}. We give a derivation so that the verified theorem rests on the original multinomial sum.
+
+\section{A recurrence certificate}
+Let \(F(x)=\sum_{j\ge0}x^j/(j!)^3\) and \(\Th=x\,\dd/\dd x\). Then
+\[
+ [x^n]F(x)^3=\frac{a_n}{(n!)^3},
+ \qquad \Th^3 F=xF .
+\]
+The first equality is the Cauchy product. For the second, the coefficient identity at \(n\ge1\) is \(n^3/(n!)^3=1/((n-1)!)^3\), with both constant terms zero.
+
+\newpage
+\noindent Define polynomials
+\begin{align*}
+ A(z)&=567z^6-3213z^5+7083z^4-7920z^3+4968z^2-1680z+240,\\
+ B(z)&=-3(3z-4)(63z^5-399z^4+1039z^3-1380z^2+920z-240),\\
+ C(z)&=729(21z^2-35z+15)(z-2)^4,\qquad
+ D(z)=z^4(21z^2-77z+71).
+\end{align*}
+The recurrence for \(n\ge3\) is
+\begin{equation}
+ D(n)a_n=A(n)a_{n-1}+B(n)a_{n-2}+C(n)a_{n-3}.\tag{1}
+\end{equation}
+Here is a finite verification of the elimination giving (1). For \(j=0,1,2,3\), take
+\[
+ (P_0,P_1,P_2,P_3)
+ =\bigl(D(z)[z(z-1)(z-2)]^3,\,-A(z)[(z-1)(z-2)]^3,\,
+         -B(z)(z-2)^3,\,-C(z)\bigr).
+\]
+Write \(M(h,i,j,k)=x^h F^i(\Th F)^j(\Th^2 F)^k\). For \(i+j+k=3\), the product rule gives
+\begin{align*}
+ \Th M(h,i,j,k)={}&hM(h,i,j,k)+iM(h,i-1,j+1,k)\\
+ &+jM(h,i,j-1,k+1)+kM(h+1,i+1,j,k-1).
+\end{align*}
+Terms with zero multiplier are omitted. Apply this rule to
+\(\sum_{s=0}^3 x^s P_s(\Th+s)F^3\).
+The coefficient of each \(M\) in the resulting expansion vanishes. This last integer-polynomial calculation can be reproduced by the following algorithm. For each \(s\), start at \(V=F^3\), expand \(P_s(z+s)\) in the Newton basis \(\binom zt\) by forward differences at zero, and at step \(t\) add \(x^s\Delta^t P_s(s)V/t!\). Replace \(V\) with \(\Th V-tV\) before the next step. Degree \(15\) suffices. The file \texttt{verify.py} performs this calculation with integers after multiplying by \(15!\). The Lean proof gives an explicit linear combination of 27 coefficient equations from the same product rule. Taking \([x^n]\) and clearing the factorials proves (1).
+
+\section{Trapping the ratios}
+For \(z>0\) define
+\[
+ L_z=27\left(1-\frac2z+\frac{3}{2z^2}\right),\qquad
+ U_z=27\left(1-\frac2z+\frac{2}{z^2}\right).
+\]
+We claim \(L_n<r_n<U_n\) for every \(n\ge8\). Direct calculation proves the bounds at \(8\) and \(9\). For the induction step write \(z=n\ge10,\ x=r_{n-1},\ y=r_{n-2}\). Equation~(1) gives
+\[
+ D(z)r_nxy=A(z)xy+B(z)y+C(z).
+\]
+All three factors \(D(z),x,y\) are positive. For the lower bound it suffices to prove
+\((A-DL_z)xy+By+C>0\). For the upper bound use
+\((DU_z-A)xy-By-C>0\).
+Each expression is affine in each variable separately. Positivity at the four corners of \([L_{z-1},U_{z-1}]\times[L_{z-2},U_{z-2}]\) therefore gives positivity throughout.
+
+\newpage
+For completeness the corner checks use \(N_s(z)=54z^2-108z+s\) and \(T(z)=2z^2\), with \(s=81,108\) for the lower and upper bounds. At a corner put
+\(X=N_i(z-1)\), \(Y=N_j(z-2)\), \(T_1=T(z-1)\), \(T_2=T(z-2)\).
+The cleared signed expressions are
+\[
+ T(z)\bigl(AXY+BT_1Y+CT_1T_2\bigr)-D N_{81}(z)XY
+\]
+for the lower bound and the negative of the same expression with \(81\) replaced by \(108\) for the upper bound. Substituting \(z=t+10\) gives polynomials with positive constant terms and nonnegative coefficients. The same calculation gives, for integers \(z\ge10\),
+\[
+ L_{z+1}>U_z,\qquad
+ \frac{U_{z+2}}{L_{z+1}}<1+\frac{3}{z(z+1)}.                 \tag{2}
+\]
+The proof checks these ten polynomial inequalities by expansion. An independent check uses their forward differences at ten. These are nonnegative, and the zeroth differences are positive, so Newton interpolation gives positivity at all nonnegative integer offsets. Equation~(2) and direct initial comparisons give strict increase of \(r_n\); the ratio bounds give \(r_n\to27\).
+
+\section{Ratios of the roots}
+Put \(h_i=\log r_i\) for \(i\ge1\). As \(a_0=1\), we have \(H_n=n^{-1}\sum_{i=1}^n h_i\). The inequality \(H_{n+2}-H_{n+1}<H_{n+1}-H_n\) is equivalent to
+\[
+ (n+1)(h_{n+2}-h_{n+1})<2(h_{n+1}-H_n).                   \tag{3}
+\]
+For \(n\ge10\), (2) and \(\log u\le u-1\) give a strict upper bound of \(3/n\) on the left side of (3). On the right, monotonicity gives \(n(h_{n+1}-H_n)\ge h_{n+1}-h_1\). Direct calculation gives \(r_{11}>16\) and \(r_1=3\), so the last difference exceeds \(\log(16/3)>3/2\). Indeed \(e<3\) and \(27<256/9\). This proves (3). For \(1\le n<10\) clear the positive root exponents and compare the integers
+\[
+ a_{n+2}^{n(n+1)}a_n^{(n+1)(n+2)}
+     <a_{n+1}^{2n(n+2)}.
+\]
+Exponentiation proves the strict decrease. Finally \(h_n\to\log27\), hence its Cesàro means tend to \(\log27\). Thus \(\exp(H_{n+1}-H_n)\to1\).
+
+\begin{thebibliography}{9}
+\bibitem{Sun} Z.-W. Sun, \emph{A new kind of numbers and related congruences}, Conjecture 4.2, \href{https://arxiv.org/abs/2607.07638v3}{arXiv:2607.07638v3} (2026).
+\bibitem{OEIS} OEIS Foundation Inc., \href{https://oeis.org/A141057}{A141057}, \emph{Number of Abelian cubes of length \(3n\) over an alphabet of size 3}. Generating function by P. D. Hanna, recurrence by A. P. Heinz, asymptotic by V. Kotesovec.
+\end{thebibliography}
+\end{document}

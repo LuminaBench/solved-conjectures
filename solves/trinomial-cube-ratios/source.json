@@ -1,0 +1,16 @@
+{
+  "target_id": "2607.07638#4.2",
+  "title": "A new kind of numbers and related congruences",
+  "direction": "prove",
+  "locator": "Conjecture 4.2, both strict monotonicity claims and both limits. Definition (1.5) with l=3.",
+  "html_url": "https://arxiv.org/html/2607.07638v3#Thmconjecture2",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 4.2. The sequence (S_{3}^{(3)}(n+1)/S_{3}^{(3)}(n))_{n\\geqslant 0} is strictly increasing to the limit 27 , and the sequence \\left(\\!\\!\\root n+1 \\of{S_{3}^{(3)}(n+1)}\\bigg/\\root n \\of{S_{3}^{(3)}(n)}\\right)_{n\\geqslant 1} is strictly decreasing to the limit 1 .",
+  "examples": {
+    "f": {
+      "locator": "\u00a71 immediately after (1.5), displayed evaluations for heights zero and one, specialized to l=3,n=2.",
+      "published": "Clearly, S_{l}^{(0)}(n)=\\binom{l+n-1}{n}\\ \\ \\text{and}\\ \\ S_{l}^{(1)}(n)=l^{n}",
+      "assertion": "f 0 2 = 6 \u2227 f 1 2 = 9"
+    }
+  }
+}

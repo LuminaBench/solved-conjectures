@@ -1,0 +1,28 @@
+{
+  "slug": "trinomial-cube-ratios",
+  "title": "Strict ratio monotonicity for sums of cubed trinomial coefficients",
+  "short_title": "Strict monotonicity of trinomial-cube ratios",
+  "arxiv_id": "2607.07638v3",
+  "arxiv_url": "https://arxiv.org/abs/2607.07638v3",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "A new kind of numbers and related congruences",
+  "source_location": "Section 4, Conjecture 4.2",
+  "result_type": "Proof",
+  "plain_english_summary": "For sums of cubed trinomial coefficients, consecutive ratios increase strictly to 27. The ratios of consecutive nth roots decrease strictly to 1.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-27",
+  "statement_markdown": "Let $a_n$ be the sum of the cubes of the three-part multinomial coefficients of total $n$. Then $a_{n+1}/a_n$ is strictly increasing for $n\\ge0$ and tends to 27. The successive-root ratios $a_{n+1}^{1/(n+1)}/a_n^{1/n}$ are strictly decreasing for $n\\ge1$ and tend to 1. The recurrence and asymptotic were recorded in [OEIS A141057](https://oeis.org/A141057). The proof derives the recurrence from the defining sum and establishes strictness over both complete index ranges.",
+  "check_summary": "A separate integer calculation verifies the differential identity, certifies ten polynomial inequalities for every integer offset, and checks the recurrence, ratio envelopes, and initial comparisons directly from trinomial coefficients.",
+  "lean_signature": "theorem result :\n  let r := fun n : ℕ => (f 3 (n+1) : ℝ) / (f 3 n : ℝ)\n  let b := fun n : ℕ => (f 3 n : ℝ) ^ ((1 : ℝ) / (n : ℝ))\n  let s := fun n : ℕ => b (n+1) / b n\n  StrictMono r ∧ Filter.Tendsto r Filter.atTop (nhds 27) ∧\n    StrictAntiOn s (Set.Ici 1) ∧ Filter.Tendsto s Filter.atTop (nhds 1)",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}
