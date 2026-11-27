@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A counterexample to a Domb--Lucas congruence at the prime three}
+\author{Luke Michael Ayre}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+
+\begin{abstract}
+Conjecture 4.1(i) of Zhi-Wei Sun's \emph{A new kind of numbers and related congruences}
+predicts a divisibility by $p^2$ for odd primes satisfying a quadratic character condition.
+At $p=3$ the sum equals $312\equiv6\pmod9$. This refutes the first implication
+and hence the full conjunction in version~3 of the preprint.
+\end{abstract}
+
+Let $D(k)$ denote the Domb number
+\[
+ D(k)=\sum_{j=0}^k\binom{k}{j}^{\!2}
+       \binom{2j}{j}\binom{2(k-j)}{k-j}.
+\]
+Put $u_0=0$, $u_1=1$, and $u_{k+2}=11u_{k+1}-u_k$. The first implication
+of the conjecture asserts that $\sum_{k=0}^{p-1}D(k)u_k\equiv0\pmod{p^2}$
+whenever at least one of $\left(\frac p3\right)$ and $\left(\frac p{13}\right)$ equals $1$.
+
+For $p=3$ the first symbol vanishes. The second equals $1$ because
+$4^2\equiv3\pmod{13}$. The three summands are therefore enough to decide this case.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $D(k)$ & $u_k$ & $D(k)u_k$ \\
+\midrule
+0 & 1  & 0  & 0 \\
+1 & 4  & 1  & 4 \\
+2 & 28 & 11 & 308 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Their sum is $312=34\cdot9+6$. The stronger divisibility under two
+positive symbols and the separate sum involving $v_k$ have hypotheses
+that do not hold at this prime.
+
+\paragraph{Verification.}
+The accompanying Lean theorem negates all three implications taken together.
+The independent integer checker obtains the Domb values from their published
+three-term recurrence and the Lucas values from a binomial formula.
+
+\small\textbf{Source.} Z.-W. Sun, \emph{A new kind of numbers and related congruences},
+(1.4) and Conjecture~4.1, \href{https://arxiv.org/abs/2607.07638v3}{arXiv:2607.07638v3}.
+\end{document}

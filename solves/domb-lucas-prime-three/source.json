@@ -1,0 +1,21 @@
+{
+  "target_id": "2607.07638#4.1",
+  "title": "A new kind of numbers and related congruences",
+  "direction": "disprove",
+  "locator": "Zhi-Wei Sun, arXiv:2607.07638v3, §4, Conjecture 4.1, all clauses. Domb numbers in (1.4).",
+  "html_url": "https://arxiv.org/html/2607.07638v3#Thmconjecture1a",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 4.1. Let p be an odd prime. (i) If one of the Legendre symbols (\\frac{p}{3}) and (\\frac{p}{13}) is 1 , then \\sum_{k=0}^{p-1}D(k)u_{k}\\equiv 0\\ ({\\rm{mod}}\\ p^{2}). Moreover, when (\\frac{p}{3})=(\\frac{p}{13})=1 , we have \\sum_{k=0}^{p-1}D(k)u_{k}\\equiv 0\\ ({\\rm{mod}}\\ p^{3}). (ii) If the Jacobi symbol (\\frac{p}{39}) is -1 , then \\sum_{k=0}^{p-1}D(k)v_{k}\\equiv 0\\ ({\\rm{mod}}\\ p^{2}).",
+  "examples": {
+    "f": {
+      "locator": "§1 following (1.4), third displayed Domb value.",
+      "published": "The values of D(0),\\ldots,D(9) are 1,\\,4,\\,28,\\,256,\\,2716,\\,31504,\\,387136,\\,4951552,\\,65218204,\\,878536624 respectively.",
+      "assertion": "f 2 = 28"
+    },
+    "g": {
+      "locator": "§4 immediately before Conjecture 4.1, both initial pairs.",
+      "published": "Our first conjecture involves the Domb numbers and the Lucas sequences (u_{n})_{n\\geq 0} and (v_{n})_{n\\geq 0} , where u_{0}=0,\\ u_{1}=1,\\ \\text{and}\\ u_{n+1}=11u_{n}-u_{n-1}\\ \\text{for}\\ n=1,2,3,\\ldots, and v_{0}=2,\\ v_{1}=11,\\ \\text{and}\\ v_{n+1}=11v_{n}-v_{n-1}\\ \\text{for}\\ n=1,2,3,\\ldots.",
+      "assertion": "g 0 1 0 = 0 ∧ g 0 1 1 = 1 ∧ g 2 11 0 = 2 ∧ g 2 11 1 = 11"
+    }
+  }
+}
