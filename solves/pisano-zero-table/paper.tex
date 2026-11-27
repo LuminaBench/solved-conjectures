@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\title{Counting zeros in a Lucas period at a least common multiple}
+\author{Luke Michael Ayre}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+For $U_0=0$, $U_1=1$, $U_{j+2}=aU_{j+1}-U_j$, write $\omega_a(m)$ for the number of zeros in a shortest period modulo $m$. We prove the four entries of Table~8 in Benfield and Lippard's Conjecture~5.2, with the hypotheses of their Theorem~4.27. The decisive fact is that, when $a$ or $m$ is odd, a zero occurs at index $k$ exactly when $2k$ is a multiple of the period. Thus the number of zeros is determined by the parity of the period.
+\end{abstract}
+
+\section{The table}
+Let $a\in\Z$ and $m,n>1$. Assume $a$ is odd or both $m$ and $n$ are odd. Put $M=\operatorname{lcm}(m,n)$. Then
+\[
+     \omega_a(M)=\max\{\omega_a(m),\omega_a(n)\}.
+\]
+Both orders are either one or two. Thus the four possible cells, indexed by the two individual orders, are
+\[
+\begin{array}{c|cc}
+ &1&2\\ \hline
+1&1&2\\
+2&2&2
+\end{array}
+\]
+This is the multiplication table proposed in \cite[Conjecture 5.2]{BL}. The restriction on $a,m,n$ comes from Theorem~4.27 of that paper, which the conjecture invokes.
+
+Renault proved that periods combine by least common multiple, and that the number of zeros divides two for this recurrence \cite[Theorems 1 and 4]{R}. Křížek and Somer give a related parity criterion for odd prime powers in nondegenerate sequences \cite[Corollary 3.2]{KS}. Fiebig, Mbirika and Spilker show that the fundamental period has additive inverse symmetry \cite[Theorem 4.6]{FMS}. Below we prove a midpoint criterion for every permitted modulus, including even moduli when $a$ is odd. The Lean proof derives the period law and zero count directly.
+
+\newpage
+\section{Which indices are zeros?}
+Work over $R=\Z/m\Z$. The map $T(u,v)=(v,av-u)$ is invertible. Let $e=(0,1)$ and let $p$ be its least positive return time, which exists because $R^2$ is finite. This is the shortest period of the scalar sequence, since two consecutive terms determine its continuation.
+
+Write $(x,y)=T^ke=(U_k,U_{k+1})$ in $R^2$. Induction gives
+\[
+ T^k(u,v)=((y-ax)u+xv,\,-xu+yv),\qquad y^2-axy+x^2=1 .
+\]
+The first identity starts with the identity map at $k=0$, and composition with $T$ advances the recurrence. The quadratic expression is invariant under $T$ and equals one at $e$. In particular $T^k(-x,y-ax)=e$. By injectivity of $T^k$,
+\[
+ T^{2k}e=e\quad\Longleftrightarrow\quad
+ (x,y)=(-x,y-ax)\quad\Longleftrightarrow\quad 2x=ax=0.
+\]
+If $a$ is odd, multiplication by a Bézout combination of $2$ and $a$ gives $x=0$. If $m$ is odd the same conclusion follows using $2$ and $m$. Conversely $x=0$ implies both equalities. Consequently $U_k=0$ in $R$ exactly when $p\mid 2k$.
+
+In the range $0\le k<p$, the only possible multiples of $p$ among $2k$ are $0$ and $p$. The latter occurs precisely when $p$ is even. There is therefore one zero for odd $p$ and two for even $p$.
+
+\section{Combining two moduli}
+A return at $k$ means that the integers $U_k$ and $1-U_{k+1}$ are both divisible by the modulus. Each is divisible by $M$ exactly when it is divisible by both $m$ and $n$. Hence the return times modulo $M$ are the common multiples of the two individual periods, and $p_M=\operatorname{lcm}(p_m,p_n)$. This is even exactly when either individual period is even. Applying the zero count gives the table. The independent checker also compares all four cells directly on $29{,}524$ admissible triples.
+
+\begin{thebibliography}{9}\raggedright\small
+\bibitem{BL} B. Benfield and O. Lippard, \emph{Connecting zeros in Pisano periods to prime factors of $K$-Fibonacci numbers}, \href{https://arxiv.org/abs/2407.20048v2}{arXiv:2407.20048v2}.
+\bibitem{R} M. Renault, \emph{The period, rank, and order of the $(a,b)$-Fibonacci sequence mod $m$}, Math. Mag. 86 (2013), 372--380. \href{https://doi.org/10.4169/math.mag.86.5.372}{DOI}.
+\bibitem{KS} M. Křížek and L. Somer, \emph{Period lengths modulo $n$ and average of terms of second order linear recurrences}, Integers 24 (2024), \href{https://math.colgate.edu/~integers/y36/y36.pdf}{A36}.
+\bibitem{FMS} M. Fiebig, a. Mbirika and J. Spilker, \emph{Period patterns, entry points, and orders in the Lucas sequences}, \href{https://arxiv.org/abs/2408.14632}{arXiv:2408.14632}.
+\end{thebibliography}
+\end{document}

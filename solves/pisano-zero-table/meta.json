@@ -1,0 +1,29 @@
+{
+  "slug": "pisano-zero-table",
+  "title": "Counting zeros in a Lucas period at a least common multiple",
+  "short_title": "The Lucas zero-count multiplication table",
+  "arxiv_id": "2407.20048v2",
+  "arxiv_url": "https://arxiv.org/abs/2407.20048v2",
+  "original_authors": [
+    "Brennan Benfield",
+    "Oliver Lippard"
+  ],
+  "original_paper_title": "Connecting Zeros in Pisano Periods to Prime Factors of K-Fibonacci Numbers",
+  "source_location": "Conjecture 5.2, Table 8, with the hypotheses of Theorem 4.27",
+  "result_type": "Proof",
+  "plain_english_summary": "Count the zeros in a shortest period of the recurrence. At the least common multiple of two eligible moduli, the count is the larger of their two counts.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-11-27",
+  "statement_markdown": "Let $U_0=0$, $U_1=1$, and $U_{j+2}=aU_{j+1}-U_j$. Write $w(m)$ for the number of zeros in one shortest period modulo $m$. For $m,n>1$, assume $a$ is odd or both moduli are odd, as in the referenced Theorem 4.27. Then $w(\\operatorname{lcm}(m,n))=\\max(w(m),w(n))$. The two possible orders give all four entries of Table 8.",
+  "check_summary": "The independent checker computes shortest scalar periods directly, verifies return matrices by binary powering, compares every table cell, and checks 29,524 admissible triples.",
+  "lean_signature": "theorem result :\n  ∀ (a : ℤ) (m n : ℕ), 1 < m → 1 < n → (Odd a ∨ (Odd m ∧ Odd n)) →\n    f a (Nat.lcm m n) = max (f a m) (f a n)",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high"
+}
