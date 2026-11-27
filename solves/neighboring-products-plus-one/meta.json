@@ -1,0 +1,28 @@
+{
+  "slug": "neighboring-products-plus-one",
+  "title": "A power of two plus one from adjacent products of a permutation",
+  "short_title": "A power of two plus one from adjacent products",
+  "arxiv_id": "1811.10503v6",
+  "arxiv_url": "https://arxiv.org/abs/1811.10503v6",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "On permutations of {1,…,n} and related topics",
+  "source_location": "Conjecture 4.8(i), equation (4.6), and Remark 4.8",
+  "result_type": "Proof",
+  "plain_english_summary": "For every n greater than one, the integers from 1 to n can be ordered so that the sum of adjacent products is one more than a power of two.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-11-27",
+  "statement_markdown": "For every $n>1$ there exist a permutation $\\pi$ of $\\{1,\\ldots,n\\}$ and an integer $m\\geq0$ with $\\sum_{k=1}^{n-1}\\pi(k)\\pi(k+1)=2^m+1$.",
+  "check_summary": "Lean verifies two finite seed intervals and a constructive induction for every order. An independent program enumerates the seed permutations and rebuilds paths for 251 selected orders through 4097.",
+  "lean_signature": "theorem result : ∀ n : ℕ, 1 < n → ∃ l : List ℕ, l.Perm (List.range' 1 n) ∧ ∃ m : ℕ, f l = 2^m+1",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
