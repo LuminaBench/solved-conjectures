@@ -1,0 +1,27 @@
+{
+  "target_id": "2509.19162#10",
+  "title": "CayleyPy Growth: Efficient growth computations and hundreds of new conjectures on Cayley graphs (Brief version)",
+  "locator": "arXiv:2509.19162v2, Section 3.10, Conjecture 10 and Figure 13, pp. 27–28",
+  "direction": "prove",
+  "html_url": "https://arxiv.org/html/2509.19162v2",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 10. The distribution of distances in the higher-dimensional modular Heisenberg group H_{2d+1}(\\mathbb{Z}/m\\mathbb{Z}) is approximately normal.",
+  "supporting_quotes": [
+    "When sampling uniformly from a finite group, the distance to the identity (with respect to some fixed set of generators) can be considered as a random variable.",
+    "this distribution is asymptotically normal (as n grows), being the sum of independent discrete uniform random variables",
+    "Figure 13. Distances distribution in higher-dimensional Heisenberg groups."
+  ],
+  "examples": {
+    "centralCount": {
+      "locator": "Section 3.10, Figure 13 right panel, the identity in H_29(Z/2Z) at layer zero. Its empty word has zero central coordinate and zero distance.",
+      "published": "the distance to the identity (with respect to some fixed set of generators) can be considered as a random variable.",
+      "assertion": "centralCount ([] : List (Fin 14 × Bool)) = 0"
+    },
+    "graphDist": {
+      "locator": "Section 3.10, Figure 13 right panel, the identity in H_29(Z/2Z) at layer zero. Its empty word has zero central coordinate and zero distance.",
+      "published": "the distance to the identity (with respect to some fixed set of generators) can be considered as a random variable.",
+      "assertion": "graphDist (d:=14) (m:=2) 0 0 0 = 0"
+    }
+  },
+  "interpretation": "The limit is dimension to infinity for fixed modulus at least two. The left panel of Figure 13 for H_15(Z/4Z) is centered at 21, the sum of fourteen uniform residues with mean 1.5. The directed positive coordinate generators reproduce this panel and the H_29(Z/2Z) panel. Distances are from the identity under uniform counting measure. At order two forward and inverse generators coincide. The normalization is the mean per pair times dimension and the square root of dimension; the limiting Gaussian has strictly positive variance. Exact independent layer counts give modes and diameters (21,42) and (14,28) as plotted. Alexander Chervov identifies increasing rank explicitly in his 2024-01-15 follow-up at https://mathoverflow.net/q/462057. In the paper we additionally derive the analogous Gaussian law for inverse-closed generators using circular residue costs. On the original 811-by-311 figure raster the predicted frequencies at all 43 and 29 layers are respectively within 1.90 and 1.65 pixels of the blue data curve after calibration to the labeled ticks."
+}

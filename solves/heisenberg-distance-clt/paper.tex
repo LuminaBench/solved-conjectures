@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A Gaussian limit for distances in modular Heisenberg groups}
+\author{Luke Michael Ayre}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+For fixed modulus $M\ge2$, the directed distance from the identity to a uniform element of $H_{2d+1}(\mathbb Z/M\mathbb Z)$, centered at $d(M-1)$ and divided by $\sqrt d$, converges to a Gaussian with variance $(M^2-1)/6$. This establishes the increasing-dimension interpretation of CayleyPy Growth Conjecture 10 for the standard positive generators in Figure 13. The distance differs by at most $2M$ from the sum of the horizontal residues.
+\end{abstract}
+\section*{The finite metric}
+Use triples $(a,b,z)$ with $a,b\in(\mathbb Z/M\mathbb Z)^d$, a scalar center, and multiplication
+\[
+ (a,b,z)(a',b',z')=(a+a',b+b',z+z'+a\cdot b').
+\]
+Start at the identity and multiply on the right by any $X_i=(e_i,0,0)$ or $Y_i=(0,e_i,0)$. We count forward steps. The central entry of a word is the number, modulo $M$, of pairs in which an $X_i$ precedes a $Y_i$ at the same index. Choose representatives $0\le a_i,b_i,z<M$ and put
+\[
+ S=\sum_i(a_i+b_i),\qquad T=\sum_i a_i b_i .
+\]
+For $d\ge1$ the distance is exactly
+\[
+ D=\begin{cases}
+ S& z\le T,\\
+ S+M & z>T,\ S>0,\\
+ 2M & z>T,\ S=0 .
+ \end{cases}
+\]
+Any representing word has length at least $S$ and congruent to $S$ modulo $M$. At length $S$ every letter count is prescribed. With $a_i$ copies of $X_i$ and $b_i$ of $Y_i$, start with all $Y_i$ first and interchange adjacent $Y_iX_i$ until the order reverses. This takes the pair count through every value from $0$ to $a_i b_i$. Concatenating the words for different indices realizes every integer from $0$ to $T$. If $z>T$ and some residue is positive, add $M$ copies of the opposite letter there. This preserves the residues and increases the capacity by at least $M$. If all residues vanish, a length-$M$ word must consist of one repeated letter, giving center zero. Taking $M$ copies of each letter at one index realizes any center in length $2M$.
+\section*{The Gaussian limit}
+Under uniform counting measure the $2d+1$ coordinates are independent uniform residues. Each pair sum has mean $\mu=M-1$ and variance $\sigma^2=(M^2-1)/6$ by the first and second sums of integers. The classical central limit theorem gives $(S-d\mu)/\sqrt d\Rightarrow N(0,\sigma^2)$. Since $0\le D-S\le2M$, the normalized error tends uniformly to zero. Also $|\mathbb E D-d\mu|\le2M$ and $|\operatorname{sd}(D)-\sqrt d\,\sigma|\le2M$ by the triangle inequality for centered variables in $L^2$. Standardizing by the actual mean and standard deviation therefore gives the standard normal limit.
+
+For $H_{15}(\mathbb Z/4\mathbb Z)$ the exact histogram has mode $21$ and diameter $42$. For $H_{29}(\mathbb Z/2\mathbb Z)$ these values are $14$ and $28$. Both agree with the plotted modes and supports of Figure 13. The paper gives no error rate. The limit here fixes $M$ and increases $d$, the regime also identified by Chervov in an earlier discussion~\cite{discussion}.
+
+The inverse-closed generating set also gives a Gaussian limit. Its projected cost is the sum of $2d$ independent circular distances $\min(a_i,M-a_i)$ and $\min(b_i,M-b_i)$. Lift shortest coordinate words and correct the residual center by $X_1^tY_1X_1^{-t}Y_1^{-1}$ with $0\le t<M$. This adds at most $2M$ letters. The same argument applies with the mean and positive variance of the circular costs. The Lean theorem below concerns the directed convention.
+\section*{Verification and prior work}
+Lean minimizes over single words of indexed letters, proves that projection preserves total length and the central count, and constructs a representative within $2M$ of the projected lower bound. It proves weak convergence with positive variance on a product of uniform pairs. The first $d$ pairs give the horizontal coordinates and a coordinate of the next pair gives the independent uniform center. A separate breadth-first search checks the piecewise refinement above by group multiplication on all $72{,}973$ vertices of 21 small groups. Counting coordinate sums and truncated capacities gives the two Figure 13 histograms.
+
+Manalang and Vidar~\cite{word} study word length in the three-dimensional integral and prime-modulus groups. Hermon and Olesker-Taylor~\cite{cutoff} study cutoff and concentration with random generators. El-Baz and Pagano~\cite{diam} compare random Cayley graph diameters to those of their abelianizations in bounded rank. Here the coordinate generators are fixed and we determine fluctuations of uniform-vertex distances as the rank grows.
+\begin{thebibliography}{9}
+\bibitem{source} A. Chervov et al., \emph{CayleyPy Growth}, Section 3.10, Conjecture 10 and Figure 13. \href{https://arxiv.org/abs/2509.19162v2}{arXiv:2509.19162v2}.
+\bibitem{discussion} A. Chervov, \emph{Distance distribution for Cayley graphs of finite Heisenberg groups}, \href{https://mathoverflow.net/q/462057}{MathOverflow question 462057}, comment of 15 January 2024.
+\bibitem{word} R. F. Manalang and M. A. Vidar, \emph{Word Length and Automorphism-Based Element Classification in the Discrete and Finite Heisenberg Group}, Manila Journal of Science 17 (2025), 15--35.
+\bibitem{cutoff} J. Hermon and S. Olesker-Taylor, \emph{Cutoff for Random Walks on Upper Triangular Matrices}. \href{https://arxiv.org/abs/1911.02974}{arXiv:1911.02974}.
+\bibitem{diam} D. El-Baz and C. Pagano, \emph{Diameters of random Cayley graphs of finite nilpotent groups}. \href{https://arxiv.org/abs/2002.08870}{arXiv:2002.08870}.
+\end{thebibliography}
+\end{document}
