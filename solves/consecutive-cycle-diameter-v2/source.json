@@ -1,0 +1,22 @@
+{
+  "target_id": "2603.22195#18",
+  "title": "CayleyPy-4: AI-Holography. Towards analogs of holographic string dualities for AI tasks",
+  "locator": "arXiv:2603.22195v1, Section 8.10.1, Conjecture 18 (physical page 82), generators in Section 8.1 (page 55)",
+  "direction": "prove",
+  "html_url": "https://arxiv.org/html/2603.22195v1",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 18. The diameter for k -cycles 2-Different coset graph with central state of length n is d_{k}(n)=\\Big\\lfloor\\frac{2n+k(k-4)}{2k-2}\\Big\\rfloor+1-\\mathbb{I}[k\\text{ is odd},2\\leqslant n\\mod(k-1)\\leqslant(k-1)/2]",
+  "supporting_quotes": [
+    "Fix an integer k . For n>k , we consider elements of S_{n} given by the cyclic permutations (i,i+1,\\dots,i+k-1) for i=0,\\dots,n-k .",
+    "we define them by setting the central state to (0,1,2,\\ldots,L-2,L-1,\\ldots,L-1)=0^{1}1^{1}2^{1}\\ldots(L-2)^{1}(L-1)^{n-L-1}. The generators are the same — consecutive k cycles, as everywhere in this section.",
+    "8.10. Schreier coset graph: ”L-Different” inverse closed"
+  ],
+  "examples": {
+    "markerStep": {
+      "locator": "Section 8.1 gives neighbor transpositions for k=2. For n=3 the last window [1,2] exchanges positions 1 and 2 in both directions.",
+      "published": "For k=2 , these are the neighbor transpositions (Coxeter or bubble sort generators) considered previously.",
+      "assertion": "markerStep 3 2 1 2 ∧ markerStep 3 2 2 1"
+    }
+  },
+  "interpretation": "Positions are labeled from 0. Every move occurs inside a closed window [first,last] of exactly k positions. Both ends are legal. The displayed central word has one zero and n−1 ones. The source computes distance from that word. The theorem includes both its eccentricity and the ordinary all-pairs diameter."
+}

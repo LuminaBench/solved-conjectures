@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The diameter of the one-marker consecutive-cycle graph}
+\author{Luke Michael Ayre}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+We prove Conjecture 18 of Chervov et al. for every cycle length $2\le k<n$. A word with one marked symbol is determined by its position. A consecutive cycle or its inverse moves that position by one or by $k-1$. We determine its exact distance from the initial position, maximize it, and show that this maximum is also the full graph diameter.
+\end{abstract}
+\section*{Distances from the initial state}
+Write $q=k-1$ and number positions from $0$ to $n-1$. In each consecutive block of $q+1$ positions the cycle joins each neighboring pair and joins the two ends. Conversely, every adjacent pair belongs to a legal block, and every pair at distance $q$ forms the ends of a legal block. These are precisely the nonloop edges. The resulting undirected graph is the two-generator Toeplitz graph $T_n\langle1,q\rangle$ when $q>1$.
+
+Write $j=aq+r$ with $0\le r<q$. The distance from zero is
+\[
+ s_q(j)=a+\min(r,q+1-r).
+\]
+For $r<q$, walking directly takes $r$ steps. A jump to $q$ followed by a walk back takes $1+q-r$. Append $a$ long jumps to either route to reach $j$. For the lower bound, $s_q(0)=0$ and $s_q(j+q)=s_q(j)+1$. Between successive positions of the same quotient the minimum of the two affine functions changes by at most one. At a quotient boundary its last value is $\min(q-1,2)$ and the next quotient contributes one. Thus each allowed step changes $s_q$ by at most one.
+
+The same upper bound works from an arbitrary position $i$ to $i+j<n$. When $j<q$ and the route uses a long jump, start the jump at $s=\min(i,n-1-q)$. Walking from $i$ to $s$, jumping to $s+q$, and walking back to $i+j$ takes $q+1-j$ steps. For $j\ge q$ append a long jump to the route for $j-q$. Reversing a path handles the opposite order.
+\section*{Maximizing the distance}
+Write $[E]=1$ when a condition $E$ holds and $[E]=0$ otherwise. The case $q=1$ is a path of diameter $n-1$. Otherwise put $n=Aq+b$, $0\le b<q$, and $H=\lfloor(q+1)/2\rfloor$. The largest within-block contribution is $H$, first attained at residue $H$. The last full block attains $A-1+H$. The last partial block improves this by one exactly when $b>H$. Hence the centered and ordinary diameters both equal
+\[
+ A+H-1+[b>H].
+\]
+For odd $q=2h+1$ the extra term occurs at $b\ge h+2$. For even $q=2h$ it occurs at $b\ge h+1$. Substituting $k=q+1$ gives precisely
+\[
+ \left\lfloor\frac{2n+k(k-4)}{2k-2}\right\rfloor+1-
+ [k\ \mathrm{odd},\;2\le n\bmod(k-1)\le(k-1)/2].
+\]
+
+The Lean proof treats floor division, residue boundaries, both directions of each generator and the bounded interval of positions. A separate breadth-first checker constructs each consecutive cyclic permutation directly and tests every pair for all $2\le k<n\le48$.
+
+The Toeplitz graphs already occur in the partition-dimension literature. The proof of Theorem 2.3 in the 2022 paper below includes endpoint-distance coordinates for even jumps. Our claim concerns the all-parameter maximum in CayleyPy-4, and its exact equality with the printed floor correction.
+\begin{thebibliography}{9}
+\bibitem{source} A. Chervov et al., \emph{CayleyPy-4: AI-Holography. Towards analogs of holographic string dualities for AI tasks}, Sections 8.1 and 8.10.1, Conjecture 18. \href{https://arxiv.org/abs/2603.22195v1}{arXiv:2603.22195v1}.
+\bibitem{toeplitz} \emph{Computing the partition dimension of certain families of Toeplitz graph}, Frontiers in Computational Neuroscience (2022), Section 2. \href{https://doi.org/10.3389/fncom.2022.959105}{doi:10.3389/fncom.2022.959105}.
+\end{thebibliography}
+\end{document}
