@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\title{Lifted zero sums in rank two at prime powers}
+\author{Luke Michael Ayre}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For every prime $p\ge5$ and $e\ge1$, the least length forcing a subsequence
+of integer pairs whose sum is zero modulo $q=p^e$ and nonzero modulo $q^2$
+is $4q-3$, provided each input is nonzero modulo $q$. Li, Ling, Sun and Zhu
+already established this equality for $2^k3^\ell p$, including $e=1$ here.
+The additional cases treated in this paper are $e\ge2$.
+\end{abstract}
+\section{Statement}
+Sun defines $w_2(q)$ as the least positive length forcing the above
+selection and conjectures $w_2(q)=4q-3$ for every $q>1$ \cite{sun}.
+We prove the prime-power specialization. Theorem 1.2 of \cite{li}
+settles the family $2^k3^\ell p$ and supplies the prime case independently.
+Our induction also proves that case directly.
+\section{Coefficient detectors}
+For moduli $R=p^i,S=p^j$, call a subset successful if its coordinate
+sums vanish modulo $R,S$ but do not both vanish modulo $pR,pS$.
+Represent coordinates by nonnegative integers. Associate $M(u,v)=(1+X)^u(1+Y)^v$
+over $\mathbb F_p$ to each vector. For any collection of factors form
+\[
+ (1+X)^{R-1}(1+Y)^{S-1}\prod\bigl(M(u,v)-1\bigr).
+\]
+If no subset succeeds, its coefficients at $(2R-1,S-1)$ and
+$(R-1,2S-1)$ vanish. Indeed, expand over subsets. Lucas's congruence gives
+$\binom{z+R-1}{R-1}=1_{R\mid z}$ modulo $p$, and
+$\binom{z+R-1}{2R-1}$ equals $z/R$ modulo $p$ when $R\mid z$ and zero
+otherwise. Apply these identities to both coordinates.
+Give a vector weight $p^t$, the largest common power of $p$ dividing both
+coordinates. On admissible input at modulus $q=p^e$ we have $t<e$.
+Its first nonzero homogeneous term in $M-1$ is the $p^t$-th power of the
+normalized linear form. When the selected weights sum to the detector's
+total degree, only these leading terms contribute.
+\section{Choosing pairs}
+Among $N\ge2k$ primitive forms either $k$ disjoint pairs have distinct
+slopes or one slope has more than $N-k$ members. Sort the indices by slope
+and pair positions $i$ and $i+N-k$ for $0\le i<k$. Equal endpoint slopes
+would put the entire intervening interval in one class. Each independent
+pair spans $X,Y$, so choosing one term per pair spans all monomials of
+degree $k$.
+In a square with $q-1$ pairs, take a disjoint base of weight $2q-1$.
+After setting $X=1$, its polynomial is nonzero of degree at most $2q-1$.
+Monomial shifts and the two detectors read every coefficient. Thus
+a subset succeeds. In a rectangle take $2R-1$ first-coordinate units,
+$d$ pure vertical forms and $S-1-d$ independent pairs. The base has
+nonzero coefficient of $Y^d$; shifting by $Y^{S-1-d}$ proves success.
+If all first coordinates are units and $R\ge S$, length $2R+2S-3$ suffices.
+Induct on the exponent of $S$. At $S=1$ apply the rectangle detector.
+Otherwise find $S-1$ pairs or a single slope with at least $2R+S-1$
+members. In that class $p\mid v+cu$ for a common $c$. Replace the second
+coordinate by $(v+cu)/p$ and use sides $R,S/p$. A successful subset lifts
+because $S\mid R$.
+\section{Induction on the modulus}
+Write $q=pQ$. Let $A(q)$ be the upper bound $4q-3$ and $B(q)$ the upper
+bound $3q-1$ when all reductions lie on one line modulo $p$. If at least
+$4Q-3$ terms have both coordinates divisible by $p$, divide them by $p$
+and apply $A(Q)$. Otherwise the number $h$ of such terms is at most $4Q-4$.
+For $B(p)$ align the line with the first axis, divide the second coordinate
+by $p$ and use the unit rectangle with second side one. For $B(q)$ at larger
+powers do the same division. There are $c=3q-1-h$ first-coordinate units.
+Among the $h$ others let $d_0$ have second coordinate a unit after division.
+If $h-d_0\ge3Q-1$, divide those original vectors in both coordinates
+and use $B(Q)$. Otherwise put $d=\min(d_0,Q-1)$ and $m=Q-1-d$.
+Substitution of $h\le4Q-4$, $h-d_0\le3Q-2$ and $q\ge5Q$ gives
+$c\ge2q-1+2m$, and, when $m>0$, $c-m+1\ge2q+Q+3$.
+Use $m$ independent pairs and the mixed rectangle detector, or take the
+majority slope, shear once more and use the unit rectangle with sides
+$q,Q/p$. This proves $B(q)$.
+For $A(q)$, the primitive terms have room for $q-1$ pairs. A majority
+slope together with the imprimitive terms gives at least $3q-1$ vectors
+on one line; use $B(q)$. Otherwise reserve the pairs. There are $2q-1$
+terms left, at least $Q-1$ of weight one, and all weights are at most $Q$.
+A selection of weight exactly $2q-1$ exists: the unit fillers cover an
+initial integer interval, and adjoining a weight up to its length plus one
+preserves absence of gaps. Apply the square detector.
+\section{Integer representatives and sharpness}
+Reduce integer coordinates modulo $q^2$. Failure of divisibility by $pq$
+implies failure of divisibility by $q^2$. For the lower bound take $q-1$
+copies of each of $\pm e_1,\pm e_2$, or any shorter sublist. A subset sum
+zero modulo $q$ is an integer zero sum in each coordinate. This proves
+$w_2(p^e)=4p^e-3$.
+\begin{thebibliography}{9}
+\bibitem{sun} Z.-W. Sun, \emph{On zero-sum problems of new types},
+Definition 1.2 and Conjecture 1.1(ii), \href{https://arxiv.org/abs/2606.18234v5}{arXiv:2606.18234v5}.
+\bibitem{li} Y. Li, S. Ling, Z. Sun and S. Zhu,
+\emph{Proofs and disproofs of some conjectures on zero-sum problems of new types},
+Theorem 1.2, \href{https://arxiv.org/abs/2610.19965v1}{arXiv:2610.19965v1}.
+\end{thebibliography}
+\end{document}

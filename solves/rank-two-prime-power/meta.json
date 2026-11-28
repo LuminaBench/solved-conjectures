@@ -1,0 +1,28 @@
+{
+  "slug": "rank-two-prime-power",
+  "title": "Lifted zero sums in rank two at prime powers",
+  "short_title": "Rank-two lifted zero sums at prime powers",
+  "arxiv_id": "2606.18234v5",
+  "arxiv_url": "https://arxiv.org/abs/2606.18234v5",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "On zero-sum problems of new types",
+  "source_location": "Conjecture 1.1(ii) and Definition 1.2; restricted here to n=p^e, p≥5 prime, e≥1.",
+  "result_type": "Proof",
+  "plain_english_summary": "For q a positive power of a prime at least five, 4q−3 admissible integer pairs force a subset whose sum is zero modulo q and nonzero modulo q². This threshold is sharp.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-11-28",
+  "statement_markdown": "For every prime $p\\ge5$ and integer $e\\ge1$, $w_2(p^e)=4p^e-3$. Li, Ling, Sun and Zhu (arXiv:2610.19965v1) proved the $e=1$ case as part of their $2^k3^\\ell p$ theorem.",
+  "check_summary": "The Lean kernel checks the simultaneous induction, integer representatives and sharp lower bound. Independent subset-sum controls include q=5, 7, 25 and 49.",
+  "lean_signature": "∀ p e : ℕ, p.Prime → 5 ≤ p → 1 ≤ e →\n    let n := p ^ e\n    IsLeast {k : ℕ | 0 < k ∧ ∀ a : Fin k → Fin 2 → ℤ,\n      (∀ i, ∃ j, ¬ (n : ℤ) ∣ a i j) →\n      ∃ s : Finset (Fin k), (∀ j, (n : ℤ) ∣ ∑ i ∈ s, a i j) ∧\n        (∃ j, ¬ (n : ℤ) ^ 2 ∣ ∑ i ∈ s, a i j)} (4 * n - 3)",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

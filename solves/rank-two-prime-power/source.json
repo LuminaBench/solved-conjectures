@@ -1,0 +1,14 @@
+{
+  "target_id": "2606.18234#1.1(ii)-prime-powers-p-ge-5",
+  "title": "On zero-sum problems of new types",
+  "locator": "Conjecture 1.1(ii) and Definition 1.2; restricted here to n=p^e, p≥5 prime, e≥1.",
+  "direction": "prove",
+  "html_url": "https://arxiv.org/html/2606.18234v5",
+  "mathml_alttext_only": true,
+  "verbatim": "(ii) We have w_{2}(n)=4n-3 .",
+  "supporting_quotes": [
+    "Let n>1 and r>0 be integers. Define the new constant w_{r}(n) as the least positive integer k such that for any k integer vectors {\\bf a}_{i}=(a_{i1},\\ldots,a_{ir})\\not\\equiv{\\bf 0}=(0,\\ldots,0)\\ ({\\rm{mod}}\\ n) (i=1,\\ldots,k) , there is an I\\subseteq\\{1,\\ldots,k\\} such that \\sum_{i\\in I}{\\bf a}_{i}\\equiv{\\bf 0}\\ ({\\rm{mod}}\\ n) but \\sum_{i\\in I}{\\bf a}_{i}\\not\\equiv{\\bf 0}\\ ({\\rm{mod}}\\ n^{2})."
+  ],
+  "examples": {},
+  "restriction": "The target is only the prime-power subfamily. ArXiv:2610.19965v1 Theorem 1.2(iii) already proves e=1 and n=2^k 3^l p. The proposed extension is e≥2 at p≥5."
+}
