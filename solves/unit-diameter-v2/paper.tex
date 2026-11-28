@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A quadratic diameter bound for binary unitriangular matrices}
+\author{Luke Michael Ayre}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Every upper unitriangular binary matrix of size $n$ is a product of at most $n(n-1)$ adjacent fundamental transvections. At size 36 the bound is 1260. There are 1434 metacyclic groups of order $2^{36}$, contradicting Conjecture 9 of the CayleyPy collaboration. The same comparison gives a strict inequality at every size $n\geq28$.
+\end{abstract}
+
+\section*{Adjacent row additions}
+Write $U_n$ for the upper unitriangular matrices over $\mathbb F_2$. Left multiplication by $I+E_{i,i+1}$ adds row $i+1$ to row $i$. This operation is its own inverse. Consequently the Cayley diameter is the least number of such operations sufficient to reduce every matrix to the identity.
+
+\paragraph{Proposition.} The diameter is at most $n(n-1)$.
+
+\paragraph{Proof.}
+Use zero-based indices. Suppose entry $(r,j)$ is one. We can clear entries $(i,j)$ for all $i<r$ in at most $2r$ operations using only moves with index less than $r$. For $r=0$ this is immediate. For $r>0$, add row $r$ to row $r-1$ if the entry $(r-1,j)$ is zero. Now that entry equals one. Apply the same procedure with pivot row $r-1$. Its moves preserve both pivot rows. Adding row $r$ to row $r-1$ clears the remaining entry above row $r$. This proves the assertion by induction.
+
+Apply the procedure with $r=j=n-1$. Adjacent row additions preserve unitriangularity. The leading $(n-1)$-square block can now be reduced recursively. All operations in this second stage use rows with zero in the last column, so that column stays fixed. The total cost is at most $2\sum_{j=1}^{n-1}j=n(n-1)$.\hfill$\square$
+
+\section*{Comparison with the group count}
+The source identifies the proposed count with OEIS A136184. For $n>3$, the enumeration attributed there to Liedahl gives
+\[
+a(n)=\frac{n^3+48n^2-c_n n+d_n}{72},
+\]
+where $c_n$ is 168 for even $n$ and 177 for odd $n$, and $d_n$ takes the values $432,416,424$ on the three residue classes $0,1,2$ modulo three. Substitution gives $a(36)=1434$, while $36\cdot35=1260$. For $n\geq28$ we also have
+\[
+72(a(n)-n(n-1))\geq n\bigl(n(n-24)-105\bigr)+416>0 .
+\]
+Thus increasing a lower cutoff on the proposed equality cannot restore it.
+
+\section*{Verification and related bounds}
+The formalization uses the leading $n$-by-$n$ block of a matrix indexed by natural numbers. An allowed operation has $i+1<n$, so entries outside this block do not affect the result. Lean checks the adjacent-row construction, the arithmetic separation for every $n\geq28$, and the contradiction at $n=36$. It uses the published counting formula to represent A136184. Liedahl's group classification provides the external identification of this formula with isomorphism classes.
+
+A separate breadth-first search gives diameters $1,4,8,12,19$ for sizes two through six. It also replays the adjacent-generator words on 128 matrices at size 36 and extracts $a(36)$ from the published generating function. The value at size three agrees with both the four isomorphism classes of metacyclic groups of order eight and the binary diameter in the source's Figure 12.
+
+Chervov et al. discuss work of Ellenberg and Tymoczko on the same generating sets. Theorem 1.1 of the latter paper assumes that the prime is odd. The elementary column argument above gives an explicit constant for the binary case.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Chervov et al., \emph{CayleyPy Growth: Efficient growth computations and hundreds of new conjectures on Cayley graphs}, Section 3.9, Conjecture 9. \href{https://arxiv.org/abs/2509.19162v2}{arXiv:2509.19162v2}.
+\bibitem{liedahl} S. Liedahl, \emph{Enumeration of metacyclic $p$-groups}, Journal of Algebra 186 (1996), 436--446. \href{https://doi.org/10.1006/jabr.1996.0381}{DOI 10.1006/jabr.1996.0381}.
+\bibitem{oeis} OEIS Foundation, \href{https://oeis.org/A136184}{A136184}, formula and table of metacyclic group counts.
+\bibitem{bounds} J. S. Ellenberg and J. Tymoczko, \emph{A sharp diameter bound for unipotent groups of classical type over $\mathbb Z/p\mathbb Z$}, Theorem 1.1 for odd primes. \href{https://people.math.wisc.edu/~ellenberg/GDSubmit.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

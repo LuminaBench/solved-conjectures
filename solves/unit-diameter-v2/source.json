@@ -1,0 +1,39 @@
+{
+  "target_id": "2509.19162#9",
+  "title": "CayleyPy Growth: Efficient growth computations and hundreds of new conjectures on Cayley graphs (Brief version)",
+  "locator": "arXiv:2509.19162v2, physical page 27, Section 3.9, Conjecture 9",
+  "direction": "disprove",
+  "pdf_url": "https://arxiv.org/pdf/2509.19162v2",
+  "pages": [
+    27
+  ],
+  "verbatim": "Conjecture 9. The diameter of U (n, Z/2Z) with respect to the fundamental root transvections is equal to the number of metacyclic groups of order 2n (OEIS A136184).",
+  "supporting_quotes": [
+    "Here the group is considered with respect to the generators E ± Ei,i+1 (fundamental roots)."
+  ],
+  "examples": {
+    "rowStep": {
+      "locator": "Section 3.9, second paragraph. Use the displayed fundamental generator at the first adjacent row pair.",
+      "published": "E ± Ei,i+1 (fundamental roots)",
+      "assertion": "rowStep 0 1 0 1 = 1"
+    },
+    "reaches": {
+      "locator": "Section 3.9, second paragraph. The first fundamental generator is at distance one from identity, and is self-inverse in characteristic two.",
+      "published": "Here the group is considered with respect to the generators E ± Ei,i+1 (fundamental roots).",
+      "assertion": "reaches 3 1 (rowStep 0 1)"
+    },
+    "countValue": {
+      "locator": "Conjecture 9 explicitly names OEIS A136184. Its published table and order-eight example have a(3)=4. Figure 12 also shows the blue U(3,Z/2Z) diameter at 4.",
+      "published": "of metacyclic groups of order 2n (OEIS A136184).",
+      "assertion": "countValue 3 = 4"
+    }
+  },
+  "cited_enumeration": {
+    "source": "https://oeis.org/A136184",
+    "table": "https://oeis.org/A136184/b136184.txt",
+    "original_paper": "https://doi.org/10.1006/jabr.1996.0381",
+    "evidence": "OEIS A136184, offset 1. Terms 1,2,4,8,… for n=1,2,3,4,... . For n>3 its formula attributed to Steven Liedahl is (n^3+48n^2-cn+d)/72, with c=168 for even n and 177 for odd n; d=432,416,424 respectively for n=0,1,2 modulo 3. The independently tabulated term at n=36 is 1434. The Lean arithmetic definition uses that enumerative result; the classification of metacyclic groups is an external mathematical input. The displayed article PDF denotes two raised to n; pdftotext flattens its superscript."
+  },
+  "encoding": "The square of interest is the leading n-by-n block. Every such binary matrix extends to a matrix on natural indices, and operations with i+1<n use only the rows of that block. Left multiplication by I+E_i,i+1 adds row i+1 to i. Every generator is an involution. Translation invariance of a Cayley graph makes its diameter equal to the least radius reaching every element from the identity.",
+  "domain_note": "The universal equality is tested from n = 3, the first agreeing plotted value. The independent theorem for every n ≥ 28 supplies the counterexample at n = 36 even if lower sizes are excluded."
+}
