@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Eccentricity of the periodic ternary word under consecutive three-cycles}
+\author{Luke Michael Ayre}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+For every $n\ge5$ the descending rearrangement of the first $n$ letters of $012012\cdots$ is farthest from that word under rotations of consecutive triples in either direction. This establishes the full-flip eccentricity and its period-twelve formula in CayleyPy-4 on the stated distance domain. The main step extracts four occurrences of each letter from an arbitrary target. An exact twelve-letter routing bound accounts for every unpaired crossing.
+\end{abstract}
+
+\section*{The extremal pair}
+Let $u_n$ be the periodic prefix and let $v_n$ be its descending rearrangement. Vertices are all permutations of this multiset. Each move replaces $abc$ at three consecutive positions by $bca$ or $cab$. Let $I(w)$ count pairs $i<j$ with $w_i<w_j$. A move changes at most two such comparisons, and $I(v_n)=0$. For $n=3m+r$, $0\le r<3$, put
+\[
+ D(n)=\left\lceil\frac12\left(\frac{3m(m+1)}2+[r=2](m+1)\right)\right\rceil .
+\]
+The expression inside the outer division is $I(u_n)$, by summing over complete periods and then over the final letters. Hence the endpoint costs at least $D(n)$ moves. Direct substitution on the twelve residue classes gives the quadratic formulas of Conjecture 23 and
+\[
+ D(n+12)=D(n)+15+6m+2[r=2].
+\]
+The source flags $n=4$. Direct enumeration gives distance two to $2100$ from $0120$ and eccentricity three. Our metric theorem uses the displayed endpoints of equation (21) and starts at five. The prose immediately before (21) assigns the counts $(m,m,m+r)$ to the letters $0,1,2$. For $r=1$ a relabeling reconciles the two multisets. For $r=2$ the displayed endpoints instead have counts $(m+1,m+1,m)$. At $n=5$ these prescriptions give graphs on 20 and 30 vertices respectively. The \href{https://www.kaggle.com/code/msmirnov18/cayleypy-coset012repeats-consecutive-cycles}{distance notebook linked in the source} also constructs the periodic central state and makes the consecutive-cycle generators inverse-closed. Our theorem concerns this graph.
+
+\section*{An arbitrary target}
+Take any target of length $n+12$, with $n\ge5$. Mark the first four occurrences of each letter, and call the marked subword $s$. Its length is twelve. The last letter is unmarked since each letter occurs at least five times. Working from right to left, maintain the marked letters of the processed suffix in their original order at its front, followed by a nonempty unmarked tail. A marked letter can be prepended without a move. For an unmarked letter $c$, rotate it to the right past pairs of marked letters. If just one marked letter $a$ remains to cross, take the first unmarked letter $b$ of the tail and rotate $cab$ to $abc$.
+
+Write $i_c$ for the one-based position of the last $c$ in $s$ and $h_c=\lceil(12-i_c)/2\rceil$. When an unmarked $c$ is processed, all marked letters to its right occur after $i_c$. It therefore costs at most $h_c$ moves. The extracted word consists of $s$ followed by some permutation of $u_n$. With $r$ as above, the extraction cost is at most
+\[
+ m(h_0+h_1+h_2)+[r\ge1]h_0+[r=2]h_1.
+\]
+For each possible $s$ there exists a route from $u_{12}$ of length $d$ satisfying all four inequalities
+\[
+ h_0+h_1+h_2\le6,\qquad d\le15,\qquad d+h_0\le15,\qquad d+h_0+h_1\le17 .
+\]
+The largest observed left sides are exactly $6,15,15,17$. There are $12!/(4!)^3=34\,650$ cases. The first inequality also follows by sorting the three final positions, which are at least $4,8,12$ respectively.
+
+Start at $u_{12}u_n$. Route its prefix to $s$, route its suffix by induction, then reverse the extraction. The four inequalities put the total at most $D(n+12)$. The finite base cases have lengths $5$ through $16$. Their eccentricities in that order are
+\[
+ 3,5,5,6,9,9,11,15,15,18,23,23.
+\]
+This proves the upper bound for every vertex. The lower bound for $v_n$ proves equality.
+
+\section*{Algebra and verification}
+Extend the residue formulas for $D$ to all nonnegative indices to form the series $F(x)$. The third difference at spacing twelve vanishes beyond the initial terms. Multiplication by $(1-x^{12})^3$ gives the printed numerator $H$, equivalently
+\[
+ F(x)=\frac{x^2(x^7+x^6-x^3+x+1)}
+ {(1-x)^3(x^2+1)(x^2+x+1)^2(x^4-x^2+1)} .
+\]
+The factorization in the source follows by cyclotomic multiplication. The finite coefficient list verifies unimodality, failure of symmetry, and failure of weak log-concavity. Zero is an interior root of $H$. The seventh-degree factor has opposite signs at $-2$ and $-1$, yielding an exterior real root.
+
+The Lean proof represents a finite word set by an integer with one bit per base-three code. Its layer certificate checks that every newly admitted word is obtained by one legal rotation from a previously admitted word. A separate multiset enumeration proves coverage. The six-letter extraction also reduces base lengths $14,15,16$. The independent checker constructs a breadth-first tree at every base length, then enumerates the words independently and verifies all recorded moves to the origin. Run \texttt{python3 verify.py} with a C++17 compiler available.
+
+The short-block-move problem studied by Heath and Vergara and by Mahajan, Rama and Vijayakumar also permits an adjacent transposition. Its move set and its distance differ from those here.
+\begin{thebibliography}{9}
+\bibitem{source} A. Chervov et al., \emph{CayleyPy-4: AI-Holography}, Section 8.11, Conjecture 23, \href{https://arxiv.org/abs/2603.22195v1}{arXiv:2603.22195v1}.
+\bibitem{heath} L. S. Heath and J. P. C. Vergara, Sorting by short block-moves, \emph{Algorithmica} 28 (2000), 323--352.
+\bibitem{short} M. Mahajan, R. Rama and S. Vijayakumar, On sorting by 3-bounded transpositions, \emph{Discrete Mathematics}, \href{https://doi.org/10.1016/j.disc.2005.06.035}{doi:10.1016/j.disc.2005.06.035}.
+\end{thebibliography}
+\end{document}
