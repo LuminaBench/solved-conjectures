@@ -1,0 +1,20 @@
+{
+  "target_id": "2608.08692#4.16",
+  "title": "Weighted bond posets and a new chromatic symmetric function",
+  "direction": "disprove",
+  "locator": "Conjecture 4.16, §4.2, arXiv v2",
+  "html_url": "https://arxiv.org/html/2608.08692v2",
+  "mathml_alttext_only": true,
+  "verbatim": "For a graph G with n vertices and k connected components, the palindromic polynomial (-1)^{n-k}\\mu_{G}(t)-h_{\\mathcal{P}_{G}}(t) is log-concave, in the sense of (7.5).",
+  "examples": {
+    "f": {
+      "locator": "§4.2, immediately before Theorem 4.14",
+      "published": "\\mu_{K_{3}}(t)-h_{\\mathcal{P}_{K_{3}}}(t)=1+t+t^{2}",
+      "assertion": "f 3 7 0 = 1 ∧ f 3 7 1 = 1 ∧ f 3 7 2 = 1"
+    }
+  },
+  "supporting_quotes": [
+    "\\displaystyle\\mu_{G}(t)=-\\sum_{\\pi\\in\\Pi_{G}\\setminus\\{\\hat{1}\\}}[|\\pi|]_{t}\\prod_{B\\in\\pi}\\mu_{G|_{B}}(t)",
+    "[k]_{t}:=1+t+\\cdots+t^{k-1}"
+  ]
+}

@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb{Z}}
+\title{Failure of log-concavity for a difference of weighted bond and graph associahedron polynomials}
+\author{Luke Michael Ayre}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+González D'León and Wachs conjectured that subtracting the graph associahedron \(h\)-polynomial from the signed weighted bond Möbius polynomial gives a log-concave coefficient sequence. We construct connected graphs for which its first three coefficients satisfy \(d_1^2<d_0d_2\). They are cones on many copies of a six-regular graph of large girth. A finite matching-polynomial estimate supplies the strict inequality. The accompanying Lean proof formalizes both graph polynomials from their defining recurrences.
+\end{abstract}
+
+\section{The counterexample}
+For a finite graph \(C\) on \(N\) vertices with \(s\) connected components put
+\[
+ d_i(C)=[t^i]\left((-1)^{N-s}\mu_C(t)-h_{\mathcal P_C}(t)\right).
+\]
+Here \(\mu_C\) is the weighted bond polynomial from~\cite{GW} and \(\mathcal P_C\) is the graph associahedron. At \(C=K_3\) the difference is \(1+t+t^2\), in agreement with the example in Section 4.2 of~\cite{GW}.
+
+\medskip\noindent\textbf{Theorem.}
+There is a finite connected six-regular simple graph \(G\) such that, for every sufficiently large integer \(q\), the cone \(C_q=K_1\vee(qG)\) satisfies \(d_1(C_q)^2<d_0(C_q)d_2(C_q)\). Here \(qG\) denotes \(q\) vertex-disjoint copies of \(G\). Thus Conjecture 4.16 of~\cite{GW} fails.
+
+\subsection*{From three chromatic evaluations to three coefficients}
+Write \(n=|V(G)|\), \(Q(k)=(-1)^n\chi_G(-k)\), and \(a=Q(1)\), \(b=Q(2)\), \(c=Q(3)\). For a base graph with an edge the coefficient calculation gives
+\[
+ \frac{d_0(C_q)}{a^q}\longrightarrow1,\qquad
+ \frac{d_1(C_q)}{b^q}\longrightarrow1,\qquad
+ \frac{d_2(C_q)}{c^q}\longrightarrow1.
+\]
+To see the source of the exponential rates, expand the weighted bond recurrence over connected set partitions, marking the block that contains the cone vertex. The resulting formal series has the form
+\[
+ (1-t)\sum_{j\ge0}t^j B_j(t)^q,\qquad B_j(0)=Q(j+1),
+\]
+with the overall sign absorbed into each copy. The multiplicative separation comes from disjointness of the \(q\) copies. In degree \(i\le2\), the term \(j=i\) gives \(Q(i+1)^q\). For \(j<i\), the product rule bounds the contribution by a polynomial in \(q\) times \(Q(j+1)^q\).
+
+\newpage
+The \(h\)-polynomial in degrees zero, one and two uses only the empty tubing, individual tubes and compatible pairs. There are at most \(2^{nq+1}\) tubes and at most \(3\cdot 3^{nq+1}\) compatible pairs. For the latter bound, disjoint tubes or either of the two nesting orders give three possibilities, and each vertex has at most three membership states. The broken-circuit expansion gives \(1<a<b<c\), \(b>2^n\) and \(c>3^n\), using the empty set and a single edge. These inequalities make every lower-order contribution vanish after normalization. In particular \(b^2<ac\) implies the theorem for all sufficiently large \(q\).
+
+\section{Pseudoforests and matchings}
+Choose \(G\) six-regular of girth at least \(1{,}000{,}000\). Such finite connected graphs exist: successive finite edge-parity covers preserve degree and increase the minimum cycle length; one may take a connected component after each cover. In the cover, a lift of a shortest simple cycle changes the parity coordinate of each traversed edge and cannot close.
+
+A spanning pseudoforest is an edge subset \(A\) in which each connected component has at most one cycle. Let \(u(A)\) count its unicyclic components. Set
+\[
+ P(k)=\sum_{A\ \mathrm{pseudoforest}}2^{u(A)}k^{n-|A|}.
+\]
+The broken-circuit expansion of \(Q\), followed by comparison with all forests and then with pseudoforests, yields for \(k=1,2,3\)
+\begin{equation}\label{eq:sand}
+ Q(k)\le P(k)\le e^{153n/400000}Q(k).
+\end{equation}
+For the first comparison, cut a forest at one residue class of edge depths modulo \(400{,}000\), choosing a smallest class. The surviving trees have diameter too small to contain a broken circuit. For the second comparison delete one edge per cyclic component, of which there are at most \(n/400{,}000\). Recording the deleted edges bounds the preimage sizes. For \(m\) available edges, the number of choices of at most \(b\) of them is bounded by \(\exp(20b+m e^{-20})\). Applied to the two deletions, the bounds cost at most \(126n/400000\) and \(26n/400000\) in the exponent. The orientation factor costs at most another \(n/400000\).
+
+For \(S\subseteq V(G)\), define
+\[
+ Z_S(x)=\sum_{M\ \mathrm{matching\ in}\ G[S]}
+                  (-x)^{|M|}(5+x)^{|S|-2|M|}.
+\]
+Then \(P(k)=Z_{V(G)}(k+1)\). One way to derive the identity is to let vertices select a neighbor or remain unassigned, and collect contributions by the set of edges hit. In a tree component, either exactly one vertex remains unassigned or exactly one edge is selected twice. The choices correspond to vertices and edges, with opposite signs, giving \(|V|-|E|=1\). In a unicyclic component every vertex selects one edge and the two possible cycle orientations contribute \(2\). Components contribute multiplicatively. Expanding in the set of doubled edges instead yields the matching sum, since doubled edges are disjoint. Bencs and Csikvári used a matching-polynomial method to study forests of regular graphs~\cite{BC}. Zhang and Dong studied related negative chromatic evaluations for the coefficients of a different polynomial~\cite{ZD}.
+
+\newpage
+\section{The strict matching estimate}
+Abbreviate \(Z=Z_{V(G)}\). For \(v\in S\) define \(r_{S,v}=Z_S/Z_{S\setminus\{v\}}\). Sorting matchings according to the edge at \(v\) gives
+\[
+ r_{S,v}=5+x-x\sum_{w\in S,\,w\sim v}\frac{1}{r_{S\setminus\{v\},w}}.
+\]
+Deletion induction proves positivity for \(0\le x\le4\). Along a path, vertices with five remaining neighbors have \(5\le r\le5+x\). With five children the error above \(5\) contracts by at most \(4/5\), since \(0\le1/5-1/r\le(r-5)/25\). The girth condition prevents a new path from encountering an earlier vertex throughout the first 50 steps. Starting with error at most \(4\) and restoring the sixth neighbor at the root gives
+\[
+ 0\le r_{V(G),v}-(5-x/5)\le 6\cdot4\cdot4(4/5)^{50}/25<10^{-4}.
+\]
+
+Write \(H(x)=\log Z(x)+2n\log(25-x)\). Differentiating the finite matching sum and counting the vertices uncovered by each matching gives, for \(2\le x\le4\),
+\[
+ H'(x)=\frac{5-x}{2x}\sum_{v\in V(G)}
+       \left(\frac{1}{5-x/5}-\frac{1}{r_{V(G),v}}\right),
+ \qquad 0\le H'(x)\le n/10000.
+\]
+Apply the mean value theorem on \([2,3]\) and \([3,4]\). The logarithmic correction contributes \(2n\log(22^2/(23\cdot21))\). Since
+\[
+ \frac{306}{400000}+\frac{1}{10000}
+ <2\left(1-\frac{483}{484}\right)\le 2\log\frac{484}{483},
+\]
+we obtain \(e^{306n/400000}Z(3)^2<Z(2)Z(4)\). Inequality~\eqref{eq:sand} and \(P(k)=Z(k+1)\) now imply \(Q(2)^2<Q(1)Q(3)\). The cone construction finishes the proof.
+
+\subsection*{Verification}
+The standalone Lean file proves the negation of the universally quantified coefficient inequality using the source's graph recurrence and tubing definition. The independent checker enumerates all labelled graphs through four vertices, checks signed support multiplicities and matching deletion identities, and tests both strict numerical margins with rational arithmetic. The existence proof does not require constructing the large cone in memory.
+
+\begin{thebibliography}{1}
+\bibitem{GW} R.~S. González D'León and M.~L. Wachs,
+\emph{Weighted bond posets and a new chromatic symmetric function},
+Section 4.2, Conjecture 4.16, version 2 (2026).
+\href{https://arxiv.org/abs/2608.08692v2}{arXiv:2608.08692v2}.
+\bibitem{BC} F. Bencs and P. Csikvári, \emph{Evaluations of Tutte polynomials of regular graphs}, \href{https://arxiv.org/abs/2105.06798}{arXiv:2105.06798}.
+\bibitem{ZD} M. Zhang and F. Dong, \emph{Non-log-concave \(\tau\)-polynomials of regular graphs}, \href{https://arxiv.org/abs/2611.11056}{arXiv:2611.11056}.
+\end{thebibliography}
+\end{document}

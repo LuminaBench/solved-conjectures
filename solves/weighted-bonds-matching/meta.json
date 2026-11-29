@@ -1,0 +1,29 @@
+{
+  "slug": "weighted-bonds-matching",
+  "title": "Failure of log-concavity for weighted bond polynomials minus graph associahedron h-polynomials",
+  "short_title": "Weighted bond log-concavity",
+  "arxiv_id": "2608.08692v2",
+  "arxiv_url": "https://arxiv.org/abs/2608.08692v2",
+  "original_authors": [
+    "Rafael S. González D'León",
+    "Michelle L. Wachs"
+  ],
+  "original_paper_title": "Weighted bond posets and a new chromatic symmetric function",
+  "source_location": "Section 4.2, Conjecture 4.16, with log-concavity as defined in (7.5).",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Cone over sufficiently many disjoint copies of a high-girth six-regular graph. The first three coefficients of the proposed difference violate log-concavity.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-11-29",
+  "statement_markdown": "There exists a finite connected simple graph for which the coefficients of the signed weighted bond Möbius polynomial minus the graph associahedron h-polynomial satisfy d₁² < d₀d₂.",
+  "check_summary": "The kernel verifies the cone reduction, high-girth existence, pseudoforest identity and strict matching estimate. Independent exact enumeration checks the triangle, signed support multiplicities, matching recurrences and strict rational margins.",
+  "lean_signature": "  ¬ ∀ n g i : ℕ, (f n g (i+1))^2 ≥ f n g i * f n g (i+2)",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
