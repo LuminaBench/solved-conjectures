@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Nine path-polynomial extrema rule out a common hyperbola}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Gullerud, Johnson and Mbirika ask whether the local extrema of the characteristic polynomials of path adjacency matrices lie on one hyperbola. The nine extrema of the degree-ten example in their own plot are already incompatible with any nonzero quadratic equation.
+\end{abstract}
+In the source convention \(f_n(x)=\det(A(P_n)-xI)\), expansion at the end of the path gives \(f_0=1,\ f_1=-x,\ f_{n+2}=-xf_{n+1}-f_n\). In degree ten this is
+\[
+p(x)=x^{10}-9x^8+28x^6-35x^4+15x^2-1.
+\]
+There are nine distinct local extrema. To certify their existence using only rationals, take the ten endpoints
+\[
+ -1.92,\ -1.68,\ -1.31,\ -0.83,\ -0.28,\ 0.28,\ 0.83,\ 1.31,\ 1.68,\ 1.92 .
+\]
+On each consecutive interval the midpoint value is either strictly greater than both endpoint values or strictly less than both. The corresponding maximum or minimum on that closed interval is attained in its interior. This provides nine distinct roots of \(p'\), each the abscissa of a local extremum.
+
+Suppose \(q(x,y)=Ax^2+Bxy+Cy^2+Dx+Ey+F\) vanishes at the nine extrema. Divide \(q(x,p(x))\) by \(p'(x)\). Its remainder has degree at most eight and vanishes at all nine abscissae, so all its coefficients are zero. In degrees \(2,3,4,8\) respectively the coefficients are
+\[
+ A+\tfrac{582}{3125}C+12E,\quad
+ -\tfrac{66}{5}B,\quad
+ \tfrac{1044}{3125}C-21E,\quad
+ \tfrac{1296}{15625}C-\tfrac95 E .
+\]
+These equations force \(A=B=C=E=0\). The constant and linear coefficients then give \(F=D=0\). Consequently even this one path polynomial excludes a common hyperbola, including one with arbitrary translation or rotation.
+
+\paragraph{Source.} E. Gullerud, R. Johnson and aBa Mbirika, \emph{Tridiagonal real symmetric matrices with a connection to Pascal's triangle and the Fibonacci sequence}, arXiv:2201.08490v3, Question 5.1.
+\end{document}

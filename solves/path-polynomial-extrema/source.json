@@ -1,0 +1,14 @@
+{
+  "target_id": "2201.08490#5.1",
+  "title": "Tridiagonal real symmetric matrices with a connection to Pascal's triangle and the Fibonacci sequence",
+  "locator": "Section 5, Question 5.1 including the plotted degrees 10 and 20",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/2201.08490v3",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 5.1. In the plot in Figure 4.1 it appears that the maximum and minimum values for the characteristic polynomials lie on a hyperbola. For example, here is a plot of f_{10}(\\lambda) and f_{20}(\\lambda) . Do the max and min values of the sequence \\{f_{n}(\\lambda)\\}_{n=1}^{\\infty} lie on a particular hyperbola? And if so, can we find an exact formula for this hyperbola?",
+  "examples": {},
+  "supporting_quotes": [
+    "Definition 2.6 (The characteristic polynomial f_{n}(\\lambda) ). Given the matrix A_{n} , the characteristic polynomial f_{n}(\\lambda) is the determinant of the matrix A_{n}-\\lambda I_{n} ; that is, f_{n}(\\lambda)=|A_{n}-\\lambda I_{n}| .",
+    "with initial conditions f_{1}(\\lambda)=-\\lambda and f_{2}(\\lambda)=\\lambda^{2}-1"
+  ]
+}

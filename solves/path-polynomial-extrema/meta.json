@@ -1,0 +1,30 @@
+{
+  "slug": "path-polynomial-extrema",
+  "title": "The extrema of the degree-ten path characteristic polynomial lie on no hyperbola",
+  "short_title": "Nine extrema rule out a common hyperbola",
+  "arxiv_id": "2201.08490v3",
+  "arxiv_url": "https://arxiv.org/abs/2201.08490v3",
+  "original_authors": [
+    "Emily Gullerud",
+    "Rita Johnson",
+    "aBa Mbirika"
+  ],
+  "original_paper_title": "Tridiagonal real symmetric matrices with a connection to Pascal's triangle and the Fibonacci sequence",
+  "source_location": "Section 5, Question 5.1 including the plotted degrees 10 and 20",
+  "result_type": "Disproved",
+  "statement_markdown": "Are the plotted local extrema of the path characteristic polynomials all contained in a single hyperbola?",
+  "plain_english_summary": "The degree-ten polynomial illustrated by the original authors already has nine local extrema for which the six conic coefficients satisfy a full-rank system. A single hyperbola cannot contain them.",
+  "check_summary": "Lean isolates nine distinct local extrema, proves their derivatives vanish, and certifies a polynomial-remainder obstruction to every hyperbola. The independent exact checker computes the remainder matrix and verifies its rank is six.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∃ A B C D E F : ℝ, 0 < B^2 - 4*A*C ∧\n    ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ,\n      let f := fun z : ℝ => ((fun u : ℝ × ℝ => (u.2,-z*u.2-u.1))^[n] (1,-z)).1\n      IsLocalExtr f x → A*x^2+B*x*f x+C*(f x)^2+D*x+E*f x+F = 0",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
