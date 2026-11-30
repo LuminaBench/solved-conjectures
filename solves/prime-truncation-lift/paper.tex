@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A perturbation invisible at every prime truncation}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Sun's Conjecture 1.2 predicts congruences at composite truncations from the analytic value, the coefficient growth rate and congruences at primes. Two adjacent changes to an integer sequence preserve all three inputs and change the required composite residue.
+\end{abstract}
+Take $b=-1$, $c=1$, $m=2$, $d_1=d_2=d_3=1$ and $(c_1,c_2,c_3)=(1,0,0)$. Put $a_9=10$, $a_{10}=-15$, and $a_k=1$ otherwise. Write
+\[
+ S_n=\sum_{0\le k<n}(1-k)a_k\,2^{-k}.
+\]
+With every coefficient equal to one, consecutive differences show that $S_n=2n/2^n$. Our modifications add $-9/64$ to the summand at $9$ and $9/64$ to the summand at $10$. Thus
+\[
+ S_n=\frac{2n}{2^n}-\frac9{64}\mathbf{1}_{n=10}.
+\]
+The analytic sum is zero, $\pi\cdot0$ is algebraic, and $|a_n|^{1/n}\to1<2$. The three rational coefficients sum to $a_0c=1$. The excluded binomial family has even first-index coefficient, whereas $a_1=1$.
+
+For every prime $p>3$, let $Y=2^{p-1}$. Then $S_p=p/Y$ and $p\mid Y-1$, so $S_p\equiv p\pmod{p^2}$. All three Legendre symbols equal one. At $p=5$ and $n=2$ the asserted $5$-adic integer is
+\[
+ \frac{S_{10}-5S_2}{100}=-\frac{1311}{25600}.
+\]
+Its reduced denominator is divisible by $5$.
+
+\paragraph{What the prime data miss.}
+For any underlying sequence with these weights, the same two integer coefficient changes preserve every prime truncation and every truncation after index $10$. They preserve any infinite sum and asymptotic root growth it already has, while changing $S_{10}$ by a $5$-adic unit. The formal proof also checks these two identities for arbitrary rational summands.
+
+\smallskip\noindent\textbf{Source.} Z.-W. Sun, \emph{New series for powers of $\pi$ and related congruences}, Electronic Research Archive 28 (2020), 1273--1342, Conjecture 1.2. \href{https://doi.org/10.3934/era.2020070}{doi:10.3934/era.2020070}.
+\end{document}
