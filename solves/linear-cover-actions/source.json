@@ -1,0 +1,14 @@
+{
+  "target_id": "1501.04540#6.8",
+  "title": "Peckness of Edge Posets",
+  "locator": "Question 6.8 on both linear actions, with Definitions 1.4 and 6.1",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/1501.04540v2",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 6.8. Is the action of \\operatorname{GL}_{n}(\\mathbb{F}_{q}) on B_{q^{n}-1} (induced by the action of \\operatorname{GL}_{n}(\\mathbb{F}_{q}) on (\\mathbb{F}_{q}^{n})^{\\times} ) CCT? What about the action of \\operatorname{PGL}_{n}(\\mathbb{F}_{q}) on B_{n}(q)? If not, what about the action of \\operatorname{PGL}_{n}(\\mathbb{F}_{2}) on B_{n}(2)?",
+  "examples": {},
+  "supporting_quotes": [
+    "Definition 1.4. A group action of G on P is common cover transitive (CCT) if whenever x,y,z\\in P are such that x\\lessdot z , y\\lessdot z , and y\\in Gx , then there exists some g\\in\\operatorname{Stab}(z) such that g\\cdot x=y .",
+    "Definition 6.1. Let B_{n}(q) , the q-analog of the boolean algebra, be the graded poset whose elements are linear subspaces V\\subset\\mathbb{F}_{q}^{n} with V\\leq W if V\\subset W ."
+  ]
+}

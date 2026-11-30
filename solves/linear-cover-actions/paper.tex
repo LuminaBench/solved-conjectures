@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Common cover transitivity for vector subsets and projective subspaces}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+We answer both parts of a question of Hemminger, Landesman and Yao. The general linear action on subsets of nonzero vectors fails common cover transitivity over \(\mathbb F_5\) in every positive dimension. The projective linear action on the subspace lattice has the property in every dimension over every finite field.
+\end{abstract}
+An action is common cover transitive if two elements in the same orbit having a common cover can be carried to each other by the stabilizer of that cover.
+
+\paragraph{Subsets of nonzero vectors.}
+Let \(v\ne0\) in \(\mathbb F_5^n\), \(n\ge1\). The singletons \(\{v\}\) and \(\{2v\}\) lie in the same orbit under scalar multiplication by \(2\). Their union is a common cover. Any linear map \(g\) taking \(v\) to \(2v\) must take \(2v\) to \(4v\ne v\), so it cannot exchange the two singletons and stabilize their union. For example the same argument applies in every field with a nonzero scalar whose square differs from one.
+
+\paragraph{Subspaces.}
+Let \(X,Y\subseteq Z\subseteq V\), where \(V\) is finite-dimensional over a finite field \(K\), and suppose \(X\) and \(Y\) are isomorphic. Choose an isomorphism \(e:X\to Y\). Extend it to an automorphism of \(Z\) by extending bases, and then extend that automorphism to \(g\in\mathrm{GL}(V)\). It follows that \(gZ=Z\) and \(gX=Y\). Scalar matrices fix all subspaces, so the class of \(g\) in \(\mathrm{PGL}(V)\) realizes the same action. This proves the required assertion for orbit-equivalent subspaces covered by \(Z\) and includes \(K=\mathbb F_2\).
+
+\paragraph{Source.} D. Hemminger, A. Landesman and Z. Yao, \emph{Peckness of Edge Posets}, arXiv:1501.04540v2, Definitions 1.4 and 6.1 and Question 6.8.
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "slug": "linear-cover-actions",
+  "title": "Common cover transitivity for vector subsets and projective subspaces",
+  "short_title": "Two linear actions have different common cover behavior",
+  "arxiv_id": "1501.04540v2",
+  "arxiv_url": "https://arxiv.org/abs/1501.04540v2",
+  "original_authors": [
+    "David Hemminger",
+    "Aaron Landesman",
+    "Zijian Yao"
+  ],
+  "original_paper_title": "Peckness of Edge Posets",
+  "source_location": "Question 6.8 on both linear actions, with Definitions 1.4 and 6.1",
+  "result_type": "Disproved",
+  "statement_markdown": "Do general linear maps act common-cover transitively on subsets of nonzero vectors, and do projective linear maps act common-cover transitively on the lattice of subspaces?",
+  "plain_english_summary": "Over the field with five elements, two vectors on the same line give nonswappable singleton deletions in every positive dimension. For the subspace lattice the answer is affirmative over every finite field, including the binary field, by extending a linear isomorphism twice.",
+  "check_summary": "Lean proves the nonswappable-pair obstruction in every positive dimension over the field with five elements, and constructs an ambient linear automorphism stabilizing a common subspace and mapping one specified subspace to the other. The independent checker exhausts the 480 invertible matrices and all line pairs of the five-element plane.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "(∀ n : ℕ, 0 < n → ∃ a b : Fin n → ZMod 5, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧\n    (∃ f : (Fin n → ZMod 5) ≃ₗ[ZMod 5] (Fin n → ZMod 5), f a = b) ∧\n    ¬ ∃ f : (Fin n → ZMod 5) ≃ₗ[ZMod 5] (Fin n → ZMod 5), f a = b ∧ f b = a) ∧\n  (∀ (K : Type) [Field K] [Fintype K] (n : ℕ) (X Y Z : Submodule K (Fin n → K)),\n    X ≤ Z → Y ≤ Z → Nonempty (X ≃ₗ[K] Y) →\n    ∃ g : (Fin n → K) ≃ₗ[K] (Fin n → K), Z.map g.toLinearMap = Z ∧ X.map g.toLinearMap = Y)",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
