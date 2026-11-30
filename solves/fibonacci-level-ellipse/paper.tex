@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Eight Fibonacci-level roots of a path polynomial lie on no ellipse}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Gullerud, Johnson and Mbirika conjectured that the roots of each path characteristic polynomial at the corresponding Fibonacci level lie on one ellipse. The degree-eight level set gives an exact counterexample.
+\end{abstract}
+With the source's sign convention, \(f_0=1,\ f_1=-z,\ f_{n+2}=-zf_{n+1}-f_n\). Write \(g(v)=v^3-8v^2+23v-33\). Expanding in degree eight gives
+\[
+f_8(z)-F_9=z^8-7z^6+15z^4-10z^2-33=(z^2+1)g(z^2).
+\]
+The cubic changes sign between \(4.531\) and \(4.532\). For a real zero \(s\) in that interval, set
+\[
+u=(8-s)/2,\quad t=\sqrt{33/s},\quad
+x=\sqrt{(t+u)/2},\quad y=\sqrt{(t-u)/2}.
+\]
+We have \(2su+t^2=23\) by the cubic equation, so \(g(v)=(v-s)(v^2-2uv+t^2)\). The points \(\pm\sqrt{s}\) and \(\pm i\) belong to the level set. So do all four points \(\pm x\pm iy\), since their squares have real part \(u\) and squared absolute value \(t^2\). Squaring rational endpoints gives \(2.69<t<2.70\), and hence \(0<x^2<2.22,\ 0<y^2<0.49\). In particular,
+\[
+x^2+s y^2 <2.22+4.532(0.49)<4.531\le s .
+\]
+
+If \(AX^2+BXY+CY^2+DX+EY+F=0\) contains these eight points, the two real intercepts give \(As+F=0\). The imaginary intercepts give \(E=0\) and \(C+F=0\). Averaging the equations for \((x,y)\) and \((-x,y)\) now gives \(A(x^2+sy^2-s)=0\). The strict inequality forces \(A=0\), which excludes the ellipse condition \(B^2-4AC<0\).
+
+\paragraph{Sources.} E. Gullerud, R. Johnson and aBa Mbirika, \emph{Tridiagonal real symmetric matrices with a connection to Pascal's triangle and the Fibonacci sequence}, arXiv:2201.08490v3, Conjecture 5.4. The exact-incidence question is distinct from the bounding-curve questions investigated in arXiv:2510.02008 and arXiv:2611.21142.
+\end{document}
