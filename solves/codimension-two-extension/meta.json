@@ -1,0 +1,28 @@
+{
+  "slug": "codimension-two-extension",
+  "title": "A nonmatroidal canonical extension in codimension two",
+  "short_title": "A seven-point answer to the extension problem",
+  "arxiv_id": "2309.07676v1",
+  "arxiv_url": "https://arxiv.org/abs/2309.07676v1",
+  "original_authors": [
+    "Stuart Margolis",
+    "John Rhodes",
+    "Pedro V. Silva"
+  ],
+  "original_paper_title": "Topics in Boolean Representable Simplicial Complexes",
+  "source_location": "Problem 10.4, physical p. 54; definitions in Sections 3, 6, 9 and 10",
+  "result_type": "Proof",
+  "statement_markdown": "Does a codimension-two matroid exist with a proper matroid extension even though its canonical boolean-representable extension fails the matroid axioms?",
+  "plain_english_summary": "Adding a seventh point as a coloop and truncating to rank three produces a proper rank-four extension. The canonical extension has rank five and an explicit failed augmentation.",
+  "check_summary": "Lean checks every subset, the chain-transversal recursion, both rank bounds, the extension axioms and the failed matroid predicate. A second implementation uses ordinary sets and a peeling characterization.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "∃ (n r H E T : ℕ) (rows : ℕ → ℕ),\n    let points := List.range n\n    let masks := List.range (2^n)\n    let inside := fun (s t : ℕ) => s &&& t == s\n    let size := fun (s : ℕ) => (points.filter (fun i => s.testBit i)).length\n    let mat := fun (M : ℕ) =>\n      M.testBit 0 && points.all (fun i => M.testBit (2^i)) &&\n      masks.all (fun s => !M.testBit s ||\n        (points.all (fun i => !s.testBit i || M.testBit (s ^^^ 2^i)) &&\n         masks.all (fun t => !M.testBit t || decide (size s ≤ size t) ||\n           points.any (fun i => s.testBit i && !t.testBit i && M.testBit (t ||| 2^i)))))\n    let flats := masks.filter (fun t => T.testBit t)\n    let J := rows (2^n-1)\n    mat H = true ∧ mat E = true ∧\n    masks.any (fun s => H.testBit s && size s == r) = true ∧\n    masks.all (fun s => H.testBit s == (E.testBit s && decide (size s ≤ r))) = true ∧\n    masks.any (fun s => E.testBit s && decide (r < size s)) = true ∧\n    masks.all (fun t => T.testBit t ==\n      masks.all (fun s => !H.testBit s || !inside s t || decide (r ≤ size s) ||\n        points.all (fun i => t.testBit i || H.testBit (s ||| 2^i)))) = true ∧\n    flats.all (fun t => masks.all (fun s => (rows t).testBit s ==\n      (s == 0 || (inside s t && points.any (fun i => s.testBit i &&\n        flats.any (fun u => inside u t && !u.testBit i &&\n          (rows u).testBit (s ^^^ 2^i))))))) = true ∧\n    masks.all (fun s => !J.testBit s || decide (size s ≤ r+2)) = true ∧\n    masks.any (fun s => J.testBit s && size s == r+2) = true ∧ mat J = false",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext"
+  ]
+}

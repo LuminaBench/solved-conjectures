@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A nonmatroidal canonical extension in codimension two}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+We answer Problem 10.4 of Margolis, Rhodes and Silva affirmatively. A seven-point rank-three matroid admits a rank-four matroid extension, while its canonical boolean-representable extension has rank five and fails augmentation.
+\end{abstract}
+Start with the matroid of Example 10.2 on $V_0=\{1,\dots,6\}$. Its independent sets are all subsets of size at most three except $124$, $135$, and $236$. Adjoin $7$ as a coloop to get a rank-four matroid $E$, then truncate $E$ to rank three to get $H$. Thus $H$ has exactly the same three forbidden triples and $E$ is a proper extension.
+
+For a rank-three complex, $T(H)$ consists of the sets $t$ for which every independent $s\subseteq t$ of size at most two extends by each point outside $t$. On adding $7$, membership in $T(H)$ is independent of whether $7$ belongs to $t$: the only forbidden triples are the three on $V_0$. Consequently $T(H)=T(H_0)\times 2^{\{7\}}$. A chain in this product has at most one more strict increase than its projection onto $T(H_0)$, and this extra step can be inserted into any longest chain. Example 10.2 gives rank four for $J(T(H_0))$, so $J(T(H))$ has rank five. Its codimension over $H$ is two.
+
+Restriction of $J(T(H))$ to $V_0$ gives $J(T(H_0))$. In fact, for a transversal avoiding $7$, each successive difference used by a point remains strict after projection. In the other direction one may use the original chain with $7$ absent. The independent sets $I=1456$ and $K=123$ of the canonical extension violate augmentation: no member of $I\setminus K$ extends $K$ there.
+
+The formal certificate uses one bit per subset and one row per chain endpoint $t$. The empty set is a transversal at each endpoint. A nonempty transversal at $t$ is obtained from one at an earlier endpoint $u\subsetneq t$ by inserting a point of $t\setminus u$. The kernel checks this recursion, the exchange axioms, the truncation, and both rank bounds over all $2^7$ subsets. There are 61 independent sets in $H$, 78 in $E$, 36 members of $T(H)$ and 84 transversals at the full ground set.
+
+\smallskip\noindent\textbf{Source.} S. Margolis, J. Rhodes and P. V. Silva, \emph{Topics in Boolean Representable Simplicial Complexes}, Example 10.2 and Problem 10.4. \href{https://arxiv.org/abs/2309.07676v1}{arXiv:2309.07676v1}.
+\end{document}

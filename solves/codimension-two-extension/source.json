@@ -1,0 +1,23 @@
+{
+  "target_id": "2309.07676#10.4",
+  "title": "Topics in Boolean Representable Simplicial Complexes",
+  "locator": "Problem 10.4, physical p. 54; definitions in Sections 3, 6, 9 and 10",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2309.07676v1",
+  "pages": [
+    3,
+    14,
+    44,
+    51,
+    52,
+    53,
+    54
+  ],
+  "verbatim": "Problem 10.4 Is there a matroid H = (V, H) of codimension 2 such that J (T (H)) is not a matroid but H admits a proper matroid extension?",
+  "examples": {},
+  "supporting_quotes": [
+    "where J(R) is the set of transversals of the successive differences for some chain of R",
+    "The codimension of H is defined as",
+    "An extension of H is a simplicial complex"
+  ]
+}
