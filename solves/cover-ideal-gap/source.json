@@ -1,0 +1,32 @@
+{
+  "target_id": "2602.10376#12.4",
+  "title": "Realizable (reg, deg h)-Pairs for Cover Ideals via Independence Polynomials",
+  "locator": "Section 12, Conjecture 12.4; Remark 12.1 and (13); Section 9 cone formula, Remark 9.1; proof of Lemma 12.5",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/2602.10376v1",
+  "mathml_alttext_only": true,
+  "verbatim": "Let G be a connected graph on n vertices. Then \\bigl|\\reg(R/J(G))-\\deg h_{R/J(G)}(t)\\bigr|\\ \\leq\\ \\left\\lceil\\frac{n}{2}\\right\\rceil-2.",
+  "examples": {
+    "network": {
+      "locator": "Remark 9.1, complete bipartite star K1,2, with its centre indexed first",
+      "published": "Lastly, the independence polynomial of a star graph K_{1,r} where r\\geq 1 is P_{K_{1,r}}(x)=(1+x)^{r}+x.",
+      "assertion": "(network [3, 0, 0]).Adj 0 2"
+    },
+    "shifted": {
+      "locator": "Remark 9.1, displayed star polynomial, specialized at r=2 and x=y−1",
+      "published": "Lastly, the independence polynomial of a star graph K_{1,r} where r\\geq 1 is P_{K_{1,r}}(x)=(1+x)^{r}+x.",
+      "assertion": "shifted [3, 0, 0] 0 = [-1, 1, 1, 0]"
+    },
+    "regularityValue": {
+      "locator": "Proof of Lemma 12.5, published value for P3",
+      "published": "the only connected graphs with \\reg(R/J(G))=1 are C_{3} , P_{3} , and P_{4} , and in each case \\deg h_{R/J(G)}(t)=1 .",
+      "assertion": "regularityValue ℚ [3, 0, 0] = 1"
+    }
+  },
+  "supporting_quotes": [
+    "Fix an integer n\\geq 2 and let G range over connected graphs on n vertices. In this section, we provide bounds on \\reg(R/J(G)) and \\deg h_{R/J(G)} .",
+    "Remark 12.1. Let G be a finite simple graph on n vertices. Then one has \\deg h_{R/J(G)}(t)\\leq n-2 by Lemma 3.5. Moreover, \\reg(R/J(G))=\\pdim(R/I(G))-1 and \\pdim(R/I(G))\\leq n-1 . So \\reg(R/J(G))\\leq n-2 . Notice that both bounds are sharp. To relate \\deg h_{R/J(G)}(t) to combinatorial data, recall from Theorem 3.8 and Theorem 4.4 that (13) M(G)=(n-2)-\\deg h_{R/J(G)}(t)=\\alpha(G)-\\deg h_{R/I(G)}(t).",
+    "Our main tool is the cone operation: if G=H*K_{1} is obtained by coning over a graph H on n-1 vertices, then \\pdim(R/I(G))=n-1 , hence \\reg(R/J(G))=n-2 . Since the degree is governed by M(G) , \\deg h_{R/J(G)}(t)=n-2-M(G),",
+    "We then express \\deg h_{R/I(G)}(t) and \\deg h_{R/J(G)}(t) in terms of the independence polynomial P_{G}(x)=\\sum_{i\\geq 0}g_{i}x^{i} via an invariant M(G) , the multiplicity of x=-1 as a root of P_{G}(x) . In particular, we prove \\deg h_{R/I(G)}(t)=\\alpha(G)-M(G)\\qquad\\text{and}\\qquad\\deg h_{R/J(G)}(t)=n-2-M(G), where \\alpha(G) is the independence number of G ."
+  ]
+}

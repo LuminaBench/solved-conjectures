@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A connected family exceeding the regularity bound for cover ideals}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-medium}\par
+\begin{abstract}
+Biermann and collaborators conjectured that for a connected graph on $n$ vertices the absolute difference between the regularity and the $h$-polynomial degree of its cover-ideal quotient is at most $\lceil n/2\rceil-2$. We construct connected graphs of order $5r+8$ with difference $3r$. At $r=6$ the two invariants are $36$ and $18$, and the bound is $17$.
+\end{abstract}
+For $r\ge 1$, take three disjoint independent sets $U_1,U_2,U_3$ of size $r$, with no edges between them. Add a clique of seven vertices in classes of sizes $1,2,4$. For $j=0,1,2$, each of the $2^j$ vertices of class $j$ is adjacent to every vertex in $U_{j+1},\ldots,U_3$ and to none in $U_1,\ldots,U_j$. Denote the resulting split graph by $S$. Take its disjoint union with $K_{r,r}$ and join one new vertex to every vertex of that union. The resulting cone $G$ has $n=5r+8$ vertices.
+
+Write $t=(1+x)^r$. An independent set in $K_{r,r}$ lies in one side, giving $P_{K_{r,r}}=2t-1$. In $S$ the independent sets avoiding the clique contribute $t^3$. An independent set meeting class $j$ chooses one clique vertex and an arbitrary subset of the $jr$ available independent vertices. Thus
+\[
+ P_S=t^3+x(1+2t+4t^2).
+\]
+The cone vertex contributes the singleton independent set consisting of that vertex. Consequently
+\[
+ P_G=(2t-1)P_S+x=t^3(2t-1+8x).
+\]
+The last factor evaluates to $-9$ at $x=-1$, so the root multiplicity there is exactly $3r$. By equation (13) of the source, $\deg h_{R/J(G)}=n-2-3r$. Since $G$ is a cone, Section 9 gives $\operatorname{reg}(R/J(G))=n-2$ over any field. Their difference exceeds $\lceil(5r+8)/2\rceil-2$ for every $r\ge6$.
+
+The formal proof checks the $38$-vertex graph. Its rows encode the upper triangle of the adjacency matrix. Vertex deletion computes the coefficients of $P_G(y-1)$, and the zero-th vertex is checked to be universal. The independent checker counts ordinary independent sets by size before shifting the polynomial.
+
+\smallskip\noindent
+J. Biermann, T. Chau, S. Kara, A. O'Keefe, J. Skelton, G. Sosa Castillo and D. Vien, \emph{Realizable $(\operatorname{reg},\deg h)$-Pairs for Cover Ideals via Independence Polynomials}, Conjecture 12.4. \href{https://arxiv.org/abs/2602.10376v1}{arXiv:2602.10376v1}.
+\end{document}

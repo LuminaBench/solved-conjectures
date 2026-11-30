@@ -1,0 +1,34 @@
+{
+  "slug": "cover-ideal-gap",
+  "title": "A connected family exceeding the regularity bound for cover ideals",
+  "short_title": "A cover-ideal gap of 18 on 38 vertices",
+  "arxiv_id": "2602.10376v1",
+  "arxiv_url": "https://arxiv.org/abs/2602.10376v1",
+  "original_authors": [
+    "Jennifer Biermann",
+    "Trung Chau",
+    "Selvi Kara",
+    "Augustine O’Keefe",
+    "Joseph Skelton",
+    "Gabriel Sosa Castillo",
+    "Dalena Vien"
+  ],
+  "original_paper_title": "Realizable (reg, deg h)-Pairs for Cover Ideals via Independence Polynomials",
+  "source_location": "Section 12, Conjecture 12.4, arXiv:2602.10376v1",
+  "result_type": "Counterexample",
+  "statement_markdown": "For a connected graph of order n, is the absolute difference between the regularity and the h-polynomial degree of its cover-ideal quotient at most ⌈n/2⌉−2?",
+  "plain_english_summary": "A connected 38-vertex graph has regularity 36 and h-polynomial degree 18, giving a gap of 18 where the bound is 17. The paper gives a family with unbounded excess.",
+  "check_summary": "Lean checks the connected 38-vertex graph, the source cone identity as the cone branch of regularity, and the shifted independence coefficients. Python independently counts ordinary independent sets, checks seven orders, the star control and an edge mutation.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "  ¬ ∀ (K : Type) [Field K] (rows : List ℕ), 2 ≤ rows.length → (network rows).Connected →\n    |(regularityValue K rows : ℤ) -\n      ((rows.length : ℤ) - 2 - ((shifted rows 0).takeWhile (· == 0)).length)| ≤\n      (((rows.length + 1) / 2 : ℕ) : ℤ) - 2",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-medium",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
