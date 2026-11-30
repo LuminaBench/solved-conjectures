@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A primitive seed obstructs a uniform Pisano--Legendre quadratic coefficient}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Andoyo asks whether the coefficient in the quadratic lower bound for the smallest prime with a given Pisano--Legendre imbalance can always be chosen between \(0.01\) and \(0.1\). The coprime seeds \((1,21)\) violate the proposed lower endpoint.
+\end{abstract}
+For an odd prime \(p\), follow the Fibonacci recurrence \(F_{i+2}=F_i+F_{i+1}\) over one least period modulo \(p\). Each nonzero square contributes \(+1\), and each other residue, including zero, contributes \(-1\). Write \(\zeta_{(a,b)}(k)\) for the least odd prime realizing imbalance \(k\) from seeds \((a,b)\).
+
+Take \(p=419\). Since \(21^2\equiv1+21\pmod{419}\), the orbit starting from \((1,21)\) is \((21^i,21^{i+1})\) at step \(i\). The multiplicative order of \(21\) is \(209=11\cdot19\): its \(209\)-th power is one, and its \(11\)-th and \(19\)-th powers are both different from one. Moreover \(46^2\equiv21\pmod{419}\), so all 209 terms are nonzero squares. Therefore
+\[
+  \zeta_{(1,21)}(209)\le419<\frac{209^2}{100}=436.81.
+\]
+Every allowed coefficient \(c\ge 0.01\) would require the left side to exceed \(c\,209^2\). The counterexample answers the numerical question and leaves open the existence of a smaller coefficient depending on the seeds.
+
+\paragraph{Source.} J. D. Andoyo, \emph{\((a,b)\)-Fibonacci--Legendre Cordial Graphs and \(k\)-Pisano--Legendre Primes}, arXiv:2601.10561v1, Question 5.1, and \emph{Annals of Communications in Mathematics} 9 (2026), article 11. The question's cross-reference points to a cardinality conjecture in both editions. The unique conjecture defining the displayed coefficient \(c\) is Conjecture 4.1 in the preprint and 4.7 in the journal.
+\end{document}

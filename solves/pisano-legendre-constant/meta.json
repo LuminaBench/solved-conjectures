@@ -1,0 +1,28 @@
+{
+  "slug": "pisano-legendre-constant",
+  "title": "A primitive seed obstructs a uniform Pisano–Legendre quadratic coefficient",
+  "short_title": "A period of squares violates the proposed 0.01 bound",
+  "arxiv_id": "2601.10561v1",
+  "arxiv_url": "https://arxiv.org/abs/2601.10561v1",
+  "original_authors": [
+    "J. D. Andoyo"
+  ],
+  "original_paper_title": "(a,b)-Fibonacci-Legendre Cordial Graphs and k-Pisano-Legendre Primes",
+  "source_location": "Question 5.1, read with the unique quadratic-coefficient conjecture (4.1) and Definitions 2.6–2.7; the numerical question misnumbers its reference as 4.2",
+  "result_type": "Disproved",
+  "statement_markdown": "Can the quadratic coefficient in the minimum Pisano–Legendre prime bound always be chosen between 0.01 and 0.1?",
+  "plain_english_summary": "For the coprime seeds (1,21), the odd prime 419 produces a full period of 209 nonzero squares and imbalance 209. The minimum prime with this imbalance is at most 419, less than one hundredth of 209 squared.",
+  "check_summary": "Lean computes the multiplicative order from the prime divisors of 209, identifies the entire periodic Fibonacci orbit, proves every term is a nonzero square, and contradicts the quantitative lower bound. The independent checker directly traverses all 209 states.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ a b : ℤ, (a,b) ≠ (0,0) → ∃ c : ℝ, 1/100 ≤ c ∧ c ≤ 1/10 ∧\n    ∀ p : ℕ, p.Prime → p ≠ 2 →\n    let s := fun i : ℕ => (fun v : ZMod p × ZMod p => (v.2,v.1+v.2))^[i] ((a:ZMod p),(b:ZMod p))\n    ∀ T : ℕ, 0 < T → s T = s 0 → (∀ t, 0 < t → t < T → s t ≠ s 0) →\n      c * (2 * (({i : Fin T | (s i.val).1 ≠ 0 ∧ ∃ x : ZMod p, x^2 = (s i.val).1} : Set (Fin T)).ncard : ℝ) - T)^2 < p",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

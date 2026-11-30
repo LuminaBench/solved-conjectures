@@ -1,0 +1,15 @@
+{
+  "target_id": "2601.10561#5.1",
+  "title": "(a,b)-Fibonacci-Legendre Cordial Graphs and k-Pisano-Legendre Primes",
+  "locator": "Question 5.1, read with the unique quadratic-coefficient conjecture (4.1) and Definitions 2.6\u20132.7; the numerical question misnumbers its reference as 4.2",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/2601.10561v1",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 5.1. Is it possible for the constant number c in Conjecture 4.2 to have a lower bound of 0.01 and an upper bound of 0.1 ?",
+  "examples": {},
+  "supporting_quotes": [
+    "Conjecture 4.1. For any integers a and b with (a,b)\\neq(0,0) , there exists a real number c with 0<c<1 such that \\zeta_{(a,b)}(k)>ck^{2} for all k\\in\\chi(a,b) .",
+    "Definition 2.6. [8] The (a,b) -Pisano period of a positive integer m , denoted by \\pi_{m}(a,b) (where F_{0}=a and F_{1}=b are initial values), is the smallest positive integer k such that F_{n+k}\\equiv F_{n}(\\text{mod }m) for all n . Definition 2.7. Let p be an odd prime and let S=\\{0,1,\\ldots,\\pi_{p}(a,b)-1\\} where a and b are the initial values. Suppose that \\Lambda_{j}^{p}(a,b)=\\{\\xi\\in S:(F_{\\xi}/p)=j\\} for j=-1,0,1 . If k=|\\Lambda_{1}^{p}(a,b)|-|\\Lambda_{-1}^{p}(a,b)|-|\\Lambda_{0}^{p}(a,b)| , then p is called k -Pisano-Legendre prime relative to (a,b) (abbreviated by k -PL prime relative to (a,b) ). The Pisano set of (a,b) , denoted by \\chi(a,b) is the set of all integers k such that there exists an odd prime p for which p is a k -PL prime relative to (a,b) .",
+    "Moreover, an interesting pattern emerge from the function \\zeta_{(a,b)}:\\chi(a,b)\\to\\mathbb{P} , where \\mathbb{P} is the set of odd primes, defined by \\zeta_{(a,b)}(k)=\\min\\{p:\\text{$p$ is a $k$-PL prime relative to $(a,b)$}\\}, for integers a and b . Table 2 exhibits some values of \\zeta_{(0,1)}(k) for some integer k ."
+  ]
+}
