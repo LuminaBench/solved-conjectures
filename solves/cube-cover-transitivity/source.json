@@ -1,0 +1,13 @@
+{
+  "target_id": "1501.04540#6.6",
+  "title": "Peckness of Edge Posets",
+  "locator": "Question 6.6 and Definition 1.4",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/1501.04540v2",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 6.6. Does the group of linear automorphisms of an n -cube in \\mathbb{R}^{n} whose vertices lie at (\\pm 1,\\ldots,\\pm 1) induce a CCT action on B^{2^{n}} ?",
+  "examples": {},
+  "supporting_quotes": [
+    "Definition 1.4. A group action of G on P is common cover transitive (CCT) if whenever x,y,z\\in P are such that x\\lessdot z , y\\lessdot z , and y\\in Gx , then there exists some g\\in\\operatorname{Stab}(z) such that g\\cdot x=y ."
+  ]
+}

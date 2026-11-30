@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A six-vertex obstruction to common cover transitivity in the eight-cube}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Hemminger, Landesman and Yao ask whether all cube symmetry groups have the common cover transitivity property for subsets of vertices. Two congruent five-point subsets of the eight-cube have a common cover whose stabilizer cannot carry one to the other.
+\end{abstract}
+Represent a vertex of the eight-cube by an eight-bit integer, with Hamming distance \(d\). Cube symmetries permute coordinates and independently change their signs, or equivalently flip individual bits. Indeed a linear symmetry permutes the pairs of opposite facets of the cube, hence permutes the coordinate axes up to sign. All such symmetries preserve \(d\).
+
+Take the six-element set
+\[
+Z=\{11,22,44,88,176,97\}.
+\]
+Cyclically rotating the bits one place to the left takes the first five listed vertices to the last five. Thus the sets obtained by deleting \(11\) and \(97\) lie in one orbit, and each is covered by \(Z\) in the Boolean lattice.
+
+The witness \(116\) is at distance seven from \(11\) and distance three from every other element of \(Z\). If a symmetry of \(Z\) carried \(11\) to \(97\), the image of \(116\) would be at distance seven from \(97\) and three from each of \(11,22,44,88,176\). The following short certificate excludes all eight possibilities. A vertex at distance seven from \(97\) is obtained by flipping one of the eight bits of its complement \(158\). For each possibility the table gives one of the five vertices at distance other than three.
+\[
+\begin{array}{c|rrrrrrrr}
+\text{candidate}&159&156&154&150&142&190&222&30\\
+\text{obstructing vertex}&44&11&44&11&88&11&11&22\\
+\text{distance}&5&5&5&5&5&5&5&1
+\end{array}
+\]
+Consequently the two deletions lie in different orbits of the stabilizer of their common cover. This disproves the proposed property in dimension eight.
+
+\paragraph{Source.} D. Hemminger, A. Landesman and Z. Yao, \emph{Peckness of Edge Posets}, arXiv:1501.04540v2, Definition 1.4 and Question 6.6.
+\end{document}

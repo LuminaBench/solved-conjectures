@@ -1,0 +1,30 @@
+{
+  "slug": "cube-cover-transitivity",
+  "title": "A six-vertex obstruction to common cover transitivity in the eight-cube",
+  "short_title": "Common cover transitivity fails in the eight-cube",
+  "arxiv_id": "1501.04540v2",
+  "arxiv_url": "https://arxiv.org/abs/1501.04540v2",
+  "original_authors": [
+    "David Hemminger",
+    "Aaron Landesman",
+    "Zijian Yao"
+  ],
+  "original_paper_title": "Peckness of Edge Posets",
+  "source_location": "Question 6.6 and Definition 1.4",
+  "result_type": "Disproved",
+  "statement_markdown": "Does the full linear symmetry group of the n-cube act common-cover transitively on the Boolean lattice of its vertices?",
+  "plain_english_summary": "Two five-point subsets in the eight-cube have the same shape and differ by one vertex. No symmetry of their six-point union exchanges their two deletions. A Hamming-distance witness distinguishes the two missing vertices.",
+  "check_summary": "Lean checks the coordinate rotation, proves that signed coordinate permutations preserve Hamming distance, and rules out every possible image of the distinguishing cube vertex. The independent checker exhausts all 256 distance profiles.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ n : ℕ, ∀ Z : Finset (Fin n → Bool), ∀ a ∈ Z, ∀ b ∈ Z,\n    (∃ (p : Equiv.Perm (Fin n)) (m : Fin n → Bool),\n      (Z.erase a).image (fun v i => Bool.xor (v (p i)) (m i)) = Z.erase b) →\n    ∃ (p : Equiv.Perm (Fin n)) (m : Fin n → Bool),\n      Z.image (fun v i => Bool.xor (v (p i)) (m i)) = Z ∧\n      (fun i => Bool.xor (a (p i)) (m i)) = b",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
