@@ -1,0 +1,29 @@
+{
+  "slug": "mixed-pisano-periods",
+  "title": "A two-period criterion for mixed zero counts in a generalized Fibonacci sequence",
+  "short_title": "When mixed Pisano zero counts collapse",
+  "arxiv_id": "2407.20048v2",
+  "arxiv_url": "https://arxiv.org/abs/2407.20048v2",
+  "original_authors": [
+    "Brennan Benfield",
+    "Oliver Lippard"
+  ],
+  "original_paper_title": "Connecting Zeros in Pisano Periods to Prime Factors of $K$-Fibonacci Numbers",
+  "source_location": "Question 4.32, Section 4.2, and the K-Fibonacci sequence and period-product identities in Section 4",
+  "result_type": "Proof",
+  "statement_markdown": "For even K, if the K-Fibonacci periods at m and n contain respectively one zero and either two or four zeros, when does the period at lcm(m,n) contain just one?",
+  "plain_english_summary": "Compute the two input periods. The combined period has a single zero precisely when the largest power of two dividing the first period is at least as large as the largest power of two dividing the second. The criterion works for overlapping moduli.",
+  "check_summary": "Lean derives the first-zero spacing, least periods, and the lcm and valuation identities from the recurrence. The independent checker explicitly follows the modular pair orbit for each eligible ordered pair at five even coefficients.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "∀ (K : ℤ) (m n : ℕ), Even K → 1 < m → 1 < n → (Even m ∨ Even n) →\n    let step (d : ℕ) := fun u : ZMod d × ZMod d => (u.2,(K : ZMod d)*u.2+u.1)\n    let period (d : ℕ) := Function.minimalPeriod (step d) (0,1)\n    let zeros (d : ℕ) := ((Finset.range (period d)).filter\n      (fun i => (((step d)^[i]) (0,1)).1 = 0)).card\n    zeros m = 1 → (zeros n = 2 ∨ zeros n = 4) →\n      (zeros (Nat.lcm m n) = 1 ↔ Odd (period n / Nat.gcd (period m) (period n)))",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

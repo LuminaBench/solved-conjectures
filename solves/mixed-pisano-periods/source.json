@@ -1,0 +1,14 @@
+{
+  "target_id": "2407.20048#4.32",
+  "title": "Connecting Zeros in Pisano Periods to Prime Factors of $K$-Fibonacci Numbers",
+  "locator": "Question 4.32, Section 4.2, and the K-Fibonacci sequence and period-product identities in Section 4",
+  "direction": "prove",
+  "html_url": "https://arxiv.org/html/2407.20048v2",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 4.32. For even K and at least one of m,n even, if \\omega_{K}(m)=1 and \\omega_{K}(n)=2 or 4, when does \\omega_{K}(\\text{lcm}[m,n])=1 ?",
+  "examples": {},
+  "supporting_quotes": [
+    "Theorem 4.2. (Renault [14]) For all K and m , \\pi_{K}(m)=\\alpha_{K}(m)\\omega_{K}(m) . Theorem 4.3. (Renault [14]) For all K and m , \u2022 \\pi_{K}(\\text{lcm}[m,n])=\\text{lcm}[\\pi_{K}(m),\\pi_{K}(n)] \u2022 \\alpha_{K}(\\text{lcm}[m,n])=\\text{lcm}[\\alpha_{K}(m),\\alpha_{K}(n)] .",
+    "Definition 4.6. Let the first number that appears after the first zero in the Pisano period modulo m (excluding the initial zero) be the K -Fibonacci residue of m , denoted \\beta_{K}(m) ."
+  ]
+}

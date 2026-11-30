@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{When mixed Pisano zero counts collapse}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Benfield and Lippard ask when two moduli giving different zero counts for a $K$-Fibonacci sequence combine to give only one zero. If the first period contains one zero and the second contains two or four, the answer depends only on the powers of two in the two periods. The moduli may have common factors.
+\end{abstract}
+Let $F_0=0$, $F_1=1$ and $F_{i+2}=KF_{i+1}+F_i$. Write $P_d$ for the least positive return time of the pair $(F_i,F_{i+1})$ to $(0,1)$ modulo $d$, $R_d$ for the first positive zero index, and $w_d$ for the number of zeros at indices $0,\ldots,P_d-1$.
+
+\paragraph{Criterion.} Suppose $w_m=1$ and $w_n\in\{2,4\}$. Then
+\[
+ w_{\operatorname{lcm}(m,n)}=1
+ \quad\Longleftrightarrow\quad
+ \frac{P_n}{\gcd(P_m,P_n)}\ \text{is odd}
+ \quad\Longleftrightarrow\quad v_2(P_m)\ge v_2(P_n).
+\]
+In particular this answers Question 4.32 for every even $K$ and at least one even modulus.
+
+\paragraph{Proof.} The modular pair update $(x,y)\mapsto(y,Ky+x)$ is invertible, so a positive return exists. The quantity $(y^2-Kxy-x^2)^2$ is invariant and equals one along the orbit. At any zero index $r$ the state is $(0,c)$ with $c^4=1$. By linearity, the state at $r+i$ is $c$ times the state at $i$. The zero pattern therefore repeats from $r$. Division by the least positive zero index now shows that $F_i=0\bmod d$ precisely when $R_d\mid i$. The return indices are the multiples of $P_d$; counting the zero indices gives $P_d=R_dw_d$.
+
+For $l=\operatorname{lcm}(m,n)$, vanishing modulo $l$ is simultaneous vanishing modulo $m$ and $n$, and likewise for pair returns. Thus
+\[
+ P_l=\operatorname{lcm}(P_m,P_n),\qquad
+ R_l=\operatorname{lcm}(R_m,R_n).
+\]
+These identities also appear as Theorems 4.2--4.3 in the source, attributed there to Renault. Here $R_m=P_m$ and $P_n=2^eR_n$ with $e=1$ or $2$. Hence $R_l$ and $P_l$ agree at every odd prime. Their powers of two agree exactly when $v_2(P_m)\ge v_2(P_n)$, since $v_2(R_n)<v_2(P_n)$. Since $w_l=P_l/R_l$, the criterion follows.
+
+\paragraph{Examples.} For $K=2$, the moduli $8$ and $10$ have periods $8$ and $12$, respectively. The former has one zero, the latter two, and their least common multiple has one. Taking $2$ and $12$ instead gives periods $2$ and $8$ and leaves two zeros at the combined modulus.
+
+\paragraph{Source.} B. Benfield and O. Lippard, \emph{Connecting Zeros in Pisano Periods to Prime Factors of $K$-Fibonacci Numbers}, arXiv:2407.20048v2, Question 4.32.
+\end{document}
