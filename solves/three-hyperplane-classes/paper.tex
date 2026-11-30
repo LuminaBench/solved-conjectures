@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{All three classes of long hyperplanes occur in a boolean representation}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Margolis, Rhodes and Silva ask whether a boolean-representable paving complex can have all three classes of maximal long hyperplanes. We construct one of dimension three on eight vertices. We also explain the obstruction in dimension two.
+\end{abstract}
+Let $V=\{1,\ldots,8\}$. Use the Moore family consisting of $V$, all subsets of size at most two, and the four additional sets
+\[
+ 1234,\qquad 346,\qquad 456,\qquad 158 .
+\]
+Intersections of distinct additional sets have size at most two. Let $H$ be the transversal complex of this family. A chain can add three arbitrary points via the empty set, a singleton, a pair, and $V$. It can add four points precisely when three of them lie in one of the four displayed sets and the fourth lies outside it. No chain adds five. Thus $H$ is boolean representable and paving of dimension $d=3$.
+
+A long hyperplane is a set of size at least $d+1$ containing no facet of $H$. In this example all eleven long hyperplanes are maximal. The first class is the singleton family $\{1234\}$: this set is a flat and meets every other maximal long hyperplane in at most two points. The second class consists of $1457$, which obeys the same intersection bound but is not a flat. For example, $457$ is independent and $2457$ is not. The other nine maximal long hyperplanes form the third class. Among them $1256$ and $1356$ intersect in three points. This establishes the requested nondegeneracy.
+
+The Lean certificate checks the row intersections, chain transversals, all facets, all maximal long hyperplanes, the flat axiom and the three nonemptiness assertions. It uses one bit per subset of $V$. There are 42 representing rows, 121 independent sets and 37 facets.
+\newpage
+\section*{Why dimension two behaves differently}
+The source's introductory example has dimension two. For completeness, consider a boolean-representable paving complex of that dimension. Its proper flats, together with the whole ground set, represent the complex by chain transversals. All singletons are flats. Call a point isolated here if it belongs to no proper flat of size at least two.
+
+If a pair $xy$ is a facet, no proper flat contains both points. Suppose some proper flat $F$ contained $x$ and a third point $z$. The chain $\varnothing\subset\{z\}\subset F\subset V$ would make $zxy$ independent. Therefore $x$ is isolated, and so is $y$. Conversely, no independent triple can contain two isolated points: a chain giving a triple must place its first two points inside a proper flat. If either of those first two is isolated this is impossible. Thus two isolated points always form a facet.
+
+Suppose that $L$ is a maximal long line that is not a flat. Every proper flat meets $L$ in at most one point. Indeed, if it met $L$ in two and missed a third, those three would form an independent triple. If it contained $L$, it would itself be a long line, since a proper flat contains no facet; maximality would give equality.
+
+If there are no two-point facets, Proposition 5.5 of the source already excludes the second class. Otherwise there are at least two isolated points. The line $L$ contains at most one, since it contains no facet. If it contains none, adjoining any isolated point creates neither an independent triple nor a two-point facet, contrary to maximality. Exchange its single isolated point for another. This permutation preserves the family of flats and gives a second maximal long line sharing at least two points with $L$. Hence $L$ belongs to the third class. This explains why the eight-point construction uses dimension three. The dimension-two argument here is separate from the kernel-checked existence certificate.
+
+\smallskip\noindent\textbf{Source.} S. Margolis, J. Rhodes and P. V. Silva, \emph{Topics in Boolean Representable Simplicial Complexes}, Section 5, Problem 5.4. \href{https://arxiv.org/abs/2309.07676v1}{arXiv:2309.07676v1}.
+\end{document}

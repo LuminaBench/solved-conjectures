@@ -1,0 +1,19 @@
+{
+  "target_id": "2309.07676#5.4",
+  "title": "Topics in Boolean Representable Simplicial Complexes",
+  "locator": "Problem 5.4, partition (6), and Example 5.3 on physical p. 12; definitions on pp. 3 and 11",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2309.07676v1",
+  "pages": [
+    3,
+    11,
+    12
+  ],
+  "verbatim": "Problem 5.4 Can we find such an example with H boolean representable?",
+  "examples": {},
+  "supporting_quotes": [
+    "The following example shows that the partition (6) may be nondegenerate, even for dimension d = 2.",
+    "where J(R) is the set of transversals of the successive differences for some chain of R",
+    "The set of maximal long hyperplanes (with respect to inclusion) is denoted by"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "three-hyperplane-classes",
+  "title": "All three classes of long hyperplanes occur in a boolean representation",
+  "short_title": "A boolean representation with three long-hyperplane classes",
+  "arxiv_id": "2309.07676v1",
+  "arxiv_url": "https://arxiv.org/abs/2309.07676v1",
+  "original_authors": [
+    "Stuart Margolis",
+    "John Rhodes",
+    "Pedro V. Silva"
+  ],
+  "original_paper_title": "Topics in Boolean Representable Simplicial Complexes",
+  "source_location": "Problem 5.4, partition (6), and Example 5.3 on physical p. 12; definitions on pp. 3 and 11",
+  "result_type": "Proof",
+  "statement_markdown": "Can the three classes of maximal long hyperplanes from partition (6) all occur for a boolean-representable paving complex?",
+  "plain_english_summary": "An eight-point complex of dimension three realizes all classes. Eleven maximal long hyperplanes divide into classes of sizes one, one and nine.",
+  "check_summary": "Lean checks all 256 subsets and the representing Moore-family chain recursion. The independent checker regenerates faces directly from their four-point description. The accompanying paper also gives a separate mathematical argument for dimension two.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "∃ (n d R K B M F : ℕ) (rows : ℕ → ℕ), 0 < n ∧ 2 ≤ d ∧\n    let points := List.range n\n    let masks := List.range (2^n)\n    let top := 2^n-1\n    let inside := fun (s t : ℕ) => s &&& t == s\n    let size := fun (s : ℕ) => (points.filter (fun i => s.testBit i)).length\n    let repr := masks.filter (fun t => R.testBit t)\n    let H := rows top\n    let maximal := masks.filter (fun t => M.testBit t)\n    let meets := fun t => maximal.any (fun u => u != t && decide (d ≤ size (t &&& u)))\n    R.testBit 0 = true ∧ R.testBit top = true ∧\n    repr.all (fun t => repr.all (fun u => R.testBit (t &&& u))) = true ∧\n    repr.all (fun t => masks.all (fun s => (rows t).testBit s ==\n      (s == 0 || (inside s t && points.any (fun i => s.testBit i &&\n        repr.any (fun u => inside u t && !u.testBit i &&\n          (rows u).testBit (s ^^^ 2^i))))))) = true ∧\n    masks.all (fun s => (decide (d < size s) || H.testBit s) &&\n      (!H.testBit s || decide (size s ≤ d+1))) = true ∧\n    masks.any (fun s => H.testBit s && size s == d+1) = true ∧\n    masks.all (fun s => K.testBit s == (H.testBit s &&\n      points.all (fun i => s.testBit i || !H.testBit (s ||| 2^i)))) = true ∧\n    masks.all (fun t => B.testBit t == (decide (d+1 ≤ size t) &&\n      masks.all (fun s => !K.testBit s || !inside s t))) = true ∧\n    masks.all (fun t => M.testBit t == (B.testBit t &&\n      masks.all (fun u => !B.testBit u || u == t || !inside t u))) = true ∧\n    masks.all (fun t => F.testBit t == masks.all (fun s => !H.testBit s || !inside s t ||\n      points.all (fun i => t.testBit i || H.testBit (s ||| 2^i)))) = true ∧\n    maximal.any (fun t => F.testBit t && !meets t) = true ∧\n    maximal.any (fun t => !F.testBit t && !meets t) = true ∧\n    maximal.any (fun t => !F.testBit t && meets t) = true",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext"
+  ]
+}
