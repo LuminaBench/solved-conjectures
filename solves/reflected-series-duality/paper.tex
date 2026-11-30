@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Prime reflection permits an arbitrary real series value}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Zhi-Wei Sun's Duality Principle predicts that the base of a Ramanujan-type series divides its prime-reflection parameter. For any prescribed real $x$, we construct an integer sequence with reflection parameter one and weighted series of base sixteen summing to $x$. Taking $x=1/\pi$ disproves the divisibility assertion.
+\end{abstract}
+Write $B(n,j)=\binom nj\binom{n+j}j$, with $B(n,j)=0$ for $j>n$. Multiplication of the two binomial recurrences gives
+\[
+ (j+1)^2B(n,j+1)=[n(n+1)-j(j+1)]B(n,j).
+\]
+For a prime $p$ and $0\le n<p$, the index $p-1-n$ has the same product $n(n+1)$ modulo $p$. Starting with $B(n,0)=1$ and dividing by the nonzero squares in the recurrence proves that $B(n,j)\equiv B(p-1-n,j)\pmod p$ for all $j<p$. Consequently for any integers $u_j$ the sequence
+\[
+ a_k=\sum_{j=0}^{k}u_j B(k,j)
+\]
+satisfies $a_k\equiv a_{p-1-k}\pmod p$ for $0\le k<p$: both sums can be extended by zeros to $j=p-1$.
+
+For $n\ge0$ put $E_{nj}=\sum_{k=0}^n(k+1)B(k,j)/16^k$. Then
+\[
+ 0<E_{nn}=(n+1)\binom{2n}n/16^n\le(n+1)/4^n.
+\]
+Choose the integers successively by
+\[
+ u_n=\left\lfloor\frac{x-\sum_{j<n}u_jE_{nj}}{E_{nn}}\right\rfloor .
+\]
+The partial sum $S_n=\sum_{k=0}^n(k+1)a_k/16^k$ equals $\sum_{j\le n}u_jE_{nj}$ by exchanging the two finite sums. The floor inequalities imply $0\le x-S_n<E_{nn}$, hence $S_n\to x$. In fact consecutive partial sums differ by at most the sum of their two error bounds, so the series also converges absolutely.
+
+Choose $x=1/\pi$, $d=D=1$, $b=c=1$, $m=16$, and $d_1=d_2=d_3=1$ with $(\lambda_1,\lambda_2,\lambda_3)=(1,0,0)$. The nonzero limit guarantees the sequence is not identically zero. The prime reflections and series identity hold, yet $16\nmid 1$.
+
+\smallskip\noindent\textbf{Source.} Z.-W. Sun, \emph{New series for powers of $\pi$ and related congruences}, Electronic Research Archive 28 (2020), 1273--1342, Conjecture 1.4. \href{https://doi.org/10.3934/era.2020070}{doi:10.3934/era.2020070}.
+\end{document}

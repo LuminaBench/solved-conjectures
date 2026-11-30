@@ -1,0 +1,9 @@
+{
+  "target_id": "1911.05456#1.4",
+  "title": "New series for powers of \u03c0 and related congruences",
+  "locator": "Published Conjecture 1.4 (Duality Principle), equations (1.101) and (1.102)",
+  "direction": "disprove",
+  "html_url": "https://www.aimspress.com/aimspress-data/era/2020/3/HTML/1935-9179_2020_3_1273.htm",
+  "verbatim": "Conjecture 1.4 (Duality Principle). Let $ (a_k)_{k{\\geq}0} $ be an integer sequence such that $ \\begin{equation} a_{k}{\\equiv} \\left( \\frac dp \\right)D^ka_{p-1-k}\\ ({\\rm{mod}}\\ p) \\end{equation} $ (1.101) for any prime $ p\\nmid 6dD $ and $ k\\in\\{0,\\ldots,p-1\\} $, where $ d $ and $ D $ are fixed nonzero integers. If $a_0,a_1,\\ldots$ are not all zero and $ m $ is a nonzero integer such that $ \\sum\\limits_{k = 0}^\\infty \\frac{bk+c}{m^k}a_k = \\frac{\\lambda_1\\sqrt{d_1}+\\lambda_2\\sqrt{d_2}+\\lambda_3\\sqrt{d_3}}{\\pi} $ for some $ b,d_1,d_2,d_3\\in{\\Bbb Z}^+ $, $ c\\in{\\Bbb Z} $ and $ \\lambda_1,\\lambda_2,\\lambda_3\\in{\\Bbb Q} $, then $ m $ divides $ D $, and $ \\begin{equation} \\sum\\limits_{k = 0}^{p-1} \\frac{a_k}{m^k}{\\equiv} \\left( \\frac dp \\right)\\sum\\limits_{k = 0}^{p-1} \\frac{a_k}{(D/m)^k}\\ ({\\rm{mod}}\\ {p^2}) \\end{equation} $ (1.102) for any prime $ p>3 $ with $ p\\nmid dD $.",
+  "examples": {}
+}

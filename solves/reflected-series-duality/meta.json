@@ -1,0 +1,28 @@
+{
+  "slug": "reflected-series-duality",
+  "title": "Prime reflection permits an arbitrary real series value",
+  "short_title": "A counterexample to the Duality Principle",
+  "arxiv_id": "1911.05456v10",
+  "arxiv_url": "https://arxiv.org/abs/1911.05456v10",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "New series for powers of π and related congruences",
+  "source_location": "Published Conjecture 1.4 (Duality Principle), equations (1.101) and (1.102)",
+  "result_type": "Disproved",
+  "statement_markdown": "Must the denominator base divide the reflection parameter when an integer sequence satisfies the prime reflection and has a nonzero Ramanujan-type sum?",
+  "plain_english_summary": "An integer binomial basis enforces reflection at every prime while allowing any prescribed real series value. The example sums to 1/π with base 16 and reflection parameter 1, contradicting the proposed divisibility.",
+  "check_summary": "Lean checks the binomial recurrence, every prime reflection, exact greedy approximation and convergence. An independent rational checker verifies the first 75 coefficients and all eligible reflected pairs up to prime 73.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ (a : ℕ → ℤ) (d D m : ℤ), d ≠ 0 → D ≠ 0 →\n    (∀ p : ℕ, p.Prime → ¬(p:ℤ) ∣ 6*d*D → ∀ k < p,\n      (p:ℤ) ∣ a k - jacobiSym d p * D^k * a (p-1-k)) →\n    (∃ k, a k ≠ 0) → m ≠ 0 →\n    (∃ b d₁ d₂ d₃ : ℕ, 0 < b ∧ 0 < d₁ ∧ 0 < d₂ ∧ 0 < d₃ ∧\n      ∃ (c : ℤ) (l₁ l₂ l₃ : ℚ), Filter.Tendsto\n        (fun n : ℕ => ∑ k ∈ Finset.range (n+1), (((b:ℝ)*k+c)*(a k:ℝ))/(m:ℝ)^k)\n        Filter.atTop (nhds (((l₁:ℝ)*Real.sqrt d₁ + (l₂:ℝ)*Real.sqrt d₂ +\n          (l₃:ℝ)*Real.sqrt d₃)/Real.pi))) →\n    m ∣ D ∧ ∀ p : ℕ, p.Prime → 3 < p → ¬(p:ℤ) ∣ d*D →\n      ∃ u v : ℤ, ¬(p:ℤ) ∣ v ∧\n        ((∑ k ∈ Finset.range p, (a k:ℚ)/(m:ℚ)^k) -\n        (jacobiSym d p:ℚ)*∑ k ∈ Finset.range p, (a k:ℚ)/((D:ℚ)/m)^k)*(v:ℚ) = (p:ℚ)^2*u",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
