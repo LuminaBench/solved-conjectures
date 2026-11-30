@@ -1,0 +1,14 @@
+{
+  "target_id": "2602.12912#5.3",
+  "title": "Bases of Permutation Groups and Boolean Representable Simplicial Complexes",
+  "locator": "Section 5, Conjecture 5.3 (version 2), the degree convention and the definition of a base",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/2602.12912v2",
+  "mathml_alttext_only": true,
+  "verbatim": "Conjecture 5.3. Let G be a simple non-abelian group. Let n^{\\prime}=n/2 if n is even and n^{\\prime}=(n-1)/2 if n is odd. Then there exists a permutation group (X,G) such that every base B for (P_{2}(X),G) has |B| greater than n^{\\prime} where n=|X| .",
+  "examples": {},
+  "supporting_quotes": [
+    "A base of a permutation group (X,G) is a subset B of X such that the pointwise stabilizer G_{B} is the trivial group.",
+    "The action is \\{x,y\\}g=\\{xg,yg\\} ."
+  ]
+}

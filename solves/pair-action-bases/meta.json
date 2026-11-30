@@ -1,0 +1,29 @@
+{
+  "slug": "pair-action-bases",
+  "title": "Small pair bases in every faithful action of the alternating group on five letters",
+  "short_title": "A₅ refutes the proposed pair-base bound",
+  "arxiv_id": "2602.12912v2",
+  "arxiv_url": "https://arxiv.org/abs/2602.12912v2",
+  "original_authors": [
+    "Stuart Margolis",
+    "John Rhodes"
+  ],
+  "original_paper_title": "Bases of Permutation Groups and Boolean Representable Simplicial Complexes",
+  "source_location": "Section 5, Conjecture 5.3 (version 2), the degree convention and the definition of a base",
+  "result_type": "Disproved",
+  "statement_markdown": "Does every finite nonabelian simple group have a faithful permutation representation of degree n in which every base on two-element subsets has more than ⌊n/2⌋ elements?",
+  "plain_english_summary": "Every faithful action of A₅ in degree at least six admits a base of at most three unordered pairs. Two pairs suffice in degree five, and no smaller faithful degree exists. This disproves the conjecture in all degrees for a single group.",
+  "check_summary": "Lean proves a general prime-factor bound for point bases and converts four points into three pairs. The independent checker verifies all 60 permutations in each of the natural degree-five and degree-six actions and checks the subgroup-order descent combinatorially.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ (G : Type) [Group G] [Fintype G] [IsSimpleGroup G],\n    (∃ g h : G, g*h ≠ h*g) → ∃ (n : ℕ) (ρ : G →* Equiv.Perm (Fin n)),\n      Function.Injective ρ ∧ ∀ B : Finset (Finset (Fin n)),\n        (∀ e ∈ B, e.card = 2) →\n        (∀ g : G, (∀ e ∈ B, e.map (ρ g).toEmbedding = e) → g = 1) →\n        n/2 < B.card",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

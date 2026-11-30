@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Small pair bases in every faithful action of $A_5$}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Margolis and Rhodes conjectured that every finite nonabelian simple group has a faithful action on $n$ points for which every base on unordered pairs has more than $\lfloor n/2\rfloor$ members. The alternating group $A_5$ furnishes a counterexample in every degree. Three pairs suffice in degrees at least six, and two suffice in degree five.
+\end{abstract}
+A point base is a collection whose pointwise stabilizer is trivial. In the induced action on unordered pairs, fixing a pair means preserving it as a set.
+
+\paragraph{A bound on point bases.}
+Write $\Omega(m)$ for the number of prime factors of $m$ counted with multiplicity. Every faithful action of a finite group $G$ has a point base of size at most $\Omega(|G|)$. Indeed, if $G$ is nontrivial, choose a point moved by some group element. Its stabilizer is a proper subgroup $H$, and $|G|=|H|[G:H]$ with $[G:H]>1$. The restricted action of $H$ is faithful. Induction on group order gives a base for $H$ of size at most $\Omega(|H|)$, to which we add the chosen point. For the trivial group the empty base suffices.
+
+\paragraph{Application to $A_5$.}
+The nonabelian simple group $A_5$ has order $60=2^2\cdot3\cdot5$. Hence it has a point base of at most four elements in any faithful action. If the degree $n$ is at least six, enlarge that base to four distinct points $a,b,c,d$. A permutation preserving both $\{a,b\}$ and $\{a,c\}$ fixes their unique common point $a$ and hence fixes $b,c$. Preserving $\{a,d\}$ then fixes $d$. Thus the three displayed pairs form a base, and $3\leq\lfloor n/2\rfloor$.
+
+In degree five, every permutation in the image is even. Indeed, the sign homomorphism from $A_5$ has a normal kernel, and it cannot be injective into an abelian group. The two pairs $\{0,1\}$ and $\{0,2\}$ force a stabilizer element to fix $0,1,2$. Only the identity and the transposition of the two remaining points are possible, and the latter is odd. Finally $n!<60$ for $n<5$, so there are no further faithful actions to consider. This covers the degree convention in the revised conjecture.
+
+\paragraph{Source.}
+S. Margolis and J. Rhodes, \emph{Bases of Permutation Groups and Boolean Representable Simplicial Complexes}, arXiv:2602.12912v2, Conjecture 5.3.
+\end{document}
