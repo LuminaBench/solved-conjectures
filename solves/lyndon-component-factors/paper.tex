@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Connected components are subproducts of the Lyndon factorization}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+Teimoori Faal asks whether a connected component of the Lyndon graph of a word is represented by a subproduct of its Lyndon factorization. We prove this for a factorization into Lyndon words in any order over any finite ordered alphabet.
+\end{abstract}
+Number the positions of a word from left to right. Positions \(i<j\) are adjacent if and only if the letter at \(i\) is smaller than the letter at \(j\). This description is unchanged on passing to an ordered subsequence and retaining just its positions.
+
+Let \(l\) be one Lyndon factor. Use the standard characterization that a nonempty word is Lyndon exactly when it precedes each of its proper nonempty suffixes in lexicographic order. Its first letter is therefore no greater than any other letter. If the factor has length at least two, comparison with its one-letter final suffix shows that its first letter is strictly smaller than its last. Every position bearing a letter above the first is adjacent to the first position. Every other position bears the minimum, comes before the last, and is adjacent to the last position. The first and last positions are themselves adjacent. This proves directly that every factor, including a singleton, is contained in one connected component.
+
+For a component \(C\), select the factor indices whose first position belongs to \(C\). Their union contains exactly the positions in \(C\): every position is connected to the first position of its own factor. Concatenate the selected factors in their original order. The order and labels of any two retained positions are unchanged, so the graph of this subproduct is precisely the subgraph induced on \(C\). This answers Question 1 affirmatively.
+
+\paragraph{Sources.} H. Teimoori Faal, \emph{On Lyndon-Word Representable Graphs}, arXiv:2205.13752v1, Section 2.2, Question 1. For the equivalent suffix and least-rotation definitions, see M. Lothaire, \emph{Combinatorics on Words}, Chapter 5.
+\end{document}

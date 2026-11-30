@@ -1,0 +1,15 @@
+{
+  "target_id": "2205.13752#1",
+  "title": "On Lyndon-Word Representable Graphs",
+  "locator": "Section 2.2, Question 1 on connected components",
+  "direction": "prove",
+  "html_url": "https://arxiv.org/html/2205.13752v1",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 1 Let G=G(w) be a Lyndon-word representable graph with w=l_{1}l_{2}\\cdots l_{h},~l_{i}\\in Lyn_{n},\\hskip 5.69046ptl_{1}\\succeq l_{2}\\succeq\\cdots\\succeq l_{h} . Does it true that any connected component G_{con}(w_{con}) of G(w) is a Lyndon-word representable graph with w_{con}=\\prod_{j\\in S}l_{j} , where S=\\{j_{1}\\leq j_{2}\\leq\\cdots\\leq j_{l}\\} with l\\leq h ?",
+  "examples": {},
+  "supporting_quotes": [
+    "Definition 1 Let \\mathcal{A}=\\{a_{1}\\prec a_{2}\\prec\\cdots\\prec a_{n}\\} be an ordered alphabet of n -letters and w=w_{1}w_{2}\\cdots w_{N} be a word of length N(\\geq n) over \\mathcal{A} . We define a Lyndon graph G(w) with the vertex set [N] and there exists and edge between two vertices i and j ( 1\\leq i,j\\leq N ) if w_{i}w_{j} is a scattered subword of w in the form a_{r}a_{s} for some r and s ( 1\\leq r<s\\leq n ). A graph G is called a Lyndon-word representable graph if there exists a word w\\in\\mathcal{A}^{\\star} such that G is isomorphic to G(w) .",
+    "Definition 5 A word is called a Lyndon word if it is primitive and the smallest word with respect to the lexicographic order in its conjugacy class.",
+    "Theorem 2.1 Any word w\\in\\mathcal{A}^{+} can be written uniquely as a non-increasing product of Lyndon words: w=l_{1}l_{2}\\cdots l_{h},~l_{i}\\in Lyn_{n},\\hskip 14.22636ptl_{1}\\succeq l_{2}\\succeq\\cdots\\succeq l_{h}."
+  ]
+}
