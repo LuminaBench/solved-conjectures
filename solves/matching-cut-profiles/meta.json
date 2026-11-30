@@ -1,0 +1,30 @@
+{
+  "slug": "matching-cut-profiles",
+  "title": "Recovering a labelled perfect matching from its degree sequences",
+  "short_title": "Labelled matching profiles are distinct",
+  "arxiv_id": "2510.01110v1",
+  "arxiv_url": "https://arxiv.org/abs/2510.01110v1",
+  "original_authors": [
+    "Joseph Briggs",
+    "Jessica McDonald",
+    "Songling Shan"
+  ],
+  "original_paper_title": "Degree sequences realizing labelled perfect matchings",
+  "source_location": "Conjecture 12, physical page 15; definition of the preorder on page 11",
+  "result_type": "Proof",
+  "statement_markdown": "If the same weakly decreasing degree sequences can realize each of two labelled perfect matchings, must the matchings coincide?",
+  "plain_english_summary": "Yes. Prefix-to-suffix edge counts identify the partner of every vertex from the family of realizable ordered degree sequences.",
+  "check_summary": "Lean proves the result for every order. An independent checker enumerates all simple graphs at orders zero, two, four and six and verifies both published separations in Figure 2.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "∀ (n : ℕ) (p q : ℕ → ℕ),\n    let matching := fun (m : ℕ → ℕ) => ∀ i < n, m i < n ∧ m (m i) = i ∧ m i ≠ i\n    let realizes := fun (m d : ℕ → ℕ) =>\n      ∃ g : ℕ → Finset ℕ, ∀ i < n,\n        g i ⊆ Finset.range n ∧ i ∉ g i ∧ (∀ j < n, j ∈ g i ↔ i ∈ g j) ∧\n        m i ∈ g i ∧ (g i).card = d i\n    matching p → matching q →\n    (∀ d : ℕ → ℕ, (∀ i < n, ∀ j < n, i ≤ j → d j ≤ d i) →\n      (realizes p d ↔ realizes q d)) →\n    ∀ i < n, p i = q i",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "target_id": "2510.01110#12",
+  "title": "Degree sequences realizing labelled perfect matchings",
+  "locator": "Conjecture 12, physical page 15; definition of the preorder on page 11",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2510.01110v1",
+  "pages": [
+    1,
+    11,
+    15
+  ],
+  "verbatim": "The preorder (Mn , ⪯) is in fact a poset. That is, it is antisymmetric (M ⪯ N and N ⪯ M implies M = N ).",
+  "examples": {},
+  "supporting_quotes": [
+    "Given two matchings M, N ∈ Mn , we say that N ⪯ M if every degree sequence (d1 , . . . , dn ) which can realize M can also realize N .",
+    "Consider a weakly decreasing sequence d1 ≥ · · · ≥ dn of non-negative integers"
+  ]
+}

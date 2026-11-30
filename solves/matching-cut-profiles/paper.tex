@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Recovering a labelled perfect matching from its degree sequences}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Briggs, McDonald and Shan conjectured that two labelled perfect matchings with the same family of weakly decreasing realizable degree sequences coincide. We prove this by recovering the number of matching edges between every initial segment and disjoint final segment of the vertex order.
+\end{abstract}
+
+Label the vertices $0,\ldots,n-1$ and write $m(i)$ for the partner of $i$. A graph realizes $m$ when it contains every pair $\{i,m(i)\}$. The \emph{profile} of $m$ consists of the degree vectors of these graphs that are weakly decreasing in the given order.
+
+For $0\le k\le l\le n$, write $A=[0,k)$, $B=[k,l)$ and $C=[l,n)$, with integer endpoints. Put
+\[
+ F_m(k,l)=|\{i\in C:m(i)<k\}|.
+\]
+For any realization with degree vector $d$, define $D(d)=\sum_{i\in A}d_i-\sum_{j\in C}d_j$. Edges between $A$ and $C$ cancel. Each vertex of $A$ has at most $l-1$ neighbors outside $C$, and each vertex of $C$ whose mate is outside $A$ has at least one neighbor outside $A$. Hence, for $l>0$,
+\[
+ D(d)\le k(l-1)-|C|+F_m(k,l).
+\]
+
+\paragraph{An ordered realization attaining the bound.}
+Suppose $F_m(k,l)>0$. Start with the matching and add every edge from $A$ to a different vertex of $A\cup B$. For each $i\in A$ whose mate lies outside $C$, add the edge from $i$ to $l$. Now every vertex of $A$ has degree $l$. Each vertex of $C$ has degree one except possibly $l$, whose degree is $1+k-F_m(k,l)\le k$. Both inequalities used to bound $D$ are equalities. We may add edges entirely within $B$ without changing $D$.
+
+When $B$ is nonempty, let $T$ consist of the vertices of $B$ with mates in $A$. Their current degrees are $k$ and the other middle vertices have degree $k+1$. Normally, join the first middle vertex $k$ to every vertex of $T\setminus\{k\}$. These are new edges. Each middle vertex after the first now has degree $k+1$, and the first has at least that degree unless $T=\{k\}$. In this exceptional case join $k$ to every other middle vertex instead. For $|B|\ge3$ its degree is $k+|B|-1$ and the others have degree $k+2$. For $|B|\le1$ there is no middle comparison. In all cases every middle vertex has degree between $k$ and $l$. This constructs a weakly decreasing vector whenever $|B|\ne2$, and also when $|B|=2$ and the two middle vertices are mates.
+
+\paragraph{Determining the matching.}
+Suppose $p$ and $q$ have the same profile. If $F_p(k,l)>F_q(k,l)$, the maximizing construction for $p$, whenever available, exceeds the bound for $q$. Interchanging $p$ and $q$ gives equality of their cut counts whenever $l\ne k+2$.
+
+For the remaining cut let $j=k+1$. Removing the first vertex of a suffix gives
+\[
+ F_m(t,j)-F_m(t,j+1)=\mathbf 1_{m(j)<t}.
+\]
+Subtract this identity for $t=k$ from the identity for $t=k+1$. The resulting expression is $\mathbf 1_{m(j)=k}$, and its only term on the exceptional band is $+F_m(k,k+2)$. If $F_p(k,k+2)>F_q(k,k+2)$, then $p(j)=k$. Thus the two middle vertices are mates in $p$ and its maximizing construction is available after all. The upper bound for $q$ rules this out. Symmetry gives equality throughout the band.
+
+Finally the suffix difference recovers every test $m(j)<t$ for $t\le j$. These tests determine the partner of the larger endpoint of every matching edge. Since the matching is an involution, they determine all edges. This proves Conjecture 12.
+
+\smallskip\noindent
+J. Briggs, J. McDonald and S. Shan, \emph{Degree sequences realizing labelled perfect matchings}, Conjecture 12. \href{https://arxiv.org/abs/2510.01110v1}{arXiv:2510.01110v1}.
+\end{document}
