@@ -1,0 +1,28 @@
+{
+  "slug": "prime-sum-normalization",
+  "title": "Prescribing the analytic sum and the prime truncations independently",
+  "short_title": "Prime truncations do not fix the coefficient sum",
+  "arxiv_id": "1911.05456v10",
+  "arxiv_url": "https://arxiv.org/abs/1911.05456v10",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "New series for powers of π and related congruences",
+  "source_location": "Published Conjecture 1.3 (Chen Wang and Zhi-Wei Sun), with equation (1.100) in Conjecture 1.2",
+  "result_type": "Disproved",
+  "statement_markdown": "For an integer sequence beginning at one, do an algebraic multiple-of-pi sum and the specified prime-square congruences force c₁+c₂+c₃=c?",
+  "plain_english_summary": "The constructed series sums to 1/π, and its prime truncations equal 3p modulo p² for every prime p>3. All three cᵢ equal one while c is one.",
+  "check_summary": "Lean checks the integer coefficient formula, the limiting sum and every prime residue. An independent rational checker certifies the first 195 partial sums using alternating-series enclosures for 1/π.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ (a : ℕ → ℤ) (b c m d₁ d₂ d₃ : ℤ) (c₁ c₂ c₃ : ℚ),\n    let S := fun n : ℕ => ∑ k ∈ Finset.range n, (((b : ℚ)*k+c)*(a k : ℚ))/(m : ℚ)^k\n    a 0 = 1 → b*m ≠ 0 →\n    (∃ L : ℝ, Filter.Tendsto (fun n => (S n : ℝ)) Filter.atTop (nhds L) ∧ IsAlgebraic ℚ (Real.pi * L)) →\n    (∀ p : ℕ, p.Prime → 3 < p → ¬ (p:ℤ) ∣ d₁*d₂*d₃*m →\n      ¬p ∣ c₁.den → ¬p ∣ c₂.den → ¬p ∣ c₃.den →\n      ∃ u v : ℤ, ¬ (p:ℤ) ∣ v ∧\n        (S p - p * (c₁ * jacobiSym d₁ p + c₂ * jacobiSym d₂ p + c₃ * jacobiSym d₃ p)) *\n          (v:ℚ) = (p:ℚ)^2 * u) →\n    c₁+c₂+c₃ = c",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

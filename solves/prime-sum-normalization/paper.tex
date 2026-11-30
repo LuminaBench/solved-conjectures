@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Prescribing the analytic sum and the prime truncations independently}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+We disprove the coefficient normalization conjectured by Chen Wang and Zhi-Wei Sun. A sequence beginning with one has a genuinely nonzero Ramanujan-type sum $1/\pi$ and residue $3p$ at every prime $p>3$, although the constant term of its linear weight is one.
+\end{abstract}
+Set $x=1/\pi$. For $n\ge2$, define
+\[
+ h_n=\frac{2n^2(n+1)}{2^n},\quad z_n=\left\lfloor x/h_n\right\rfloor,\quad
+ S_n=h_n z_n+\frac{6n(n+1)}{2^n}.
+\]
+Prescribe $S_0=0$, $S_1=1$ and $a_k=2^k(S_{k+1}-S_k)/(k+1)$. These coefficients are integers: $a_0=1$, $a_1=8+6z_2$, and for $k\ge2$,
+\[
+ a_k=(k+1)(k+2)z_{k+1}-2k^2z_k+3(2-k).
+\]
+Consequently $S_n=\sum_{k<n}(k+1)a_k/2^k$ with $b=c=1$ and $m=2$. Since $x-h_n\le h_n z_n\le x$, and both $h_n$ and the additive term tend to zero, the infinite series sums to $1/\pi$. In particular, its product with $\pi$ is the algebraic number one.
+
+For every prime $p>3$ put $Y=2^{p-1}$. Then
+\[
+ YS_p=p^2(p+1)z_p+3p(p+1).
+\]
+Fermat's theorem gives $Y\equiv1\pmod p$; hence $YS_p-3pY$ is divisible by $p^2$ and $S_p\equiv3p\pmod{p^2}$. Taking all three $d_i=1$ and all three $c_i=1$ satisfies the full prime-truncation hypothesis. Its predicted conclusion would give $3=1$.
+
+The rounding argument works for any prescribed real $x$. The factor $n^2$ makes the rounded term invisible to the prime-square test at $n=p$, and $n+1$ ensures integrality when successive sums are differenced.
+
+\smallskip\noindent\textbf{Source.} Z.-W. Sun, \emph{New series for powers of $\pi$ and related congruences}, Electronic Research Archive 28 (2020), 1273--1342, Conjecture 1.3 with C. Wang. \href{https://doi.org/10.3934/era.2020070}{doi:10.3934/era.2020070}.
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "target_id": "1911.05456#1.3",
+  "title": "New series for powers of π and related congruences",
+  "locator": "Published Conjecture 1.3 (Chen Wang and Zhi-Wei Sun), with equation (1.100) in Conjecture 1.2",
+  "direction": "disprove",
+  "html_url": "https://www.aimspress.com/aimspress-data/era/2020/3/HTML/1935-9179_2020_3_1273.htm",
+  "verbatim": "Conjecture 1.3 (Chen Wang and Z.-W. Sun). Let $ (a_k)_{k{\\geq}0} $ be an integer sequence with $ a_0 = 1 $. Let $ b,c,m,d_1,d_2,d_3\\in{\\Bbb Z} $ with $ bm\\not = 0 $, and let $ c_1,c_2,c_3 $ be rational numbers. If $ \\pi\\sum_{k = 0}^\\infty \\frac{bk+c}{m^k}a_k $ is an algebraic number, and the congruence (1.100) holds for all primes $ p>3 $ with $ p\\nmid d_1d_2d_3m $ and $ c_1,c_2,c_3\\in{\\Bbb Z}_p $, then we must have $ c_1+c_2+c_3 = c. $",
+  "examples": {},
+  "supporting_quotes": [
+    "$ \\begin{equation} \\sum\\limits_{k = 0}^{p-1} \\frac{bk+c}{m^k}a_k{\\equiv} p \\left(c_1 \\left( \\frac{d_1}p \\right)+c_2 \\left( \\frac{d_2}p \\right)+c_3 \\left( \\frac{d_3}p \\right) \\right)\\ ({\\rm{mod}}\\ {p^2}) \\end{equation} $ (1.100) for all primes $ p>3 $ with $ p\\nmid d_1d_2d_3m $ and $ c_1,c_2,c_3\\in{\\Bbb Z}_p $."
+  ]
+}
