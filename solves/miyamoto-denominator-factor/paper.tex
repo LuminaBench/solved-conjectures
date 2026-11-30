@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A cubic factor of a \texorpdfstring{$q$}{q}-rational denominator with value one at unity}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+The denominator of the $q$-deformed rational number $901/8220$ has the monic irreducible factor $q^3-q+1$. Its degree excludes every cyclotomic polynomial, and its value at $1$ is $1$. This gives a negative answer to Question~4.9 of Miyamoto.
+\end{abstract}
+
+Write $f=q^3-q+1$. An integer root would satisfy $z^3-z+1=0$, whereas this expression is odd for both residue classes of $z$ modulo $2$. Since $f$ is monic of degree three, it is irreducible in $\mathbb Z[q]$. For $n>2$, the reduced residues modulo $n$ pair under negation, so $\deg\Phi_n=\varphi(n)$ is even. Both $\Phi_1$ and $\Phi_2$ have degree one. Thus $f$ is noncyclotomic.
+
+For the divisibility calculation, put $[c]_q=1+q+\cdots+q^{c-1}$. The first column $(A,B)^{\top}$ for a negative continued fraction is computed starting from $(1,0)$ and reading its digits from right to left. By the matrices of Section~2 of the source, a digit $c$ sends the column to
+\[
+  \bigl([c]_q A-q^{c-1}B,\ A\bigr)^{\top}.
+\]
+Use the digit list $(2^{[9]},10,2^{[7]},3,7)$, where the bracketed exponents count repetitions. At $q=1$ this gives $(9121,8220)$. The fraction is reduced. Integer translation preserves the denominator, so the same polynomial is the denominator for $901/8220$.
+
+The following intermediate residues can be checked using $q^3=q-1$. The step counts begin at the rightmost digit.
+\[
+\begin{array}{c|rr}
+\text{steps}& A\bmod f & B\bmod f\\\hline
+0&1&0\\
+1&2q^2&1\\
+2&3q^2-2&2q^2\\
+9&q^2-2q&-2q\\
+10&1-2q&q^2-2q\\
+18&0&2q^2-2q+1\\
+19&2q^2-3q+2&0
+\end{array}
+\]
+The final second entry proves $f\mid \mathcal S_{901/8220}$. Its leading coefficient is positive, and $f(1)=1$. The denominator $8220$ is composite. The prime-denominator case remains separate.
+
+\smallskip
+\noindent\textbf{Source.} Kengo Miyamoto, \emph{Cyclotomic factors and irreducibility of the denominators of $q$-deformed rational numbers}, Section~2 and Question~4.9, \href{https://arxiv.org/abs/2609.33703v1}{arXiv:2609.33703v1}.
+\end{document}

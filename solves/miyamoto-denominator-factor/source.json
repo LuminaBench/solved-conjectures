@@ -1,0 +1,20 @@
+{
+  "target_id": "2609.33703#4.9",
+  "title": "Cyclotomic factors and irreducibility of the denominators of q-deformed rational numbers",
+  "locator": "Section 4.3, Question 4.9; Section 2, first-column definition and (2.1); Remark 4.10",
+  "direction": "disprove",
+  "html_url": "https://arxiv.org/html/2609.33703v1",
+  "mathml_alttext_only": true,
+  "verbatim": "Let r/s be an irreducible fraction with s>0 , and let f\\in\\mathbb{Z}[q] be an irreducible factor of \\mathcal{S}_{r/s}(q) with positive leading coefficient. If f is not a cyclotomic polynomial, does f(1)\\geq 2 hold?",
+  "supporting_quotes": [
+    "Every irreducible fraction r/s>1 has a unique Hirzebruch–Jung continued fraction expansion \\frac{r}{s}=[\\![c_{1},\\dots,c_{k}]\\!]=c_{1}-\\cfrac{1}{c_{2}-\\cfrac{1}{\\ddots-\\cfrac{1}{c_{k}}}}\\quad(c_{i}\\geq 2). Put R_{q}=\\begin{pmatrix}q&1\\\\ 0&1\\end{pmatrix},\\quad S_{q}=\\begin{pmatrix}0&-q^{-1}\\\\ 1&0\\end{pmatrix},\\quad M_{q}(c_{1},\\dots,c_{k})=R_{q}^{c_{1}}S_{q}\\cdots R_{q}^{c_{k}}S_{q}\\in\\mathrm{GL}(2,\\mathbb{Z}[q^{\\pm 1}]). For r/s=[\\![c_{1},\\dots,c_{k}]\\!]>1 the polynomials \\mathcal{R}_{r/s}(q) and \\mathcal{S}_{r/s}(q) are defined as the entries of the first column of M_{q}(c_{1},\\dots,c_{k}) , and [r/s]_{q}=\\mathcal{R}_{r/s}(q)/\\mathcal{S}_{r/s}(q) [MO20], [BRY26, Definition 2.2]. They belong to \\mathbb{Z}_{\\geq 0}[q] and satisfy \\mathcal{R}_{r/s}(1)=r , \\mathcal{S}_{r/s}(1)=s and \\mathcal{R}_{r/s}(0)=\\mathcal{S}_{r/s}(0)=1 .",
+    "It follows from (2.1) that \\mathcal{S}_{r/s+n}=\\mathcal{S}_{r/s} for n\\in\\mathbb{Z} ."
+  ],
+  "examples": {
+    "pairValue": {
+      "locator": "Remark 4.10, displayed numerator for 5/2 (negative continued fraction [3,2])",
+      "published": "\\mathcal{R}_{5/2}=1+2q+q^{2}+q^{3}",
+      "assertion": "(pairValue [3, 2]).1 = 1 + 2 * X + X ^ 2 + X ^ 3"
+    }
+  }
+}
