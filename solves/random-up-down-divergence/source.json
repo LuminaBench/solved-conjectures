@@ -1,0 +1,14 @@
+{
+  "target_id": "2611.20344#7.8",
+  "title": "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph",
+  "locator": "Section 7, Question 7.8, with Definition 1.1 and Proposition 3.9(b)",
+  "direction": "prove",
+  "html_url": "https://arxiv.org/html/2611.20344v2",
+  "mathml_alttext_only": true,
+  "verbatim": "Question 7.8. For the random sets of Proposition 3.9(b) with p>\\log_{3}2 , does T_{S} almost surely have a divergent orbit?",
+  "examples": {},
+  "supporting_quotes": [
+    "Definition 1.1. For x\\in\\mathbb{N} let U(x)=\\lceil 3x/2\\rceil and D(x)=\\lceil x/2\\rceil , and for S\\subseteq\\mathbb{N} let T_{S}\\colon\\mathbb{N}\\to\\mathbb{N} be T_{S}(x)=\\begin{cases}U(x),&x\\in S,\\\\ D(x),&x\\notin S.\\end{cases} (1.1)",
+    "(b) If every x belongs to S independently with probability p\\in(0,1) , then almost surely S is not trivially bounded, all its runs are finite, and \\lambda(S)=\\infty . If p<\\log_{3}2 , then T_{S} is almost surely bounded."
+  ]
+}

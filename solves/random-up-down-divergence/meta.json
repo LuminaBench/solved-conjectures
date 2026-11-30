@@ -1,0 +1,28 @@
+{
+  "slug": "random-up-down-divergence",
+  "title": "A divergent orbit in the supercritical random up-down map",
+  "short_title": "Positive drift produces a divergent up-down orbit",
+  "arxiv_id": "2611.20344v2",
+  "arxiv_url": "https://arxiv.org/abs/2611.20344v2",
+  "original_authors": [
+    "Oleg Vasilyev"
+  ],
+  "original_paper_title": "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph",
+  "source_location": "Section 7, Question 7.8, with Definition 1.1 and Proposition 3.9(b)",
+  "result_type": "Proof",
+  "statement_markdown": "If every positive integer independently selects the ceiling-up branch with probability p greater than log base three of two, does the resulting fixed map almost surely have an orbit tending to infinity?",
+  "plain_english_summary": "Yes. The probability that the orbit starting from x never repeats tends to one as x tends to infinity. A return at great height requires a long time interval with nonpositive multiplicative drift, which the strong law rules out at the required scale.",
+  "check_summary": "Lean verifies the rounded-path inequalities, the strong-law argument, exact equality of finite survival probabilities in the time and site models, and divergence in the original random map. An independent exact checker enumerates paths and finite environments.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "∀ p : unitInterval, 0 < (p : ℝ) → (p : ℝ) < 1 → Real.log 2 < (p : ℝ) * Real.log 3 →\n    ∀ᵐ w : ℕ → Bool ∂Measure.infinitePi (fun _ : ℕ => bernoulliMeasure true false p),\n      ∃ x : ℕ, 0 < x ∧ Tendsto\n        (fun n : ℕ => (fun y : ℕ => if w y then (3*y+1)/2 else (y+1)/2)^[n] x)\n        atTop atTop",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

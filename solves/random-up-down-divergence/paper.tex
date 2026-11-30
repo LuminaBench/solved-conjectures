@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A divergent orbit in the supercritical random up-down map}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Oleg Vasilyev asks whether a random set $S$ of positive integers with independent membership probability $p>\log_3 2$ almost surely gives a divergent orbit of its up-down map. We prove that it does. In fact the probability of divergence from the particular starting value $x$ tends to one as $x\to\infty$.
+\end{abstract}
+Set $U(y)=\lceil 3y/2\rceil$ and $D(y)=\lceil y/2\rceil$. The map $T_S$ uses $U$ on $S$ and $D$ elsewhere. First use fresh independent choices at successive times, so that $X_0=x$ and $X_{t+1}$ equals either $U(X_t)$ or $D(X_t)$. Write $K_t=3$ for an up step and $K_t=1$ for a down step. The partial log drift is
+\[
+ F(t)=\sum_{j<t}\log(K_j/2),\qquad d=p\log 3-\log 2>0.
+\]
+The strong law gives $F(t)/t\to d$ almost surely. We now fix any sequence of time choices with this property and use the same choices for every starting value.
+
+\paragraph{How long must a return take?}
+Consider $l>0$ steps from time $i$, and put $G=\prod_{i\le j<i+l}K_j$. Each step satisfies $K_jX_j\le2X_{j+1}\le K_jX_j+1$. Induction gives
+\[
+ GX_i\le 2^l X_{i+l}\le GX_i+4^l.
+\]
+For the upper bound, the accumulated error in the induction is at most $3\cdot4^l+2^l\le4^{l+1}$. If $X_{i+l}=X_i$, then $G\le2^l$. Since $G$ is odd, $G<2^l$, and the upper bound gives $X_i\le4^l$. Moreover $F(i+l)-F(i)=\log G-l\log 2<0$. The lower bound applied from time zero gives $\log X_i\ge\log x+F(i)$.
+
+\paragraph{Large initial values cannot return.}
+Write $c=\log 4$ and choose $0<\varepsilon\le\min(d/2,d^2/(16c))$. There is a finite $C\ge0$, depending on the choices but independent of $x$, such that
+\[
+ (d-\varepsilon)t-C\le F(t)\le(d+\varepsilon)t+C\qquad(t\ge0).
+\]
+A return at times $i,i+l$ would therefore imply both
+\[
+ (d/2)l\le 2\varepsilon i+2C,\qquad
+ \log x+(d/2)i-C\le cl.
+\]
+Multiplying the first inequality by $c$ and the second by $d/2$ and eliminating $l$ yields
+\[
+ (d/2)\log x\le (d/2+2c)C+(2\varepsilon c-d^2/4)i
+                 \le(d/2+2c)C.
+\]
+For every sufficiently large $x$, the path is thus injective. Bounded convergence applied to the indicators shows that the probability of an injective path tends to one as $x\to\infty$.
+
+\paragraph{Passing to the fixed random map.}
+Fix $x$ and a horizon $n$. A word of $n$ time choices producing distinct vertices $X_0,\ldots,X_n$ has probability $p^a(1-p)^{n-a}$, where $a$ counts its up steps. To follow that word in the fixed random map, prescribe exactly its $n$ membership bits at the distinct sites $X_0,\ldots,X_{n-1}$. Independence gives the same probability. Different successful words specify disjoint events since an orbit has unique successive choices. Summing and then taking the decreasing intersection over horizons shows that the two models have the same probability of an injective path from $x$.
+
+In the fixed map, this probability tends to one as $x\to\infty$. The event that at least one positive starting value has an injective path therefore has probability one. An injective sequence of positive integers eventually leaves every finite interval, so the selected orbit tends to infinity.
+
+\smallskip\noindent\textbf{Source.} O. Vasilyev, \emph{Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph}, Question 7.8 and Proposition 3.9(b), \href{https://arxiv.org/abs/2611.20344v2}{arXiv:2611.20344v2}.
+\end{document}
