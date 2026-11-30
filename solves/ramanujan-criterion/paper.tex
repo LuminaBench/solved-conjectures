@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A rational series satisfying Sun's prime-square criterion}
+\author{Luke Michael Ayre}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: claude-opus-5-5-high}\par
+\begin{abstract}
+We give a series of value $-16$ whose truncation at each prime $p>3$, $p\nmid56$, is congruent to $3p$ modulo $p^2$. This disproves the sufficiency direction of Sun's criterion for rational Ramanujan-type series, including the binomial-family exclusion in the journal formulation.
+\end{abstract}
+Take $b=c=1$, $m=56$, and
+\[
+ a_k=-20\cdot28^k+72\cdot14^k-49\cdot7^k,\qquad
+ S_n=\sum_{k=0}^{n-1}(k+1)a_k/56^k .
+\]
+In the conjecture set $r=1$, $d_1=d_2=d_3=1$, $\varepsilon_1=1$ and $(c_1,c_2,c_3)=(3,0,0)$. The excluded family has even $a_1$ because its outer factor is $A\binom21$. Here $a_1=105$.
+
+Since $\sum_{k\ge0}(k+1)x^k=(1-x)^{-2}$ for $|x|<1$, the sum is $-20\cdot4+72\cdot16/9-49\cdot64/49=-16$. It cannot equal $\lambda/\pi$ for rational $\lambda$, by irrationality of $\pi$.
+
+Summing the three finite geometric derivatives, or checking consecutive differences, gives
+\[
+ S_n=-16+\frac{80+40n}{2^n}
+        -\frac{128+96n}{2^{2n}}+\frac{64+56n}{2^{3n}} .
+\]
+Write $Y=2^{p-1}$. Substitution and factorization give
+\[
+ Y^3(S_p-3p)=-8(Y-1)^2(2Y-1)+p(Y-1)(-3Y^2+17Y-7).
+\]
+Fermat's little theorem gives $p\mid Y-1$, and $Y$ is a $p$-adic unit. Both terms on the right are divisible by $p^2$. Thus the prescribed Legendre-symbol congruence holds at every eligible prime.
+
+\smallskip\noindent\textbf{Source.} Z.-W. Sun, \emph{New series for powers of $\pi$ and related congruences}, Electronic Research Archive 28 (2020), 1273--1342, Conjecture 1.1. \href{https://doi.org/10.3934/era.2020070}{doi:10.3934/era.2020070}.
+\end{document}

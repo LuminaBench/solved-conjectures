@@ -1,0 +1,28 @@
+{
+  "slug": "ramanujan-criterion",
+  "title": "A rational series satisfying Sun’s prime-square criterion",
+  "short_title": "The prime-square criterion admits a rational sum",
+  "arxiv_id": "1911.05456v10",
+  "arxiv_url": "https://arxiv.org/abs/1911.05456v10",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "New series for powers of π and related congruences",
+  "source_location": "Published Conjecture 1.1, equations (1.98) and (1.99), Electronic Research Archive 28 (2020), 1273–1342",
+  "result_type": "Disproved",
+  "statement_markdown": "Do the prescribed prime-square congruences characterize convergent rational Ramanujan-type series under the journal's binomial-family exclusion?",
+  "plain_english_summary": "An explicit integer sequence yields a series of value −16 and all the required prime-square residues. Irrationality of π rules out the proposed analytic conclusion.",
+  "check_summary": "Lean verifies every eligible prime and the full logical negation. The independent checker compares 200 actual partial sums with their closed form, tests eligible primes below 1,000, and rejects a unit mutation.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ (a : ℕ → ℤ) (b c m : ℤ) (r : ℕ) (d : ℕ → ℕ),\n    let w := fun k : ℕ => (((b : ℚ) * k + c) * (a k : ℚ)) / (m : ℚ)^k\n    b*c*m ≠ 0 →\n    Summable (fun k => (w k : ℝ)) →\n    (¬ ∃ A x : ℤ, ∀ n : ℕ, a n = A * (Nat.choose (2*n) n : ℤ) *\n      ∑ k ∈ Finset.range (n+1), (Nat.choose (2*k) k : ℤ)^2 *\n        (Nat.choose (2*(n-k)) (n-k) : ℤ) * x^(n-k)) →\n    1 ≤ r → r ≤ 3 → (∀ i < r, 0 < d i) →\n    (∀ i < r, ∀ j < r, i ≠ j → Irrational (Real.sqrt ((d i : ℝ) / d j))) →\n    ((∃ l : ℕ → ℚ, (∀ i < r, l i ≠ 0) ∧\n      ∑' k, (w k : ℝ) = (∑ i ∈ Finset.range r, (l i : ℝ) * Real.sqrt (d i)) / Real.pi) ↔\n     ∃ (D : ℕ → ℕ) (C : ℕ → ℚ) (e : ℕ → ℤ),\n       (∀ i < r, D i = d i) ∧ (∀ i < 3, 0 < D i) ∧\n       (∀ i < r, C i ≠ 0) ∧\n       (∀ i < r, (e i = 1 ∨ e i = -1) ∧ (¬ IsSquare (d i) → e i = -1)) ∧\n       (r = 1 → e 0 = 1 → C 1 = 0 ∧ C 2 = 0) ∧\n       ∀ p : ℕ, p.Prime → 3 < p → ¬ (p : ℤ) ∣ m * ∏ i ∈ Finset.range r, (d i : ℤ) →\n         (∀ i < 3, ¬ p ∣ (C i).den) →\n         ∃ u v : ℤ, ¬ (p : ℤ) ∣ v ∧\n           ((∑ k ∈ Finset.range p, w k) - p *\n             ∑ i ∈ Finset.range 3, C i * (jacobiSym ((if i < r then e i else 1) * (D i : ℤ)) p : ℚ)) *\n               (v : ℚ) = (p : ℚ)^2 * u)",
+  "verified_date": "2026-11-30",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "claude-opus-5-5-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

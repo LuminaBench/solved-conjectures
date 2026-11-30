@@ -1,0 +1,9 @@
+{
+  "target_id": "1911.05456#1.1",
+  "title": "New series for powers of π and related congruences",
+  "locator": "Published Conjecture 1.1, equations (1.98) and (1.99), Electronic Research Archive 28 (2020), 1273–1342",
+  "direction": "disprove",
+  "html_url": "https://www.aimspress.com/aimspress-data/era/2020/3/HTML/1935-9179_2020_3_1273.htm",
+  "verbatim": "Conjecture 1.1 (General Criterion for Rational Ramanujan-type Series for $ 1/\\pi $). Suppose that the series $ \\sum_{k = 0}^\\infty \\frac{bk+c}{m^k}a_k $ converges, where $ (a_k)_{k{\\geq}0} $ is an integer sequence and $ b,c,m $ are integers with $ bcm\\not = 0 $. Suppose also that there are no $ a,x \\in \\mathbb{Z} $ such that ${a_n} = a(_n^{2n})\\sum\\nolimits_{k = 0}^n ( _k^{2k}{)^2}(_{n - k}^{2(n - k)}){x^{n - k}}$ for all $n \\in \\mathbb{N}$. Let $ r\\in\\{1,2,3\\} $ and let $ {d_1}, \\ldots ,{d_r} \\in {\\mathbb{Z}^ + }$ with $ \\sqrt{d_i/d_j} $ irrational for all distinct $ i,j\\in\\{1,\\ldots,r\\} $. Then $ \\begin{equation} \\sum\\limits_{k = 0}^\\infty \\frac{bk+c}{m^k}a_k = \\frac{\\sum\\limits_{i = 1}^r\\lambda_i\\sqrt{d_i}}{\\pi} \\end{equation} $ (1.98) for some nonzero rational numbers $ \\lambda_1,\\ldots,\\lambda_r $ if and only if there are positive integers $ d_j\\ (r<j \\leq 3) $ and rational numbers $ c_1,c_2,c_3 $ with $ \\prod_{i = 1}^rc_i\\not = 0 $, such that for any prime $ p>3 $ with $ p\\nmid m\\prod_{i = 1}^rd_i $ and $ c_1,c_2,c_3\\in{\\Bbb Z}_p $ we have $ \\begin{equation} \\sum\\limits_{k = 0}^{p-1} \\frac{bk+c}{m^k}a_k{\\equiv} p\\left(\\sum\\limits_{i = 1}^rc_i \\left( \\frac{{\\varepsilon}_id_i}p \\right)+\\sum\\limits_{r<j \\leq 3}c_j \\left( \\frac{d_j}p \\right)\\right) \\ ({\\rm{mod}}\\ {p^2}), \\end{equation} $ (1.99) where $ {\\varepsilon}_i\\in\\{\\pm1\\} $, $ {\\varepsilon}_i = -1 $ if $ d_i $ is not an integer square, and $ c_2 = c_3 = 0 $ if $ r = 1 $ and $ {\\varepsilon}_1 = 1 $.",
+  "examples": {}
+}
