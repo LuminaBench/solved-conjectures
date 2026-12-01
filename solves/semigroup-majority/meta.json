@@ -1,0 +1,30 @@
+{
+  "slug": "semigroup-majority",
+  "title": "An internal majority at every fixed Frobenius number",
+  "short_title": "Internal numerical semigroups",
+  "arxiv_id": "2608.19984v1",
+  "arxiv_url": "https://arxiv.org/abs/2608.19984v1",
+  "original_authors": [
+    "Mario Casas",
+    "José A. Madrid",
+    "J. C. Rosales"
+  ],
+  "original_paper_title": "Internal numerical semigroups",
+  "source_location": "Conjecture 25 on page 10, with Table 2 on page 11 and the tree in Proposition 2.",
+  "result_type": "Proof",
+  "plain_english_summary": "At every positive Frobenius number, more numerical semigroups have a child in the full numerical-semigroup tree than have none.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-01",
+  "statement_markdown": "For each positive Frobenius number, the number of internal numerical semigroups is strictly larger than the number of leaves.",
+  "check_summary": "Lean counts weighted membership windows and bounds the omitted multiplicities. The independent integer checker enumerates all 63 window sums and 54 strict margins.",
+  "lean_signature": "∀ f : ℕ, 1 ≤ f → countAt f true > countAt f false",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

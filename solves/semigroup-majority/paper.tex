@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{An internal majority at every fixed Frobenius number}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For every positive Frobenius number \(F\), strictly more numerical semigroups of Frobenius number \(F\) are internal vertices of the full numerical-semigroup tree than leaves. This proves Conjecture 25 of Casas, Madrid and Rosales. The proof counts small windows at multiplicities near \(F/2\), bounds the complementary multiplicities, and reduces the comparison to finite rational inequalities.
+\end{abstract}
+
+\section*{The counting problem}
+Write \(I_F,L_F\) for the numbers of internal vertices and leaves at \(F\).
+A numerical semigroup is an additive submonoid of the nonnegative integers with finite complement. For \(F>0\), the conditions \(F\notin S\) and \(x\in S\) for every \(x>F\) say exactly that \(F\) is its greatest gap. A vertex has a child when a minimal generator above \(F\) can be deleted. For a positive \(x\), this means there are no positive \(a,b\in S\) with \(a+b=x\). We count each semigroup with weight \(+1\) when it has a child and \(-1\) when it is a leaf.
+
+Let \(h=\lfloor(F-1)/2\rfloor\) and write \(F=2h+p\), where \(p\) is 1 or 2. Normalize counts by \(2^h\). If the multiplicity \(m\) exceeds \(h+1\), all entries in \([h+2,F-1]\) are independent, and \(F+1\) is indecomposable. For \(h\ge1\), the contribution of these semigroups is \(1/2\) when \(p=1\), and 1 when \(p=2\). In the even case \(m=h+1\) is impossible because \(2m=F\).
+
+\section*{Bounding the omitted multiplicities}
+We use Backelin's per-multiplicity estimate, which is also recorded in Singhal's Lemma 4. With \(N(F,m)\) the number at fixed \(F,m\), it gives
+\[
+ N(F,m)\le \tfrac14\,2^h(11/12)^{h-m}\qquad(2\le m,\ 2m<F).
+\]
+The accompanying formal proof derives this estimate for actual additive submonoids. In the deep range \(F=qm+r\), \(q\ge4\), it encodes each residue class by its least occupied height. Closure under addition and the gap at \(F\) constrain the heights in the complementary residue classes \(i\) and \(r-i\bmod m\). Pairing two height assignments gives an injection into a product of allowed two-column states. A column pair of width \(q\) has \((q^2+3q-2)/2\) allowed states. Bounding the product gives the displayed estimate. The case \(m\mid F\) is empty.
+
+Here are details for \(2m<F<4m\). Fix \(A=S\cap[m,h]\), let \(k=|A|\), and put \(u=\max A\). Among the \(h\) positions \(F-h,\ldots,F-1\), there are \(h-m\) disjoint pairs \((y,y+m)\). Their membership bits must be increasing, so each pair has three options. Reflection forces the positions \(F-A\) to be absent. Addition forces \(m+A\) and \(u+(A\setminus\{m\})\) to be present. The latter translates are disjoint by maximality of \(u\), and the forced gaps cannot be sums. In each pair, fixing one ordinary bit leaves at most two of the three options. The \(k\) special bits in \(m+A\) are lower endpoints or singletons. A lower endpoint fixed to one forces both bits. The additional special gap \(F-m\) is a singleton. Checking the four two-bit assignments therefore bounds the number for a fixed \(A\) by
+\[
+ 2^h(3/4)^{h-m}(1/2)^{k+1}(2/3)^{2(k-1)} .
+\]
+Summing over all \(A\) containing \(m\) gives Backelin's bound by the binomial theorem. This part of the argument also supplies a short independently reusable counting lemma.
+
+\section*{Exact weights near the middle}
+Set \(b=h+1-m\) and \(r=F+1-2m\). Choose \(n\) with \(r\le n+1,\ n<m,\ m+n<F\). Record the offsets \(A\subseteq[0,n]\) with \(m+i\in S\), including \(0\), and put \(D=A+A\). If \(r>0\) and \(r-1\in D\), the mask is inadmissible because it forces \(F\). Otherwise its number of completions is exactly
+\[
+ 2^{F-m-n-1-d},\qquad d=|D\cap[0,r-1)|.
+\]
+Indeed, the sums below \(F\) forced by the low window lie above it. A positive input above \(m+n\) added to any positive member exceeds \(F\). All remaining bits up to \(F-1\) are therefore free.
+
+If any offset \(j\in[r,n]\) is missing from \(D\), then \(2m+j>F\) cannot split into two positive members. Every completion is internal. We give all other completions weight \(-1\) to obtain a lower bound. At scale \(2^{50}\) in normalized units the contribution of an admissible mask is consequently
+\[
+ \pm 2^{50+b+p-2-n-d}.
+\]
+Starting with \(A=\{0\}\), the checker branches on each subsequent offset \(i\). Including it adds \(i+A\) and \(2i\) to \(D\). A proved invariant identifies the resulting integer with the sum over all window subsets.
+
+\section*{Strict margins}
+For \(h\ge28\), write \(t=h-m\). The endpoint is \(n=2t+p+w\). For odd \(F\), use \(t=-1,\ldots,8\) and widths
+\[
+ (6,6,6,6,6,5,4,4,2,2).
+\]
+For even \(F\), use \(t=0,\ldots,5\) and widths \((3,5,6,5,6,5)\).
+Summing the displayed per-multiplicity bound over the remaining multiplicities costs at most \(3(11/12)^{t_{\rm last}+1}\). After this subtraction, the respective normalized lower margins are
+\[
+ \frac{2393315329}{440301256704}>0,\qquad
+ \frac{856217}{1019215872}>0.
+\]
+For \(2\le h<28\) the sum stops at \(m=2\). This improves the same lower bound by \(3(11/12)^{h-1}\). The package records the shorter admissible windows for each parity and verifies every resulting strict rational comparison. In total the calculation uses 63 distinct window sums. For \(1\le F\le4\) each semigroup is internal, and the semigroup containing zero and all integers above \(F\) supplies a vertex. This proves \(I_F>L_F\) for every \(F\ge1\).
+
+\section*{Sources and reproduction}
+The question, the definition of the full tree, and Table 2 are in M. Casas, J. A. Madrid and J. C. Rosales, \emph{Internal numerical semigroups}, Proposition 2 and Conjecture 25, \href{https://arxiv.org/abs/2608.19984v1}{arXiv:2608.19984v1}. The tail bound is due to J. Backelin, \href{https://doi.org/10.7146/math.scand.a-12304}{Math. Scand. (1990), equation (18)}. See also \href{https://doi.org/10.1007/s00233-022-10282-6}{D. Singhal, Lemma 4}. R. Yonezu's \href{https://zenodo.org/records/23981119}{fixed-family comparison} covers the multiplicities satisfying \(F=2m+3\). The standalone Lean file checks the universal inequality. The independent Python program enumerates offset sets directly, recalculates all margins using exact fractions, and reproduces the first twelve rows of Table 2.
+\end{document}

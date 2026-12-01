@@ -1,0 +1,20 @@
+{
+  "target_id": "2608.19984#25",
+  "title": "Internal numerical semigroups",
+  "locator": "Casas, Madrid and Rosales, Conjecture 25",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2608.19984v1",
+  "pages": [
+    3,
+    10,
+    11
+  ],
+  "verbatim": "insF > lnsF , for F ≥ 1.",
+  "examples": {
+    "countAt": {
+      "locator": "Table 2, F = 1, leaf column",
+      "published": "1 1 0 1 29 29165 5738 34903",
+      "assertion": "countAt 1 false = 0"
+    }
+  }
+}
