@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The longest Manhattan path through the $2\times3\times4$ box}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+An ordering of all 24 points of the $2\times3\times4$ box has maximum Manhattan length $101$. This gives deficit one in the concrete case singled out by Yuan in Section 6.3 of his paper on the maximum-length grid labelling problem.
+\end{abstract}
+\section*{An upper bound from the two middle cuts}
+Use coordinates $0\le x<2$, $0\le y<3$, $0\le z<4$. A labelling orders the 24 points bijectively. The length is the sum, over consecutive points in the order, of the sums of the absolute coordinate differences. Long jumps are allowed. For each coordinate threshold $i$, a step contributes a unit precisely when its endpoints lie on opposite sides. With $s$ points on the smaller side, at most $2s$ steps can cross the cut, since each point has at most two path neighbors. There are also only 23 steps. The six thresholds, taken in coordinate order, therefore give upper bounds
+\[
+(23;\ 16,16;\ 12,23,12), \qquad U=102 .
+\]
+If length $102$ were attained, every step would cross both the cut between the two $x$-levels and the central cut between the two pairs of $z$-levels. The exclusive-or of the two side indicators would stay constant along the entire path. Each of its two values occurs at twelve vertices. A Hamiltonian order must visit both classes, so it has length at most $101$.
+
+\section*{A matching ordering}
+Number a point by $12x+4y+z$. The following order runs through every number from 0 to 23 once.
+\[
+\begin{gathered}
+5,15,8,19,1,23,4,22,0,18,9,14,\\
+21,7,12,10,13,11,16,3,20,2,17,6.
+\end{gathered}
+\]
+The six cut-crossing counts are $22,16,16,12,23,12$. Their sum is $101$, as required. The first and third side lengths are even. The obstruction from their two middle cuts is precisely the one-unit loss visible in this ordering.
+
+\section*{Verification and scope}
+The Lean proof uses twice the Manhattan distance to the center as a vertex weight. A step changing the exclusive-or class costs at least two units in the doubled inequality. Summation over the path proves the upper bound; the displayed ordering supplies equality. The independent Python checker counts the threshold crossings directly and tests reachability in the graph of steps crossing both balanced cuts. This determines the value for the box named in Section 6.3. Determining the deficit for all higher-dimensional boxes remains open.
+
+J. Yuan, \emph{The maximum length of a Hamiltonian path in the grid graph $P_m\times P_n$}, equation (6) and Section 6.3, Open Problem 1, \href{https://arxiv.org/abs/2611.19908v1}{arXiv:2611.19908v1}.
+\end{document}

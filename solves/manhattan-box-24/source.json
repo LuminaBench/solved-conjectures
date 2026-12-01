@@ -1,0 +1,26 @@
+{
+  "target_id": "2611.19908#6.3.1(24)",
+  "title": "The maximum length of a Hamiltonian path in the grid graph P_m \u00d7 P_n",
+  "locator": "Section 6.3, Open Problem 1, 24-point case on physical PDF page 10; equations (1) and (6), Appendix A.2 Table 1 on page 11.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2611.19908v1",
+  "pages": [
+    1,
+    9,
+    10,
+    11
+  ],
+  "verbatim": "the smallest unresolved case is 2 \u00d7 3 \u00d7 4 (N = 24).",
+  "supporting_quotes": [
+    "Determine",
+    "Proposition 6.1",
+    "Exact values for N"
+  ],
+  "examples": {
+    "boxLength": {
+      "locator": "Appendix A.2, Table 1 first row gives 5 as an attained maximum for 2 \u00d7 2.",
+      "published": "2 2 4 5 6 1",
+      "assertion": "boxLength (a := 2) (b := 2) (c := 1) (n := 3) ![(0,0,0), (1,1,0), (0,1,0), (1,0,0)] = 5"
+    }
+  }
+}

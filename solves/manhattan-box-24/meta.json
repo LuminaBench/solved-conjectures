@@ -1,0 +1,28 @@
+{
+  "slug": "manhattan-box-24",
+  "title": "The longest Manhattan path through the 2 by 3 by 4 box",
+  "short_title": "The 24-point Manhattan box",
+  "arxiv_id": "2611.19908v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.19908v1",
+  "original_authors": [
+    "Jiajun Yuan"
+  ],
+  "original_paper_title": "The maximum length of a Hamiltonian path in the grid graph P_m × P_n",
+  "source_location": "Section 6.3, Open Problem 1, explicitly named 24-point box; equation (6) and Table 1.",
+  "result_type": "Proof",
+  "plain_english_summary": "The greatest possible sum of consecutive Manhattan distances in an ordering of the 24 points of a 2 by 3 by 4 box is 101. Its deficit from the source’s coordinate bound is one.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-01",
+  "statement_markdown": "Some Hamiltonian ordering of the 2 × 3 × 4 box has Manhattan length 101, and every Hamiltonian ordering has length at most 101.",
+  "check_summary": "Lean verifies the ordering and a universal upper bound using the two median planes. The Python checker independently counts threshold crossings and tests connected components of the graph of edges crossing both balanced cuts.",
+  "lean_signature": "(∃ p, Function.Bijective p ∧ boxLength p = 101) ∧ ∀ p, Function.Bijective p → boxLength p ≤ 101",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
