@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A non-break preperiod in continuous subtraction Nim}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For the move set $\{2,8,13\}$ the continuous subtraction Nim function has least preperiod $9$ and period $5$. No nonnegative integer combination of the three moves equals $9$. This gives an affirmative answer to Question 2 of Moriwaki.
+\end{abstract}
+
+\section*{The example}
+A position is a nonnegative real number $x$. A player subtracts one legal move $s\le x$, and the Nim value $g(x)$ is the least nonnegative integer absent from the values of the reachable positions. In the source terminology a break is a nonnegative integer combination of the moves. Its definition does not require a jump in the value function.
+
+Choose $S=\{2,8,13\}$. Each move is integral, so the whole game on a unit interval has the same legal move tree as the game at its left endpoint. Write $g(x)=v(\lfloor x\rfloor)$. The first nine values, in order starting at zero, are
+\[
+0,\ 0,\ 1,\ 1,\ 0,\ 0,\ 1,\ 1,\ 2.
+\]
+From index $9$ onward the repeating block is $2,0,0,1,1$. To verify the formula, its tail can equivalently be written $v(n)=\lfloor (n\bmod 5)/2\rfloor$. For $0\le n\le26$, direct substitution shows that no legal predecessor has value $v(n)$ and that each smaller nonnegative value occurs among the legal predecessors. For $n\ge22$, put $r=22+((n-22)\bmod5)$. All moves are legal at both indices. The indices $n-d$ and $r-d$ are at least $9$ and are congruent modulo $5$ for $d\in\{0,2,8,13\}$. This proves the mex formula for every integer index and hence for every real position.
+
+\section*{Minimality on the real half-line}
+The five-step shift preserves every value for $x\ge9$. Suppose a positive real period $p$ worked from $b$ with $0\le b<9$. Set $y=\max\{b,8\}$. The function has value $2$ throughout $[8,9)$ and value $1$ throughout $[13,14)$, so $g(y)\ne g(y+5)$. Choose an integer $k$ large enough that $y+kp\ge9$. Repeatedly shifting the two positions by $p$ preserves each of their values. At the translated positions, period $5$ forces equality. This is a contradiction. It excludes every earlier onset, including nonintegral onsets and periods. Finally, in any representation $9=2a+8b+13c$ with nonnegative integer coefficients one has $c=0$, leaving an even right-hand side. Thus $9$ is the least preperiod and is not a break.
+
+\section*{Source and reproduction}
+Y. Moriwaki, \emph{Subtraction Nim with Continuous Parameters}, Definitions 1--3 and Question 2, \href{https://arxiv.org/abs/2606.11658v1}{arXiv:2606.11658v1}. The standalone Lean proof checks the full real-domain statement. The independent Python checker obtains the values directly from the game, identifies a repeated window of thirteen values, and tests the semigroup representation at the resulting onset.
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "slug": "subtraction-nim-onset",
+  "title": "A non-break preperiod in continuous subtraction Nim",
+  "short_title": "A non-break preperiod in subtraction Nim",
+  "arxiv_id": "2606.11658v1",
+  "arxiv_url": "https://arxiv.org/abs/2606.11658v1",
+  "original_authors": [
+    "Yuto Moriwaki"
+  ],
+  "original_paper_title": "Subtraction Nim with Continuous Parameters",
+  "source_location": "Question 2 on printed page 6, using Definitions 1–3 and Proposition 1.",
+  "result_type": "Proof",
+  "plain_english_summary": "With legal moves 2, 8 and 13, the continuous subtraction game first becomes periodic at heap size 9, which cannot be written as a sum of moves.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-01",
+  "statement_markdown": "There exists a finite nonempty set of positive real subtraction moves whose continuous Nim-value function has a least real preperiod outside the additive monoid of moves.",
+  "check_summary": "Lean verifies the mex recurrence on the real half-line and excludes every earlier onset for every positive real period. The independent checker builds recurrence windows directly and recovers onset 9 and period 5.",
+  "lean_signature": "∃ S : Finset ℝ, S.Nonempty ∧ (∀ s ∈ S, 0 < s) ∧ ∃ g t, … ∧ ¬ generatedPoint S t",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
