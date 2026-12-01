@@ -1,0 +1,29 @@
+{
+  "slug": "transitive-graph-intersections",
+  "title": "A vertex-transitive counterexample for intersecting graph families",
+  "short_title": "Vertex transitivity and intersecting graph families",
+  "arxiv_id": "2611.27793v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.27793v1",
+  "original_authors": [
+    "Yijia Fang",
+    "Hao Huang"
+  ],
+  "original_paper_title": "Extremal K_t-intersecting graph families for large t",
+  "source_location": "Question 7.1, pages 21–22",
+  "result_type": "Disproved",
+  "statement_markdown": "Does vertex transitivity characterize connected graphs H for which every H-intersecting family on n vertices has density at most 2^(-e(H)) for all n at least |V(H)|?",
+  "plain_english_summary": "A connected vertex-transitive graph on 40 vertices occurs in the intersection of every two members of a family more than twice as large as the family obtained by fixing one labelled copy.",
+  "check_summary": "Lean proves the full negation using relative permutation cycle types. An independent checker constructs 627 ladder embeddings and verifies the 720 edges of every image.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ (∀ (V : Type) [Fintype V] (H : SimpleGraph V), H.Connected →\n    ((∀ (W : Type) [Fintype W], Fintype.card V ≤ Fintype.card W →\n      let good := fun F : Finset (SimpleGraph W) =>\n        ∀ A ∈ F, ∀ B ∈ F, ∃ e : V ↪ W,\n          ∀ u v, H.Adj u v → A.Adj (e u) (e v) ∧ B.Adj (e u) (e v)\n      let bound := 2 ^ (Nat.choose (Fintype.card W) 2 - Nat.card ↥H.edgeSet)\n      (∀ F, good F → F.card ≤ bound) ∧ ∃ F, good F ∧ F.card = bound) ↔\n    ∀ u v, ∃ e : H ≃g H, e u = v))",
+  "verified_date": "2026-12-01",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

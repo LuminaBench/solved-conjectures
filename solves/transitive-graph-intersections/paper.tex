@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A vertex-transitive counterexample for intersecting graph families}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Fang and Huang ask which connected graphs $H$ have the following property. For every $n\geq |V(H)|$, the largest family of labelled graphs on $n$ vertices whose pairwise intersections contain a copy of $H$ has density $1/2^{e(H)}$. They ask whether vertex transitivity characterizes these graphs. We exhibit a connected vertex-transitive graph on 40 vertices for which the maximum is already strictly larger on its own vertex set. The construction uses complements of perfect matchings.
+\end{abstract}
+
+\section*{The graph and the family}
+Take two sets of vertices $A_i,B_i$ indexed by $i\in\mathbb Z/20\mathbb Z$. Let $D$ have the sixty edges $A_iB_j$ with $j-i\in\{-1,0,1\}$, and let $H$ be the complement of $D$ in $K_{40}$. Each side induces a clique in $H$, and $A_0B_4$ joins them. Index translations and the interchange of the two sides preserve $D$ and act transitively on the forty vertices. Thus $H$ is connected and vertex-transitive.
+
+For each permutation $p$ of the indices, take the graph $G_p$ obtained from $K_{40}$ by deleting the matching $\{A_iB_{p(i)}:i\in\mathbb Z/20\mathbb Z\}$. These graphs are distinct. Their number is
+\[
+20!=2{,}432{,}902{,}008{,}176{,}640{,}000
+  > 1{,}152{,}921{,}504{,}606{,}846{,}976=2^{60}.
+\]
+Exactly $2^{60}$ graphs on these vertices contain any one fixed labelled copy of $H$, since only its sixty missing edges are free.
+
+\section*{A copy in every intersection}
+The graph $D$ is a circular ladder. At each odd column interchange the two names of its vertices. The rungs are then the edges inside a column, and the other edges run along the two rails between consecutive columns.
+
+Fix two permutations $p,q$. The union of their deleted matchings splits into common single edges and alternating even cycles. Allocate one column to each single edge and $k$ consecutive columns to each cycle of length $2k$. This uses exactly twenty columns. A common edge fits on its rung. For $k\geq2$ the perimeter of the rectangular ladder on $k$ columns is a cycle on all $2k$ vertices. These placements give a bijection sending the entire union into $D$. Taking complements gives a spanning copy of $H$ in $G_p\cap G_q$.
+
+All $20!$ graphs therefore form an $H$-intersecting family. Dividing its size and the fixed-copy count by $2^{780}$ gives the desired strict density inequality. This answers Question 7.1 in the negative.
+
+\section*{Verification}
+The Lean proof encodes pairs of matchings by the cycle type of their relative permutation. Two permutations made from alternating adjacent transpositions realize a cycle block of each length from two to twenty. Products with disjoint supports concatenate the blocks, and unused indices give fixed points. The proof also checks connectivity, transitivity, the edge count and the exact size inequality. A separate integer checker builds the ladder perimeters and relabels all 720 host edges for each of the 627 partitions of twenty.
+
+\begin{thebibliography}{1}
+\bibitem{fh} Y. Fang and H. Huang, \emph{Extremal $K_t$-intersecting graph families for large $t$}, Question 7.1, \href{https://arxiv.org/abs/2611.27793v1}{arXiv:2611.27793v1} (2026).
+\end{thebibliography}
+\end{document}
