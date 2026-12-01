@@ -1,0 +1,29 @@
+{
+  "slug": "ferrers-triangle-faces",
+  "title": "The Ferrers diagram polytope has the face lattice of a product of triangles",
+  "short_title": "The face lattice of the Ferrers diagram polytope",
+  "arxiv_id": "2604.27868v1",
+  "arxiv_url": "https://arxiv.org/abs/2604.27868v1",
+  "original_authors": [
+    "Hugo Beeloo-Sauerbier Couvée",
+    "Alessandro Neri"
+  ],
+  "original_paper_title": "Irreducible Ferrers diagrams in the Etzion-Silberstein conjecture",
+  "source_location": "Conjecture 5.28, using the linear model in equation (11) and the vertices in Proposition 5.25",
+  "result_type": "Proved",
+  "statement_markdown": "For every d ≥ 3, the polytope P_d is combinatorially equivalent to the Cartesian product of d − 2 triangles.",
+  "plain_english_summary": "The source describes the vertices of a Ferrers diagram polytope. The same words label the vertices of a product of triangles, and the correspondence preserves every face inclusion in both directions.",
+  "check_summary": "Lean constructs witnesses for arbitrary coordinate cuts in the source’s affine model and proves the complete face orders isomorphic for all dimensions. Independently, exact rational elimination checks every feasible basic solution and the full face incidences through four factors.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "∀ k : ℕ, 1 ≤ k → Nonempty (↥(cells k true) ≃o ↥(cells k false))",
+  "verified_date": "2026-12-01",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

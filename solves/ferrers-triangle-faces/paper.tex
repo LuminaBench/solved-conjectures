@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The Ferrers diagram polytope has the face lattice of a product of triangles}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For every $d\geq 3$, the faces of the Ferrers diagram polytope $P_d$ are ordered exactly as the faces of a product of $d-2$ triangles. This proves Conjecture 5.28 of Beeloo-Sauerbier Couv\'ee and Neri. Their vertex description gives a short proof by coordinate incidences. We also give a direct realization of the incidences that can be checked in Lean.
+\end{abstract}
+
+\paragraph{The face correspondence.}
+Put $k=d-2$. The source gives a linear isomorphism from $P_d$ to the polytope $L_d$ in equation (11). Its triples $(x_i,y_i,z_i)$ are nonnegative and satisfy
+\[
+x_i+y_i+2z_i=2+z_{i-1}+z_{i+1}\qquad(1\leq i\leq k),\qquad z_0=z_{k+1}=0.
+\]
+Compare this with $T=(\Delta^2)^k$, represented by nonnegative triples whose entries in each row sum to one. A face of either polytope is the intersection with a collection of coordinate hyperplanes, with the empty face also included. Indeed every face of a polytope is the intersection of its tight defining inequalities, and coordinate nonnegativity supplies all the inequalities in these two affine slices.
+
+Proposition 5.25 and Theorem 5.20 of the source give precisely one vertex of $L_d$ for every choice of one positive coordinate in each triple. Send each vertex to the vertex of $T$ with that same pattern. For any set of coordinates prescribed to be zero, this bijection sends the vertices satisfying all prescriptions to exactly those satisfying them in $T$. Each face of a polytope is the convex hull of its vertices. The bijection therefore identifies its face order, including its bottom and top elements, with the face order of $T$. This proves the conjecture.
+
+\paragraph{A direct construction for the formal proof.}
+Given a word selecting one coordinate in each row, decompose the rows selecting $z$ into maximal consecutive blocks. On a block of length $m$ put $z_i=r(m+1-r)$ at position $r=1,\ldots,m$, and put $z_i=0$ elsewhere. The second difference identity $2z_i-z_{i-1}-z_{i+1}=2$ holds throughout each block, including its ends. At a row selecting $x$ or $y$, put $2+z_{i-1}+z_{i+1}$ in that coordinate. All remaining coordinates are zero. The resulting point of $L_d$ has precisely the prescribed support. The word also gives a point of $T$ by assigning one to each selected coordinate.
+
+Every feasible point of either model has some positive coordinate in each row. Given a feasible point $v$ and a specified nonzero coordinate of $v$, select that coordinate in its row and any nonzero coordinate in every other row. The word yields a feasible point of the other model that preserves the specified nonzero coordinate and every zero of $v$. If one coordinate cut fails to be included in another, this construction transfers a point witnessing the failure. Thus cut inclusions agree in both directions. The full coordinate set presents the empty cut since $k\geq1$. Passing from presentations to faces gives the asserted order isomorphism.
+
+\paragraph{Verification.}
+Lean checks this construction on real coordinates for all $k\geq1$. Rows outside the finite range are padded with zeros. The identification of $P_d$ with equation (11) comes from the source, and the identification of coordinate cuts with faces uses the affine-slice argument above. A separate rational-arithmetic checker enumerates every feasible basic solution for $1\leq k\leq4$ and compares the corresponding face incidences with the product model.
+
+\paragraph{Source.}
+H. Beeloo-Sauerbier Couv\'ee and A. Neri, \emph{Irreducible Ferrers diagrams in the Etzion--Silberstein conjecture}, Theorem 5.20, Proposition 5.25, and Conjecture 5.28. \href{https://arxiv.org/abs/2604.27868v1}{arXiv:2604.27868v1}.
+\end{document}

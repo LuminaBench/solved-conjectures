@@ -1,0 +1,31 @@
+{
+  "target_id": "2604.27868#5.28",
+  "title": "Irreducible Ferrers diagrams in the Etzion-Silberstein conjecture",
+  "locator": "Conjecture 5.28 (physical page 41), using the linearly isomorphic model L_d in (11) and its nonnegative-coordinate faces",
+  "direction": "prove",
+  "verbatim": "Conjecture 5.28. For all d ≥ 3, the polytope Pd is combinatorially equivalent to the Cartesian product of d − 2 triangles.",
+  "pdf_url": "https://arxiv.org/pdf/2604.27868v1",
+  "pages": [
+    34,
+    36,
+    39,
+    41
+  ],
+  "supporting_quotes": [
+    "In summary, the linearly isomorphic polytopes Pd , P′d , Kd , Ld are related to each other as follows:",
+    "the i-th equality of the last block becomes",
+    "the verification for d ≤ 7, the system of linear inequalities (11) also closely resembles that of a product of triangles of all d, and thus we conjecture this combinatorial equivalence for all d."
+  ],
+  "examples": {
+    "body": {
+      "locator": "Example 5.27 with Equation (12), k=1. The point (2,0) lifts to (2,0,0).",
+      "published": "V(K3 ) = {(0, 0), (2, 0), (0, 2)}",
+      "assertion": "Pi.single 1 (Pi.single (0 : Fin 3) (2 : ℝ)) ∈ body 1 true"
+    },
+    "cells": {
+      "locator": "Example 5.27 lists (2,0) as a vertex; the face it spans lifts to the singleton (2,0,0).",
+      "published": "Example 5.27. The vertices of K3 (k = 1) are V(K3 ) = {(0, 0), (2, 0), (0, 2)}",
+      "assertion": "({Pi.single 1 (Pi.single (0 : Fin 3) (2 : ℝ))} : Set _) ∈ cells 1 true"
+    }
+  }
+}
