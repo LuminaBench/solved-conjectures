@@ -1,0 +1,34 @@
+{
+  "target_id": "doi:10.46793/match.98-1.26326#1",
+  "title": "Sharp Bounds for the Degree-Ratio Sombor Index via Spectral Radii",
+  "authors": [
+    "Wen-li Wang",
+    "Akbar Jahanbani"
+  ],
+  "locator": "Conjecture 1, printed page 395, section 6",
+  "verbatim": "Conjecture 1. Let T be a tree of order n ≥ 3. Then\n\n               q(T )       {︂ q(P )\n                                 n       q(Spn (k)) }︂\n                      ≤ max           ,               ,\n             DRSO(T )        DRSO(Pn ) DRSO(Spn (k))\n\nwhere Spn (k) denotes a balanced spider on n vertices with center degree k\n(legs as equal as possible), and the maximum is attained precisely by\n\n   • the path Pn for n = 3, 4, 5, 6;\n\n   • a balanced spider Spn (kn ) with an optimal center degree kn for all\n     n ≥ 7.\n\nMoreover, kn tends to infinity as n → ∞.",
+  "pages": [
+    2,
+    16,
+    17
+  ],
+  "pdf_url": "https://match.pmf.kg.ac.rs/electronic_versions/Match98/n1/match98n1_379-396.pdf",
+  "direction": "disprove",
+  "examples": {
+    "model": {
+      "locator": "Section 6, printed page 394, seven-vertex spider description",
+      "published": "In the table, a spider is denoted by the lengths of its legs; e.g. Spider\n(2, 2, 2) is the tree consisting of a center of degree 3 to which three paths\nof length 2 are attached (overall n = 1 + 3 · 2 = 7).",
+      "assertion": "(model 7 3).Adj 0 3 ∧ (model 7 3).Adj 3 6 ∧ ¬(model 7 3).Adj 0 6"
+    },
+    "rating": {
+      "locator": "Table 1, printed page 395, order 3",
+      "published": "3       P3 (S3 )          2              3      √    √ 17√            0.7276",
+      "assertion": "rating (model 3 2) = 3 / Real.sqrt 17"
+    }
+  },
+  "supporting_quotes": [
+    "In all spider cases the legs are as balanced as possible (their lengths differ by at most one).",
+    "Q(G) = D(G) + A(G), where D(G) is\nthe diagonal matrix of vertex degrees and A(G) is the adjacency matrix.\nLet q(G) denote the spectral radius of Q(G).",
+    "the degree-ratio Sombor\nindex, was first introduced in [9] and is defined as\n                                           √︄(︃        )︃2       (︃        )︃2\n                                  ∑︂              du                  dv\n                  DRSO(G) =                                  +                   .\n                                                  dv                  du\n                                 uv∈E(G)"
+  ]
+}

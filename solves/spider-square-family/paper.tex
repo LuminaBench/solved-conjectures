@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\newcommand{\dr}{\operatorname{DRSO}}
+\title{A family of trees with larger spectral ratios than balanced spiders}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A family of trees with larger spectral ratios than balanced spiders) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Wang and Jahanbani proposed that a balanced spider maximizes the ratio of the signless Laplacian spectral radius to the degree-ratio Sombor index among trees of each order at least seven. For every integer $s\ge8$ we construct a tree on $(4s+1)^2$ vertices whose ratio exceeds that of every balanced spider of the same order. The argument gives explicit rational bounds for the two ratios. Its formalization in Lean includes the tree construction, the degree counts and the strict inequality for every possible center degree.
+\end{abstract}
+
+\section*{A family of branching trees}
+For a tree $T$ with adjacency matrix $A$ and degree matrix $D$, let $q(T)$ be the largest eigenvalue of $D+A$. For positive degrees put
+\[
+ c(a,b)=\sqrt{(a/b)^2+(b/a)^2},\qquad
+ \dr(T)=\sum_{uv\in E(T)} c(d_u,d_v).
+\]
+The quadratic form of $D+A$ is $\sum_{uv\in E(T)}(x_u+x_v)^2$. It is nonnegative, so $q(T)$ is its spectral radius.
+
+Fix $s\ge8$ and set $t=8s$. Give a central vertex $t$ neighbors. From each of those neighbors grow two disjoint paths of length $s$. This tree $B_s$ has $m=t+2ts$ edges and $m+1=(4s+1)^2$ vertices. The degrees at the ends of the $t$ central edges are $t$ and $3$. Each of the $2t$ paths contributes one edge of type $(3,2)$, one of type $(2,1)$ and $s-2$ of type $(2,2)$.
+
+The unit vector at the central vertex gives $q(B_s)\ge t$. Using $c(t,3)\le t/3+3/t$, $c(3,2)\le5/3$, $c(2,1)\le21/10$ and $c(2,2)\le3/2$, we obtain
+\begin{align*}
+ \dr(B_s)&=t\,c(t,3)+2t\big[c(3,2)+c(2,1)+(s-2)c(2,2)\big]\\
+ &\le \tfrac{17}{24}t^2+\tfrac{23}{15}t+3\le \tfrac34t^2.
+\end{align*}
+The final bound holds for $t\ge64$. Consequently $q(B_s)/\dr(B_s)\ge 4/(3t)$.
+
+\newpage
+\section*{Comparison with every balanced spider}
+Let $S$ be a balanced spider of the same order, with center degree $2\le k\le m$. Degree two includes the path. Give the center weight $k-1$ and every other vertex weight one. For $a,b>0$,
+\[
+ (y+z)^2\le(1+b/a)y^2+(1+a/b)z^2 .
+\]
+The difference of the two sides, with the larger first, is $(\sqrt{b/a}\,y-\sqrt{a/b}\,z)^2$. On an edge use the two endpoint weights for $a,b$. Summation charges at most $k+k/(k-1)\le k+2$ at the center, at most $2+(k-1)+1$ at its neighbors and at most four elsewhere. The Rayleigh quotient therefore gives $q(S)\le k+2$.
+
+Each of the $k$ central edges contributes at least $k/2$ to the index. Every other edge contributes at least $\sqrt{2}>7/5$. We claim that
+\[
+ \frac{q(S)}{\dr(S)}\le
+ \frac{k+2}{k^2/2+(m-k)7/5}<\frac{5}{4t}.
+\]
+For the strict inequality use $m=t+t^2/4$. After multiplying by the positive denominators, it suffices that
+\[
+ 5k^2-(8t+14)k+\tfrac72 t^2-2t>0 .
+\]
+Twenty times the left side equals
+\[
+ (10k-8t-14)^2+6t^2-264t-196,
+\]
+which is positive for $t\ge64$. Since $5/4<4/3$, the tree $B_s$ has strictly larger ratio than every proposed balanced-spider maximizer. This disproves Conjecture 1 at infinitely many orders.
+
+\section*{Formal and computational verification}
+The Lean theorem \texttt{SquareTrees.unbounded\_family} proves the existence assertion for every integer $s\ge8$. Its graph construction uses an explicit parent map. The proof counts its children, proves connectedness and acyclicity, evaluates the index, and bounds the Rayleigh quotient. A separate exact checker constructs the trees directly and uses integer square roots to enclose the edge costs. It confirms all 93,082 comparisons for $s=8,9,12,20,31,64$.
+
+\paragraph{Source.} W.-L. Wang and A. Jahanbani, \emph{Sharp Bounds for the Degree-Ratio Sombor Index via Spectral Radii}, MATCH Communications in Mathematical and in Computer Chemistry, vol.~98, no.~1, pp.~379--396, Conjecture~1 on p.~395. DOI 10.46793/match.98-1.26326.
+\end{document}

@@ -1,0 +1,29 @@
+{
+  "slug": "spider-square-family",
+  "title": "A family of trees with larger spectral ratios than balanced spiders",
+  "short_title": "Infinitely many tree counterexamples",
+  "original_authors": [
+    "Wen-li Wang",
+    "Akbar Jahanbani"
+  ],
+  "original_paper_title": "Sharp Bounds for the Degree-Ratio Sombor Index via Spectral Radii",
+  "source_id": "doi:10.46793/match.98-1.26326",
+  "source_url": "https://match.pmf.kg.ac.rs/electronic_versions/Match98/n1/match98n1_379-396.pdf",
+  "source_version": "sha256:fa94195d3fcf1df4f044b6aa4ef32f8bb54596b522890a5bd1d52eb00413b18a",
+  "source_location": "Section 6, Conjecture 1, printed page 395",
+  "result_type": "Counterexample",
+  "plain_english_summary": "For each integer s at least eight, an explicit tree on (4s+1) squared vertices beats every balanced spider of the same order in the ratio of signless Laplacian spectral radius to degree-ratio Sombor index.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-01",
+  "statement_markdown": "At t=8s and s at least eight, the branching tree has ratio at least 4/(3t). Every balanced spider of the same order has ratio strictly below 5/(4t).",
+  "check_summary": "Lean proves the graph construction and degree counts, the Rayleigh and Sombor bounds and the original conjecture negation. Independent rational enclosures verify 93,082 comparisons over six orders.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,48 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Conjecture 1. Let T be a tree of order n ≥ 3. Then q(T ) {︂ q(P ) n q(Spn (k)) }︂ ≤ max , , DRSO(T ) DRSO(Pn ) DRSO(Spn (k)) where Spn (k) denotes a balanced spider on n vertices with center degree k (legs as equal as possible), and the maximum is attained precisely by • the path Pn for n = 3, 4, 5, 6; • a balanced spider Spn (kn ) with an optimal center degree kn for all n ≥ 7. Moreover, kn tends to infinity as n → ∞. | **Definition `model`** For natural numbers $n, k \in \mathbb{N}$, $\mathrm{model}(n, k)$ is the simple graph on the finite vertex set $\mathrm{Fin}\ n = \{0, 1, \dots, n - 1\}$ generated from the relation $R(a, b) \iff (a.\mathrm{val} < b.\mathrm{val} \land a.\mathrm{val} = b.\mathrm{val} - k)$ via `SimpleGraph.fromRel`—that is, two vertices $a, b \in \mathrm{Fin}\ n$ are adjacent in $\mathrm{model}(n, k)$ if and only if $a \neq b$ and either - $a.\mathrm{val} < b.\mathrm{val}$ and $a.\mathrm{val} = b.\mathrm{val} - k$, or - $b.\mathrm{val} < a.\mathrm{val}$ and $b.\mathrm{val} = a.\mathrm{val} - k$, where $a.\mathrm{val}, b.\mathrm{val} \in \mathbb{N}$ are the underlying natural numbers strictly less than $n$, and subtraction is truncated subtraction on $\mathbb{N}$. **Theorem `check_model`** In the simple graph $\mathrm{model}(7, 3)$ on $\mathrm{Fin}\ 7$: - vertex $0$ is adjacent to vertex $3$, and - vertex $3$ is adjacent to vertex $6$, and - vertex $0$ is **not** adjacent to vertex $6$. **Definition `rating` (noncomputable)** For an implicit natural number $n \in \mathbb{N}$ and a simple graph $G$ on $\mathrm{Fin}\ n$, $\mathrm{rating}(G) \in \mathbb{R}$ is defined (using classical decidability) as follows: - Let $d : \mathrm{Fin}\ n \to \mathbb{N}$ map each vertex $a \in \mathrm{Fin}\ n$ to the cardinality of the finite set $\{b \in \mathrm{Fin}\ n \mid G.\mathrm{Adj}\ a\ b\}$ (the degree of $a$ in $G$). - Let $e \subseteq \mathrm{Fin}\ n \times \mathrm{Fin}\ n$ be the finite set of all ordered pairs $p = (p_1, p_2) \in \mathrm{Fin}\ n \times \mathrm{Fin}\ n$ such that $p_1 < p_2$ and $G.\mathrm{Adj}\ p_1\ p_2$. - Then $\mathrm{rating}(G)$ is the real quotient: - **Numerator:** the supremum in $\mathbb{R}$ (`sSup`) of the set of all real numbers $r \in \mathbb{R}$ such that there exists a function $x : \mathrm{Fin}\ n \to \mathbb{R}$ satisfying both 1. $0 < \sum_{v \in \mathrm{Fin}\ n} (x(v))^2$, and 2. $r = \dfrac{\sum_{p \in e} (x(p_1) + x(p_2))^2}{\sum_{v \in \mathrm{Fin}\ n} (x(v))^2}$. - **Denominator:** $\displaystyle \sum_{p \in e} \sqrt{\left(\frac{(d(p_1) : \mathbb{R})}{(d(p_2) : \mathbb{R})}\right)^2 + \left(\frac{(d(p_2) : \mathbb{R})}{(d(p_1) : \mathbb{R})}\right)^2}$, where $d(p_1)$ and $d(p_2)$ are cast from $\mathbb{N}$ to $\mathbb{R}$ and $\sqrt{\cdot}$ is the real square root (`Real.sqrt`). **Theorem `check_rating`** The real number $\mathrm{rating}(\mathrm{model}(3, 2))$ equals $3 / \sqrt{17}$. **Final Proposition** It is **not** the case that there exists a function $k : \mathbb{N} \to \mathbb{N}$ such that all three of the following hold: 1. $k$ tends to `atTop` as its input tends to `atTop` (i.e., for every $M \in \mathbb{N}$, there exists $N \in \mathbb{N}$ such that for every $n \in \mathbb{N}$, if $N \le n$ then $M \le k(n)$); 2. for every natural number $n \in \mathbb{N}$, if $3 \le n$, then $2 \le k(n)$ and $k(n) < n$; 3. for every natural number $n \in \mathbb{N}$, if $3 \le n$, then for every simple graph $G$ on $\mathrm{Fin}\ n$, if $G$ is a tree (`G.IsTree`), then—letting $H$ be the simple graph $\mathrm{model}(n, 2)$ if $n \le 6$ and $\mathrm{model}(n, k(n))$ if $\neg(n \le 6)$ (i.e., $n > 6$)—both of the following hold: - $\mathrm{rating}(G) \le \mathrm{rating}(H)$, and - $\mathrm{rating}(G) = \mathrm{rating}(H)$ if and only if there exists a graph isomorphism between $G$ and $H$ (`Nonempty (G ≃g H)`). | gemini-4-neon-high · PASS · The literal blind translation, Lean definitions, published-example checks, and final theorem faithfully match Conjecture 1 from Wang and Jahanbani (printed pages 380, 394, 395) and the requested disprove polarity. 1. Translation fidelity: The blind translation accurately reflects `model`, `check_model`, `rating`, `check_rating`, and the final proposition in `locked_spec`, including truncated natural-number subtraction in `model`, classical decidability and `sSup` in `rating`, the `Fin n` domain, and all quantifiers and connectives. 2. Definitions and encodings: For `3 <= n` and `2 <= k < n`, `model n k` connects each `b in {1, ..., n-1}` to `b - k`, yielding a tree with root `0` of degree `k` and `k` legs of lengths `floor((n-1)/k)` and `ceil((n-1)/k)`; thus `model n 2` is isomorphic to the path `P_n` (for `n >= 3`) and `model n k` is the unique (up to isomorphism) balanced spider `Sp_n(k)`. In `rating`, `e` selects each undirected edge `{u, v}` exactly once (with `u < v`), the numerator `sSup` of `(sum_{p in e} (x p.1 + x p.2)^2) / sum_v x_v^2` over nonzero `x : Fin n -> R` is the exact Rayleigh-Ritz maximum eigenvalue (hence spectral radius `q(G)`) of the positive semidefinite signless Laplacian `Q(G) = D(G) + A(G)`, and the denominator `sum_{p in e} sqrt((d_u/d_v)^2 + (d_v/d_u)^2)` is `DRSO(G)` with positive degrees and positive denominator on every tree of order `n >= 3`. 3. Published examples: Both cited assertions are included and proved—`check_model` checks the length-2 leg `0-3-6` (with `0` not adjacent to `6`) in `model 7 3` (Spider `(2, 2, 2)`), and `check_rating` proves `rating (model 3 2) = 3 / Real.sqrt 17`, matching the `n = 3` row of Table 1 (`q(P_3) = 3`, `DRSO(P_3) = sqrt(17)`). 4. Exact theorem, bounds, and polarity: The final proposition states the negation (`direction: disprove`) of the existence of `k : N -> N` with `k -> atTop`, `2 <= k n < n` for `n >= 3`, and `rating G <= rating H` with equality iff `G ≃g H` for every tree `G` on `Fin n` (`n >= 3`), where `H = model n 2` for `n <= 6` and `H = model n (k n)` for `n >= 7`. Every clause matches Conjecture 1 verbatim, and the bound `2 <= k n < n` for `n >= 3` introduces no spurious restriction (center degrees in an `n`-vertex tree satisfy `k < n`, `k = 1` gives `P_n ≃g model n 2`, and `k n` is unused for `n <= 6`). |
+
+Conjecture 1, printed page 395, section 6
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 b45cfc30cbdb230a73478880c2a561cc9bc8750cc43618c137dea1877f1b0f60
+Proof.lean SHA256 df272388e7e389daceab304fbcfb0b3a17240643085276e7fcdcc4b20b43d973
+verify.py SHA256 e603bea393bd2021e2c6efb68788d553be0eb00e9561a0559742e439f8110f77
+Independent checker: exit 0
+{
+  "rows": [
+    {
+      "parameter": 8,
+      "vertices": 1089,
+      "comparisons": 1087
+    },
+    {
+      "parameter": 9,
+      "vertices": 1369,
+      "comparisons": 1367
+    },
+    {
+      "parameter": 12,
+      "vertices": 2401,
+      "comparisons": 2399
+    },
+    {
+      "parameter": 20,
+      "vertices": 6561,
+      "comparisons": 6559
+    },
+    {
+      "parameter": 31,
+      "vertices": 15625,
+      "comparisons": 15623
+    },
+    {
+      "parameter": 64,
+      "vertices": 66049,
+      "comparisons": 66047
+    }
+  ],
+  "comparisons": 93082
+}
