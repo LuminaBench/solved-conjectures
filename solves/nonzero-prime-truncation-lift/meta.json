@@ -1,0 +1,28 @@
+{
+  "slug": "nonzero-prime-truncation-lift",
+  "title": "A nonzero Ramanujan-type sum disproving the composite-truncation lift",
+  "short_title": "A nonzero counterexample to the prime-truncation lift",
+  "arxiv_id": "1911.05456v10",
+  "arxiv_url": "https://arxiv.org/abs/1911.05456v10",
+  "original_authors": [
+    "Zhi-Wei Sun"
+  ],
+  "original_paper_title": "New series for powers of π and related congruences",
+  "source_location": "Published Conjecture 1.2, equation (1.100) and the following conclusion, Electronic Research Archive 28 (2020)",
+  "result_type": "Disproved",
+  "statement_markdown": "Do prime truncation congruences, root growth and an algebraic analytic value enforce Sun’s p-adic integrality assertion at all composite truncations?",
+  "plain_english_summary": "The weighted series sums to 1/π and ordinary prime cutoffs have the asserted residues. At prime five and multiplier two the proposed 5-adic integer is 110011/5120.",
+  "check_summary": "Lean proves exact telescoping, integer coefficients of root growth one, convergence to 1/π, every required prime congruence and the exact denominator obstruction. A separate rational checker checks 750 coefficients and all 130 eligible primes below 750.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_signature": "¬ ∀ (a : ℕ → ℤ) (b c m d₁ d₂ d₃ : ℤ) (c₁ c₂ c₃ : ℚ),\n    let S := fun n : ℕ => ∑ k ∈ Finset.range n, (((b : ℚ)*k+c)*(a k : ℚ))/(m : ℚ)^k\n    (¬ ∃ A x : ℤ, ∀ n : ℕ, a n = A * (Nat.choose (2*n) n : ℤ) *\n      ∑ k ∈ Finset.range (n+1), (Nat.choose (2*k) k : ℤ)^2 *\n        (Nat.choose (2*(n-k)) (n-k) : ℤ) * x^(n-k)) →\n    b*c*m ≠ 0 →\n    (∃ r : ℝ, Filter.Tendsto (fun n : ℕ => |(a n : ℝ)| ^ (1/(n:ℝ))) Filter.atTop (nhds r) ∧\n      r < |(m:ℝ)|) →\n    (∃ L : ℝ, Filter.Tendsto (fun n => (S n : ℝ)) Filter.atTop (nhds L) ∧ IsAlgebraic ℚ (Real.pi * L)) →\n    c₁+c₂+c₃ = (a 0 : ℚ)*c →\n    (∀ p : ℕ, p.Prime → 3 < p → ¬ (p:ℤ) ∣ d₁*d₂*d₃*m →\n      ¬p ∣ c₁.den → ¬p ∣ c₂.den → ¬p ∣ c₃.den →\n      ∃ u v : ℤ, ¬ (p:ℤ) ∣ v ∧\n        (S p - p * (c₁ * jacobiSym d₁ p + c₂ * jacobiSym d₂ p + c₃ * jacobiSym d₃ p)) *\n          (v:ℚ) = (p:ℚ)^2 * u) →\n    ∀ (p : ℕ) (δ : ℤ), p.Prime → 3 < p → ¬(p:ℤ) ∣ m →\n      ¬p ∣ c₁.den → ¬p ∣ c₂.den → ¬p ∣ c₃.den →\n      jacobiSym d₁ p = δ → jacobiSym d₂ p = δ → jacobiSym d₃ p = δ → (δ = 1 ∨ δ = -1) →\n      ∀ n : ℕ, 0 < n → ¬ p ∣ ((S (p*n) - p*δ*S n) / ((p:ℚ)*n)^2).den",
+  "verified_date": "2026-12-01",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A nonzero Ramanujan-type sum disproving the composite-truncation lift}
+\author{Luke Michael Ayre}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We disprove Zhi-Wei Sun's composite-truncation prediction using an integral sequence whose weighted series sums to $1/\pi$. Its coefficients have root growth one, and every prime truncation has the prescribed residue. At $p=5$ and $n=2$, the proposed $5$-adic integer equals $110011/5120$.
+\end{abstract}
+Set $x=1/\pi$, $S_0=0$, $S_1=1$, and $S_2=0$. For $n\ge3$ put
+\[
+ h_n=2n^2(n+1)2^{-n},\qquad z_n=\lfloor x/h_n\rfloor,\qquad
+ S_n=h_nz_n+2n(n+1)(1+n^4)2^{-n}.
+\]
+Define $a_k=2^k(S_{k+1}-S_k)/(k+1)$. Thus $S_n$ is the truncation of $\sum_{k\ge0}(k+1)a_k2^{-k}$. The initial terms are $1,-1,328$ since $z_3=0$. For $k\ge3$ expansion gives
+\[
+ a_k=(k+1)(k+2)z_{k+1}-2k^2z_k+(2-k)+(k+1)^4(k+2)-2k^5.
+\]
+All coefficients are integers. The two digit terms cancel if each floor is replaced by its argument, so their combined magnitude is $O(k^2)$. This gives $a_k=-k^5+O(k^4)$ and $|a_k|^{1/k}\to1<2$. The odd coefficient $a_1$ excludes the binomial family in the source statement. The rounding error is bounded by $h_n$, hence $S_n\to1/\pi$. In particular $\pi\lim S_n=1$.
+
+Take $b=c=1$, $m=2$, all $d_i=1$ and $(c_1,c_2,c_3)=(1,0,0)$. These constants satisfy $\sum_i c_i=a_0c$. For every prime $p>3$,
+\[
+ 2^{p-1}S_p=p^2(p+1)z_p+p(p+1)(1+p^4).
+\]
+Fermat's theorem gives $p2^{p-1}\equiv p\bmod p^2$, hence $S_p\equiv p\bmod p^2$. All three Legendre symbols are one. At $p=5,n=2$ we have $z_{10}=0$ and $S_{10}=550055/256$. Thus $(S_{10}-5S_2)/100=110011/5120$, whose reduced denominator is divisible by five.
+
+\smallskip\noindent\textbf{Source.} Z.-W. Sun, \emph{New series for powers of $\pi$ and related congruences}, Electronic Research Archive 28 (2020), 1273--1342, Conjecture 1.2. \href{https://doi.org/10.3934/era.2020070}{doi:10.3934/era.2020070}.
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "target_id": "1911.05456#1.2",
+  "title": "New series for powers of π and related congruences",
+  "locator": "Published Conjecture 1.2, equation (1.100) and the following conclusion, Electronic Research Archive 28 (2020)",
+  "direction": "disprove",
+  "html_url": "https://www.aimspress.com/aimspress-data/era/2020/3/HTML/1935-9179_2020_3_1273.htm",
+  "verbatim": "Conjecture 1.2. Let $ (a_n)_{n{\\geq}0} $ be an integer sequence with no $a,x \\in \\mathbb{Z}$ such that ${a_n} = a(_n^{2n})\\sum\\nolimits_{k = 0}^n ( _k^{2k}{)^2}(_{n - k}^{2(n - k)}){x^{n - k}}$ for all $n \\in \\mathbb{N}$, and let $ b,c,m,d_1,d_2,d_3\\in{\\Bbb Z} $ with $ bcm\\not = 0 $. Assume that $ \\lim_{n\\to+\\infty}\\root n\\of{|a_n|} = r<|m| $, and $ \\pi\\sum_{k = 0}^\\infty \\frac{bk+c}{m^k}a_k $ is an algebraic number. Suppose that $ c_1,c_2,c_3 \\in \\mathbb{Q} $ with $ c_1+c_2+c_3 = a_0c $ , and $ \\begin{equation} \\sum\\limits_{k = 0}^{p-1} \\frac{bk+c}{m^k}a_k{\\equiv} p \\left(c_1 \\left( \\frac{d_1}p \\right)+c_2 \\left( \\frac{d_2}p \\right)+c_3 \\left( \\frac{d_3}p \\right) \\right)\\ ({\\rm{mod}}\\ {p^2}) \\end{equation} $ (1.100) for all primes $ p>3 $ with $ p\\nmid d_1d_2d_3m $ and $ c_1,c_2,c_3\\in{\\Bbb Z}_p $. Then, for any prime $ p>3 $ with $ p\\nmid m $, $ c_1,c_2,c_3\\in{\\Bbb Z}_p $ and $ ( \\frac{d_1}p) = ( \\frac{d_2}p) = ( \\frac{d_3}p) = {\\delta}\\in\\{\\pm1\\} $, we have $ \\begin{equation*} \\label{pn} \\frac1{(pn)^2}\\left(\\sum\\limits_{k = 0}^{pn-1} \\frac{bk+c}{m^k}a_k-p{\\delta}\\sum\\limits_{k = 0}^{n-1} \\frac{bk+c}{m^k}a_k\\right)\\in{\\Bbb Z}_p \\ \\ \\mathit{\\text{for all}}\\ n\\in{\\Bbb Z}^+. \\end{equation*} $",
+  "examples": {}
+}
