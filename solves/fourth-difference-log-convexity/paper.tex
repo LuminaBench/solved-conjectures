@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Log-convex fourth differences of the meander numbers}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Log-convex fourth differences of the meander numbers) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For sequence A005773, the fourth forward differences are positive and strictly log-convex starting at index three. The determinant for the preceding triple is $-20$. This settles Conjecture~1 of Feng-Zhen Zhao and determines the optimal starting index.
+\end{abstract}
+
+Let $a_0=a_1=1$ and $(n+2)a_{n+2}=2(n+2)a_{n+1}+3na_n$ for $n\ge0$.
+The recurrence makes every $a_n$ positive. Write $b_n=\Delta^4a_n$ for its fourth forward difference and $H_n=b_nb_{n+2}-b_{n+1}^2$. We prove $b_n>0$ and $H_n>0$ for $n\ge3$.
+
+\paragraph{An invariant pair.}
+Define
+\[
+ u_n=(6n+3)a_n-(2n+2)a_{n+1},\qquad
+ v_n=(2n+1)a_{n+1}-6na_n.
+\]
+These are the two errors in the ratio bounds of Zhao's Lemma~1 and equation~(5), multiplied by their positive denominators. The following identities also give a self-contained proof of both bounds:
+\[
+ u_0=v_0=1,\qquad u_{n+1}=v_n,\qquad
+ (n+2)v_{n+1}=3n u_n+2n v_n .
+\]
+Thus $u_n,v_n\ge0$. Their inverse change of coordinates is
+\[
+ 3(a_n,a_{n+1})=u_n(2n+1,6n)+v_n(2n+2,6n+3).
+\]
+Since $a_n>0$, the two weights cannot vanish together.
+
+\paragraph{Two boundary calculations.}
+For a fixed $n$, start two sequences with the boundary pairs $(2n+1,6n)$ and $(2n+2,6n+3)$. Extend each pair from position $n$ to $n+6$ by the recurrence for $a$. Put $T=(n+2)(n+3)(n+4)(n+5)(n+6)$.
+Write $X_j$ and $Y_j$ for $T$ times the fourth forward differences of the first and second sequences at $n+j$, respectively, for $0\le j\le2$. Linearity gives
+\[
+                  3T b_{n+j}=u_n X_j+v_n Y_j.
+\]
+In particular, $(3T)^2H_n=C_{00}u_n^2+C_{01}u_nv_n+C_{11}v_n^2$, where
+\[
+ C_{00}=X_0X_2-X_1^2,\quad
+ C_{01}=X_0Y_2+X_2Y_0-2X_1Y_1,\quad C_{11}=Y_0Y_2-Y_1^2.
+\]
+
+\newpage
+\paragraph{Polynomial certificate.}
+In each of the five polynomials below, substitute $n=t+5$. The table gives the degree, the constant coefficient and the smallest coefficient in the ordinary power basis.
+\[
+\begin{array}{c|r|r|r}
+ &\deg_t&[t^0]&\min_{0\le i\le\deg}[t^i]\\\hline
+X_0&6&6549840&32\\
+Y_0&6&7147800&32\\
+C_{00}&10&3627171187200&6912\\
+C_{01}&10&4044358771200&10752\\
+C_{11}&10&67781577600&3840
+\end{array}
+\]
+The entries can be recovered with integer operations as follows. For either starting pair $(p_0,p_1)$ put $R_0=p_0$, $R_1=p_1$, $D_0=D_1=1$ and $D_j=\prod_{k=2}^j(n+k)$ for $2\le j\le6$. For $j=2,\ldots,6$ compute
+\[
+ R_j=2(n+j)R_{j-1}+3(n+j-2)(D_{j-1}/D_{j-2})R_{j-2}.
+\]
+The three required polynomials for that boundary are
+$\sum_{i=0}^4(-1)^i\binom4i(T/D_{j+i})R_{j+i}$ for $j=0,1,2$.
+All five entries in the table are strictly positive for $t\ge0$. The two displayed identities now imply $b_n>0$ and $H_n>0$ for $n\ge5$.
+
+\paragraph{Sharp cutoff.}
+The first seven fourth differences are $2,6,16,46,131,376,1082$. The corresponding determinants $H_2,H_3,H_4$ are $-20,135,366$. This extends the conclusion to $n=3$ and rules out every earlier starting index. The independent checker generates 520 terms from the defining recurrence and separately verifies the polynomial certificates using their Newton forward coefficients.
+\begin{thebibliography}{9}
+\bibitem{zhao} F.-Z. Zhao, The log-behavior of some sequences related to a linear recurrence sequence, \emph{Integers} 25 (2025), A100, eq.~(1), Lemma~1 and Conjecture~1, pp.~1--3, 8. doi:10.5281/zenodo.17535297.
+\end{thebibliography}
+\end{document}

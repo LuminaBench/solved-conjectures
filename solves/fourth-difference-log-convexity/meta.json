@@ -1,0 +1,28 @@
+{
+  "slug": "fourth-difference-log-convexity",
+  "title": "Log-convex fourth differences of the meander numbers",
+  "short_title": "Log-convex fourth differences of the meander numbers",
+  "original_authors": [
+    "Feng-Zhen Zhao"
+  ],
+  "original_paper_title": "The Log-Behavior of Some Sequences Related to a Linear Recurrence Sequence",
+  "source_id": "doi:10.5281/zenodo.17535297",
+  "source_url": "https://math.colgate.edu/~integers/z100/z100.pdf",
+  "source_version": "sha256:a706f8dec1e6f0fb184fee5ede0acfab8d1d26945a28e631131eba192761220f",
+  "source_location": "Conjecture 1, printed page 8. Recurrence (1) and initial values on page 1; definition of log-convexity on page 2; published second-difference values on page 3.",
+  "result_type": "Proof",
+  "plain_english_summary": "The fourth differences of A005773 are positive and strictly log-convex from index three onward. The preceding triple fails, so the starting index is best possible.",
+  "statement_markdown": "The fourth differences of A005773 are positive and strictly log-convex from index three onward. The preceding triple fails, so the starting index is best possible.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Independent exact sequence and fourth-difference checks, polynomial certificates for the full infinite tail and an explicit failure at index two.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

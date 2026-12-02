@@ -1,0 +1,30 @@
+{
+  "target_id": "doi:10.5281/zenodo.17535297#1",
+  "title": "The Log-Behavior of Some Sequences Related to a Linear Recurrence Sequence",
+  "authors": [
+    "Feng-Zhen Zhao"
+  ],
+  "locator": "Conjecture 1, printed page 8. Recurrence (1) and initial values on page 1; definition of log-convexity on page 2; published second-difference values on page 3.",
+  "pdf_url": "https://math.colgate.edu/~integers/z100/z100.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    8
+  ],
+  "direction": "prove",
+  "verbatim": "Conjecture 1. For the sequence {An }n≥0 satisfying the recurrence relation (1), there exists a positive integer N such that {∆4 An }n≥N is log-convex.",
+  "supporting_quotes": [
+    "(n + 1)An+1 = 2(n + 1)An + 3(n − 1)An−1 ,",
+    "with the initial conditions A0 = 1 and A1 = 1.",
+    "The first difference sequence of {An }n≥0 is {∆An }n≥0 = {An+1 − An }n≥0",
+    "A positive sequence {zn }n≥0 is called log-convex (log-concave) if zn2 ≤ zn−1 zn+1 (zn2 ≥ zn−1 zn+1 ) for each n ≥ 1."
+  ],
+  "examples": {
+    "diff": {
+      "locator": "Page 3, Theorem 1 proof, first listed second difference Δ²A₀=1. Equation (1) and the initial conditions give A₀=1, A₁=1 and A₂=2. The control uses only those three terms.",
+      "published": "The values of {∆2 Aj }0≤j≤10 are 1, 2, 5, 14, 39, 110, 312, 890, 2550, 7334, 21161, 61226, 177575.",
+      "assertion": "diff (diff (![1, 1, 2] ∘ Fin.ofNat 3)) 0 = 1"
+    }
+  }
+}
