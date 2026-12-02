@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Bounded paths in four arithmetic graphs}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Bounded paths in four arithmetic graphs) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Fix the starting vertex and a bound on the multiplier allowed at every step. Every path defined by the base-$b$ digit sum, the divisor count, or either prime-factor count stays in a common finite interval. This gives a negative answer to the escape question for all four functions in Question~3.7 of Phunphayap, Noppakaew and Pongsriiam.
+\end{abstract}
+For positive $u,v$, a $k$-bounded arc from $u$ to $v$ requires a positive multiple $m$ of $u$ with $m\le ku$ and $g(m)=v$. Write $s_b,\tau,\omega,\Omega$ for digit sum, divisor count, distinct prime-factor count, and prime-factor count with multiplicity. We allow any base $b\ge2$, starting value $n\ge1$ and integer cap $k\ge0$.
+\paragraph{A common estimate.} For each integer $D\ge1$ put $C=b^D+D+2$. Each of the four functions satisfies
+\[
+ g(m)\le C+\lfloor m/D\rfloor\qquad(m\ge1).
+\]
+For the digit sum, split the expansion at the last $D$ digits. The lower block has digit sum less than $b^D$, since its value is less than $b^D$ and digit sum never exceeds value. The remaining digits sum to at most $\lfloor m/b^D\rfloor\le\lfloor m/D\rfloor$.
+For $\tau$, count divisors up to $D$ directly. For every larger divisor $d$, its complementary divisor $m/d$ is at most $\lfloor m/D\rfloor$. Complementary divisors distinguish all these choices.
+Finally put $j=\Omega(m)$, so $2^j\le m$. If $j>D$, then $D(j-D)\le 2^D2^{j-D}=2^j\le m$ and thus $j\le D+\lfloor m/D\rfloor$. The same bound holds when $j\le D$, and $\omega(m)\le\Omega(m)$.
+\paragraph{Trapping every path.} Take $D=2k+1$ and $H=C+n$. If $u\le2H$, every permitted witness satisfies $m\le ku\le DH$. Its target is at most $C+H\le2H$. Since $n\le2H$, induction places every vertex of every path in $[1,2H]$. This proves boundedness even for paths that revisit vertices or choose different multipliers at different times.
+\paragraph{Checks.} The companion program computes divisor counts by a sieve, prime-factor counts by sieving primes and their powers, and digit sums by a recurrence. It checks all 696,320 transitions for 512 source vertices, seven bases and the caps 1 through 16, and finds invariant initial intervals for 40,960 starting-value tests.
+\begin{thebibliography}{9}
+\bibitem{arcs} P. N. Phunphayap, P. Noppakaew and P. Pongsriiam, Directed graphs of integers with arcs determined by an arithmetic function, \emph{Utilitas Mathematica} 124 (2025), 101--114, doi:10.61091/um124-06. Preprint arXiv:2303.13017, Question~7.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "target_id": "2303.13017#3.7",
+  "title": "Directed graphs of integers with arcs determined by an arithmetic function",
+  "authors": [
+    "Phakhinkon Napp Phunphayap",
+    "Passawan Noppakaew",
+    "Prapanpong Pongsriiam"
+  ],
+  "pdf_url": "https://arxiv.org/pdf/2303.13017v1",
+  "html_url": "https://arxiv.org/html/2303.13017v1",
+  "mathml_alttext_only": true,
+  "locator": "Question 7 in the preprint, Question 3.7 in the 2025 journal article.",
+  "direction": "prove",
+  "verbatim": "Question 7 We may consider the g -arc from n to \\infty too. A sequence (a_{m})_{m\\geq 1} is a g -arc from n to \\infty if a_{1}=n , a_{m}\\rightarrow\\infty as m\\rightarrow\\infty , and there exists a g -arc from a_{m} to a_{m+1} for every m\\geq 1 . Nevertheless, without any restriction on the number of steps, this problem may not be interesting. We say that there exists a k -bounded g -arc from n to u if there exists N\\in\\mathbb{N} such that N\\equiv 0\\ (\\mathrm{mod}\\ n) , N\\leq kn , and g(N)=u . A sequence (a_{m})_{m\\geq 1} is a k -bounded g -arc from n to \\infty if a_{1}=n , a_{m}\\rightarrow\\infty as m\\rightarrow\\infty , and there exists a k -bounded g -arc from a_{m} to a_{m+1} for every m\\in\\mathbb{N} . What are the results corresponding to our theorems for k -bounded g -arc? If n and k are given, does there exist a k -bounded g -arc from n to \\infty when g=s_{b},\\tau,\\omega,\\Omega , or other arithmetic functions?",
+  "examples": {
+    "boundedArc": {
+      "locator": "Section 2, examples immediately before Theorem 1. The source number 123 itself witnesses both incoming arcs.",
+      "published": "So, for example, s_{10}(123)=6 and s_{5}(123)=s_{5}((443)_{5}))=11 .",
+      "assertion": "boundedArc (List.sum \u2218 Nat.digits 10) 1 123 6 \u2227 boundedArc (List.sum \u2218 Nat.digits 5) 1 123 11"
+    }
+  },
+  "supporting_quotes": [
+    "Let g be an arithmetic function and n,u positive integers. We say that there exists a g -directed edge or g -arc from n to u if there exists a positive integer N such that N is divisible by n and g(N)=u . In this case, we also say that there exists a g -arc from n to u and write n\\xrightarrow{g}u . If there is no confusion and the function g is understood, we sometimes drop the letter g and write only n\\rightarrow u and say that there exists an arc from n to u .",
+    "In particular, we study this arc when g=s_{b},\\tau,\\omega, and \\Omega , where s_{b}(n) is the sum of digits of n when n is written in base b\\geq 2 , \\tau(n) is the number of positive divisors of n , \\omega(n) is the number distinct prime divisors of n , and \\Omega(n) is the number of prime divisors of n counted with multiplicity."
+  ]
+}
