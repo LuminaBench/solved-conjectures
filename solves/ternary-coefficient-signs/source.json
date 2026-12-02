@@ -1,0 +1,37 @@
+{
+  "target_id": "doi:10.5281/zenodo.18154045#OpenProblem1",
+  "title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "locator": "Open Problem 1, page 15. Theorem 3 and its defining determinant on pages 13–15. Worked expansion on page 12.",
+  "pdf_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "pages": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "direction": "prove",
+  "verbatim": "Open Problem 1. Determine the sign of the coefficients of Relation (12).",
+  "supporting_quotes": [
+    "The above restriction about d1 , d2 , and d3 comes from the definition of the determinant.",
+    "For convenience, define ai,0 = 1 for 0 ≤ i ≤ 2",
+    "Theorem 3. Let m > 3 be a positive integer and let {ai,j } be real numbers such that ai,m ̸= 0 for 0 ≤ i ≤ 2 and 1 ≤ j ≤ m.",
+    "+ a0,1 a1,1 a2,1"
+  ],
+  "examples": {
+    "lagMatrix": {
+      "locator": "Page 12, leading term in the order-four worked expansion, with the published convention aᵢ,₀=1. This leading term is the constant term when written in the lag variable.",
+      "published": "D(E) = − a0,0 a1,0 a2,0 E 6",
+      "assertion": "(lagMatrix 4 1 0).det = -1"
+    },
+    "termSign": {
+      "locator": "Page 12, Example 4. The E⁴ coefficient has −a₀,₀a₁,₃a₂,₃, while E⁵ has +a₀,₁a₁,₁a₂,₁.",
+      "published": "− a0,0 a1,3 a2,3",
+      "assertion": "termSign 0 3 3 = -1 ∧ termSign 1 1 1 = 1"
+    }
+  }
+}

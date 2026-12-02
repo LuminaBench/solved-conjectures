@@ -1,0 +1,29 @@
+{
+  "slug": "ternary-coefficient-signs",
+  "title": "Every monomial sign in the period-three recurrence",
+  "short_title": "Every monomial sign in the period-three recurrence",
+  "original_authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "original_paper_title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "source_id": "doi:10.5281/zenodo.18154045",
+  "source_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "source_version": "sha256:c03890cdf0f519b945e38b0788b413244c15e74761e27ddb640f9eb06fbebb7c",
+  "source_location": "Open Problem 1, page 15. Theorem 3 and its defining determinant on pages 13–15. Worked expansion on page 12.",
+  "result_type": "Proof",
+  "plain_english_summary": "The sign of each indexed term follows from its three lag residues and the number of zero lags. The rule applies at every order greater than three, including arbitrary real coefficients.",
+  "statement_markdown": "The sign of each indexed term follows from its three lag residues and the number of zero lags. The rule applies at every order greater than three, including arbitrary real coefficients.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Independent exact comparison with direct recurrence trajectories for every initial basis vector over multiple orders and signed integer coefficient arrays.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

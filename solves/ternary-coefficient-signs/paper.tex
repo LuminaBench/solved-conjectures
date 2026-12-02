@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Every monomial sign in the period-three recurrence}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Every monomial sign in the period-three recurrence) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+G\"uday and Sahin ask for the signs in the constant-coefficient recurrence attached to a period-three recurrence of arbitrary order $m>3$. We give an explicit sign for every indexed monomial. Only the three lag residues and the number of zero lags enter the formula.
+\end{abstract}
+
+Write $a_{i,0}=1$ and let $u,v,w\in\{0,\ldots,m\}$ be the lags selected in rows $0,1,2$. A triple is admissible precisely when
+\[
+ u+v+w\equiv0,\qquad v\not\equiv u+1,\qquad w\not\equiv u+2\pmod 3.
+\]
+For an admissible triple, put $z=[u=0]+[v=0]+[w=0]$. The coefficient of its indexed monomial $a_{0,u}a_{1,v}a_{2,w}$ in $A_{u+v+w}$ is
+\[
+ (-1)^z\begin{cases}
+  +1,&u\equiv v\pmod 3,\\
+  -1,&u\not\equiv v\pmod 3 .
+ \end{cases}
+\]
+Every other triple has coefficient zero. This is the formal sign before substituting particular real values of the $a_{i,j}$. At degree zero the signed term is $-1$. The positive-degree terms therefore appear with the displayed signs on the right of the normalized recurrence.
+
+\paragraph{Derivation.}
+Let $k=\lceil m/3\rceil$ and let $P(E)$ be the three-by-three successor matrix defining $D(E)$ in Theorem~3 of the source. In row $i$, lag $l$ occupies column $j\equiv i-l\pmod 3$, with exponent $e=k+(i-j-l)/3$. Its scalar is $a_{i,l}$ for positive lags and $-a_{i,0}$ at zero. Substitute $E=x^{-3}$, multiply row $i$ by $x^{3k+i}$ and column $j$ by $x^{-j}$. The resulting entry is
+\[
+ M_{ij}(x)=\sum_{\substack{0\le l\le m\\l+j\equiv i\ (3)}}(-1)^{[l=0]}a_{i,l}x^l.
+\]
+In the Laurent polynomial ring this gives $\det M(x)=x^{9k}D(x^{-3})$. The right side is a polynomial, so its coefficient at degree $d$ is exactly the coefficient indexed by lag $d$ in the source determinant. This argument also covers the two other classes of $m$ modulo three.
+
+Expand $\det M(x)$ by multilinearity. For a given $t=(u,v,w)$, its three selected columns are $\pi(i)=i-t_i\pmod3$. They contribute precisely if $\pi$ is a permutation. Distinct columns require $u+v+w\equiv0$ and the two exclusions displayed above. Conversely, if columns one and two both avoid column zero, their entries sum with column zero to $0\pmod3$, forcing all three to be distinct. If $u\equiv v$, then $w$ has the same residue and $\pi$ is a cyclic translation, of sign $+1$. Otherwise an admissible permutation is a transposition: the three even permutations of three residues are exactly the cyclic translations. The chosen entries supply $(-1)^z$. This proves the formula.
+
+For instance, $(0,3,3)$ contributes with a minus sign, while $(1,1,1)$ contributes with a plus sign, as in the order-four expansion on page~12. The exact checker independently tests the signed formula on full trajectories of the original recurrence.
+\begin{thebibliography}{9}
+\bibitem{source} E. G\"uday and M. Sahin, Linear recurrence relations satisfied by the general conditional sequences, \emph{Integers} 26 (2026), A5, pp.~11--15, Theorem~3 and Open Problem~1. doi:10.5281/zenodo.18154045.
+\end{thebibliography}
+\end{document}
