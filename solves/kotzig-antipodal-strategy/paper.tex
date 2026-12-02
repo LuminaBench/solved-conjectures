@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{An antipodal strategy in Kotzig's Nim}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (An antipodal strategy in Kotzig's Nim) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+On a circle with \(2a\) vertices the half-turn moves every vertex to a distinct partner. If the step set in Kotzig's Nim includes that half-turn, repeating it gives the first player a winning strategy. This answers Conjecture~4.13 of Tan and Ward.
+\end{abstract}
+\paragraph{Statement.}
+In Kotzig's Nim a token starts at the visited vertex zero of \(\mathbb Z/n\mathbb Z\). Players alternately add one permitted step to the token's location, subject to arriving at an unvisited vertex. Each landing vertex becomes visited and the first player with no legal move loses. Tan and Ward \cite{tw} conjectured that \(\Gamma(a,b;2a)\) is a next-player win for any two positive steps \(a,b\). Their Remark~4.14 credits Fraenkel, Jaffray, Kotzig and Sabidussi \cite{fjks} with the both-odd case.
+\paragraph{Winning strategy.}
+The first player always takes the step \(a\). Write \(\tau(x)=x+a\pmod{2a}\). Since \(a>0\), this map has no fixed point, and \(\tau^2(x)=x\). It partitions the board into antipodal pairs. The opening move from \(0\) to \(a\) is legal and leaves both members of exactly one pair visited.
+Suppose now that, immediately after the first player's turn, the visited set \(V\) is a union of pairs. If the opponent has a legal move, let its destination be \(x\). Since \(x\notin V\), its partner \(\tau(x)\) also lies outside \(V\). Moreover \(\tau(x)\ne x\), so it remains free even after \(x\) is marked. The first player's reply from \(x\) to \(\tau(x)\) is legal and extends \(V\) by the whole pair. Thus the invariant is preserved.
+There are only \(a\) pairs. After every legal opponent turn the first player completes a new one. Play therefore ends with the opponent unable to move. The proof applies to any fixed set of permitted steps containing \(a\).\hfill\(\square\)
+\paragraph{Checks.}
+The source computes \(\Gamma(1,4;2)\in N\) on p.~6 and illustrates the second-player win \(\Gamma(1,2;7)\in P\) on pp.~2--4. The independent verifier reproduces both outcomes. It solves the legal-move recurrence on 255 two-step instances and separately explores all opponent branches against the pairing strategy. The latter test also covers 125 three-step instances.
+\begin{thebibliography}{2}
+\bibitem{tw} X. L. Tan and M. D. Ward, On Kotzig's Nim, \emph{INTEGERS} \textbf{14} (2014), Game G6. DOI 10.5281/zenodo.10454115.
+\bibitem{fjks} A. S. Fraenkel, A. Jaffray, A. Kotzig and G. Sabidussi, Modular Nim, \emph{Theoret. Comput. Sci.} \textbf{143} (1995), 319--333. DOI 10.1016/0304-3975(94)00260-P.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "target_id": "doi:10.5281/zenodo.10454115#4.13",
+  "title": "On Kotzig's Nim",
+  "authors": [
+    "Xin Lu Tan",
+    "Mark Daniel Ward"
+  ],
+  "direction": "prove",
+  "locator": "Conjecture 4.13, journal page 25. Pages 1–2 define the clockwise game and initially visited zero. Page 6 gives a worked control.",
+  "pdf_url": "https://math.colgate.edu/~integers/og6/og6.pdf",
+  "pages": [
+    2,
+    6,
+    25
+  ],
+  "verbatim": "Conjecture 4.13. For every pair m1 , m2 ,",
+  "examples": {
+    "kotzigWin": {
+      "locator": "Journal page 6, Case II of the proof for steps 1 and 4. On the two-location board the first player moves one and wins.",
+      "published": "If n = 2, then Player I moves 1 and then Player II is stuck,",
+      "assertion": "kotzigWin 2 1 4 1 0 ((Finset.range 2).erase 0) = true"
+    }
+  },
+  "supporting_quotes": [
+    "A player cannot land on a previously occupied location."
+  ]
+}

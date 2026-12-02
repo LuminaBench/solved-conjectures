@@ -1,0 +1,29 @@
+{
+  "slug": "kotzig-antipodal-strategy",
+  "title": "An antipodal strategy in Kotzig’s Nim",
+  "short_title": "An antipodal strategy in Kotzig’s Nim",
+  "original_authors": [
+    "Xin Lu Tan",
+    "Mark Daniel Ward"
+  ],
+  "original_paper_title": "On Kotzig's Nim",
+  "source_id": "doi:10.5281/zenodo.10454115",
+  "source_url": "https://math.colgate.edu/~integers/og6/og6.pdf",
+  "source_version": "sha256:0ff35888f34085ebd929700f1fcc816869e598b466ad85995951b0d2f69bb90c",
+  "source_location": "Conjecture 4.13 and Remark 4.14, printed and physical p. 25 of INTEGERS 14 (2014), G6. Page 2 fixes the initial mark at zero. Page 6 gives the in-domain control Γ(1,4;2) ∈ N.",
+  "result_type": "Proof",
+  "plain_english_summary": "On a circle of 2a vertices, the player to move first in Kotzig’s Nim can always win whenever the legal step set includes a. The player opens with the half-turn and answers every move with another half-turn. This settles Conjecture 4.13 for every positive second step.",
+  "statement_markdown": "On a circle of 2a vertices, the player to move first in Kotzig’s Nim can always win whenever the legal step set includes a. The player opens with the half-turn and answers every move with another half-turn. This settles Conjecture 4.13 for every positive second step.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The checker solves all 255 two-step instances with 1≤a≤15 and 1≤b≤2a+1 by direct evaluation of the finite legal histories. An independent strategy traversal checks 3,455 reply states, including 125 move sets with two additional distinct steps. It reproduces the published outcomes for Γ(1,4;2) and Γ(1,2;7).",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
