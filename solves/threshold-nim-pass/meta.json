@@ -1,0 +1,29 @@
+{
+  "slug": "threshold-nim-pass",
+  "title": "Losing positions in three-pile Nim with a threshold pass",
+  "short_title": "Losing positions in three-pile Nim with a threshold pass",
+  "original_authors": [
+    "Ryohei Miyadera",
+    "Hikaru Manabe"
+  ],
+  "original_paper_title": "Restricted Nim with a Pass",
+  "source_id": "doi:10.5281/zenodo.8099804",
+  "source_url": "https://math.colgate.edu/~integers/xg3/xg3.pdf",
+  "source_version": "sha256:4ddfd2d21a9681a51bc4ef2cfdc5ffb0f3577c6c37bf9a9b960ab655c06425bc",
+  "source_location": "Conjecture 1 and Definition 4.1, printed and physical page 15 of INTEGERS 23 (2023), G3. The journal added this section after the 2022 arXiv version.",
+  "result_type": "Proof",
+  "plain_english_summary": "A single shared pass changes the losing xor from zero to one exactly when the pass is available and the pile total reaches a positive multiple-of-four threshold.",
+  "statement_markdown": "For every positive threshold divisible by four, the full set of losing positions is the three-part set in Conjecture 1.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Independent retrograde enumeration checks 164,616 game states and six thresholds outside the claim.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "target_id": "doi:10.5281/zenodo.8099804#1",
+  "title": "Restricted Nim with a Pass",
+  "authors": [
+    "Ryohei Miyadera",
+    "Hikaru Manabe"
+  ],
+  "locator": "Conjecture 1 and Definition 4.1, printed and physical page 15 of INTEGERS 23 (2023), G3. The journal added this section after the 2022 arXiv version.",
+  "pdf_url": "https://math.colgate.edu/~integers/xg3/xg3.pdf",
+  "pages": [
+    15
+  ],
+  "direction": "prove",
+  "verbatim": "Conjecture 1. Suppose that m = 4k for a natural number k. Then in the game of Definition 4.1, {(x, y, z, p) : (x, y, z, p) is a P-position} = {(x, y, z, 0) : x ⊕ y ⊕ z = 0} ∪ {(x, y, z, 1) : x + y + z < m and x ⊕ y ⊕ z = 0} ∪ {(x, y, z, 1) : x + y + z ≥ m and x ⊕ y ⊕ z = 1}.",
+  "supporting_quotes": [
+    "In each turn, the player chooses a pile and removes at least one stone and at most all the stones.",
+    "Here, we define p = 1 if the pass-move is still available, and p = 0 otherwise.",
+    "Let m be a fixed natural number, and a pass-move is allowed when the total number of stones s + t + u ≥ m. Once a pass-move has been used by either player, it is no longer available."
+  ],
+  "examples": {}
+}

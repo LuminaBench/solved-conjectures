@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=22mm,vmargin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Losing positions in three-pile Nim with a threshold pass}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Losing positions in three-pile Nim with a threshold pass) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Miyadera and Manabe conjectured an exact criterion for the losing positions of three-pile Nim when one shared pass is available above a threshold divisible by four. We prove their criterion by identifying the two adjacent pile heights that can give a nim-sum of zero or one.
+\end{abstract}
+
+Fix a positive integer $k$ and put $m=4k$. A move reduces a single pile by any positive number of stones. The players also share one pass, which may be used when the total number of stones is at least $m$. Normal play applies. Write $p=1$ when the pass is unused and $p=0$ after it has been used. A position is losing if the player to move loses against optimal play. Write $\oplus$ for bitwise exclusive or, and $s=a+b+c$ for the total of the three piles.
+
+\paragraph{Theorem.} A position $(a,b,c,p)$ is losing exactly when
+\[
+ a\oplus b\oplus c = \begin{cases}
+ 1 & \mbox{if }p=1\mbox{ and }s\ge m,\\
+ 0 & \mbox{otherwise.}
+ \end{cases}
+\]
+This is Conjecture~1 on page~15 of R.~Miyadera and H.~Manabe, ``Restricted Nim with a Pass,'' \emph{Integers} \textbf{23} (2023), G3, DOI 10.5281/zenodo.8099804.
+
+\paragraph{Adjacent candidate heights.} Fix two pile heights $b,c$. Exactly two values of $a$ give a nim-sum in $\{0,1\}$, namely $b\oplus c$ and $(b\oplus c)\oplus 1$. In increasing order these are $H,H+1$, where $H=2\lfloor(b\oplus c)/2\rfloor$. Their totals lie on the same side of $m$. Indeed, writing $b\lor c$ for bitwise inclusive or gives
+\[
+ b+c+H=2(b\lor c)-((b\oplus c)\bmod 2).
+\]
+The identity follows bit by bit from $b+c+(b\oplus c)=2(b\lor c)$. The residue of the lower total modulo four is $0$ when both piles are even, $1$ when exactly one is odd, and $2$ when both are odd. To cross $m$ in one unit the lower total would have to be $m-1\equiv3\pmod4$. Thus, with either value of $p$ fixed, exactly one height on the entire coordinate line satisfies the displayed criterion.
+
+\paragraph{Legal moves.} Call a position satisfying the criterion marked. From a marked position no pile reduction reaches another mark by the uniqueness just proved on each coordinate line. A legal pass from a marked position changes $p$ from one to zero at a position of nim-sum one, so it too reaches an unmarked position.
+
+Conversely, take any unmarked position of nim-sum $X$. If $X\ge2$, let $j\ge1$ be its highest set bit. Choose a pile $a$ with that bit set and put $a'=a\oplus X=b\oplus c$, relabelling piles if necessary. The higher bits agree in $a$ and $a'$, while bit $j$ is clear in $a'$. Thus both $a'$ and $a'\oplus1$ are strictly smaller than $a$. They are precisely the adjacent candidates above, so one of the two legal moves reaches a mark.
+
+If $X=0$, an unmarked position has an unused, legal pass. Using it reaches a mark. Finally, if $X=1$, an unmarked position either has spent its pass or lies below the threshold. Some pile is odd. Reducing that pile by one changes only its low bit and gives nim-sum zero. The pass stays spent or the total stays below the threshold, so the resulting position is marked.
+
+Every move reduces $2s+p$. Induction on this quantity now identifies marked positions with the losing positions, including the terminal positions at $s=0$.\hfill$\square$
+
+\end{document}
