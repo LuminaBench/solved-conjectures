@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Incoming arcs in four arithmetic graphs}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Incoming arcs in four arithmetic graphs) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For each of four arithmetic functions we determine which positive targets have infinitely many incoming neighbors and which have cofinite incoming neighborhoods. This answers Question~3.5 of Phunphayap, Noppakaew and Pongsriiam.
+\end{abstract}
+Given a positive integer $n$ and an arithmetic function $g$, let $I_g(n)$ consist of all positive $u$ for which a positive multiple $m$ of $u$ satisfies $g(m)=n$. For every $b\ge2$ and $n\ge1$, the classification is
+\[
+\begin{array}{lcc}
+g & I_g(n)\text{ infinite} & I_g(n)\text{ cofinite}\\ \hline
+s_b\ \text{(base-$b$ digit sum)} & \text{always} & \text{never}\\
+\tau\ \text{(number of divisors)} & n>1 & \text{never}\\
+\omega\ \text{(distinct prime factors)} & \text{always} & \text{never}\\
+\Omega\ \text{(prime factors with multiplicity)} & \text{always} & \text{never}
+\end{array}
+\]
+In particular, no positive target has every positive integer as an incoming neighbor.
+\paragraph{Digit sums.} Take $a$ with digit sum $n$, for example the numeral with $n$ digits all equal to one. Each $b^k$ divides $b^ka$, which has the same digit sum. For the complement, choose $t$ with $t(b-1)>n$ and put $B=b^t$. Every positive multiple of $B-1$ has digit sum at least $t(b-1)$. Indeed, write $x=Bq+r$ with $0\le r<B$. For $q>0$, replacing $x$ by $r+q$ preserves its residue modulo $B-1$, keeps it positive and strictly decreases it. Its digit sum cannot increase, since digit sums are subadditive and the blocks of $x$ are disjoint. Repeated folding therefore ends at $B-1$, whose $t$ digits all equal $b-1$. It follows that every multiple of $B-1$ lies outside $I_{s_b}(n)$. This uses a classical family of sturdy numbers; see Clokie and collaborators for background.
+\paragraph{Divisor and prime-factor counts.} For $n>1$, every prime $p$ divides $p^{n-1}$, which has exactly $n$ divisors. At $n=1$ only $m=1$ can occur, so $I_\tau(1)=\{1\}$. Every multiple of $2^n$ has at least $n+1$ divisors. For $\omega$, take products of $n$ distinct primes, with the largest prime arbitrarily large. Exclude all multiples of any fixed product of $n+1$ distinct primes. For $\Omega$, every prime $p$ divides $p^n$, while every multiple of $2^{n+1}$ has at least $n+1$ prime factors counted with multiplicity. These exclusions give infinite complements in all three cases.
+\paragraph{Verification.} The accompanying Lean proof includes digit-sum subadditivity, block folding and all four infinitude and complement arguments. A separate exact checker tests 241 digit-sum automata and 680 factor-count comparisons. It also checks the divisor-count exception through 499.
+\begin{thebibliography}{9}
+\bibitem{arcs} P. N. Phunphayap, P. Noppakaew and P. Pongsriiam, Directed graphs of integers with arcs determined by an arithmetic function, \emph{Utilitas Mathematica} 124 (2025), doi:10.61091/um124-06. Preprint arXiv:2303.13017, Question~5.
+\bibitem{sturdy} T. Clokie, T. F. Lidbetter, A. Molina Lovett, J. Shallit and L. Witzman, Computational aspects of sturdy and flimsy numbers, arXiv:2002.02731 (2020).
+\end{thebibliography}
+\end{document}

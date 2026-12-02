@@ -1,0 +1,32 @@
+{
+  "slug": "incoming-arcs",
+  "title": "Incoming arcs in four arithmetic graphs",
+  "short_title": "Incoming arcs in four arithmetic graphs",
+  "original_authors": [
+    "Phakhinkon Napp Phunphayap",
+    "Passawan Noppakaew",
+    "Prapanpong Pongsriiam"
+  ],
+  "original_paper_title": "Directed graphs of integers with arcs determined by an arithmetic function",
+  "source_id": "2303.13017",
+  "source_url": "https://arxiv.org/abs/2303.13017v1",
+  "source_version": "2303.13017v1",
+  "source_location": "Question 5 in Section 3 of the preprint, Question 3.5 in the 2025 journal article.",
+  "result_type": "Proof",
+  "plain_english_summary": "For each positive target, infinitely many integers have an incoming arc for the digit sum and both prime-factor counts. The divisor count has the same property exactly for targets greater than one. Each of the four graphs omits infinitely many potential incoming neighbors.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "In the digit-sum, divisor-count and prime-factor-count graphs, classify the targets having infinitely many incoming neighbors, and the targets having only finitely many missing neighbors.",
+  "check_summary": "241 exact digit automata, 680 factor-count comparisons; unique divisor-count-one witness through 499.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "arxiv_id": "2303.13017",
+  "arxiv_url": "https://arxiv.org/abs/2303.13017"
+}
