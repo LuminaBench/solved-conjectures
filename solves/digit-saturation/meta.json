@@ -1,0 +1,32 @@
+{
+  "slug": "digit-saturation",
+  "title": "When digit sums of multiples fill their congruence class",
+  "short_title": "When digit sums of multiples fill their congruence class",
+  "original_authors": [
+    "Phakhinkon Napp Phunphayap",
+    "Passawan Noppakaew",
+    "Prapanpong Pongsriiam"
+  ],
+  "original_paper_title": "Directed graphs of integers with arcs determined by an arithmetic function",
+  "source_id": "2303.13017",
+  "source_url": "https://arxiv.org/abs/2303.13017v1",
+  "source_version": "2303.13017v1",
+  "source_location": "Question 1 in the preprint and Question 3.1 in the 2025 journal article.",
+  "result_type": "Proof",
+  "plain_english_summary": "A finite test decides whether the digit sums of multiples attain every positive multiple of the expected gcd. In base ten the modulus 39 attains all positive multiples of three, although its own digit sum is twelve.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "A finite test decides whether the digit sums of multiples attain every positive multiple of the expected gcd. In base ten the modulus 39 attains all positive multiples of three, although its own digit sum is twelve.",
+  "check_summary": "880 exact automata, 8698 positive-target comparisons, 309 saturated base/modulus pairs; 100 decimal family certificates and the source's negative 33 control.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "arxiv_id": "2303.13017",
+  "arxiv_url": "https://arxiv.org/abs/2303.13017"
+}
