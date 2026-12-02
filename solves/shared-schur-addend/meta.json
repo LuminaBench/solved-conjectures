@@ -1,0 +1,29 @@
+{
+  "slug": "shared-schur-addend",
+  "title": "The two-color Rado number for shifted Schur equations with a common addend",
+  "short_title": "Shifted Schur equations with a common addend",
+  "original_authors": [
+    "Donald L. Vestal Jr",
+    "Anthony Glackin"
+  ],
+  "original_paper_title": "A linear system involving the equation \\(x_1 + x_2 + c = x_0\\)",
+  "source_id": "doi:10.61091/cn236-07",
+  "source_url": "https://combinatorialpress.com/article/cn/volume%20236/a-linear-system-involving-the-equation-x_1-x_2-c-x_0.pdf",
+  "source_version": "sha256:ebbd5d3b3dd97d6d8e7cb48282b5128b4bef96a50fd39505036d346d1b69c6dd",
+  "source_location": "Conjecture 4.2, page 111",
+  "result_type": "Proof",
+  "plain_english_summary": "Two shifted addition equations sharing their addend always have a joint monochromatic solution by 4k+5 exactly when the shifts have the same parity. A finite certificate covers every admissible shift simultaneously.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "For integers −1 ≤ c ≤ k, the threshold for a monochromatic solution to the two equations with a shared addend is 4k+5 for shifts of equal parity and is infinite otherwise.",
+  "check_summary": "Lean checks a decision tree on a grid of affine forms and proves the matching lower bound and the obstruction at opposite parity. Independent bit-set enumeration tests all 65,536 colorings of the 16 selected points.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
