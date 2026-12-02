@@ -1,0 +1,32 @@
+{
+  "slug": "digit-sum-frobenius-v2",
+  "title": "The largest missing digit sum of a multiple",
+  "short_title": "The largest missing digit sum of a multiple",
+  "original_authors": [
+    "Phakhinkon Napp Phunphayap",
+    "Passawan Noppakaew",
+    "Prapanpong Pongsriiam"
+  ],
+  "original_paper_title": "Directed graphs of integers with arcs determined by an arithmetic function",
+  "source_id": "2303.13017",
+  "source_url": "https://arxiv.org/abs/2303.13017v1",
+  "source_version": "2303.13017v1",
+  "source_location": "Question 4 in Section 3 of the preprint and Question 3.4 of the journal article.",
+  "result_type": "Proof",
+  "plain_english_summary": "A finite calculation finds the largest digit sum missing from the multiples of a given number. For the bases and moduli in the question, every weight from n−1 onward occurs, and infinitely many moduli attain the sharp bound n−2.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "Let b ≥ 2 and n ≥ 1 with gcd(n,b−1) = 1 and a prime factor of n not dividing b. Form P = {bⁱ mod n : 0 ≤ i < n}. Start at S₀ = {0} and put Sᵤ₊₁ = Sᵤ + P modulo n. The Frobenius number is the largest positive u ≤ n−2 with 0 outside Sᵤ.",
+  "check_summary": "660 base/modulus pairs, 60,460 positive weights, 351 exact nonempty coprime gap sets, 75 sharp odd moduli and a rejected shortened cutoff.",
+  "arxiv_id": "2303.13017",
+  "arxiv_url": "https://arxiv.org/abs/2303.13017",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{The largest missing digit sum of a multiple}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (The largest missing digit sum of a multiple) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For a base $b\ge2$ and modulus $n$ with $\gcd(n,b-1)=1$, every positive weight $u\ge n-1$ is the digit sum of a positive multiple of $n$. A recurrence on residues determines the largest missing weight exactly. Its bound $n-2$ is attained for every odd $n\ge3$ when $b=n-1$.
+\end{abstract}
+Let $D$ be the set of base-$b$ digit sums of positive multiples of $n$. Phunphayap, Noppakaew and Pongsriiam ask for the largest positive integer outside $D$ when $\gcd(n,b-1)=1$ and some prime divisor of $n$ does not divide $b$~\cite{source}. Their Remark~2.2 gives a sufficient threshold of $(n-1)(n-2+b)$ for membership.
+
+\paragraph{Exact formula.}
+In $\mathbb Z/n\mathbb Z$, put $P=\{b^i:0\le i<n\}$, $S_0=\{0\}$ and $S_{u+1}=S_u+P$.
+Under the hypotheses of the question the answer is
+\[
+           \max\{u:1\le u\le n-2,\quad 0\notin S_u\}.
+\]
+Each set occupies at most $n$ residues. Generating powers by modular multiplication and retaining only two consecutive layers uses $O(n)$ residue storage and $O(n^2|P|)$ modular additions.
+
+\paragraph{Why the residue test is exact.}
+A positive multiple with digit sum $u$ gives a sum of $u$ powers of $b$ by expanding the digits with multiplicity. Every power has the same residue as one of the first $n$, since repetition in the modular power sequence propagates forward. Conversely, suppose $u>0$ powers, possibly repeated, sum to zero modulo $n$. Multiply their sum by $b^n$. The power sequence is periodic from exponent $n$ onward by the same repetition argument. Increase each exponent by a suitable multiple of that period so the new exponents are pairwise distinct. Their sum is still divisible by $n$ and now has exactly $u$ digits equal to one. In particular the equivalence $u\in D\ \Longleftrightarrow\ 0\in S_u$ also holds when $b$ and $n$ share a prime factor. Distinct-power representations and the binary minimum-weight problem already occur in Clokie et al.~\cite{sturdy}.
+
+\paragraph{The uniform cutoff.}
+As $k$ ranges from $0$ to $n-1$, the residues $u+k(b-1)$ cover every class modulo $n$. Choose the $k$ giving residue zero. If $u\ge n-1$, take $k$ copies of $b$ and $u-k$ copies of $1$. Their sum is $u+k(b-1)$, so the preceding construction gives a multiple of digit sum $u$. Weight one is absent under the prime-divisor hypothesis, because a positive integer of digit sum one is a power of $b$. This proves both existence and maximality in the formula.
+
+\paragraph{Sharpness.}
+Fix an odd $n\ge3$ and take $b=n-1$. The powers are $1$ or $-1$ modulo $n$. A sum of $n-2$ such signs is odd and has absolute value at most $n-2$, and therefore cannot be divisible by $n$. Here $\gcd(n,n-2)=1$, and every prime divisor of $n$ is coprime to $b$. Thus the largest missing weight is exactly $n-2$. For example, $n=7$ in base six has missing weights $1,3,5$. In base ten the composite modulus $14$ has just the gap $1$.
+
+\paragraph{Verification.}
+The Lean theorem certifies the finite recurrence and the largest-gap formula throughout the stated domain. An independent checker reads ordinary base-$b$ digits using the transition $(r,w)\mapsto(br+d\bmod n,w+d)$. It compares this computation with iterated sumsets and shortest return lengths on pairs of residues. Across bases 2 through 12 and moduli 1 through 60 the checks agree on 60,460 positive weights. A separate regression checks 75 sharp odd moduli and rejects the shortened cutoff $n-3$. The earlier resolution of the posing paper's density question records a sufficient threshold and leaves the exact Frobenius question open~\cite{density}.
+
+\begin{thebibliography}{9}
+\bibitem{source} P. N. Phunphayap, P. Noppakaew and P. Pongsriiam, Directed graphs of integers with arcs determined by an arithmetic function, \emph{Utilitas Mathematica} 124 (2025), 101--114, doi:10.61091/um124-06. Question 3.4, also Question 4 in arXiv:2303.13017v1.
+\bibitem{sturdy} T. Clokie, T. F. Lidbetter, A. Molina Lovett, J. Shallit and L. Witzman, Computational aspects of sturdy and flimsy numbers, arXiv:2002.02731.
+\bibitem{density} The Omega Institute, Phunphayap--Noppakaew--Pongsriiam digit-sum arcs, trureturing issue 19415 (2026), resolution of Question 3.
+\end{thebibliography}
+\end{document}

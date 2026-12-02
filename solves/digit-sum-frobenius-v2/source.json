@@ -1,0 +1,26 @@
+{
+  "target_id": "2303.13017#3.4",
+  "title": "Directed graphs of integers with arcs determined by an arithmetic function",
+  "authors": [
+    "Phakhinkon Napp Phunphayap",
+    "Passawan Noppakaew",
+    "Prapanpong Pongsriiam"
+  ],
+  "pdf_url": "https://arxiv.org/pdf/2303.13017v1",
+  "html_url": "https://arxiv.org/html/2303.13017v1",
+  "mathml_alttext_only": true,
+  "locator": "Question 4 in Section 3 of arXiv v1, Question 3.4 of the 2025 journal article.",
+  "direction": "prove",
+  "verbatim": "Question 4 For a cofinite proper subset A of \\mathbb{N} , we call the largest integer in \\mathbb{N}\\setminus A the Frobenius number of A . By Theorems 1 and 3, we know that \\mathrm{Out}(s_{b},n) is a cofinite proper subset of \\mathbb{N} when (b-1,n)=1 and there exists a prime p that divides n but does not divide b . Can one determine the Frobenius number of \\mathrm{Out}(s_{b},n) in this case?",
+  "examples": {
+    "outgoing": {
+      "locator": "Section 2, examples immediately before Theorem 1. The source number 123 itself witnesses both incoming arcs.",
+      "published": "So, for example, s_{10}(123)=6 and s_{5}(123)=s_{5}((443)_{5}))=11 .",
+      "assertion": "outgoing 10 123 6 \u2227 outgoing 5 123 11"
+    }
+  },
+  "supporting_quotes": [
+    "Let g be an arithmetic function and n,u positive integers. We say that there exists a g -directed edge or g -arc from n to u if there exists a positive integer N such that N is divisible by n and g(N)=u . In this case, we also say that there exists a g -arc from n to u and write n\\xrightarrow{g}u . If there is no confusion and the function g is understood, we sometimes drop the letter g and write only n\\rightarrow u and say that there exists an arc from n to u .",
+    "In particular, we study this arc when g=s_{b},\\tau,\\omega, and \\Omega , where s_{b}(n) is the sum of digits of n when n is written in base b\\geq 2 , \\tau(n) is the number of positive divisors of n , \\omega(n) is the number distinct prime divisors of n , and \\Omega(n) is the number of prime divisors of n counted with multiplicity."
+  ]
+}
