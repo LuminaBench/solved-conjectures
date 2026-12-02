@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Repeated digits in vertical cancellable fractions}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Repeated digits in vertical cancellable fractions) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Aliabadi conjectured that almost every marked vertical cancellation of a fixed nonzero decimal digit is the only such cancellation of its displayed pair. Duplicating the marked digit injects all length-$n$ marks into multiply cancellable marks of length $n+1$. Together with an exponential upper bound on the total count, this disproves the conjecture for each of the nine digits.
+\end{abstract}
+
+\paragraph{The counts.}
+Write $C_h(n)$ for the number of triples $(N,D,k)$ of length $n$ in Aliabadi's Definition 1.2. The positive integers $D<N$ have $n$ digits. Both have digit $h$ at position $k$, counted from the right, starting at zero. Deleting that digit in both displays gives $u,v$ with $v>0$ and $Nv=Du$. Leading zeros after deletion are discarded. Let $R_h(n)$ count those same marks whose pair admits at least two distinct valid positions for $h$.
+
+\paragraph{Duplicating one mark.}
+Insert another $h$ next to the marked digit in each display, keeping the original position $k$ as the output mark. Denote the resulting pair by $X,Y$. To see that either copy can be deleted, put $B=10^k$ and write $u=qB+b$ with $0\le b<B$. Then
+\[
+ N=(10q+h)B+b,\qquad X=(100q+11h)B+b,
+ \qquad X+10u=11N .
+\]
+The denominator satisfies $Y+10v=11D$. Multiplying the two identities by $D$ and $N$ respectively and using $Du=Nv$ gives $XD=YN$. The displayed numbers acquire exactly one digit. Moreover $X>Y$ because for a fixed position insertion is a strictly increasing function of the input. Deleting either copy returns $N,D$, giving two valid positions, $k$ and $k+1$. The image mark records $k$, so deleting its digit recovers the original pair and mark. We obtain
+\[
+ C_h(n)\le R_h(n+1)\le C_h(n+1).
+\]
+
+\paragraph{An obstruction to little-o.}
+For every nonzero digit there is a seed at length three. The following shortened pairs $(u,v)$ give seeds on inserting $h$ at position one:
+\[
+\begin{array}{c|rrrrrrrrr}
+h&1&2&3&4&5&6&7&8&9\\ \hline
+u&66&20&21&22&23&24&25&26&21\\
+v&12&11&12&13&14&15&16&17&14
+\end{array}
+\]
+For example, $616/112=66/12$ and its image is $6116/1112$. The injection makes $C_h(n)$ nondecreasing, so it stays positive for $n\ge3$. The position and the two integers give $C_h(n)\le n100^n\le200^n$. If $R_h(n)=o(C_h(n))$, then $400R_h(n)\le C_h(n)$ eventually. Choose $M\ge3$ in that range. The injection implies $C_h(M+t)\ge400^t C_h(M)\ge400^t$ for every $t$. Comparing with $200^{M+t}$ would give $2^t\le200^M$ for every $t$, a contradiction.
+
+\paragraph{Exact checks.}
+The checker deletes digits from ordinary decimal strings and groups numbers by the reduced fraction of the original integer over its shortened value. It reproduces the total and repeated-mark counts through five digits for all nine choices of $h$. It verifies both output positions for all 3,464 input marks through length four.
+
+\begin{thebibliography}{1}
+\bibitem{aliabadi} M. Aliabadi, The exponential rarity of vertical cancellable fractions, \emph{Journal of Combinatorial Mathematics and Combinatorial Computing} 131, 495--514. Definitions 1.1--1.2 and Conjecture 5.1. DOI 10.61091/jcmcc131-24.
+\end{thebibliography}
+\end{document}

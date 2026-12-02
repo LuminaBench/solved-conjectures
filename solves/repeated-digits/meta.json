@@ -1,0 +1,28 @@
+{
+  "slug": "repeated-digits",
+  "title": "Repeated digits in vertical cancellable fractions",
+  "short_title": "Repeated digits in vertical cancellable fractions",
+  "original_authors": [
+    "Mohsen Aliabadi"
+  ],
+  "original_paper_title": "The exponential rarity of vertical cancellable fractions",
+  "source_id": "doi:10.61091/jcmcc131-24",
+  "source_url": "https://combinatorialpress.com/article/jcmcc/Volume%20131/the-exponential-rarity-of-vertical-cancellable-fractions.pdf",
+  "source_version": "sha256:1b4081eea91fc22a26c3f99a207a0b9530cb25a6393ec2cca2d18df01a37c586",
+  "source_location": "Conjecture 5.1, printed page 510",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Duplicating the canceled digit gives two valid deletions in the new fraction. Counting those duplicates disproves the proposed asymptotic uniqueness for every nonzero digit.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "For each nonzero decimal digit, the number of marked cancellations on multiply cancellable pairs fails to be little-o of all marked vertical cancellations.",
+  "check_summary": "Lean proves the injection and the growth contradiction. A separate exact checker reproduces both counts through five digits and checks 3,464 images and both of their marked positions.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
