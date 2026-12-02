@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{An endpoint upper bound for Muller End-Nim}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (An endpoint upper bound for Muller End-Nim) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We prove Horrocks's first conjecture for Muller End-Nim. The number of attainable values after one move is bounded by the sum of the endpoint heap sizes plus one. An example from Horrocks attains the bound.
+\end{abstract}
+\paragraph{Game and statement.}
+A position is an ordered list of positive heap sizes. The player reduces its first heap, deleting that heap if it reaches zero, and may reverse the resulting list. The empty list has value zero. The Sprague--Grundy value \(G(P)\) is the least nonnegative integer absent from the values of all options of \(P\). For any positive \(a,b\) and any interior list \(w\), including the empty list, we prove
+\[
+G(a\,w\,b)\leq a+b+1.
+\]
+Horrocks posed this as Conjecture~1 on p.~13 of \cite{horrocks}.
+\paragraph{Proof.}
+For every nonempty position with first heap \(c\), Horrocks's Propositions~3 and~4 give \(c-1\leq G\leq 2c\). If \(a\leq b\), the upper bound \(2a\) proves the assertion. Suppose \(a>b\), and consider the interval of integers \(I=[b-1,2b]\). Every option obtained by reversing begins with \(b\), even when the entire first heap is removed. Its value therefore belongs to \(I\). There are \(a\) choices of a forward move, of which reducing the first heap to \(b\) produces \(b\,w\,b\), also valued in \(I\). Thus at most \(a-1\) different forward-option values can lie outside \(I\). Since \(|I|=b+2\), the total number of distinct option values is at most \(a+b+1\). The least excluded nonnegative integer of a finite set is at most its cardinality. This proves the claim.\hfill\(\square\)
+\paragraph{Exact check.}
+Horrocks gives the sharp example \(G(3,4,1,2,2)=6\). The independent checker follows the two choices of orientation after each legal first-heap reduction. It tests all 9,324 lists with two through five heaps of sizes one through six and finds 37 positions attaining the bound.
+
+\begin{thebibliography}{1}
+\bibitem{horrocks} D. G. C. Horrocks, Playing End-Nim with a Muller twist, \emph{INTEGERS} \textbf{17} (2017), Game G5. DOI 10.5281/zenodo.10657436.
+\end{thebibliography}
+\end{document}
