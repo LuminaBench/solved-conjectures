@@ -1,0 +1,30 @@
+{
+  "slug": "middle-bipartite-roman-labels",
+  "title": "Perfect Roman domination in the middle graph of a complete bipartite graph",
+  "short_title": "Middle graphs of complete bipartite graphs",
+  "original_authors": [
+    "Kijung Kim"
+  ],
+  "original_paper_title": "Perfect Roman domination in middle graphs",
+  "source_id": "2106.01539",
+  "source_url": "https://arxiv.org/pdf/2106.01539v1",
+  "source_version": "2106.01539v1",
+  "source_location": "Problem 2.1 on physical p. 3 of arXiv v1, and on printed p. 96 of Discrete Mathematics Letters 7 (2021), 94–97, DOI 10.47443/dml.2021.0066.",
+  "result_type": "Proof",
+  "plain_english_summary": "For 1 ≤ m ≤ n, the perfect Roman domination number of the middle graph of K_{m,n} equals n+1 for stars and 5 for K_{2,2}. It equals n+2m for all other complete bipartite graphs.",
+  "statement_markdown": "For all positive part sizes m and n the least weight of a perfect Roman labeling of the middle graph of K_{m,n} is the smaller of mn+1 and m+n+min(m,n).",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The independent checker evaluates 129,044 assignments on 16 complete bipartite graphs through K4,4, including seven stars and the four-cycle.",
+  "arxiv_id": "2106.01539v1",
+  "arxiv_url": "https://arxiv.org/abs/2106.01539v1",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

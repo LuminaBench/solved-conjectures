@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=22mm,vmargin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Perfect Roman domination in the middle graph of a complete bipartite graph}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Perfect Roman domination in the middle graph of a complete bipartite graph) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For \(2\leq m\leq n\), the minimum weight of a perfect Roman dominating function
+on the middle graph of \(K_{m,n}\) is \(n+2m\), apart from \(K_{2,2}\), where
+the value is five. For \(K_{1,n}\) it is \(n+1\). These formulas resolve
+Problem 2.1 of Kim.
+\end{abstract}
+
+\paragraph{Theorem.}
+Let \(1\leq m\leq n\). With the notation of Kim \cite{kim},
+\[
+\gamma^\star_{pR}(K_{m,n})=
+\begin{cases}
+n+1,&m=1,\\
+5,&m=n=2,\\
+n+2m,&\text{otherwise}.
+\end{cases}
+\]
+Equivalently, for all positive $m,n$, the answer is $\min(mn+1,m+n+\min(m,n))$. The middle graph contains the original vertices and edges as objects.
+A vertex is adjacent to its incident edges, and two edges are adjacent when
+they have a common endpoint. A labeling assigns the values \(0,1,2\);
+each zero must have precisely one neighbor labeled two. Its weight is the
+sum of the labels.
+
+\paragraph{Proof.}
+Write \(N=m+n\), and let \(S,F\) be the original vertices and edges labeled
+two. Call an original vertex active if it lies in \(S\) or has an incident edge
+in \(F\). Write \(x,y\) for the active counts on the two sides of sizes \(m,n\).
+For each vertex \(v\) put \(t_v=\mathbf1_{v\in S}+d_F(v)\).
+An edge \(vw\notin F\) has \(t_v+t_w\) guards. Hence edges between two
+active or two inactive endpoints cannot have label zero. There are
+\[
+ D=xy+(m-x)(n-y)
+\]
+such edges. Let \(Z\) be the number of original vertices labeled zero.
+Every such vertex has degree one in \(F\), so on either side their number
+is bounded by \(|F|\) and by the active count on that side. Thus
+\(Z\leq |F|+\min(x,y)\). The original vertices contribute \(N+|S|-Z\),
+while the edges contribute at least \(D+|F|\). Consequently
+\[
+ \text{weight}\ \geq N+D+R,\qquad
+ R=|F|+|S|-Z\ \geq-\min(x,y).
+ \tag{1}
+\]
+
+For fixed sets of objects labeled two, the lightest completion gives zero to
+every remaining object with exactly one guard, and one to all others. The formal statement directly minimizes the sum of all object labels. Its local conditions count the two-labeled neighbors of each zero, separately for the two vertex parts and the edge objects. If the left and right sides
+have $u,v$ active vertices with exactly one guard contribution $t_i=1$,
+the additional nonzero edges crossing between active and inactive endpoints
+number $(x-u)(n-y)+(m-x)(y-v)$. The original zeros are precisely
+the endpoints outside $S$ of degree one in $F$.
+
+First suppose \(m\geq2\), \(n\geq3\). If \(x=0\) or \(y=0\), then \(F\) is
+empty and every active vertex is in \(S\). For \(y=0\) one obtains
+\(D+R=(m-x)n+x\geq m\); for \(x=0\) one obtains
+\(D+R=m(n-y)+y\geq m\).
+If both active sets are nonempty and proper, then
+\[
+ D-m=x(y-1)+(m-x)(n-y-1)\geq\min(x,y).
+\]
+For \(y=1\) the second term is at least one. For \(y=n-1\) the first is at
+least \(x\). For \(2\leq y\leq n-2\) the sum is at least \(m\).
+
+If \(x=m\) and \(y\geq2\), then \(D=my\) and \(D-\min(x,y)\geq m\).
+If \(y=n\) and \(x\geq2\), then \(D=xn\) and \(D-\min(x,y)\geq n\).
+It remains to treat a fully active side of size \(b\geq2\) opposite exactly
+one active vertex. Here \(D=b\) and \(R\geq0\). Indeed, if at least two edges
+belong to \(F\), they all meet at the single active vertex, which cannot be
+zero, so that \(Z\leq |F|\). If exactly one edge belongs to \(F\), the other
+\(b-1\) vertices of the fully active side must be in \(S\), and \(Z\leq2\).
+If \(F\) is empty, \(Z=0\). In every case (1) gives weight at least \(N+m\).
+This is attained by labeling all \(m\) vertices on the smaller side two, the
+\(n\) opposite vertices one, and every edge zero.
+
+For a star, each original zero is an endpoint of an edge of \(F\), hence
+\(Z\leq2|F|\). The original vertices and the two-labeled edges alone contribute
+at least \(N-Z+2|F|\geq N\). Pick one edge of the star and label it two.
+Give label zero to its endpoints and the remaining edges, and label the
+remaining leaves one. This labeling has weight \(N=n+1\).
+For \(m=n=2\), the boundary cases above still give at least \(N+2\).
+The only interior case is \(x=y=1\), for which (1) gives at least \(N+1=5\).
+Label one edge two, its endpoints and the two incident edges zero, and the
+other three objects one. The weight is five. \(\square\)
+
+\paragraph{Source comparison and checks.}
+Both editions of Kim's paper pose Problem 2.1 for the exact minimum with the
+same middle-graph adjacency and the same unique-guard rule. Its path and cycle
+formulas give \(K_{1,1}=P_2\) and \(K_{2,2}=C_4\) as independent controls.
+The accompanying checker enumerates all edge-two patterns up to permutations
+of the first side, tries every first-side vertex-two set, and minimizes the
+remaining labels exactly. With the edge labels two fixed, the opposite
+vertex-two choices affect disjoint collections of remaining edge costs.
+The checker compares 129,044 assignments across 16 graphs, including all
+stars through \(K_{1,7}\).
+
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+Graph & \(K_{1,1}\) & \(K_{1,7}\) & \(K_{2,2}\) & \(K_{2,3}\) & \(K_{3,5}\) & \(K_{4,4}\)\\ \hline
+Exact minimum and theorem & 2 & 8 & 5 & 7 & 11 & 12
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{1}
+\bibitem{kim} K. Kim, Perfect Roman domination in middle graphs,
+\emph{Discrete Mathematics Letters} \textbf{7} (2021), 94--97,
+Problem 2.1 on p.~96. DOI 10.47443/dml.2021.0066. arXiv:2106.01539v1,
+Problem 2.1 on p.~3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "target_id": "2106.01539#2.1",
+  "title": "Perfect Roman domination in middle graphs",
+  "authors": [
+    "Kijung Kim"
+  ],
+  "locator": "Problem 2.1, arXiv version 1, physical page 3. Definitions on page 1. Proposition 2.2 gives the value for K_{1,1}=P2 on page 3.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2106.01539v1",
+  "pages": [
+    1,
+    2,
+    3
+  ],
+  "verbatim": "Problem 2.1. For a complete bipartite graph Km,n , what is the exact value of γpR (Km,n )?",
+  "examples": {
+    "attainable": {
+      "locator": "Proposition 2.2 on physical page 3, its P2 base case is the middle graph of K1,1.",
+      "published": "Clearly γpR (P2 ) = 2.",
+      "assertion": "IsLeast {w | attainable 1 1 w} 2"
+    }
+  }
+}
