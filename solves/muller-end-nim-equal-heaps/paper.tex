@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Equal heaps in Muller End-Nim}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Equal heaps in Muller End-Nim) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+In Muller End-Nim the value of a string of \(n\) equal heaps of size \(k\) is \(k\) for odd \(n\) and \(k-1\) for even \(n\). We prove Horrocks's Conjecture~3 by determining the values of all partially reduced endpoints separated by at least two equal heaps.
+\end{abstract}
+\paragraph{Endpoint values.}
+A move reduces or removes the first heap and optionally reverses the remaining list. Write \(H_s(x,y)=G(x\,k^s\,y)\) with \(1\leq x,y\leq k\), where \(k^s\) denotes \(s\) copies of \(k\). For \(s\geq2\) we claim
+\[
+H_s(x,y)=\begin{cases}
+x-1 &x<y,\\
+x+y-1 &y\leq x<k,\\
+k+y-1+(s\bmod2)&y<x=k,\\
+k-1+(s\bmod2)&x=y=k.
+\end{cases}
+\]
+\paragraph{Proof.}
+A singleton has value \(k\). Horrocks's Theorem~3 gives \(G(k,k)=k-1\), Proposition~11 gives \(G(k,k,k)=k\), and Proposition~10 gives \(G(k,k,y)=k+y\) for \(y<k\) \cite{horrocks}. These three-heap values start an induction on \(s\). For \(s\geq2\) put \(B_y=G(k^s\,y)\). For \(y<k\) the induction hypothesis (or the three-heap base) gives \(B_y=k+y\) for even \(s\) and \(k+y-1\) for odd \(s\). The all-equal deletion \(B_k\) is \(k\) for even \(s\) and \(k-1\) for odd \(s\).
+If \(x<y\), then both the second and last heaps exceed \(x\), so Horrocks's Proposition~13 gives \(H_s(x,y)=x-1\). The same proposition gives \(G(y\,k^s)=y-1\) for \(y<k\). Now suppose \(y\leq x\) and \(y<k\). Induct on \(x+y\). The options retaining a positive first heap use the pairs \((j,y)\) and \((y,j)\), \(1\leq j<x\). Together with the reversed deletion of value \(y-1\), these give exactly the interval \([0,x+y-2]\). Indeed, the forward cases \(j<y\) give \([0,y-2]\), the reverse cases \(j<y\) give \([y,2y-2]\), and the forward cases \(y\leq j<x\) give \([2y-1,x+y-2]\). Any further reversed case adds only \(2y-1\) at \(j=y<x\), or \(y-1\) at \(j>y\). Empty intervals contribute nothing. The only remaining option value is \(B_y\), which can affect the least excluded value \(x+y-1\) only when \(x=k\) and \(s\) is odd. It increases that value by one in precisely this case.
+For \(x=y=k\), the forward partial reductions give \(0,\ldots,k-2\). The reverse partial reductions give \(k+j-1+(s\bmod2)\) for \(1\leq j<k\). Deletion in either orientation gives \(B_k\). Their least excluded value is \(k-1\) for even \(s\) and \(k\) for odd \(s\), also when \(k=1\). This completes both inductions.\hfill\(\square\)
+\paragraph{Source and checks.}
+Conjecture~3 occurs on p.~14 of \cite{horrocks}. The independent checker computes the move recursion on 9,750 endpoint-table entries with \(k\leq12\), up to fourteen middle heaps. It checks all 192 equal positions with lengths one through sixteen.
+
+\begin{thebibliography}{1}
+\bibitem{horrocks} D. G. C. Horrocks, Playing End-Nim with a Muller twist, \emph{INTEGERS} \textbf{17} (2017), Game G5. DOI 10.5281/zenodo.10657436.
+\end{thebibliography}
+\end{document}
