@@ -1,0 +1,29 @@
+{
+  "slug": "polygon-diagonal-limit-points",
+  "title": "Limit points of regular polygon diagonal ratios",
+  "short_title": "Limit points of polygon diagonal ratios",
+  "original_authors": [
+    "Thomas Grubb",
+    "Christian Woll"
+  ],
+  "original_paper_title": "Cyclotomic Points and Algebraic Properties of Polygon Diagonals",
+  "source_id": "1910.10325",
+  "source_url": "https://arxiv.org/pdf/1910.10325v1",
+  "source_version": "1910.10325v1",
+  "source_location": "Question 4.5 on physical p. 13 of arXiv v1, by Thomas Grubb and Christian Woll. The journal renumbers the same question 1 on p. 20, under Thomas Grubb and Christian Wolird. INTEGERS 21 (2021), A40, DOI 10.5281/zenodo.10816775.",
+  "result_type": "Proof",
+  "plain_english_summary": "The real accumulation points of ratios of two lengths between distinct vertices of a common regular polygon, over all polygon orders, are exactly the nonnegative reals. Diagonals with fixed step sizes approximate every positive rational target.",
+  "statement_markdown": "The real accumulation points of ratios of two lengths between distinct vertices of a common regular polygon, over all polygon orders, are exactly the nonnegative reals. Diagonals with fixed step sizes approximate every positive rational target.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The checker constructs proper diagonals in a common regular polygon for 195 open rational intervals and encloses their actual ratios using exact rational bounds for π and sine.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

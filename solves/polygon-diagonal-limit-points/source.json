@@ -1,0 +1,27 @@
+{
+  "target_id": "1910.10325#4.5",
+  "authors": [
+    "Thomas Grubb",
+    "Christian Woll"
+  ],
+  "title": "Cyclotomic Points and Algebraic Properties of Polygon Diagonals",
+  "locator": "Question 4.5, arXiv v1, physical page 13. The authors include sides on page 2 and give the pentagon's diagonal-to-side ratio on page 7.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/1910.10325v1",
+  "pages": [
+    2,
+    7,
+    13
+  ],
+  "verbatim": "Question 4.5. Let D denote the set of all ratios of polygon diagonals. What are the limit points of D?",
+  "examples": {
+    "diagonalRatios": {
+      "locator": "Pentagon diagram on page 2, and first row of the explicit table on page 7, numerator |1−ζ₅²|, denominator |1−ζ₅|.",
+      "published": "It is well known that both the golden ratio φ1 and the silver ratio φ2 can be expressed as a ratio of",
+      "assertion": "(1 + Real.sqrt 5)/2 ∈ diagonalRatios"
+    }
+  },
+  "supporting_quotes": [
+    "By diagonal we mean the distance between any two distinct vertices on a regular polygon, so side lengths are allowed."
+  ]
+}

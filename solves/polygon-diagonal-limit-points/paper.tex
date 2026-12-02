@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Limit points of regular polygon diagonal ratios}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Limit points of regular polygon diagonal ratios) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Every nonnegative real is an accumulation point of ratios of two diagonal lengths in a common regular polygon. Two diagonals of fixed step sizes approximate any prescribed positive rational ratio as the polygon order grows. This answers Question~4.5 of Grubb and Woll, published as Question~1 of Grubb and Wolird.
+\end{abstract}
+
+\paragraph{Theorem.}
+Let \(D\) consist of ratios of diagonal lengths in a common regular \(N\)-gon, over all integers \(N\geq3\). As in the source \cite{gw}, the distance between distinct vertices counts as a diagonal length, including a side length. The set of real limit points of \(D\) is \([0,\infty)\).
+
+\paragraph{Proof.}
+On the unit circle a chord spanning \(j\) steps of a regular \(N\)-gon has length
+\[
+ |1-\exp(2\pi i j/N)|=2\sin(\pi j/N),\qquad 1\leq j<N.
+\]
+Let \(a,b\) be positive integers. For \(N>4\max(a,b)\) the chords with steps \(2a\) and \(2b\) are both proper diagonals. Their ratio satisfies
+\[
+ \frac{\sin(2\pi a/N)}{\sin(2\pi b/N)}
+ =\frac{a}{b}\frac{\sin(2\pi a/N)/(2\pi a/N)}{\sin(2\pi b/N)/(2\pi b/N)}
+ \longrightarrow \frac{a}{b}.
+\]
+Thus every open interval inside \((0,\infty)\) contains a member of \(D\). Indeed, choose a positive rational in its interior, and the approximating ratios eventually lie there. For any \(x\geq0\) and \(\epsilon>0\), applying this to \((x,x+\epsilon)\) gives a ratio strictly different from \(x\). This also proves accumulation at zero. Every diagonal has positive length, so a negative real has an open neighborhood disjoint from \(D\). \(\square\)
+
+\paragraph{Source comparison and checks.}
+The arXiv definition includes sides. The journal repeats the same question on p.~20, explicitly specifying regular polygons. The bylines spell the second author's name differently. The checker constructs two proper diagonals in the same polygon for 195 open rational intervals. It brackets \(\pi\) by Machin's arctangent identity, then uses rational alternating-series bounds to enclose each actual length ratio strictly within the interval. The tests include \((0,1/4096)\), one-sided intervals at one, and \((999,1001)\).
+
+\begin{thebibliography}{1}
+\bibitem{gw} T. Grubb and C. Woll, Cyclotomic points and algebraic properties of polygon diagonals, arXiv:1910.10325v1, Question~4.5 on p.~13. Published as T. Grubb and C. Wolird, \emph{INTEGERS} \textbf{21} (2021), A40, Question~1 on p.~20. DOI 10.5281/zenodo.10816775.
+\end{thebibliography}
+\end{document}
