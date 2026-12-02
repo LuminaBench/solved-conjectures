@@ -1,0 +1,26 @@
+{
+  "target_id": "doi:10.61091/um124-11#7.6",
+  "title": "1,2-efficiency in grid graphs",
+  "authors": [
+    "Jason T. Hedetniemi",
+    "Kevin D. Hedetniemi",
+    "Sandra M. Hedetniemi",
+    "Stephen T. Hedetniemi"
+  ],
+  "html_url": "https://combinatorialpress.com/um-articles/vol-124/12-efficiency-in-grid-graphs/",
+  "pdf_url": "https://combinatorialpress.com/article/um/volume%20124/12-efficiency-in-grid-graphs.pdf",
+  "verbatim": "Conjecture 7.6. For all \\(k \\ge 1\\), \\(G_{4k+1,4k+1}\\) is 1,2-efficient.",
+  "locator": "Conjecture 7.6, printed page 185. Definition on p. 173. The list above the conjectures includes the one-vertex square.",
+  "direction": "prove",
+  "examples": {
+    "possible": {
+      "locator": "The paragraph preceding the concluding conjectures lists the one-by-one grid among uniquely 1,2-efficient grids.",
+      "published": "Notice as well, that those grids having a unique (up to isomorphism) 1,2-efficient set, are so far the following: \\(G_{1,1}\\), \\(G_{2,2}\\), \\(G_{3,7}\\), \\(G_{5,5}\\), \\(G_{5,7}\\), \\(G_{9,9}\\), \\(G_{9,11}\\), \\(G_{10,10}\\), \\(G_{10,11}\\), \\(G_{13,13}\\), \\(G_{13,15}\\), and \\(G_{14,14}\\).",
+      "assertion": "possible 0"
+    }
+  },
+  "supporting_quotes": [
+    "A vertex set \\(S \\subset V\\) is a perfect dominating set if every vertex in \\(V – S\\) is adjacent to exactly one vertex in \\(S\\).",
+    "A perfect dominating set \\(S\\) is a 1,2-efficient dominating set if for every vertex \\(v \\in S\\), \\(1 \\le |N[v] \\cap S| \\le 2\\), that is, every vertex in \\(S\\) has either no neighbors in \\(S\\) or exactly one neighbor in \\(S\\), or equivalently, if \\(S\\) is a 1-dependent set. Thus, a 1,2-efficient dominating set \\(S\\) is a set that is both a \\(1\\)-dependent set and a perfect dominating set."
+  ]
+}
