@@ -1,0 +1,31 @@
+{
+  "slug": "cubic-detectors",
+  "title": "A cubic graph requiring 54 detectors on 56 vertices",
+  "short_title": "A cubic graph requiring 54 of 56 detectors",
+  "original_authors": [
+    "Devin C. Jean",
+    "Suk J. Seo"
+  ],
+  "original_paper_title": "On error-detecting open-locating-dominating sets",
+  "source_id": "2306.12583",
+  "source_url": "https://combinatorialpress.com/ars-articles/volume-165/on-error-detecting-open-locating-dominating-sets/",
+  "source_version": "2306.12583v1",
+  "source_location": "Published Conjecture 6.1, Section 6. The preprint gives the alternate bound in Conjecture 1.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "A connected cubic graph needs detectors at 54 of its 56 vertices to distinguish every location after one missed signal. Its minimum density is 27/28, above both upper bounds proposed by Jean and Seo.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "The proposed universal upper bound for the minimum density of an error-detecting open-locating-dominating set fails on a connected 56-vertex cubic graph.",
+  "check_summary": "A separate checker simulates every possible one-false-negative observation. Exactly 784 of 1,540 omitted pairs decode and all 27,720 omitted triples fail. It also checks all 128 subsets of the published seven-vertex control.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "arxiv_id": "2306.12583",
+  "arxiv_url": "https://arxiv.org/abs/2306.12583"
+}

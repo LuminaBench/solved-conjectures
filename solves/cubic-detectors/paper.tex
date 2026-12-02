@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{A cubic graph requiring 54 detectors on 56 vertices}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A cubic graph requiring 54 detectors on 56 vertices) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A connected simple cubic graph on 56 vertices has minimum error-detecting open-locating-dominating set of size 54. The density $27/28$ exceeds both the bound $20/21$ in Conjecture~6.1 of Jean and Seo and the bound $21/22$ in their discussion of extremal cubic graphs. We give an incidence table and two independent verification methods.
+\end{abstract}
+
+\paragraph{The detection condition.}
+Write $N(u)$ for the open neighborhood of a vertex $u$. By Theorem~1.1(iii) of Jean and Seo, a set $S$ permits detection with one possible false negative precisely when every vertex has at least two neighbors in $S$ and, for every distinct $u,v$, at least one of
+\[
+ |(N(u)\setminus N(v))\cap S|,\qquad |(N(v)\setminus N(u))\cap S|
+\]
+is at least two. Adding detectors preserves these conditions.
+
+\paragraph{Construction.}
+Use left vertices $L_0,\ldots,L_{27}$ and right vertices $R_0,\ldots,R_{27}$. The three entries next to $i$ give the indices of the right neighbors of $L_i$. Each right index occurs three times.
+\[
+\begin{array}{r|l@{\quad}r|l@{\quad}r|l@{\quad}r|l}
+i&N(L_i)&i&N(L_i)&i&N(L_i)&i&N(L_i)\\\hline
+0 & 25, 3, 5 & 7 & 10, 18, 9 & 14 & 13, 24, 20 & 21 & 1, 5, 24 \\
+1 & 18, 15, 1 & 8 & 20, 7, 0 & 15 & 16, 20, 12 & 22 & 8, 9, 3 \\
+2 & 12, 0, 15 & 9 & 15, 2, 14 & 16 & 19, 23, 4 & 23 & 4, 21, 8 \\
+3 & 24, 19, 18 & 10 & 17, 10, 16 & 17 & 2, 8, 13 & 24 & 6, 22, 27 \\
+4 & 21, 16, 23 & 11 & 7, 27, 11 & 18 & 0, 4, 26 & 25 & 27, 1, 21 \\
+5 & 26, 6, 10 & 12 & 14, 13, 6 & 19 & 9, 25, 7 & 26 & 3, 12, 22 \\
+6 & 23, 14, 25 & 13 & 5, 26, 17 & 20 & 11, 17, 2 & 27 & 22, 11, 19 \\
+\end{array}
+\]
+Breadth-first search from $L_0$ reaches every vertex. The graph has 84 edges.
+
+\paragraph{Why two omissions are the limit.}
+For any two distinct vertices $i,j$ on the same side, inspect the nine pairs $(a,b)$ with $a\in N(i)$, $b\in N(j)$. At least one has one of the following properties. If $a=b$, the removal of $i,j$ leaves at most one neighbor of $a$. If $a\ne b$, removing $i,j$ leaves at most one vertex in each directed neighborhood difference of $a,b$. Thus $i,j$ cannot both be omitted. The 756 pairs on the two sides have individual certificates for these tests in the Lean proof. Every detector set therefore omits at most one vertex on each side.
+
+Removing $L_0$ and $R_0$ leaves two or more detectors in every open neighborhood, and every pair still meets the directed-difference condition. The minimum is consequently $56-2=54$. In particular, $54\cdot21>56\cdot20$ and $54\cdot22>56\cdot21$.
+
+\paragraph{Independent verification.}
+A second program constructs all observations that an intruder at each vertex could produce, including deletion of any one signal. It checks that observations identify the location uniquely and distinguish it from an empty network. Of the 1,540 ways to omit two vertices exactly 784 work, one for each opposite-side pair. All 27,720 triples of omissions fail. The program also exhausts the 128 subsets of the source's seven-vertex graph in Figure~2 and recovers its minimum of seven. Our claim concerns detector density. Cubic bipartite graphs of order 56 and diameter five were previously studied in the degree--diameter literature.
+
+\begin{thebibliography}{2}
+\bibitem{js} D. C. Jean and S. J. Seo, On error-detecting open-locating-dominating sets, \emph{Ars Combinatoria} 165 (2025), 63--77. DOI 10.61091/ars165-05. Earlier version, arXiv:2306.12583v1, Conjecture~1.
+\bibitem{j} L. K. J\o rgensen, Nonexistence of certain cubic graphs with small diameters, \emph{Discrete Mathematics} (1993), DOI 10.1016/0012-365X(93)90371-Y.
+\end{thebibliography}
+\end{document}
