@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{A zero-divisor graph with too many universal vertices for a prime labeling}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A zero-divisor graph with too many universal vertices for a prime labeling) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Fox and Mooney asked whether a zero-divisor graph outside the complete and complete bipartite families can fail to admit a prime labeling. We give a commutative ring of order 32 whose graph has fifteen vertices. Seven are adjacent to every other vertex, while only three integers in the label set are coprime to all the others.
+\end{abstract}
+
+A prime labeling of a graph on $n$ vertices assigns the integers $1,\ldots,n$ bijectively so that adjacent labels are coprime. The zero-divisor graph $\Gamma(R)$ of a commutative ring has as vertices the nonzero elements that annihilate a nonzero element. Distinct vertices $x,y$ are adjacent precisely when $xy=0$.
+
+Put $A=\mathbb Z/8\mathbb Z$ and take the unital subring
+\[
+R=\{(a,b,c)\in A^3 : a\equiv b\equiv c \pmod 4\}.
+\]
+Reduction modulo four respects addition and multiplication, so the displayed set is closed under both operations and under negation. For each of eight first coordinates there are two choices for each of the other coordinates. Thus $|R|=32$.
+
+Every triple with odd coordinates is a unit. Its coordinatewise inverse lies in $R$, since reduction modulo four preserves inverses. Every even triple annihilates $(4,4,4)$. Exactly sixteen triples are even, giving fifteen vertices after removing zero. Among them, the seven nonzero triples in $\{0,4\}^3$ annihilate every even triple. Each of these seven vertices is therefore universal. The remaining eight vertices have all coordinates congruent to two modulo four. The product of any two of them is $(4,4,4)$, so they form an independent set. In particular the graph has a missing edge, and its universal vertices contain a triangle. This excludes both exceptional families.
+
+A universal vertex must have a label coprime to every other integer from one to fifteen. The only possibilities are $1,11,13$. Indeed, every composite label shares a factor with a smaller label, and each prime at most seven shares a factor with its double. Seven universal vertices require seven distinct labels. This answers Question 4.5 affirmatively.
+
+\smallskip
+\noindent N.~B. Fox and C.~P. Mooney, \emph{On prime labelings of zero-divisor graphs}, Congressus Numerantium \textbf{236} (2025), Question~4.5. DOI 10.61091/cn236-06.
+\end{document}

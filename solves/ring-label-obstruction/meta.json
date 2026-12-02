@@ -1,0 +1,29 @@
+{
+  "slug": "ring-label-obstruction",
+  "title": "A zero-divisor graph with too many universal vertices for a prime labeling",
+  "short_title": "Seven universal vertices, three possible labels",
+  "original_authors": [
+    "N. Bradley Fox",
+    "Christopher P. Mooney"
+  ],
+  "original_paper_title": "On prime labelings of zero-divisor graphs",
+  "source_id": "doi:10.61091/cn236-06",
+  "source_url": "https://combinatorialpress.com/article/cn/volume%20236/on-prime-labelings-of-zero-divisor-graphs.pdf",
+  "source_version": "sha256:bbb334c9b8599e421e43f1f1f2d32db3fd9da451fb357e70eb5e8264158904bd",
+  "source_location": "Question 4.5, printed page 98",
+  "result_type": "Proof",
+  "plain_english_summary": "A 32-element commutative ring produces a graph with seven vertices adjacent to all the others. Only three labels can serve those vertices, which rules out a prime labeling and answers Fox and Mooney’s existence question.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "A finite commutative ring has a 15-vertex zero-divisor graph that has a triangle and a missing edge and admits no prime labeling. The ring consists of triples modulo eight with a common residue modulo four.",
+  "check_summary": "Lean checks all 15 vertices, counts seven universal vertices and three possible labels and proves the resulting obstruction. An independent exact checker works in idealization coordinates, verifies the embedding on all 1,024 input pairs and rules out every choice of eight labels for a clique.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
