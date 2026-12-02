@@ -1,0 +1,29 @@
+{
+  "slug": "conditional-recurrence-order",
+  "title": "Sharp constant-coefficient order for periodic recurrences",
+  "short_title": "Sharp constant-coefficient order for periodic recurrences",
+  "original_authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "original_paper_title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "source_id": "doi:10.5281/zenodo.18154045",
+  "source_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "source_version": "sha256:c03890cdf0f519b945e38b0788b413244c15e74761e27ddb640f9eb06fbebb7c",
+  "source_location": "Open Problem 2 on printed and physical page 16; relations (1) and (2) on page 2; Example 1 on page 3.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Four alternating coefficient rows can force every constant-coefficient recurrence, even on a tail, to have the full published order 32. The paper identifies exactly when a uniform strict improvement exists.",
+  "statement_markdown": "The universally shorter recurrence in Open Problem 2 need not exist. Explicit real order-eight sequences of period four have no eventual constant-coefficient recurrence of order below 32.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Independent modular Hankel ranks at twelve windows plus exact trajectory checks. The Lean kernel verifies a signed integer moment certificate and backward propagation on every tail.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

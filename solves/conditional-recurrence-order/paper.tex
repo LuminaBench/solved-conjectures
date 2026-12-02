@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=20mm,vmargin=15mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Sharp constant-coefficient order for periodic recurrences}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Sharp constant-coefficient order for periodic recurrences) /Author (\@author) >>}
+\makeatother
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+An order-$m$ recurrence with coefficients of period $r$ always satisfies an eventual constant-coefficient recurrence of order at most $mr$. When $m$ is a multiple of $r$, explicit integer sequences attain that bound, including on every tail. This resolves the strict-improvement question of G\"uday and Sahin in both parameter regimes.
+\end{abstract}
+
+Let $q_n=\sum_{j=1}^m a_{n\bmod r,j}q_{n-j}$ for $n\ge m$, with real coefficients and arbitrary real initial values. Relation (2) of the source has order $B=r^2\lceil m/r\rceil$. Open Problem~2 asks for a recurrence of strictly smaller order when $r>3$ and $m\ne r$.
+
+\paragraph{The uniform upper bound.}
+Start with the state of the first $m$ values, most recent first. Each new value acts by its companion matrix. The product $M$ over one full period returns to the starting phase. For fixed $0\le s<r$, the value $q_{m-1+rt+s}$ is a fixed linear functional of $M^t$ applied to the initial state. Cayley--Hamilton therefore gives the same degree-$m$ relation on each of the $r$ phase subsequences. In the original index its order is $mr$, strictly below $B$ whenever $r\nmid m$. This covers every $m<r$ and the nonmultiples above $r$. The monodromy argument has classical antecedents. Bronstein and Sol\'e, J. Complexity 20 (2004), DOI 10.1016/j.jco.2003.08.011, discuss a finite-field bound and sharp characteristic-two examples.
+
+\paragraph{Sharpness at every multiple.}
+Suppose $m=hr$ with $h\ge2$. Give row $s$ the single nonzero coefficient $s+1$ at lag $m$. Set the first $r$ values equal to one and the remaining $m-r$ initial values equal to zero. For $0\le s<r$ we have $q_{mt+s}=(s+1)^t$, and the other residue classes modulo $m$ vanish. The ordinary generating function is
+\[
+       Q(z)=\sum_{s=0}^{r-1}\frac{z^s}{1-(s+1)z^m}.
+\]
+Its denominators are pairwise coprime. Modulo any irreducible factor of one denominator, the cleared numerator is $z^s$ times the product of the other denominators, which is nonzero. Hence the reduced denominator has degree $mr=B$. An eventual linear recurrence of order $d$ multiplies $Q$ by a nonzero polynomial of degree at most $d$ to produce a polynomial. Thus $d\ge mr$ regardless of the starting index.
+
+\paragraph{Formal witness.}
+The Lean theorem refutes the universal request with $r=4,m=8$. The four geometric ratios give the reversible identity
+\[
+24q_n=50q_{n+8}-35q_{n+16}+10q_{n+24}-q_{n+32}.
+\]
+Any proposed recurrence residual satisfies this identity, so eventual vanishing propagates back to the first term. An integer linear combination of the first 32 Hankel rows annihilates columns $0$ through $30$ and takes value 144 on column 31. This rules out every order below 32 over the reals. The separate checker constructs the recurrence from its coefficient rows and tests Hankel ranks by modular elimination.
+
+\smallskip\noindent\textbf{Source.} E. G\"uday and M. Sahin, \emph{Linear Recurrence Relations Satisfied by the General Conditional Sequences}, Integers 26 (2026), A5, Open Problem 2, p.~16. DOI 10.5281/zenodo.18154045.
+\end{document}

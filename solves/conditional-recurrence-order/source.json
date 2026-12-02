@@ -1,0 +1,28 @@
+{
+  "target_id": "doi:10.5281/zenodo.18154045#OpenProblem2",
+  "title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "locator": "Open Problem 2 on printed and physical page 16; relations (1) and (2) on page 2; Example 1 on page 3.",
+  "direction": "disprove",
+  "pdf_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "pages": [
+    2,
+    3,
+    16
+  ],
+  "verbatim": "Open Problem 2. Let r > 3. Find a linear recurrence relation satisfied by the general conditional sequences whose order is less than the order of Relation (2) for m < r and m > r.",
+  "supporting_quotes": [
+    "recurrence sequences qn , defined by qn = aj,1 qn−1 + · · · + aj,m qn−m , n ≡ j (mod r), (n ≥ m) (1) with real coefficients and arbitrary initial values q0 , q1 , . . . , qm−1 ∈ R, where 0 ≤ j ≤ r − 1.",
+    "where k is the least positive integer such that m ≤ kr."
+  ],
+  "examples": {
+    "orderBound": {
+      "locator": "Example 1, printed and physical page 3, two alternating rows and lag two.",
+      "published": "the sequence {qn } satisfies the 4-th order linear recurrence",
+      "assertion": "orderBound 2 2 = 4"
+    }
+  }
+}
