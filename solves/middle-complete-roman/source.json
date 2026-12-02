@@ -1,0 +1,23 @@
+{
+  "target_id": "2106.01539#2.2",
+  "title": "Perfect Roman domination in middle graphs",
+  "authors": [
+    "Kijung Kim"
+  ],
+  "locator": "Problem 2.2, arXiv version 1, physical page 3. Definitions on page 1; Proposition 2.2 (paths) includes K2=P2 on page 3.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2106.01539v1",
+  "pages": [
+    1,
+    2,
+    3
+  ],
+  "verbatim": "Problem 2.2. For a complete graph Kn , what is the exact value of γpR (Kn )?",
+  "examples": {
+    "admissible": {
+      "locator": "Proposition 2.2, path with two vertices, last residue class: its single edge has label two and both vertices have label zero.",
+      "published": "Clearly γpR (P2 ) = 2.",
+      "assertion": "admissible 2 ∅ {{0, 1}} {0, 1} ∅ 2"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "middle-complete-roman",
+  "title": "Perfect Roman domination in the middle graph of a complete graph",
+  "short_title": "Middle graphs of complete graphs",
+  "original_authors": [
+    "Kijung Kim"
+  ],
+  "original_paper_title": "Perfect Roman domination in middle graphs",
+  "source_id": "2106.01539",
+  "source_url": "https://arxiv.org/pdf/2106.01539v1",
+  "source_version": "2106.01539v1",
+  "source_location": "Problem 2.2 on physical p. 3 of arXiv v1, and on printed p. 96 of Discrete Mathematics Letters 7 (2021), 94–97, DOI 10.47443/dml.2021.0066.",
+  "result_type": "Proof",
+  "plain_english_summary": "For every positive integer n, the perfect Roman domination number of the middle graph of the complete graph K_n is the least integer at least n(n+1)/4. A matching supplies an optimal labeling.",
+  "statement_markdown": "For every positive integer n, the perfect Roman domination number of the middle graph of the complete graph K_n is the least integer at least n(n+1)/4. A matching supplies an optimal labeling.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The independent checker enumerates 66,610 guard sets on K1 through K5, paths of orders two through seven, and cycles of orders three through seven.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

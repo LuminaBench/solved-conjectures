@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Perfect Roman domination in the middle graph of a complete graph}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Perfect Roman domination in the middle graph of a complete graph) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+The minimum weight of a perfect Roman dominating function on the middle graph of
+the complete graph of order \(n\) is \(\lceil n(n+1)/4\rceil\). A matching on
+\(2\lfloor(n+2)/4\rfloor\) vertices gives an optimal labeling. This determines
+the number requested in Problem 2.2 of Kim.
+\end{abstract}
+
+Kim's middle graph \(M(G)\) has one object for every vertex and every edge of
+\(G\). Two edge objects are adjacent when they share an endpoint. A vertex
+object is adjacent to its incident edge objects. A perfect Roman dominating
+function assigns each object a label in \(\{0,1,2\}\). Every object labeled
+zero must have exactly one neighbor labeled two. Its weight is the sum of the
+labels. Kim denotes the minimum weight by \(\gamma^\star_{pR}(G)\) \cite{kim}.
+
+\paragraph{Theorem.}
+For every \(n\geq1\),
+\[
+ \gamma^\star_{pR}(K_n)=\left\lceil\frac{n(n+1)}4\right\rceil .
+\]
+
+\paragraph{Proof.}
+Let \(S\) and \(F\) be the original vertices and edges labeled two. Write
+\(d_F(v)\) for the number of edges of \(F\) incident to \(v\), and put
+\[
+ t_v=d_F(v)+\mathbf1_{v\in S},\qquad
+ U=\{v:t_v>0\},\qquad u=|U|.
+\]
+A vertex labeled zero has \(d_F(v)=1\) and lies outside \(S\), so the number
+\(z_V\) of these vertices satisfies \(z_V\leq u-|S|\).
+For an edge \(vw\notin F\), its neighbors labeled two number exactly
+\(t_v+t_w\). Indeed, a second edge cannot share both endpoints with \(vw\).
+An edge labeled zero therefore joins \(U\) to its complement. The number
+\(z_E\) of such edges is at most \(u(n-u)\).
+
+There are \(T=n+\binom n2=n(n+1)/2\) objects. Their total weight is
+\(T+|S|+|F|-z_V-z_E\). Each active vertex belongs to \(S\) or is an endpoint
+of \(F\), so \(u\leq |S|+2|F|\). It follows that
+\[
+ z_V-|F|-|S|\leq \lfloor u/2\rfloor,\qquad
+ \text{weight}\geq T-u(n-u)-\lfloor u/2\rfloor .
+\]
+The consecutive integers \(n-2u\) and \(n-2u+1\) have nonnegative product.
+Expanding gives \(4u(n-u)+2u\leq n(n+1)\), which proves the lower bound.
+
+For attainment, set \(h=\lfloor(n+2)/4\rfloor\) and take a matching \(F\)
+of \(h\) edges. Label its edges two, its endpoints zero, and precisely the
+edges between those endpoints and the unmatched vertices zero. Give every
+other object label one. A matched vertex has its matching edge as unique
+guard. Each crossing edge meets exactly one matching edge. The weight is
+\[
+ T-h(2n+1-4h).
+\]
+Writing \(n=4a+j\) for \(j=0,1,2,3\) shows
+\(h(2n+1-4h)=\lfloor n(n+1)/4\rfloor\), as claimed. \(\square\)
+
+\paragraph{Source comparison and checks.}
+Problem 2.2 in both editions asks for the exact value on \(K_n\) with the middle
+graph and labeling conventions above. For the following small instances the
+checker enumerates every possible set of objects labeled two. Once that set
+is fixed, it gives label zero to exactly the remaining objects with a unique
+guard and label one to all others. This exhausts the minimization.
+
+\begin{center}
+\begin{tabular}{c|ccccc}
+\(n\) & 1 & 2 & 3 & 4 & 5\\ \hline
+Exact minimum and theorem & 1 & 2 & 3 & 5 & 8
+\end{tabular}
+\end{center}
+The \(K_2=P_2\) and \(K_3=C_3\) columns recover the values in Kim's
+Propositions 2.2 and 2.3. The checker also recovers the stated results on
+\(P_2,\ldots,P_7\) and \(C_3,\ldots,C_7\). These checks and the complete cases
+examine 66,610 choices of the label-two set in total.
+
+\begin{thebibliography}{1}
+\bibitem{kim} K. Kim, Perfect Roman domination in middle graphs,
+\emph{Discrete Mathematics Letters} \textbf{7} (2021), 94--97,
+Problem 2.2 on p.~96. DOI 10.47443/dml.2021.0066. arXiv:2106.01539v1,
+Problem 2.2 on p.~3.
+\end{thebibliography}
+\end{document}
