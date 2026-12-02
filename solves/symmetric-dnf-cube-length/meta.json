@@ -1,0 +1,30 @@
+{
+  "slug": "symmetric-dnf-cube-length",
+  "title": "Optimal cube lengths in symmetric distinct DNF tautologies",
+  "short_title": "Optimal lengths for symmetric DNF cubes",
+  "original_authors": [
+    "Manuel Kauers",
+    "Martina Seidl",
+    "Doron Zeilberger"
+  ],
+  "original_paper_title": "On the maximal minimal cube lengths in distinct DNF tautologies",
+  "source_id": "1902.03431",
+  "source_url": "https://arxiv.org/pdf/1902.03431v1",
+  "source_version": "1902.03431v1",
+  "source_location": "ArXiv v1 physical p. 3, final paragraph after Table 4. The same formula is numbered Conjecture 3.1 on printed p. 50 (physical p. 4) of Discrete Mathematics Letters 2 (2019), pp. 47–51.",
+  "result_type": "Proof",
+  "plain_english_summary": "For 2 ≤ u ≤ n, the greatest attainable minimum cube length of a distinct-support DNF tautology on n variables whose cubes have length at most u is min(u−1, floor(n/2)), under invariance by either the symmetric or alternating group.",
+  "statement_markdown": "For 2 ≤ u ≤ n, the greatest attainable minimum cube length of a distinct-support DNF tautology on n variables whose cubes have length at most u is min(u−1, floor(n/2)), under invariance by either the symmetric or alternating group.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Exact evaluation of 59,094 compatible signed-cube orbit families across 72 combinations of group, variable count and cap, for 2 ≤ u ≤ n ≤ 9.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

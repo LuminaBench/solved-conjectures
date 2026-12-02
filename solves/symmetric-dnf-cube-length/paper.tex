@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=22mm,vmargin=19mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Optimal cube lengths in symmetric distinct DNF tautologies}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Optimal cube lengths in symmetric distinct DNF tautologies) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Among distinct-support tautologies on \(n\) variables with cube lengths at most \(u\), the greatest attainable minimum length for a formula invariant under either \(A_n\) or \(S_n\) is \(\min(u-1,\lfloor n/2\rfloor)\). This proves Conjecture 3.1 of Kauers, Seidl and Zeilberger.
+\end{abstract}
+A cube prescribes zero or one on each variable of its support and leaves other variables free. A formula is a set of cubes and is a tautology when every assignment satisfies at least one cube. The support records which variables occur. A permutation moves indexed variables and preserves signs. Invariance means invariance of the set of signed cubes, as in the source \cite{ksz}.
+
+\paragraph{Theorem.}
+Let \(2\leq u\leq n\) and \(G=A_n\) or \(S_n\). Among all \(G\)-invariant distinct-support tautologies on \(n\) variables with cube lengths at most \(u\), the greatest attainable minimum length is
+\[
+ K=\min\{u-1,\lfloor n/2\rfloor\}.
+\]
+
+\paragraph{Construction.}
+Use the all-positive cube on every \(K\)-element support and the all-negative cube on every \((K+1)\)-element support. The supports are distinct, and both layers are invariant under every permutation. An assignment with at least \(K\) ones satisfies a positive cube. With at most \(K-1\) ones it has at least \(n-K+1\geq K+1\) zeroes, so it satisfies a negative cube. The maximum length \(K+1\) is at most \(u\).
+
+\paragraph{Upper bound.}
+For \(n=2,3\), suppose every cube has length at least two. A cube of length \(s\) covers a fraction \(2^{-s}\) of all assignments. Since there is at most one cube on each support, the fraction covered is at most \(\sum_{s=2}^n\binom ns2^{-s}\). This is \(1/4\) for \(n=2\) and \(7/8\) for \(n=3\). Hence a tautology in these cases must have a cube of length at most one.
+
+Now assume \(n\geq4\). Every \(S_n\)-invariant formula is also \(A_n\)-invariant. The empty cube, if present, gives minimum length zero. On any nonempty support \(T\), its cube must be fixed by the setwise stabilizer of \(T\), since its image is a cube on the same support. The stabilizer acts transitively on \(T\). For \(|T|\geq3\) an internal three-cycle takes any element to any prescribed distinct element. For \(|T|=2\), swap its two elements and swap two outside it. A singleton requires no permutation. Thus each cube has only positive or only negative literals.
+
+The group \(A_n\) is transitive on supports of every fixed size. An odd bijection carrying one support to another becomes even after composition with a transposition inside the target support or inside its complement, one of which has at least two elements. Thus a used size has a full layer with one common sign. The all-one and all-zero assignments require a positive and a negative layer. Let their smallest sizes be \(a\) and \(b\), respectively. The sizes are distinct because a support cannot receive both signs. They are at most \(u\), so \(k=\min(a,b)\leq u-1\). An assignment of weight \(a-1\) satisfies no positive cube. To satisfy a negative one it needs at least \(b\) zeroes. Hence \(a+b\leq n+1\). Since \(a,b\) are distinct, \(2k+1\leq a+b\), giving \(k\leq\lfloor n/2\rfloor\). \(\square\)
+
+\paragraph{Source comparison and checks.}
+The journal labels the formula after Table~4 Conjecture~3.1. ArXiv v1 prints the same formula after that table on physical page~3. Section~1 asks for the largest attainable lower bound on all lengths. The table on the right covers the alternating and symmetric groups.
+
+The checker generates orbits of signed cubes under adjacent transpositions for \(S_n\) and consecutive three-cycles for \(A_n\). It discards orbits with repeated supports, tries every compatible orbit family with nonempty supports, and evaluates coverage on every Boolean assignment. Across \(2\leq n\leq9\) it tests 59,094 families and recovers all 72 optima. The cases below agree with Table~4.
+\begin{center}
+\begin{tabular}{c|ccccc}
+\((n,u)\) & \((2,2)\) & \((3,3)\) & \((4,3)\) & \((6,4)\) & \((8,5)\)\\ \hline
+Greatest minimum length & 1 & 1 & 2 & 3 & 4
+\end{tabular}
+\end{center}
+\begin{thebibliography}{1}
+\bibitem{ksz} M. Kauers, M. Seidl and D. Zeilberger, On the maximal minimal cube lengths in distinct DNF tautologies, \emph{Discrete Mathematics Letters} \textbf{2} (2019), 47--51. Conjecture~3.1 on p.~50. arXiv:1902.03431v1, p.~3, after Table~4.
+\end{thebibliography}
+\end{document}

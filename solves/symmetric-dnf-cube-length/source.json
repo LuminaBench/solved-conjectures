@@ -1,0 +1,28 @@
+{
+  "target_id": "1902.03431#3.1",
+  "authors": [
+    "Manuel Kauers",
+    "Martina Seidl",
+    "Doron Zeilberger"
+  ],
+  "title": "On the maximal minimal cube lengths in distinct DNF tautologies",
+  "locator": "Conjecture 3.1 in the journal (page 50), conjectured formula and symmetric/alternating-group table on physical page 3 of arXiv v1.",
+  "pdf_url": "https://arxiv.org/pdf/1902.03431v1",
+  "direction": "prove",
+  "pages": [
+    1,
+    2,
+    3
+  ],
+  "verbatim": "we seem to have the formula k = min(u − 1, ⌊n/2⌋).",
+  "examples": {
+    "fits": {
+      "locator": "Symmetric-group table on the right, upper-left entry of the n=2 and u=2 row, Physical page 3. The achievable length is one.",
+      "published": "2 1 1 1 1 1 1 1 1 1 1 1 1 1",
+      "assertion": "fits 2 1 2 true"
+    }
+  },
+  "supporting_quotes": [
+    "The table on the right lists the numbers for An and Sn , which also turn out to be the same."
+  ]
+}
