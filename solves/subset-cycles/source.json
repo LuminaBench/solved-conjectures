@@ -1,0 +1,24 @@
+{
+  "target_id": "doi:10.61091/jcmcc126-11#3.8",
+  "title": "Super point graph and point completion number",
+  "authors": [
+    "Deepak Pathave",
+    "S. A. Tapadia",
+    "B. N. Waphare"
+  ],
+  "html_url": "https://combinatorialpress.com/jcmcc-articles/volume-126/super-point-graph-and-point-completion-number/",
+  "pdf_url": "https://combinatorialpress.com/article/jcmcc/volume%20126/super-point-graph-and-point-completion-number.pdf",
+  "verbatim": "Conjecture 3.8. Let \\(G\\) be a connected graph with \\(n\\) vertices. For \\(n\\geq 3\\) and \\(\\left\\lceil\\frac{n}{2}\\right\\rceil \\leq r \\leq n-1\\), \\(\\mathscr P_r(G)\\) is pancyclic.",
+  "locator": "Conjecture 3.8, printed page 189. Definition 2.3 and Lemma 2.4(1) give the adjacency rule and control.",
+  "direction": "prove",
+  "examples": {
+    "linked": {
+      "locator": "Lemma 2.4(1), index-one super point graph of an edge",
+      "published": "Super point graph of index \\(1\\) is isomorphic to the graph itself, i.e., \\(\\mathscr P_1(G)\\cong G\\).",
+      "assertion": "linked (⊤ : SimpleGraph (Fin 2)) {0} {1}"
+    }
+  },
+  "supporting_quotes": [
+    "Definition 2.3. Let \\(G\\) be a graph with \\(n\\) vertices and let \\(r\\) be a positive integer. Then the super point graph \\(\\mathscr P_r(G)\\) of \\(G\\) with index \\(r\\leq n\\) is a graph such that its vertices are all possible r-subsets of the vertex set of \\(G,\\) and two vertices \\(X\\) and \\(Y\\) are adjacent if some vertex from \\(X\\) is adjacent to some vertex from \\(Y\\) in \\(G.\\) In general, the number of vertices of \\(\\mathscr P_r(G)\\) is \\(\\binom{n}{r}.\\)"
+  ]
+}

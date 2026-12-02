@@ -1,0 +1,30 @@
+{
+  "slug": "subset-cycles",
+  "title": "Pancyclicity of super point graphs",
+  "short_title": "Pancyclicity of super point graphs",
+  "original_authors": [
+    "Deepak Pathave",
+    "S. A. Tapadia",
+    "B. N. Waphare"
+  ],
+  "original_paper_title": "Super point graph and point completion number",
+  "source_id": "doi:10.61091/jcmcc126-11",
+  "source_url": "https://combinatorialpress.com/article/jcmcc/volume%20126/super-point-graph-and-point-completion-number.pdf",
+  "source_version": "sha256:e7af5006a51e420ff17223d1bed0880f7872a240b84845f0b2b4a39bf5ddd4e6",
+  "source_location": "Conjecture 3.8, printed page 189",
+  "result_type": "Proof",
+  "plain_english_summary": "At least half of the large vertex subsets are adjacent to every other subset in the super point graph. Placing these universal vertices in alternating positions creates cycles of every possible length.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "For every connected graph on n ≥ 3 vertices and every index from ⌈n/2⌉ through n−1, the super point graph contains a cycle of every length from three to its order.",
+  "check_summary": "Lean proves a covering-pair lemma, double-counts its partners and constructs the cycles. Independent exhaustive search verifies 8,240 cycle lengths across all 770 connected labeled graphs on orders three to five, plus sharpness and negative controls.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Pancyclicity of super point graphs}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Pancyclicity of super point graphs) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let $G$ be a connected graph on $n\geq3$ vertices, and let $\lceil n/2\rceil\leq r<n$. We prove that at least half of the vertices of its super point graph of index $r$ are universal. An alternating ordering then exhibits cycles of every length from three to $\binom nr$, answering Conjecture 3.8 of Pathave, Tapadia and Waphare. Even stars at $r=n/2$ attain the universal-vertex bound.
+\end{abstract}
+
+The vertices of $\mathcal P_r(G)$ are the $r$-subsets of $V(G)$. Distinct sets $A,C$ are adjacent if there is an edge of $G$ with one endpoint in $A$ and the other in $C$. The underlying graph is simple. A vertex is universal if it is adjacent to every other vertex.
+
+\paragraph{Covering pairs.}
+Suppose that $A$ and $B$ are $r$-subsets with $A\cup B=V(G)$. At least one of them is universal. To see this, suppose that $A$ has a distinct nonneighbor $C$ and $B$ a distinct nonneighbor $D$. A vertex in $C\cap D$ would have no neighbor in $A\cup B$, contradicting connectedness. Thus $C$ and $D$ are disjoint. As $2r\geq n$, they cover all vertices. The distinct equal-sized sets $A,C$ supply a vertex of $A\setminus C$, hence of $A\cap D$. Every neighbor of a vertex of $A\cap D$ again belongs to $A\cap D$ because it belongs to neither $C$ nor $B$. This nonempty set therefore contains every vertex reachable from it. Connectedness would imply $A=V(G)$, contradicting $r<n$.
+
+\paragraph{Counting universal vertices.}
+Each $r$-set $A$ has the same positive number $d=\binom{r}{2r-n}$ of partners $B$ with $A\cup B=V(G)$. A partner contains the complement of $A$ and chooses its remaining $2r-n$ elements from $A$. Let $b$ and $u$ be the numbers of nonuniversal and universal $r$-sets. All $bd$ ordered pairs starting at a nonuniversal set end at a universal set. Each possible endpoint has at most $d$ incoming pairs, so $bd\le ud$ and $b\le u$.
+
+\paragraph{Cycles.}
+Fix $3\le k\le\binom nr$. Select $\lceil k/2\rceil$ universal vertices, and fill the remaining $\lfloor k/2\rfloor$ places with any distinct vertices outside that selection. Number the positions from zero and put the selected universal vertices in the even positions. Each consecutive pair contains a universal vertex, including the closing pair through position zero. The resulting cyclic list has $k$ distinct vertices, as required.
+
+\paragraph{Sharpness and verification.}
+In a star on $2r$ vertices with $r\geq2$, any $r$-set containing the center is universal. Two distinct $r$-sets of leaves are never adjacent. Consequently exactly half of all $r$-sets are universal. The independent checker searches directly for simple cycles of each required length on every connected labeled graph of orders three through five. It also tests the equality case on four even stars and tests the connectedness and index hypotheses separately.
+
+\begin{thebibliography}{1}
+\bibitem{ptw} D. Pathave, S. A. Tapadia, and B. N. Waphare. Super point graph and point completion number. \emph{Journal of Combinatorial Mathematics and Combinatorial Computing} 126, Conjecture 3.8, p. 189. DOI 10.61091/jcmcc126-11.
+\end{thebibliography}
+\end{document}
