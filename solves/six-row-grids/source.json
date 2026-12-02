@@ -1,0 +1,26 @@
+{
+  "target_id": "doi:10.61091/um124-11#5.10",
+  "title": "1,2-efficiency in grid graphs",
+  "authors": [
+    "Jason T. Hedetniemi",
+    "Kevin D. Hedetniemi",
+    "Sandra M. Hedetniemi",
+    "Stephen T. Hedetniemi"
+  ],
+  "html_url": "https://combinatorialpress.com/um-articles/vol-124/12-efficiency-in-grid-graphs/",
+  "pdf_url": "https://combinatorialpress.com/article/um/volume%20124/12-efficiency-in-grid-graphs.pdf",
+  "verbatim": "Problem 5.10(Open problem).This leaves one to settle the 1,2-efficiency of \\(G_{6,7k+3}\\) and \\(G_{6,7k+5}\\).",
+  "locator": "Problem 5.10, printed page 183; the authors define 1,2-efficient domination on page 173.",
+  "direction": "prove",
+  "examples": {
+    "accepts": {
+      "locator": "Theorem 5.9, the one-column specialization n=7(0)+1. Bits in the row mask 25 are positions 0,3,4 on the six-vertex path.",
+      "published": "Theorem 5.9. All \\(6 \\times n\\) grid graphs \\(G_{6,n}\\) for \\(n \\in \\{7k, 7k+1, 7k+2, 7k+4, 7k+6\\}\\) are 1,2-efficient.",
+      "assertion": "accepts 0 25 [0] = true"
+    }
+  },
+  "supporting_quotes": [
+    "A vertex set \\(S \\subset V\\) is a perfect dominating set if every vertex in \\(V – S\\) is adjacent to exactly one vertex in \\(S\\).",
+    "A perfect dominating set \\(S\\) is a 1,2-efficient dominating set if for every vertex \\(v \\in S\\), \\(1 \\le |N[v] \\cap S| \\le 2\\), that is, every vertex in \\(S\\) has either no neighbors in \\(S\\) or exactly one neighbor in \\(S\\), or equivalently, if \\(S\\) is a 1-dependent set. Thus, a 1,2-efficient dominating set \\(S\\) is a set that is both a \\(1\\)-dependent set and a perfect dominating set."
+  ]
+}

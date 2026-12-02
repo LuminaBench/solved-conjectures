@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Efficient domination on every six-row grid}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Efficient domination on every six-row grid) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We construct a $1,2$-efficient dominating set on the six-row grid of every positive width. The construction settles Problem 5.10 of Hedetniemi, Hedetniemi, Hedetniemi and Hedetniemi, which asks about widths congruent to 3 and 5 modulo 7.
+\end{abstract}
+
+Each unmarked cell must have exactly one marked neighbor; a marked cell may have zero or one. Adjacency is horizontal or vertical. Read the grid from left to right, with a column encoded by a six-bit mask. Bit $j$ indicates that the cell in row $j$ is marked, with the lowest bit representing row zero. A zero mask outside either end of the rectangle represents its missing neighbors.
+
+\paragraph{Four-column extension.}
+Let $A=25$ (rows $0,3,4$) and $B=38$ (rows $1,2,5$). The masks are complementary. Both give a valid length-one grid: each zero bit has exactly one vertical marked neighbor and each marked bit has at most one. If a valid word begins with $A$, prepend $A,0,B,0$. The new first and third columns satisfy the length-one condition because their adjacent columns are empty. In each new empty column exactly one horizontal neighbor is marked at every row, since its neighbors are $A$ and $B$. The old first column still has a zero mask to its left. Thus the extension preserves validity, increases the width by four, and still begins with $A$.
+
+\paragraph{Base rectangles.}
+The following column words satisfy the rule. Every entry is a column, including each zero.
+\[
+\begin{array}{c|l}
+\text{width}&\text{masks in order}\\ \hline
+1&25\\
+3&25,0,38\\
+6&25,1,36,36,1,25\\
+8&25,1,36,36,1,25,0,38
+\end{array}
+\]
+These four starts cover the four residue classes. The only positive widths omitted by their four-column extensions are 2 and 4, supplied by $(4,49)$ and $(12,33,33,12)$. This proves the assertion for every width, in particular $7k+3$ and $7k+5$ for all $k\geq0$. \hfill$\square$
+
+\paragraph{Verification.}
+The formal checker inspects each column together with its two neighbors. It requires the sentinel after the last column to be zero. Lean proves the extension by reducing the four new column checks and keeping the old acceptance proof. A separate exhaustive transfer computation tries all possible following columns and checks existence for every width through 300. A second coordinate test applied to the displayed words and their extensions checks the ordinary grid definition directly.
+
+\begin{thebibliography}{1}
+\bibitem{source} J. T. Hedetniemi, K. D. Hedetniemi, S. M. Hedetniemi and S. T. Hedetniemi, $1,2$-efficiency in grid graphs, \emph{Utilitas Mathematica} 124 (2025), 171--187. DOI 10.61091/um124-11.
+\end{thebibliography}
+\end{document}

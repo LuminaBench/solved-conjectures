@@ -1,0 +1,31 @@
+{
+  "slug": "six-row-grids",
+  "title": "Efficient domination on every six-row grid",
+  "short_title": "Efficient domination on every six-row grid",
+  "original_authors": [
+    "Jason T. Hedetniemi",
+    "Kevin D. Hedetniemi",
+    "Sandra M. Hedetniemi",
+    "Stephen T. Hedetniemi"
+  ],
+  "original_paper_title": "1,2-efficiency in grid graphs",
+  "source_id": "doi:10.61091/um124-11",
+  "source_url": "https://combinatorialpress.com/article/um/volume%20124/12-efficiency-in-grid-graphs.pdf",
+  "source_version": "sha256:71f4cb2f2a992df4451a02221b2626a247844c2e5349b4cb51e416e57613feb9",
+  "source_location": "Problem 5.10, printed page 183",
+  "result_type": "Proof",
+  "plain_english_summary": "On any rectangle six cells high one can mark cells so that each unmarked cell has exactly one marked neighbor and each marked cell has at most one. A repeatable four-column pattern supplies all lengths.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "Both six-row grid families of widths 7k+3 and 7k+5 admit a 1,2-efficient dominating set for every nonnegative k. The explicit construction also covers every other positive width.",
+  "check_summary": "Lean checks the local neighbor rule, the four-column extension and the required base cases. An independent transfer enumerator accepts all widths through 300, and a direct coordinate checker tests the supplied constructions.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
