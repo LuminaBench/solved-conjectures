@@ -1,0 +1,29 @@
+{
+  "target_id": "2409.05844#2",
+  "title": "Algorithms for Complementary Sequences",
+  "authors": [
+    "Chai Wah Wu"
+  ],
+  "locator": "Conjecture 2, printed and physical page 18. Counting function and fixed-point map on page 2, prime control on page 3 and Algorithm 1 on page 4.",
+  "pdf_url": "https://math.colgate.edu/~integers/z95/z95.pdf",
+  "pages": [
+    2,
+    3,
+    4,
+    18
+  ],
+  "direction": "disprove",
+  "verbatim": "Conjecture 2. For k ≥ 1, if f¬P (n) grows faster than n1+ k , then the number of steps needed for the function iteration method to determine fP (n) is no more than k + 1.",
+  "supporting_quotes": [
+    "Define gn (x) = n + C¬P (x) = n + x − CP (x).",
+    "with the initial condition x = n and apply the iteration x → gn (x) repeatedly until convergence (Algorithm 1)."
+  ],
+  "examples": {
+    "advance": {
+      "locator": "Figure 1, page 3. The fourth prime is 7 and is the minimal fixed point of g4 for primality.",
+      "published": "The minimal fixed point is at x = 7 which corresponds to fP (4), the fourth prime number.",
+      "assertion": "advance Nat.Prime 4 7 = 7"
+    }
+  },
+  "typeset_transcription": "Conjecture 2. For k ≥ 1, if f¬P(n) grows faster than n^(1+1/k), then the number of steps needed for the function iteration method to determine fP(n) is no more than k + 1."
+}

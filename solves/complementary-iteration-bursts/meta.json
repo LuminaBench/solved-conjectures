@@ -1,0 +1,28 @@
+{
+  "slug": "complementary-iteration-bursts",
+  "title": "Slow iteration for sparse complementary sequences",
+  "short_title": "Slow iteration for sparse complementary sequences",
+  "original_authors": [
+    "Chai Wah Wu"
+  ],
+  "original_paper_title": "Algorithms for Complementary Sequences",
+  "source_id": "2409.05844",
+  "source_url": "https://arxiv.org/abs/2409.05844v10",
+  "source_version": "2409.05844v10",
+  "source_location": "Conjecture 2, printed and physical page 18. Counting function and fixed-point map on page 2, prime control on page 3 and Algorithm 1 on page 4.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "A superquadratic excluded sequence takes five updates at infinitely many inputs where the proposed bound is two. An adjustable block length gives arbitrarily large delays.",
+  "statement_markdown": "Wu’s Conjecture 2 fails already at k=1. For each fixed block width L≥2, the displayed superquadratic excluded sequence needs L+1 updates infinitely often.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "34,181 exact comparisons, including 1,360 prescribed traces, and a literal complement sieve across six block widths.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
