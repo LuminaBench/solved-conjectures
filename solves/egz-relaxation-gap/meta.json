@@ -1,0 +1,31 @@
+{
+  "slug": "egz-relaxation-gap",
+  "title": "A gap in the EGZ power-sum relaxation statistic",
+  "short_title": "A gap in the EGZ power-sum relaxation statistic",
+  "original_authors": [
+    "Tanbir Ahmed",
+    "Arie Bialostocki",
+    "Thang Pham",
+    "Le Anh Vinh"
+  ],
+  "original_paper_title": "Power Sum Polynomials as Relaxed EGZ Polynomials",
+  "source_id": "doi:10.5281/zenodo.10709877",
+  "source_url": "https://math.colgate.edu/~integers/t49/t49.pdf",
+  "source_version": "sha256:da299401f8a3611495628c989b342a34502c7801b0a123ea5064f36e8d4f034a",
+  "source_location": "Problem 1 on printed p. 9, Definition 5, Theorem 7 and equation (5) on p. 8 of INTEGERS 19 (2019), A49. The problem uses the name of the polynomial as shorthand for the real statistic introduced just above.",
+  "result_type": "Disproof",
+  "plain_english_summary": "The values of the EGZ relaxation statistic at or below one half are exactly the numbers 2/p for primes p at least five. The interval between 2/7 and 2/5 contains no value, disproving the proposed density.",
+  "statement_markdown": "The values of the EGZ relaxation statistic at or below one half are exactly the numbers 2/p for primes p at least five. The interval between 2/7 and 2/5 contains no value, disproving the proposed density.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Direct power-map fiber enumeration for 12,162 prime-and-exponent pairs verified the entire low-value classification through p=251 and attained both endpoints of the gap.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

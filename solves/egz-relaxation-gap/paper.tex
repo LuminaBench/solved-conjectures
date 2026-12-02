@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{A gap in the EGZ power-sum relaxation statistic}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A gap in the EGZ power-sum relaxation statistic) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+The EGZ power-sum relaxation statistics of Ahmed, Bialostocki, Pham and Vinh omit the whole interval \((2/7,2/5)\). Their values in \([0,1/2]\) are exactly \(2/p\) for primes \(p\geq5\).
+\end{abstract}
+\paragraph{The question.}
+Write \(s_{k,p}=\sum_{j=1}^p x_j^k\) for an integer \(k\geq1\) and prime \(p\). The authors define a real-valued relaxation statistic \(r(s_{k,p},\mathbb Z_p)\) in Definition~5. Problem~1 prints the polynomial symbol \(s_{k,p}\) in a real density question. The preceding paragraph, its real bounds, and Theorem~7 identify the statistic being compared with \([0,1]\) \cite{abpv}.
+\paragraph{Theorem.}
+The intersection of the set of relaxation statistics with \([0,1/2]\) is \(\{2/p:p\text{ prime},\ p\geq5\}\). Both endpoints of \((2/7,2/5)\) are attained and its interior is empty of relaxation values.
+\paragraph{Proof.}
+By Theorem~7 and equation~(5) of \cite{abpv}, with \(d=\gcd(k,p-1)\),
+\[
+ r(s_{k,p},\mathbb Z_p)=1-\frac{d-1}{p}.
+\]
+If \(d<p-1\), divisibility gives \(2d\leq p-1\). Therefore \((d-1)/p<1/2\) and \(r>1/2\). If \(d=p-1\), the formula gives \(r=2/p\), which lies in \([0,1/2]\) precisely when \(p\geq5\). Conversely \(k=p-1\) realizes this value for every such prime. A prime strictly between 5 and 7 would be needed for a value strictly between \(2/7\) and \(2/5\). There is no such prime. \(\square\)
+\paragraph{Independent checks.}
+For each exponent and prime the checker evaluates \(a^k\pmod p\) at every residue \(a\). For a fiber of size \(t\) it counts \(\binom t2\) unordered colliding pairs. The noncolliding fraction is the statistic counted in the authors' proof of Theorem~6. Among 12,162 pairs with prime \(p\leq251\) and \(1\leq k\leq2p\), all 104 cases at or below one half equal \(2/p\). The choices \((p,k)=(5,4),(7,6),(7,3)\) give \(2/5,2/7,5/7\), respectively.
+\begin{thebibliography}{2}
+\bibitem{abpv} T. Ahmed, A. Bialostocki, T. Pham and L. A. Vinh, Power sum polynomials as relaxed EGZ polynomials, \emph{INTEGERS} \textbf{19} (2019), A49. DOI 10.5281/zenodo.10709877.
+\end{thebibliography}
+\end{document}

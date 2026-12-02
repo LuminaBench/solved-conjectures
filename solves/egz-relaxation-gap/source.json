@@ -1,0 +1,30 @@
+{
+  "target_id": "doi:10.5281/zenodo.10709877#1",
+  "authors": [
+    "Tanbir Ahmed",
+    "Arie Bialostocki",
+    "Thang Pham",
+    "Le Anh Vinh"
+  ],
+  "title": "Power Sum Polynomials as Relaxed EGZ Polynomials",
+  "locator": "Problem 1 on physical page 9. Definition 5 and equation (5) on page 8 identify the scalar r. The unordered distinct collision pairs in the authors' proof each give two ordered pairs. With positive k, zero forms its own power fiber.",
+  "direction": "disprove",
+  "pdf_url": "https://math.colgate.edu/~integers/t49/t49.pdf",
+  "pages": [
+    5,
+    8,
+    9
+  ],
+  "verbatim": "Problem 1. Is the set {sk,p : k a positive integer and p a prime} dense in [0, 1]?",
+  "examples": {
+    "relaxation": {
+      "locator": "Corollary 2 on page 9 with prime k=2 and p=5 congruent to 1 modulo k. The result is 1−(2−1)/5=4/5.",
+      "published": "Corollary 2. If k is prime and p is also a prime, then",
+      "assertion": "relaxation 2 5 = 4/5"
+    }
+  },
+  "supporting_quotes": [
+    "Definition 5. Given a positive integer k and a prime p, we define",
+    "Indeed, given a 2 [1, p 1], let N (p, k, a) be defined as the number of solutions"
+  ]
+}
