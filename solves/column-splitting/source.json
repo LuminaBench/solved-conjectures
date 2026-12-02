@@ -1,0 +1,23 @@
+{
+  "target_id": "2609.33068#4.6",
+  "title": "Counting Reachable Positions in a Simplified Model of Connect Four",
+  "authors": [
+    "Alistair Hartley Folster"
+  ],
+  "locator": "The Conjecture in Section 4.2 of the accepted manuscript, numbered 4.6 in the journal. The second equivalent formulation compares adjacent board widths.",
+  "direction": "prove",
+  "pages": [
+    1,
+    2,
+    5
+  ],
+  "pdf_url": "https://arxiv.org/pdf/2609.33068v1",
+  "verbatim": "Conjecture. For fixed n, Tk,n ∼ F (n, k). This is equivalent to the following: • The term corresponding to i = n in Equation (2) dominates. • F (n − 1, k) = o(F (n, k)). • As the number of moves tends to infinity, the proportion of reachable positions with tokens in every column approaches 1.",
+  "examples": {
+    "positions": {
+      "locator": "Theorem 1 discussion, one occupied column, specialized to 3 moves.",
+      "published": "is only one reachable position of a given size using only a single specific column.",
+      "assertion": "(positions 1 3).card = 1"
+    }
+  }
+}

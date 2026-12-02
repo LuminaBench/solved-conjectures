@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Splitting a column in the simplified Connect Four model}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Splitting a column in the simplified Connect Four model) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+On an infinitely tall board with alternating token colors and no stopping rule, let $F(n,k)$ count the positions reachable in $k$ moves on $n$ columns. We prove $kF(n,k)\leq nF(n+1,k)$. In particular, at every fixed positive width, the fraction of reachable positions with an empty column tends to zero. This proves Folster's Conjecture 4.6.
+\end{abstract}
+
+\paragraph{The injection.}
+A position records the bottom-to-top word of colors in each column. Different move sequences can give the same position. Fix one realizing move sequence for each reachable position $B$ on $n$ columns after $k$ moves. Take one of its $k$ tokens and let $i$ be its column. Move that token and every token above it in column $i$ to a new column, preserving their order. Mark $i$ in the resulting board.
+
+The new board is reachable in the same number of moves. In the fixed realizing sequence, redirect exactly the moves in column $i$ from the chosen token onward. Their move times stay the same, so the colors still alternate globally. To invert the construction, append the new column to the marked one and remove the new column. This recovers $B$. The first token of the appended suffix identifies the cut. Thus different marked input tokens give different pairs consisting of a new position and an old-column index. Counting the two sets gives the inequality.
+
+\paragraph{The limit.}
+For fixed $n\geq2$ and $k\geq1$, the inequality at width $n-1$ gives $F(n-1,k)/F(n,k)\leq (n-1)/k$. Positions with a particular column empty are counted by $F(n-1,k)$, so the proportion with any empty column is at most $n(n-1)/k$. At width one, all positions with a positive number of moves use the only column. Folster identifies this limit with $T_{k,n}\sim F(n,k)$ in Section 4.2 of \cite{source}. \hfill$\square$
+
+\paragraph{Verification.}
+The Lean proof uses the finite set of distinct reachable boards and proves the injection for arbitrary widths and move counts. The independent checker builds the boards by breadth-first search, checks every marked cut on the tested boards and exhibits a collision when the column mark is discarded.
+
+\begin{thebibliography}{1}
+\bibitem{source} A. H. Folster, Counting reachable positions in a simplified model of connect four, \emph{Journal of Combinatorial Mathematics and Combinatorial Computing} 131 (2026), 57--65. DOI 10.61091/jcmcc131-04. Accepted manuscript arXiv:2609.33068v1.
+\end{thebibliography}
+\end{document}
