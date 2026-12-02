@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{The two-color Rado number for shifted Schur equations with a common sum}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We resolve Conjecture 4.1 of Vestal and Glackin for two shifted Schur equations with a shared output. A certificate on 22 affine forms proves the upper bound simultaneously for every pair of shifts of equal parity.
+\end{abstract}
+
+\paragraph{Theorem.}
+Let $-1\le c\le k$ be integers. For the system
+\[
+   x+u+c=z,\qquad y+v+k=z ,
+\]
+the least $N$ for which every two-coloring of $\{1,\ldots,N\}$ yields a monochromatic solution is $4k+5$ if $c\equiv k\pmod 2$. For opposite parities there is no finite threshold.
+
+\paragraph{Lower bounds.}
+Coloring by parity forces $c$ and $k$ to have the parity of the common color class in a solution. For equal parities, use the interval coloring from the single-equation lower bound in \cite{source}. Color $[k+2,3k+4)$ blue and its complement red on $[1,4k+5)$. Two blue inputs of the $k$-equation give an output at least $3k+4$. Two red inputs below $k+2$ give a blue output, and a red input at least $3k+4$ gives an output outside the board. The endpoint $k=-1$ has threshold one.
+
+\paragraph{Affine certificate.}
+Put $t=c+1$ and $d=(k-c)/2$. For $0\le i\le4$ and $0\le j\le8$ the integers $P(i,j)=1+it+jd$ lie in $[1,4k+5]$. Give each grid point the color of its image. A row of five points is eligible when
+\[
+ (i_x+i_u+1,j_x+j_u)=(i_z,j_z),\quad (i_y+i_v+1,j_y+j_v+2)=(i_z,j_z) .
+\]
+These equalities imply both original equations, including when several grid points have the same image.
+
+The certificate uses the following values of $j$ in each row $i$:
+\[
+ \begin{array}{c|ccccc}i&0&1&2&3&4\\\hline j&0,1,2,3,4,6,8&0,1,2,3,4,5,6,8&2,3,4,5,8&6&8\end{array}
+\]
+The Lean proof checks a binary decision tree. Each branch asks for the color of one point. Every leaf supplies five points whose coordinates satisfy the two displayed identities and whose colors agree. Independently, the accompanying checker reconstructs every eligible row from the coordinates, forms a bit set of its monochromatic colorings, and checks that their union contains all 4,194,304 colorings. This exhausts the finite grid problem for every choice of $c,k$. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{source} D. L. Vestal, Jr. and A. Glackin, A linear system involving the equation $x_1+x_2+c=x_0$, \emph{Congressus Numerantium} 236 (2025), 103--113. DOI 10.61091/cn236-07.
+\end{thebibliography}
+\end{document}

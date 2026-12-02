@@ -1,0 +1,20 @@
+{
+  "target_id": "doi:10.61091/cn236-07#4.1",
+  "title": "A linear system involving the equation \\(x_1 + x_2 + c = x_0\\)",
+  "authors": [
+    "Donald L. Vestal Jr",
+    "Anthony Glackin"
+  ],
+  "locator": "Conjecture 4.1, printed page 111; definition of the 2-color threshold on pages 104–105.",
+  "direction": "prove",
+  "html_url": "https://combinatorialpress.com/cn-articles/volume-236/a-linear-system-involving-the-equation-x_1-x_2-c-x_0/",
+  "pdf_url": "https://combinatorialpress.com/article/cn/volume%20236/a-linear-system-involving-the-equation-x_1-x_2-c-x_0.pdf",
+  "verbatim": "Conjecture 4.1. Let \\(c\\) and \\(k\\) be integers with \\(-1 \\leq c \\leq k\\). Then the 2-color Rado number for the system \\[\\begin{array}{lcl} x_1 + x_2 + c &=& z, \\\\ y_1 + y_2 + k &=& z, \\end{array}\\] is infinite if \\(c\\) and \\(k\\) have opposite parity, and a value of \\(4k+5\\) if \\(c\\) and \\(k\\) have the same parity.",
+  "examples": {
+    "forced": {
+      "locator": "Burr and Loo threshold on p. 104 extended in the source to c = −1; when both shifts coincide a single solution may be used in both equations.",
+      "published": "Burr and Loo [3] proved that the 2-color Rado number for this equation, when \\(c \\geq 0\\), is \\(4c + 5\\). (This can be trivially expanded to include \\(c = -1\\).)",
+      "assertion": "forced (-1) (-1) 1"
+    }
+  }
+}
