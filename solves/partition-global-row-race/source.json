@@ -1,0 +1,26 @@
+{
+  "target_id": "2108.00943#3",
+  "authors": [
+    "Madeline Locus Dawsey",
+    "Tyler Russell",
+    "Dannie Urban"
+  ],
+  "title": "Derivatives and Integrals of Polynomials Associated with Integer Partitions",
+  "locator": "Question 3, page 4 of arXiv v2. The normalized polynomial is defined on page 3, and Example 8 on page 8 gives the four-row partition with row sizes 1, 2, 2 and 5.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2108.00943v2",
+  "pages": [
+    3,
+    4,
+    8,
+    11
+  ],
+  "verbatim": "Question 3. Is there a combinatorial interpretation of f\u02c6\u03bb (x) dx?",
+  "examples": {
+    "normalizedPolynomial": {
+      "locator": "Example 8, page 8, gives the unnormalized polynomial x^5+2x^2+x for four rows. Under the page-3 normalization its value at 1/2 is 33/128.",
+      "published": "Example 8. Let \u03bb1 = h11 , 22 , 30 , 40 , 51 i",
+      "assertion": "normalizedPolynomial 4 ![1,2,2,5] (1/2) = 33/128"
+    }
+  }
+}

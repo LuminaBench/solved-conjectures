@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{A global row race for partition integrals}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A global row race for partition integrals) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+The integral from zero to one of a normalized partition polynomial is the chance that a uniformly marked row remains untouched when the Ferrers diagram is revealed in random order up to a random stopping time. This answers Question~3 of Dawsey, Russell and Urban for every nonempty partition.
+\end{abstract}
+\paragraph{The experiment.}
+Suppose a Ferrers diagram has \(n>0\) cells in \(\ell\) rows of sizes \(\lambda_1,\ldots,\lambda_\ell\). Choose a row uniformly. Independently, shuffle the \(n\) cells and choose \(J\) uniformly from \(0,\ldots,n\). Reveal the first \(J\) cells. Then
+\[
+ \Pr(\hbox{the chosen row is untouched})
+ =\int_0^1\widehat f_\lambda(x)\,dx,
+ \qquad \widehat f_\lambda(x)=\ell^{-1}\sum_{a=1}^{\ell}x^{\lambda_a}.
+\]
+Equivalently let \(\mathcal S\) be the set of all \((n+1)!\) permutations of the distinct diagram cells and one extra marker. The joint experiment has \(\ell (n+1)!\) equally likely pairs. Let \(A\) contain those pairs \((\sigma,r)\) for which the marker precedes every cell of row \(r\) in that single global order. Our assertion is \( |A|=\ell(n+1)!\int_0^1\widehat f_\lambda(x)\,dx\).
+\paragraph{Proof.}
+Insert a marker in the chosen shuffle, immediately after the \(J\) revealed cells. The result is a uniform permutation of all \(n\) cells and the marker, since removing the marker recovers a unique shuffle and stopping stage. Conditional on a chosen row of size \(s\), restrict this ordering to the \(s\) cells in that row and the marker. Each of the \((s+1)!\) orders occurs equally often. The row is untouched exactly when the marker comes first. Its conditional probability is \(1/(s+1)\), equivalently the probability of the initial one of \(s+1\) available slots among the ordered row cells. Averaging over rows yields
+\[
+ \frac1\ell\sum_{a=1}^{\ell}\frac1{\lambda_a+1}
+ =\frac1\ell\sum_{a=1}^{\ell}\int_0^1 x^{\lambda_a}\,dx.\quad\square
+\]
+\paragraph{Source and checks.}
+The normalized polynomial and its termwise integral come from \cite{dru}. Question~3 asks for their partition interpretation. Abdulwahid also studies integration of partition polynomials through partition differential equations \cite{abd}. The experiment above describes the original definite integral by sampling its diagram. The checker enumerates each global ordering of all cells and one marker for every nonempty partition of size at most seven. It counts all rows still untouched when the marker appears and compares the resulting integer count with the asserted integral.
+\begin{thebibliography}{2}
+\bibitem{dru} M. L. Dawsey, T. Russell and D. Urban, Derivatives and integrals of polynomials associated with integer partitions, \emph{J. Integer Seq.} \textbf{25} (2022), Article 22.5.1. arXiv:2108.00943v2.
+\bibitem{abd} A. H. Abdulwahid, Partition differential equations and some combinatorial algebraic structures, \emph{Mathematics} \textbf{12} (2024), 3621. DOI 10.3390/math12223621.
+
+\end{thebibliography}
+\end{document}

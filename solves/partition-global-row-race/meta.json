@@ -1,0 +1,30 @@
+{
+  "slug": "partition-global-row-race",
+  "title": "A global row race for partition integrals",
+  "short_title": "A global row race for partition integrals",
+  "original_authors": [
+    "Madeline Locus Dawsey",
+    "Tyler Russell",
+    "Dannie Urban"
+  ],
+  "original_paper_title": "Derivatives and Integrals of Polynomials Associated with Integer Partitions",
+  "source_id": "2108.00943",
+  "source_url": "https://arxiv.org/pdf/2108.00943v2",
+  "source_version": "2108.00943v2",
+  "source_location": "Question 3 on p. 4 of arXiv:2108.00943v2, also Question 3 in Journal of Integer Sequences 25 (2022), Article 22.5.1. It was Question 7 in arXiv v1.",
+  "result_type": "Proof",
+  "plain_english_summary": "Choose uniformly an ordering of every labeled Ferrers cell and a marker, and independently choose a row uniformly. The global count of pairs in which the marker precedes every cell of that row, divided by all such pairs, equals the integral of the normalized partition polynomial.",
+  "statement_markdown": "Choose uniformly an ordering of every labeled Ferrers cell and a marker, and independently choose a row uniformly. The global count of pairs in which the marker precedes every cell of that row, divided by all such pairs, equals the integral of the normalized partition polynomial.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Direct enumeration of every permutation of all cells and a marker for the 44 nonempty partitions through size seven traversed 665,966 global orders and counted 938,057 favorable (order,row) pairs. It agrees with the exact integral in every case.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
