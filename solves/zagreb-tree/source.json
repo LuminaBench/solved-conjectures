@@ -1,0 +1,37 @@
+{
+  "target_id": "doi:10.61091/ars164-07#3.1",
+  "title": "On maximum Zagreb connection indices for trees with fixed matching number",
+  "authors": [
+    "Xia Wang",
+    "Lingping Zhong",
+    "Guoqing Ding"
+  ],
+  "pdf_url": "https://combinatorialpress.com/article/ars/volume%20164/on-maximum-zagreb-connection-indices-for-trees-with-fixed-matching-number.pdf",
+  "html_url": "https://combinatorialpress.com/ars-articles/volume-164/on-maximum-zagreb-connection-indices-for-trees-with-fixed-matching-number/",
+  "locator": "Conjecture 3.1, opening extremal assertion, printed page 128. Section 3 gives the second and third candidate formulas; the first candidate is defined before Theorem 2.1.",
+  "direction": "disprove",
+  "verbatim": "Conjecture 3.1. If \\(T\\in\\mathcal{T}(n,m)\\), \\(4\\le m\\le \\left \\lfloor \\frac{n}{2}\\right \\rfloor\\), it follows that the maximum value of the second Zagreb connection index is \\(ZC_{2}(T_{n,m}^{*})\\) or \\(ZC_{2}(T_{n,m}^{**})\\) or \\(ZC_{2}(T_{n,m}^{''})\\).",
+  "examples": {
+    "treeIndex": {
+      "locator": "Example 2.6. The eight-vertex subdivided star has matching number two and second Zagreb connection index 35. The labeled matching uses a pendant edge of the central star and the terminal edge of its extended arm.",
+      "published": "Example 2.6. Consider all five trees \\(T\\in \\mathcal{T}(8,2)\\) as shown in Figure 3. It follows from straightforward calculations that we get the second Zagreb connection index for these trees as follows: \\(ZC{}_{2}(T{}_{1}=T{}_{8,2}^{* })=35\\quad ZC{}_{2}(T{}_{2})=27\\quad ZC{}_{2}(T{}_{3}=T{}^{* })=63\\\\ ZC{}_{2}(T{}_{4})=56\\qquad \\qquad ZC{}_{2}(T{}_{5})=23\\).",
+      "assertion": "treeIndex [0,0,0,0,0,0,1] = 35"
+    },
+    "edgeMatching": {
+      "locator": "Example 2.6. The eight-vertex subdivided star has matching number two and second Zagreb connection index 35. The labeled matching uses a pendant edge of the central star and the terminal edge of its extended arm.",
+      "published": "Example 2.6. Consider all five trees \\(T\\in \\mathcal{T}(8,2)\\) as shown in Figure 3. It follows from straightforward calculations that we get the second Zagreb connection index for these trees as follows: \\(ZC{}_{2}(T{}_{1}=T{}_{8,2}^{* })=35\\quad ZC{}_{2}(T{}_{2})=27\\quad ZC{}_{2}(T{}_{3}=T{}^{* })=63\\\\ ZC{}_{2}(T{}_{4})=56\\qquad \\qquad ZC{}_{2}(T{}_{5})=23\\).",
+      "assertion": "edgeMatching [0,0,0,0,0,0,1] {2,7}"
+    },
+    "proposedBound": {
+      "locator": "Worked examples following Conjecture 3.1: the three candidate values for (18,7) and (20,4).",
+      "published": "\\(ZC_{2}(T_{12}^{'}=T_{18,7}^{*})=720\\quad \\enspace ZC_{2}(T_{13}^{'}=T_{18,7}^{**})=688\\qquad ZC_{2}(T_{14}^{'}=T_{18,7}^{''})=711\\\\ ZC_{2}(T_{15}^{'})=651\\qquad \\qquad\\enspace\\enspace ZC_{2}(T_{16}^{'})=217\\qquad \\qquad\\quad\\enspace ZC_{2}(T_{17}^{'})=206\\\\ ZC_{2}(T_{18}^{'}=T_{20,4}^{*})=765\\quad \\enspace ZC_{2}(T_{19}^{'}=T_{20,4}^{''})=1260\\quad \\enspace ZC_{2}(T_{20}^{'}=T_{20,4}^{**})=1269\\\\ ZC_{2}(T_{21}^{'})=1248\\qquad\\quad\\enspace\\enspace\\enspace ZC_{2}(T_{22}^{'})=1249\\qquad\\qquad\\enspace\\enspace ZC_{2}(T_{23}^{'})=1118\\\\ ZC_{2}(T_{24}^{'})=1019\\qquad\\qquad\\enspace ZC_{2}(T_{25}^{'})=837\\qquad\\qquad\\enspace\\enspace\\enspace ZC_{2}(T_{26}^{'})=691\\).",
+      "assertion": "proposedBound 18 7 = 4*720 \u2227 proposedBound 20 4 = 4*1269"
+    }
+  },
+  "supporting_quotes": [
+    "The connection number of \\(v\\) is defined as the number of vertices having distance \\(2\\) from \\(v\\), denoted by \\({\\tau _G}(v)\\), see [17].",
+    "Let \\(T_{n,m} ^{*}\\) be constructed by attaching a pendant edge to \\(m-1\\) pendant vertices of \\(K{}_{1,n-m}\\), respectively.",
+    "\\[ZC_{2}(T_{n,m}^{**})= \\begin{cases} \\frac{n-1}{4}(n^{2}-2mn+2m^{2}-5), n\\quad is\\quad odd; \\\\ \\frac{n-2}{4}(n^{2}-2mn+2m^{2}-2+n-2m),n\\quad is\\quad even. \\end{cases}\\] \\[ZC_{2}(T_{n,m}^{''})= \\begin{cases} \\frac{n-1}{4}(n^{2}-2mn+2m^{2}-5), n\\quad is\\quad odd; \\\\ \\frac{n}{4}(n^{2}-2mn+2m^{2}-8-n+2m),n\\quad is\\quad even. \\end{cases}\\]",
+    "Naji et al. [10] presented the first Zagreb connection index \\(Z{C_1}(G)\\) and the second Zagreb connection index \\(Z{C_2}(G)\\) in \\(2017\\), which are defined as follows: \\[Z{C_1}(G) = {\\sum\\limits_{{v\\in V(G)}} {{\\tau _G}^2(v)}},\\qquad ZC{}_{2}(G)=\\displaystyle\\sum_{uv\\in E(G)}^{}\\tau{}_{G}(u)\\tau{}_{G}(v).\\]"
+  ]
+}

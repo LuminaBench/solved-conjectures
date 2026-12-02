@@ -1,0 +1,30 @@
+{
+  "slug": "zagreb-tree",
+  "title": "A tree exceeding the proposed second Zagreb connection maximum",
+  "short_title": "A tree exceeding the proposed Zagreb maximum",
+  "original_authors": [
+    "Xia Wang",
+    "Lingping Zhong",
+    "Guoqing Ding"
+  ],
+  "original_paper_title": "On maximum Zagreb connection indices for trees with fixed matching number",
+  "source_id": "doi:10.61091/ars164-07",
+  "source_url": "https://combinatorialpress.com/article/ars/volume%20164/on-maximum-zagreb-connection-indices-for-trees-with-fixed-matching-number.pdf",
+  "source_version": "sha256:8cb65fc8bf75c0e1f9ace091dd54f4840e221c990571be0af44864dab8365969",
+  "source_location": "Conjecture 3.1, printed page 128",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Moving one leaf between two hubs gives a 17-vertex tree with matching number six. Its second Zagreb connection index is 612, above all three proposed extremizers.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "The three conjectured tree shapes do not always maximize the second Zagreb connection index for a fixed order and matching number.",
+  "check_summary": "Lean checks the distance-two index and matching and vertex-cover certificates. Independent breadth-first distances and exhaustive matching enumeration yield 612 for the witness and 600, 608 and 608 for the candidates.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

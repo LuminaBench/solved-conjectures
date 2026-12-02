@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{A tree exceeding the proposed second Zagreb connection maximum}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A tree exceeding the proposed second Zagreb connection maximum) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We exhibit a tree on $17$ vertices with matching number $6$ and second Zagreb connection index $612$. The three candidates in Conjecture 3.1 of Wang, Zhong and Ding have indices $600$, $608$ and $608$ at the same parameters. Moving one leaf between the hubs of their two-hub tree increases its index while preserving the matching number.
+\end{abstract}
+
+\paragraph{The tree.}
+Join two vertices $A$ and $B$. Give $A$ five leaf neighbors and four additional paths of length two, each starting at $A$. Give $B$ two leaf neighbors. Together these account for $2+5+8+2=17$ vertices. The four terminal edges of the two-edge paths and one leaf edge at each of $A,B$ form a matching of size six. The two hubs and the four internal vertices of the paths meet every edge. Each edge in a matching must use a different vertex of this cover, so six is also the maximum.
+
+\paragraph{The index.}
+Write $\tau(v)$ for the number of vertices at distance two from $v$. In a tree it equals $\sum_{u\sim v}(\deg u-1)$. Here $A,B$ have degrees $10,3$ and connection numbers $6,9$. The simple leaves at $A$ have connection number $9$, those at $B$ have connection number $2$, and each two-edge path contributes an internal vertex with connection number $9$ and a tip with connection number $1$. Accordingly,
+\[
+\begin{array}{c|r|r}
+\text{edge type}&\text{number}&\text{contribution to }ZC_2\\\hline
+AB&1&54\\
+A\text{ to a simple leaf}&5&270\\
+B\text{ to a leaf}&2&36\\
+A\text{ to a path interior}&4&216\\
+\text{path interior to tip}&4&36\\\hline
+\text{total}&16&612
+\end{array}
+\]
+
+\paragraph{The proposed candidates.}
+In $T^*_{17,6}$, five of the eleven arms of a star are extended once. Its index is $(m-1)(n-m-1)(n-m+1)=600$. The two candidates in the source's Figure~9 coincide at $n=17,m=6$. The hub with four extended arms has four simple leaves, and the other hub has three. Their common index, by the odd-order formula in Section~3, is $\tfrac{16}{4}(17^2-2\cdot6\cdot17+2\cdot6^2-5)=608$. Moving one simple leaf from the second hub to the first gives the tree above. Since $612>608$, none of the three candidates attains the maximum at these parameters.
+
+\paragraph{Verification.}
+The Lean proof uses parent indices to enumerate the edges of a rooted tree. It counts distance-two vertices directly, checks a six-edge matching, and injects any matching into the six-vertex cover. A separate checker constructs the witness and the two distinct candidate shapes, obtains all distances by breadth-first search, and exhausts all $2^{16}$ edge subsets of each tree to determine its matching number. It also reproduces the eight-vertex example from the source.
+
+\begin{thebibliography}{1}
+\bibitem{wzd} X. Wang, L. Zhong and G. Ding, On maximum Zagreb connection indices for trees with fixed matching number, \emph{Ars Combinatoria} 164 (2025), 117--131. Conjecture 3.1, p. 128. DOI 10.61091/ars164-07.
+\end{thebibliography}
+\end{document}
