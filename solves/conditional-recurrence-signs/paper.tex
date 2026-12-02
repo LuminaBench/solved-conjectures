@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=20mm,vmargin=15mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{A parity obstruction for a periodic recurrence}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A parity obstruction for a periodic recurrence) /Author (\@author) >>}
+\makeatother
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We give a strictly positive order-five recurrence of period four with solution $q_n=3^n$. Every choice of signs in Conjecture~1 of G\"uday and Sahin gives even coefficients in its purported relation for this sequence.
+\end{abstract}
+
+The original recurrence has the form $q_n=\sum_{j=1}^m a_{i,j}q_{n-j}$ with $i\equiv n\pmod r$ and $n\ge m$. The proposed constant-coefficient relation uses lags $d=r,2r,\ldots,mr$. At each lag it sums the signed products $\prod_{i=0}^{r-1}a_{i,t_i}$ over choices of $0\le t_i\le m$ satisfying
+\[
+      \sum_i t_i=d,\qquad t_i\not\equiv t_0+i\pmod r\quad(1\le i<r),
+\]
+where $a_{i,0}=1$. We allow a separate sign for every permitted tuple.
+
+\paragraph{Positive coefficients.}
+Choose $m=5$, $r=4$. The rows of the coefficient array, including lag zero, are
+\[
+\begin{array}{c|rrrrrr}
+ i\backslash j &0&1&2&3&4&5\\\hline
+0,1,2&1&1&2&2&2&84\\
+3&1&2&1&2&2&30 .
+\end{array}
+\]
+Give the sequence initial values $q_j=3^j$ for $0\le j<5$. Substitution of $q_n=3^n$ reduces in the two row types to
+\[
+  243=81+54+18+6+84=162+27+18+6+30.
+\]
+Thus $q_n$ is odd for every $n$.
+
+\paragraph{Obstruction.}
+For an individual product to be odd, its first three indices must lie in $\{0,1\}$ and its fourth in $\{0,2\}$. Their sum is at most five. The only positive admissible multiple of four is therefore four. There are three ways to put two ones among the first three indices and select $2$ last. The tuple $(0,1,1,2)$ violates the first restriction. The remaining tuples $(1,0,1,2)$ and $(1,1,0,2)$ both satisfy all three restrictions. Consequently every coefficient at a positive multiple of four contains an even number of odd products, regardless of the signs. Each is even. This contradicts the proposed relation already at $n=20$, where the left-hand side is $3^{20}=3\,486\,784\,401$. The same discrepancy holds at every subsequent index.
+
+\paragraph{Checks.}
+An independent program enumerates all $6^4$ tuples, evolves the sequence with integer arithmetic, and computes the determinant parity by enumerating permutations of the residue classes $i-t_i$. It checks a second strictly positive coefficient array and twelve period-two or period-three control cases. In the geometric witness, deleting either of the two odd products reverses the parity prediction.
+
+\begin{thebibliography}{9}
+\bibitem{source} E. G\"uday and M. Sahin, Linear recurrence relations satisfied by the general conditional sequences, \emph{Integers} 26 (2026), A5, eq.~(1) and Conjecture~1, pp.~2, 16. doi:10.5281/zenodo.18154045.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "target_id": "doi:10.5281/zenodo.18154045#1",
+  "title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "locator": "Conjecture 1, page 16. Equation (1) on page 2; lag-zero convention on page 11; Example 5, page 17.",
+  "pdf_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "pages": [
+    2,
+    11,
+    16,
+    17
+  ],
+  "direction": "disprove",
+  "verbatim": "Conjecture 1. Let m and r be two positive integers such that m > r. The general conditional sequence {qn } defined in (1) satisfies the linear recurrence qn = Ar qn−r + A2r qn−2r + · · · + Amr qn−mr where X Ad = ±a0,d1 . . . ar−1,dr for d = 0, r, . . . , mr d=d1 +···+dr 0≤d1 ,...,dr ≤m such that d2 ̸≡ i + 1 (mod r), d3 ̸≡ i + 2 (mod r), . . . , and dr ̸≡ r − 1 + i (mod r) if d1 ≡ i (mod r) for each 0 ≤ i ≤ r − 1.",
+  "typeset_transcription": "Each allowed ordered r-tuple contributes its own signed product to the coefficient with lag d equal to its coordinate sum. A₀ is not used on the right-hand side. All signs may be chosen independently. The claimed relation must hold whenever all its indicated sequence indices are defined.",
+  "supporting_quotes": [
+    "recurrence sequences qn , defined by qn = aj,1 qn−1 + · · · + aj,m qn−m , n ≡ j (mod r), (n ≥ m) (1) with real coefficients and arbitrary initial values q0 , q1 , . . . , qm−1 ∈ R, where 0 ≤ j ≤ r − 1.",
+    "For convenience, define ai,0 = 1 for 0 ≤ i ≤ 2 and ai,j = 0 if 4 < j ≤ 6."
+  ],
+  "examples": {
+    "choices": {
+      "locator": "Example 5, page 17, lists the seven index triples at m=4,r=3,d=3 satisfying the row restrictions.",
+      "published": "A3 = |{(0, 0, 3), (0, 3, 0), (3, 0, 0), (0, 2, 1), (1, 0, 2), (2, 1, 0), (1, 1, 1)}|",
+      "assertion": "(choices 4 3 3).card = 7"
+    }
+  }
+}
