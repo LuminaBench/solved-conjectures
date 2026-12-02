@@ -1,0 +1,23 @@
+{
+  "target_id": "doi:10.61091/ars-160-17#1",
+  "title": "New Ways to Balance Numbers",
+  "authors": [
+    "Noah Lebowitz-Lockard",
+    "Joseph Vandehey"
+  ],
+  "direction": "disprove",
+  "locator": "Conjecture 1 on printed page 213, repeated as Conjecture 3 on page 217; definition and order-four control on p. 212.",
+  "html_url": "https://combinatorialpress.com/ars-articles/volume-160/new-ways-to-balance-numbers/",
+  "pdf_url": "https://combinatorialpress.com/article/ars/Volume%20160/new-ways-to-balance-numbers.pdf",
+  "verbatim": "Conjecture 1. Fix \\(n > 4\\). There do not exist disjoint intervals \\(I_1, I_2 \\subseteq [0, 1]\\) such that both \\(F_n \\cap I_1\\) and \\(F_n \\cap I_2\\) are non-empty and \\[\\sum_{x \\in F_n \\cap I_1} x = \\sum_{x \\in F_n \\cap I_2} x.\\]",
+  "supporting_quotes": [
+    "Let \\(F_n\\) be the Farey sequence of order \\(n\\), i.e., the sequence of fractions with denominator \\(\\leq n\\) in the interval \\([0, 1]\\)."
+  ],
+  "examples": {
+    "block": {
+      "locator": "Both parts of the order-four example on printed page 212.",
+      "published": "We can prove that \\(n = 4\\) is Farey balancing as follows: \\[0 + \\frac{1}{4} + \\frac{1}{3} + \\frac{1}{2} + \\frac{2}{3} = \\frac{3}{4} + 1.\\]",
+      "assertion": "(block 4 0 (2/3)).sum id = 7/4 ∧\n    (block 4 (3/4) 1).sum id = 7/4"
+    }
+  }
+}

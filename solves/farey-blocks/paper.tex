@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Separated Farey intervals with equal sums}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Separated Farey intervals with equal sums) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Two separated intervals in the Farey sequence of order six have the same positive sum. This settles Conjecture 1 of Lebowitz-Lockard and Vandehey, repeated as Conjecture 3 in the same article.
+\end{abstract}
+
+Write $F_n$ for the reduced rational numbers in $[0,1]$ with denominator at most $n$. Take $n=6$ and the two closed intervals $I=[1/3,3/5]$ and $J=[5/6,1]$. In increasing order the whole sequence is
+\[
+0,\quad 1/6,\quad 1/5,\quad 1/4,\quad 1/3,\quad 2/5,\quad 1/2,\quad 3/5,\quad 2/3,\quad 3/4,\quad 4/5,\quad 5/6,\quad 1.
+\]
+The intersections are therefore positive blocks with four and two distinct members, respectively. Their sums are
+\[
+\tfrac13+\tfrac25+\tfrac12+\tfrac35=\tfrac{11}{6}
+=\tfrac56+1.
+\]
+The three fractions $2/3,3/4,4/5$ separate the two blocks. Both intervals have positive width and $n>4$, so this is a counterexample to the asserted obstruction in \cite{source}. The equality uses the complementary pair $2/5+3/5=1$ inside the first block. The source's order-four whole-sequence partition and its finiteness statements for fixed interval pairs are distinct questions.
+
+\paragraph{Verification.}
+Lean forms $F_n$ by taking the finite union over positive denominators, which automatically removes duplicate representations, and filters by rational endpoints. Every nonempty intersection of an interval with a finite Farey sequence has the same members as the closed interval from its least member to its greatest, so rational endpoints suffice. The independent checker constructs Farey neighbors recursively. As a control it increases the order to seven while keeping both intervals fixed; their sums then differ.
+
+\begin{thebibliography}{1}
+\bibitem{source} N. Lebowitz-Lockard and J. Vandehey, New ways to balance numbers, \emph{Ars Combinatoria} 160 (2024), 211--229. DOI 10.61091/ars-160-17.
+\end{thebibliography}
+\end{document}
