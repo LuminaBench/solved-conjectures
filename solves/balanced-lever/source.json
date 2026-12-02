@@ -1,0 +1,23 @@
+{
+  "target_id": "doi:10.61091/ars-160-17#2",
+  "title": "New Ways to Balance Numbers",
+  "authors": [
+    "Noah Lebowitz-Lockard",
+    "Joseph Vandehey"
+  ],
+  "direction": "disprove",
+  "locator": "Conjecture 2 in the introduction, printed page 213; Definition 7 and its two torque sums, pages 220–221.",
+  "html_url": "https://combinatorialpress.com/ars-articles/volume-160/new-ways-to-balance-numbers/",
+  "pdf_url": "https://combinatorialpress.com/article/ars/Volume%20160/new-ways-to-balance-numbers.pdf",
+  "verbatim": "Conjecture 2. There are no \\(k\\)-lever balancing numbers for any \\(k > 1\\).",
+  "supporting_quotes": [
+    "Definition 7. Fix a positive integer \\(k\\). The number \\(b\\) is a \\(k\\)-lever balancing number if the corresponding lever balances after we remove the \\(k – 1\\) terms closest to \\(b\\) on both sides. In other words, we have \\[(b – 1) \\cdot 1 + (b – 2) \\cdot 2 + \\cdots + k \\cdot (b – k) = k \\cdot (b + k) + (k + 1) \\cdot (b + k + 1) + \\cdots + r \\cdot (b + r).\\]"
+  ],
+  "examples": {
+    "balances": {
+      "locator": "Theorem 5 and its proof giving the balancing endpoint r=(b−1)/2 for an odd fulcrum, specialized to b=5.",
+      "published": "Theorem 5. The number \\(b\\) is lever balancing exactly when it is odd.",
+      "assertion": "balances 1 5 2"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Balanced integer levers with a positive gap}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Balanced integer levers with a positive gap) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Lebowitz-Lockard and Vandehey conjectured that removing a positive number of neighboring masses on each side of an integer fulcrum always destroys equilibrium. We give a positive-gap counterexample and a factorization that locates further examples.
+\end{abstract}
+
+Place mass $m$ at position $m$, take the fulcrum at $b$, and remove the $k-1$ nearest masses on either side. The remaining left-hand masses are $1,\ldots,b-k$ and the remaining right-hand masses are $b+k,\ldots,b+r$. A mass contributes its weight multiplied by its distance from $b$. Choose
+\[
+(k,b,r)=(39,84,48).
+\]
+On the left there are 45 masses. The torque is
+$84\sum_{m=1}^{45}m-\sum_{m=1}^{45}m^2=55{,}545$.
+The ten masses on the right range from 123 through 132. Their torque is
+$84\sum_{i=39}^{48}i+\sum_{i=39}^{48}i^2=55{,}545$.
+This proves equilibrium and refutes Conjecture 2 of \cite{source}. Both arms carry positive weights at strictly positive distances.
+
+\paragraph{Finding the example.}
+The two finite torque sums give, on clearing the denominator six and factoring,
+\[
+(2r-b+1)(b+r)(b+r+1)=2k(k-1)(2k-1).
+\]
+For fixed $k>1$ put $q=b+r$. Only positive $q$ for which $q(q+1)$ divides the right side need to be tried. If $d$ is the quotient, then $r=(d+q-1)/3$, so integrality and the arm lengths are explicit tests. For example $k=39$ gives $q=132$ and $d=13$. The same method gives $(k,b,r)=(143,514,266)$ with common torque $18{,}378{,}598$. These examples are consistent with the source's finiteness theorem for each fixed gap.
+
+\paragraph{Verification.}
+The Lean theorem checks equilibrium from the two original sums. A separate program adds the mass contributions, checks seven widely separated examples, and verifies that taking away the last right-hand mass destroys each balance.
+
+\begin{thebibliography}{1}
+\bibitem{source} N. Lebowitz-Lockard and J. Vandehey, New ways to balance numbers, \emph{Ars Combinatoria} 160 (2024), 211--229. DOI 10.61091/ars-160-17.
+\end{thebibliography}
+\end{document}

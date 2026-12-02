@@ -1,0 +1,29 @@
+{
+  "slug": "balanced-lever",
+  "title": "Balanced integer levers with a positive gap",
+  "short_title": "Balanced integer levers with a positive gap",
+  "original_authors": [
+    "Noah Lebowitz-Lockard",
+    "Joseph Vandehey"
+  ],
+  "original_paper_title": "New Ways to Balance Numbers",
+  "source_id": "doi:10.61091/ars-160-17",
+  "source_url": "https://combinatorialpress.com/article/ars/Volume%20160/new-ways-to-balance-numbers.pdf",
+  "source_version": "sha256:3fc825e0770b31a3339e42900affb0caeb3aa8e6f3633bc62dd11ca0ac3506f8",
+  "source_location": "Conjecture 2, p. 213",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Removing the 38 nearest masses on either side of the fulcrum 84 leaves two nonempty arms of exactly equal torque. Six further examples are checked independently.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "The fulcrum 84 with gap parameter 39 and outer right-hand distance 48 gives a common torque of 55,545. This refutes Conjecture 2 of Lebowitz-Lockard and Vandehey.",
+  "check_summary": "Lean reduces the original integer torque sums in its kernel. A direct mass-by-mass checker validates seven triples and tests perturbations.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
