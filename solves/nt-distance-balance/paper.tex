@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Distance balance can fail at a shifted threshold}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Distance balance can fail at a shifted threshold) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We construct a connected, vertex-transitive graph on 24 vertices that is NT-balanced and fails to be ultra NT-balanced. For two specified vertices the threshold-two counts are 17 and 18. This refutes Tang's conjecture, even for regular Cayley graphs of diameter four.
+\end{abstract}
+For a connected graph write $n_a(u,v)=|\{x:d(x,u)<a+d(x,v)\}|$. Tang asked whether equality $n_0(u,v)=n_0(v,u)$ for every pair implies equality at every integer threshold $a$. Consider the dihedral group with rotation $r$ of order 12 and reflection $s$, where $sr=r^{-1}s$. Take its undirected right Cayley graph with generating set
+\[
+                    \{r^4,r^8,r^2s,r^7s,r^{10}s\}.
+\]
+The generators and their inverses form the same set. The product of the first two listed reflections is a rotation of exponent $-5$, coprime to 12, so they generate the whole group. Thus the graph is connected and regular of degree five.
+
+\paragraph{Threshold zero.}
+List the distances from the identity first to $r^i$, then to $r^i s$, in order $i=0,\ldots,11$. The two rows are
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+i&0&1&2&3&4&5&6&7&8&9&10&11\\\hline
+r^i & 0&3&4&2&1&2&4&2&1&2&4&3 \\
+r^is& 3&3&1&2&3&3&2&1&4&3&1&2
+\end{array}
+\]
+They can be obtained by breadth-first search from the identity. Left translations preserve distances. For a reflection $g$, left multiplication by $g$ exchanges the identity and $g$, so the two threshold-zero counts agree. For a rotation it is enough to compare the rows with their cyclic shifts. The following table gives the common number of vertices strictly closer to one specified endpoint, with inverse shifts giving the same count:
+\[
+\begin{array}{c|rrrrrr}
+j&1&2&3&4&5&6\\\hline
+n_0(1,r^j)=n_0(r^j,1)& 11&10&10&6&10&11
+\end{array}
+\]
+This accounts for every vertex pair.
+
+\newpage
+\paragraph{Threshold two.}
+For the pair $(1,r^2)$ the difference $d(x,1)-d(x,r^2)$ has multiplicities
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{difference}&-4&-3&-2&-1&0&1&2&3&4\\\hline
+\text{multiplicity}&1&3&2&4&4&3&4&2&1
+\end{array}
+\]
+The negative and positive halves both sum to ten. At threshold two the two counts become $17$ and $18$, respectively. The Lean certificate checks the distance table by unit changes across edges and a descending neighbor for each unequal pair. An independent checker also verifies a second diameter-four example on 76 vertices.
+
+\paragraph{Larger examples.}
+Replace each vertex by $t$ independent copies and each original edge by a complete bipartite graph between its two fibers. Distinct copies in one fiber have distance two and are exchanged by an automorphism. For endpoints in different fibers, off-endpoint fibers reproduce each original distance difference $t$ times. The two endpoint fibers have mutually opposite difference distributions, so their net imbalance is zero at every threshold, just as for the two original endpoints. Consequently $N_a=n_a(u,v)-n_a(v,u)$ is multiplied by $t$. This gives a $5t$-regular example of order $24t$ with threshold-two imbalance $-t$ for every $t\ge1$.
+\begin{thebibliography}{9}
+\bibitem{tang} L. Tang, Extremal bounds on peripherality measures, \emph{Discrete Mathematics Letters} 12 (2023), 201--208, Conjecture 6.3 (journal p.~207), arXiv:2306.15702v1, Conjecture 6.8. doi:10.47443/dml.2023.148.
+\end{thebibliography}
+\end{document}

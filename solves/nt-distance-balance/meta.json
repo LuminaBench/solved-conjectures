@@ -1,0 +1,28 @@
+{
+  "slug": "nt-distance-balance",
+  "title": "Distance balance can fail at a shifted threshold",
+  "short_title": "Distance balance can fail at a shifted threshold",
+  "original_authors": [
+    "Linus Tang"
+  ],
+  "original_paper_title": "Extremal bounds on peripherality measures",
+  "source_id": "2306.15702",
+  "source_url": "https://arxiv.org/pdf/2306.15702v1",
+  "source_version": "2306.15702v1",
+  "source_location": "Conjecture 6.8 in arXiv v1, physical page 12. Journal numbering is Conjecture 6.3, Discrete Mathematics Letters 12 (2023), p. 207.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Every pair in a 24-vertex graph has equally many vertices closer to either endpoint. At threshold two, one pair has counts 17 and 18. Replacing vertices by independent copies yields such graphs of every order divisible by 24.",
+  "statement_markdown": "Every pair in a 24-vertex graph has equally many vertices closer to either endpoint. At threshold two, one pair has counts 17 and 18. Replacing vertices by independent copies yields such graphs of every order divisible by 24.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "All ordered vertex pairs in two connected graphs of 24 and 76 vertices, using independent breadth-first distance computations.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

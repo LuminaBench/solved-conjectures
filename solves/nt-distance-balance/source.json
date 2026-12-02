@@ -1,0 +1,25 @@
+{
+  "target_id": "2306.15702#6.8",
+  "title": "Extremal bounds on peripherality measures",
+  "authors": [
+    "Linus Tang"
+  ],
+  "locator": "Conjecture 6.8 in arXiv v1, physical page 12. Journal numbering is Conjecture 6.3, Discrete Mathematics Letters 12 (2023), p. 207.",
+  "pdf_url": "https://arxiv.org/pdf/2306.15702v1",
+  "pages": [
+    11,
+    12
+  ],
+  "direction": "disprove",
+  "verbatim": "Conjecture 6.8. Every NT-balanced graph is also Ultra NT-balanced.",
+  "supporting_quotes": [
+    "For any integer a, let na (u, v) be the number of vertices, x, such that d(x, u) < a + d(x, v). Let Na (u, v) = na (u, v) − na (v, u). Note that N T (G) = 0 if N0 (u, v) = 0 for all pairs u, v of vertices. We will call such a graph NT-balanced. Call a graph ultra NT-balanced if Na (u, v) = 0 for all integers a and vertices u, v."
+  ],
+  "examples": {
+    "skew": {
+      "locator": "Page 12, the application of Claim 6.7 uses complete graphs Kₙ for arbitrary n as examples of ultra NT-balanced graphs. On K₂ the two distinct vertices have distances 0 and 1. At threshold zero the published vanishing specializes to 1−1=0.",
+      "published": "rhombic dodecahedron graph with Kn or Cn for arbitrary n.",
+      "assertion": "skew ![![0,1],![1,0]] 0 0 1 = 0"
+    }
+  }
+}
