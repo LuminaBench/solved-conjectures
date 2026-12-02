@@ -1,0 +1,29 @@
+{
+  "slug": "involution-class-coefficient",
+  "title": "Counting equal-type involution factorizations",
+  "short_title": "Counting equal-type involution factorizations",
+  "original_authors": [
+    "Omar Tout",
+    "Alain Goupil",
+    "Ibrahim Al-Ayyoub"
+  ],
+  "original_paper_title": "Explicit expression for the product of the classes of fixed-point free involutions",
+  "source_id": "doi:10.47443/dml.2025.140",
+  "source_url": "https://www.dmlett.com/archive/v16/DML25_v16_pp100-107.pdf",
+  "source_version": "sha256:7f33da5ec44e15ef32f2a768fe08247db8a948c5a5d8f4d24424c9484312a2f8",
+  "source_location": "Conjecture 4.1, equation (14), page 107 (physical page 8). Class coefficient equations (4) and (5) on page 101 and Example 3.5 on page 107.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Two involutions with eight fixed points each can produce a specified involution of the same type in 1,725,990 ways. The conjectured expression gives 1,724,520. A cycle decomposition gives the corrected formula.",
+  "statement_markdown": "Two involutions with eight fixed points each can produce a specified involution of the same type in 1,725,990 ways. The conjectured expression gives 1,724,520. A cycle decomposition gives the corrected formula.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "Frobenius character arithmetic and explicit labeled involution enumeration. The latter checks 44 parameter pairs and a printed coefficient.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

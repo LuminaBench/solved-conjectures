@@ -1,0 +1,29 @@
+{
+  "target_id": "doi:10.47443/dml.2025.140#4.1",
+  "title": "Explicit expression for the product of the classes of fixed-point free involutions",
+  "authors": [
+    "Omar Tout",
+    "Alain Goupil",
+    "Ibrahim Al-Ayyoub"
+  ],
+  "locator": "Conjecture 4.1, equation (14), page 107 (physical page 8). Class coefficient equations (4) and (5) on page 101 and Example 3.5 on page 107.",
+  "pdf_url": "https://www.dmlett.com/archive/v16/DML25_v16_pp100-107.pdf",
+  "pages": [
+    1,
+    2,
+    8
+  ],
+  "direction": "disprove",
+  "verbatim": "Conjecture 4.1. For any two integers a ≥ 0 and b > 0 we have   ⌊a 2⌋ \u0012 \u0013\u0012 \u0013 a 2b (1 ,2 ) (2b)! X a b c(1a ,22b )(1a ,22b ) = 2 + a(a − 1)b + (2i − 1) . (14) 2b! i=2 2i i",
+  "typeset_transcription": "For λ=(1^a,2^(2b)), equation (14) asserts c^λ_{λλ}=(2b)!/(2 b!) times [2+a(a−1)b+Σ_(2≤i≤⌊a/2⌋) binom(a,2i)binom(b,i)(2i−1)]. The multiplier in the sum is the ordinary integer 2i−1. The PDF was inspected visually.",
+  "supporting_quotes": [
+    "There is another well-known way to compute the structure coefficients of the center of the symmetric group algebra using representation theory of the symmetric group. In fact, the coefficients cρλδ in Equation (2) can be expressed in terms of irreducible characters of the symmetric group due to the Frobenius theorem (see [17, Theorem 2] or [15, Theorem 4.3]) µ µ |Cλ ||Cδ | X χλ χδ χµρ cρλδ = , (5) n! fµ µ⊢n where χµλ is the irreducible character of the symmetric group associated to the partition µ evaluated on an element of the conjugacy class Cλ and f µ is the dimension of the irreducible representation associated to the partition µ."
+  ],
+  "examples": {
+    "columnEntry": {
+      "locator": "Example 3.5, first product, lists coefficient 4 on the identical class (1²,2²) in S₆, so a=2 and b=1.",
+      "published": "C(12 ,22 ) C(12 ,22 ) = 45C(16 ) + 4C(12 ,22 )",
+      "assertion": "columnEntry 2 1 [(.node (63,1,1) .nil .nil), (.node (95,1,1) .nil .nil), (.node (159,1,1) (.node (111,1,1) .nil .nil) .nil), (.node (175,2,0) (.node (119,1,0) .nil .nil) (.node (287,1,0) .nil .nil)), (.node (207,2,0) (.node (183,3,-1) (.node (123,1,-1) .nil .nil) .nil) (.node (543,1,1) (.node (303,3,1) .nil .nil) .nil)), (.node (311,6,0) (.node (187,4,0) (.node (125,1,0) .nil .nil) (.node (215,5,0) .nil .nil)) (.node (559,4,0) (.node (335,5,0) .nil .nil) (.node (1055,1,0) .nil .nil))), (.node (343,16,0) (.node (219,9,1) (.node (189,5,1) (.node (126,1,1) .nil .nil) .nil) (.node (315,10,-2) (.node (231,5,1) .nil .nil) .nil)) (.node (591,9,1) (.node (567,10,-2) (.node (399,5,1) .nil .nil) .nil) (.node (2079,1,1) (.node (1071,5,1) .nil .nil) .nil)))] 4"
+    }
+  }
+}

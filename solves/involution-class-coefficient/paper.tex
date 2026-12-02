@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=18mm,vmargin=15mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Counting equal-type involution factorizations}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Counting equal-type involution factorizations) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For the cycle type $\lambda=(1^a,2^{2b})$ we count the factorizations of a specified element of that type into two factors of the same type. At $(a,b)=(8,4)$ the count is $1{,}725{,}990$ and the proposed formula gives $1{,}724{,}520$. We determine the exact coefficient for all $a,b$ and identify the full range where the two formulas differ.
+\end{abstract}
+Let $h$ have $a$ fixed points and $2b$ transpositions, $b>0$. Write $c$ for the number of ordered pairs $(f,g)$ of its cycle type satisfying $fg=h$. Then
+\[
+ c=\frac{(2b)!}{b!}\sum_{i=0}^{\min(\lfloor a/2\rfloor,b)}
+ \binom{a}{2i}\binom bi\frac{(2i-1)!!}{i!},\qquad (-1)!!=1.
+\]
+\paragraph{Counting the two factors.}
+Both factors are involutions. Since $fg=h=h^{-1}=gf$, the first factor commutes with $h$ and determines the second by $g=fh$. Hence $f$ preserves the fixed points of $h$ and permutes its two-point orbits. Suppose $f$ uses $i$ transpositions on the fixed points of $h$. There are $\binom{a}{2i}(2i-1)!!$ ways to choose these, and $g$ agrees with $f$ on this set. Each factor still needs $2i$ fixed points elsewhere.
+
+If $f$ preserves a two-point orbit individually, it fixes both points or interchanges them. The other factor does the opposite. Choose $i$ of the $2b$ orbits for each of these two assignments. Pair the remaining $2b-2i$ orbits, which $f$ exchanges in pairs with two possible orientations for each pair. Neither factor fixes a point on a paired orbit. The resulting number of choices on the moved points of $h$ is
+\[
+ \frac{(2b)!}{i!^2(2b-2i)!}
+ \frac{(2b-2i)!}{2^{b-i}(b-i)!}\,2^{b-i}
+ =\frac{(2b)!}{i!^2(b-i)!}.
+\]
+Conversely, these choices uniquely determine two involutions of the required type. Summation gives the formula.
+
+\paragraph{First failure.}
+After extracting $(2b)!/b!$, Conjecture~4.1 of Tout, Goupil and Al-Ayyoub uses $w_i=(2i-1)/2$ for $i\ge2$. The correct values match for $i=2,3$. At $i=4$ the correct factor is $105/24=35/8$, compared with $7/2$. Moreover the ratio of the correct multiplier to $w_i$ increases by the factor $(2i-1)/(i+1)>1$ from $i$ to $i+1$ for $i\ge3$. All summands are nonnegative. Equality therefore holds precisely when $a<8$ or $b<4$. For $a=8,b=4$ only the final summand differs, by $1{,}470$.
+
+\paragraph{Character check.}
+The formal certificate uses the source's Frobenius formula (5). For $N=a+4b$ put $z=a!2^{2b}(2b)!$. A partition $\mu$ contributes $\chi^\mu(\lambda)^3N!/f^\mu$ to $z^2c$, where $f^\mu$ is its dimension. To evaluate a character column, start with the alternant having exponents $0,\ldots,N-1$. Multiplication by a power sum $p_r$ raises one exponent by $r$. Repeated exponents cancel; sorting the rest contributes one minus sign per crossed exponent. Dividing by the Vandermonde gives the Schur expansion, so $p_1^ap_2^{2b}$ gives the desired character column and $p_1^N$ the dimensions. For $r=2$ at most one exponent is crossed. A sorted finite table at each weight checks every incoming bead move. Positive dimensions computed from a subset of paths are lower bounds for the true dimensions. The sum of their squares equals the weight factorial, the dimension identity for the regular representation. Consequently every shape is present at its full dimension, and the signed second column follows by ordinary induction. This gives a direct integer calculation whose source control is the coefficient $4$ in the article's Example~3.5. A separate labeled-permutation checker enumerates the commuting maps on up to eight transposition orbits and verifies their products pointwise.
+\begin{thebibliography}{9}
+\bibitem{source} O. Tout, A. Goupil and I. Al-Ayyoub, Explicit expression for the product of the classes of fixed-point free involutions, \emph{Discrete Mathematics Letters} 16 (2025), 100--107, equations (4), (5), (14) and Conjecture~4.1. doi:10.47443/dml.2025.140.
+\end{thebibliography}
+\end{document}
