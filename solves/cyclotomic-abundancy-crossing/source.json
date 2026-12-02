@@ -1,0 +1,26 @@
+{
+  "target_id": "2402.14234#26",
+  "authors": [
+    "Joshua Zelinsky"
+  ],
+  "title": "The sum of the reciprocals of the prime divisors of an odd perfect or odd primitive non-deficient number",
+  "locator": "Question 26, arXiv v5, physical page 18 (Question 2 of the journal). Definition of H on page 1, and the largest odd divisor and Proposition 24 on page 17.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2402.14234v5",
+  "pages": [
+    1,
+    17,
+    18
+  ],
+  "verbatim": "Question 26. Let Φm (x) be the mth cyclotomic polynomial. Is there any m and odd prime p such that H( odd(Φ(p)) < 2 and H(p odd(Φ(p)) > 2?",
+  "examples": {
+    "crossing": {
+      "locator": "Proposition 24, page 17. Its universal negative for q+1 applies to q=5 for the second cyclotomic polynomial.",
+      "published": "Proposition 24. There is no prime q such that H( odd(q + 1)) < 2, and H(q odd(q + 1)) > 2.",
+      "assertion": "¬crossing 2 5"
+    }
+  },
+  "supporting_quotes": [
+    "Let odd(m) be the largest odd divisor of m."
+  ]
+}

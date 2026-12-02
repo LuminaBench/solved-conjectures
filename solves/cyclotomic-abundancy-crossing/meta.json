@@ -1,0 +1,28 @@
+{
+  "slug": "cyclotomic-abundancy-crossing",
+  "title": "Two cyclotomic abundancy crossings",
+  "short_title": "Two cyclotomic abundancy crossings",
+  "original_authors": [
+    "Joshua Zelinsky"
+  ],
+  "original_paper_title": "The sum of the reciprocals of the prime divisors of an odd perfect or odd primitive non-deficient number",
+  "source_id": "2402.14234",
+  "source_url": "https://arxiv.org/pdf/2402.14234v5",
+  "source_version": "2402.14234v5",
+  "source_location": "Question 26 on physical p. 18 of arXiv:2402.14234v5, and Question 2 on p. 17 of INTEGERS 25 (2025), A59. Proposition 24 on arXiv p. 17 gives the linear control.",
+  "result_type": "Proof",
+  "plain_english_summary": "For the sixth cyclotomic polynomial, the prime-factor product of its odd part is less than two at both 5 and 17. Including the argument prime raises the product strictly above two in both cases.",
+  "statement_markdown": "For the sixth cyclotomic polynomial, the prime-factor product of its odd part is less than two at both 5 and 17. Including the argument prime raises the product strictly above two in both cases.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The checker reconstructed cyclotomic values by the divisor-product identity, factored 226 eligible odd parts exactly, and verified both strictly crossing rational pairs.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

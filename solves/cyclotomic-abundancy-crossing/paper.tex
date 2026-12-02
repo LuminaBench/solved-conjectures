@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Two cyclotomic abundancy crossings}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Two cyclotomic abundancy crossings) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+The sixth cyclotomic polynomial gives two affirmative witnesses to Question~26 of Zelinsky. The odd primes 5 and 17 both yield a strict crossing of the prime-factor product at 2.
+\end{abstract}
+\paragraph{The question.}
+For a positive integer \(t\) write
+\[
+ H(t)=\prod_{q\mid t,\,q\ \mathrm{prime}}\frac{q}{q-1}
+ \quad\hbox{and}\quad \mathrm{odd}(t)=t/2^{v_2(t)}.
+\]
+Zelinsky asks whether there exist a positive integer \(m\) and an odd prime \(p\) for which
+\[
+ H(\mathrm{odd}(\Phi_m(p)))<2<H(p\,\mathrm{odd}(\Phi_m(p))).
+\]
+This is Question~26 on p.~18 of the arXiv version and Question~2 on p.~17 of the journal article \cite{z}. The question allows any cyclotomic index. Proposition~24 of the arXiv paper deals with the linear polynomial \(x+1\). For example, at \(p=5\) its odd part is 3, and \(H(15)=15/8<2\).
+\paragraph{Theorem.} The choice \(m=6\) satisfies both inequalities for each of the distinct primes 5 and 17.
+\paragraph{Proof.}
+The sixth cyclotomic polynomial is \(x^2-x+1\). At \(5\) its value is \(21=3\cdot7\). At \(17\) its value is \(273=3\cdot7\cdot13\). Both values are odd. Direct use of the prime-factor product gives
+\[
+ H(21)=\tfrac74<2<\tfrac{35}{16}=H(105),\qquad
+ H(273)=\tfrac{91}{48}<2<\tfrac{1547}{768}=H(4641).
+\]
+Each additional argument prime is coprime to the corresponding cyclotomic value. The second strict upper crossing exceeds 2 by \(11/768\). \(\square\)
+\paragraph{Independent arithmetic.}
+The checker builds \(\Phi_m(p)\) recursively from \(p^m-1=\prod_{d\mid m}\Phi_d(p)\), strips powers of two and factors the remaining integer by trial division. It inspects 226 choices with an odd prime below 80, index at most 18 and odd part at most sixty million. Within these limits it recovers exactly the two witnesses above.
+\begin{thebibliography}{2}
+\bibitem{z} J. Zelinsky, The sum of the reciprocals of the prime divisors of an odd perfect or odd primitive non-deficient number, \emph{INTEGERS} \textbf{25} (2025), A59, Question~2. arXiv:2402.14234v5, Question~26. DOI 10.5281/zenodo.15756036.
+\end{thebibliography}
+\end{document}
