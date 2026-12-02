@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{When Muller End-Nim attains its lower bound}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (When Muller End-Nim attains its lower bound) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We prove Horrocks's second conjecture for Muller End-Nim. A position can attain the first-heap lower bound only when its first heap exceeds its last by at most one.
+\end{abstract}
+\paragraph{Game and statement.}
+On an ordered list of positive heap sizes a player reduces the first heap, removes it if empty, and may reverse the remaining list. Its Sprague--Grundy value \(G\) is the least excluded value of its options, with value zero for the empty list. Horrocks's Proposition~3 gives \(G(a\,w\,b)\geq a-1\) for any first heap \(a\), last heap \(b\), and possibly empty intervening list \(w\). We prove that equality forces \(a\leq b+1\), as asked in Conjecture~2 on p.~13 of \cite{horrocks}.
+\paragraph{Proof.}
+Write \(F_i=G(i\,w\,b)\). Whenever \(i\geq1\), the position with first heap \(i\) is an option of the one with first heap \(i+1\), and all options of the former are options of the latter. Thus every value from zero through \(F_i\) occurs as an option value of the latter, proving \(F_{i+1}\geq F_i+1\). It follows that \(F_a=a-1\) forces \(F_i=i-1\) for every \(1\leq i\leq a\).
+Assume for a contradiction that \(a\geq b+2\). Horrocks's Lemma~2 states that a position with first heap \(c\geq2\) and final heap one has value \(c\) or \(c+1\). If \(b=1\), this already contradicts \(F_a=a-1\). Otherwise let \(t=G(b\,w^{\rm rev}\,1)\), where \(w^{\rm rev}\) is the reversed interior. The same lemma gives \(b\leq t\leq b+1\), hence \(t+1\leq a\). The position \((t+1)\,w\,b\) has value \(F_{t+1}=t\). Reducing its first heap to one and reversing yields \(b\,w^{\rm rev}\,1\), also of value \(t\). A value is excluded from its own set of option values, a contradiction.\hfill\(\square\)
+\paragraph{Exact check.}
+Horrocks gives \(G(5,4,2,4)=4\), with first heap one larger than the last. Computing the literal move recursion for all 9,324 lists of two through five heaps of sizes one through six finds eight equality cases with \(a=b+1\).
+
+\begin{thebibliography}{1}
+\bibitem{horrocks} D. G. C. Horrocks, Playing End-Nim with a Muller twist, \emph{INTEGERS} \textbf{17} (2017), Game G5. DOI 10.5281/zenodo.10657436.
+\end{thebibliography}
+\end{document}

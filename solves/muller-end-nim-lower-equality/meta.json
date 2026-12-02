@@ -1,0 +1,28 @@
+{
+  "slug": "muller-end-nim-lower-equality",
+  "title": "When Muller End-Nim attains its lower bound",
+  "short_title": "When Muller End-Nim attains its lower bound",
+  "original_authors": [
+    "David G. C. Horrocks"
+  ],
+  "original_paper_title": "Playing End-Nim with a Muller Twist",
+  "source_id": "doi:10.5281/zenodo.10657436",
+  "source_url": "https://math.colgate.edu/~integers/rg5/rg5.pdf",
+  "source_version": "sha256:63b0824a1a591881908b21564238afcac3f4e30e132a017f06d9336f6dd98a18",
+  "source_location": "Conjecture 2 on printed p. 13 in INTEGERS 17 (2017), Game G5. The ordered-heap move and optional reversal appear on p. 2.",
+  "result_type": "Proof",
+  "plain_english_summary": "If a position with first heap a and last heap b in Muller End-Nim has Sprague–Grundy value a−1, then a≤b+1.",
+  "statement_markdown": "If a position with first heap a and last heap b in Muller End-Nim has Sprague–Grundy value a−1, then a≤b+1.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The checker exhausts 9,324 positions with two through five heaps of sizes at most six. It confirms both source examples and counts 8 sharp cases for this bound.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

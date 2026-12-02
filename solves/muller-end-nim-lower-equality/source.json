@@ -1,0 +1,31 @@
+{
+  "target_id": "doi:10.5281/zenodo.10657436#2",
+  "title": "Playing End-Nim with a Muller Twist",
+  "authors": [
+    "David G. C. Horrocks"
+  ],
+  "direction": "prove",
+  "locator": "Conjecture 2, physical page 13 of the journal. Page 2 defines play, and Theorem 3 on page 6 gives the two-heap control. The first player acts on the left of the oriented string.",
+  "pdf_url": "https://math.colgate.edu/~integers/rg5/rg5.pdf",
+  "pages": [
+    2,
+    6,
+    13
+  ],
+  "verbatim": "Conjecture 2. Let a and b be positive integers and ! any (possibly empty) string. If G(a!b) = a 1 then a b  1.",
+  "examples": {
+    "remainder": {
+      "locator": "Page 2, displayed move example. Removing all three beans from the first heap leaves 7 1 before the optional reversal.",
+      "published": "For example, given the position 3 7 1, a player will subsequently present one of the following 5 positions to his opponent:",
+      "assertion": "remainder 0 [7,1] = [7,1]"
+    },
+    "gameValue": {
+      "locator": "Theorem 3 on page 6 gives G(ab)=a if a>b. Choose a=2 and b=1.",
+      "published": "Theorem 3. Let a and b be positive integers.",
+      "assertion": "gameValue [2,1] = 2"
+    }
+  },
+  "supporting_quotes": [
+    "The player will then elect to either reverse the order of the sequence or to simply leave it as it is before play passes to his opponent."
+  ]
+}
