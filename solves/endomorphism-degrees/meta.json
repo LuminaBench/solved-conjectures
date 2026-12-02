@@ -1,0 +1,30 @@
+{
+  "slug": "endomorphism-degrees",
+  "title": "Annihilator sizes and degrees in an endomorphism graph",
+  "short_title": "Annihilator sizes in an endomorphism graph",
+  "original_authors": [
+    "Vijay Kumar Bhat",
+    "Pradeep Singh",
+    "Shriya Negi"
+  ],
+  "original_paper_title": "Zero divisor graph of endomorphism ring of direct product of groups",
+  "source_id": "doi:10.61091/um125-06",
+  "source_url": "https://combinatorialpress.com/article/um/volume%20125/zero-divisor-graph-of-endomorphism-ring-of-direct-product-of-groups.pdf",
+  "source_version": "sha256:630dfa9bf5ca719905c3b53d847ec1fc026da88a604f17e85813d023d8ac4eb0",
+  "source_location": "Conjecture 2.4, printed page 99",
+  "result_type": "Counterexample",
+  "plain_english_summary": "The proposed maximum degree is 160. Translation by the identity proves that at most 80 maps can annihilate a nonzero endomorphism. The largest number of outgoing neighbors is 78.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "In the endomorphism ring of the product of cyclic groups of orders two and twenty, every nonzero matrix has at most 80 right annihilators, contradicting the proposed maximum degree of 160.",
+  "check_summary": "Lean checks the translation bound and a sharp raw example. A separate checker computes images and kernels as actual sets and tests 570,592 compositions across seven rings.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

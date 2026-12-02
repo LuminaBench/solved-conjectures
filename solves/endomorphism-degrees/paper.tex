@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1em}
+\title{Annihilator sizes and degrees in an endomorphism graph}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Annihilator sizes and degrees in an endomorphism graph) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Bhat, Singh and Negi predict a maximum vertex degree of $160$ in the directed zero-divisor graph of $\operatorname{End}(\mathbb Z_2\times\mathbb Z_{20})$. Its largest one-sided annihilator at a nonzero endomorphism has size $80$. With distinct nonzero vertices as in Definition 1.3, the maximum outdegree and indegree are both $78$. We give the algebraic obstruction and an independently reproducible count.
+\end{abstract}
+
+\paragraph{Three ways of counting.}
+Let $A=\mathbb Z_2\times\mathbb Z_{20}$ and $R=\operatorname{End}(A)$. An endomorphism has a unique matrix
+\[
+ F=\begin{pmatrix}a&b\\10c&d\end{pmatrix},
+ \quad a,b,c\in\{0,1\},\qquad 0\le d<20.
+\]
+The columns specify the images of $(1,0)$ and $(0,1)$. The first image is killed by two, and the second can be any element of $A$. Thus $|R|=160$. Define $Z_F=\{X\in R:FX=0\}$. Its cardinality counts all right annihilators, as in the source's Example 2.2. The directed graph has an arc $F\to X$ when $F$ and $X$ are distinct nonzero zero divisors with $FX=0$. For nonzero $F$, any nonzero $X$ with $FX=0$ is already a zero divisor. The outdegree therefore removes the zero matrix from $Z_F$ and also removes $F$ itself when $F^2=0$.
+
+\paragraph{Why the upper bound loses a factor of two.}
+For $F\ne0$, the additive subgroup $Z_F$ is disjoint from its translate $I+Z_F$. Indeed $F(I+X)=F$ for $X\in Z_F$. Translation preserves cardinality, giving $2|Z_F|\le160$. This argument applies in every finite unital ring and on either side of a product. Equality is attained here by $F(x,y)=(0,10y)$. For $X$ with matrix entries $a,b,10c,d$, the condition $FX=0$ is exactly that $d$ is even. Exactly $80$ matrices satisfy it. The same condition characterizes $XF=0$. Since $F^2=0$, its indegree and outdegree are both $78$.
+
+\paragraph{Checking the graph extrema.}
+An independent computation enumerates additive maps by both generator images and evaluates each map on all $40$ elements of $A$. To test a composition it checks that the image of its second factor lies in the kernel of its first. Among the $127$ nonzero zero divisors, the maximum outdegree is $78$, the maximum indegree is $78$, and the maximum sum of the two is $156$. The calculation also covers six other rings with second cyclic factor of order $12,24,28,40,48,56$. Thus the proposed maximum fails for a positive exponent $y=2$ and an odd prime $p=5$ under the graph convention and under the one-sided matrix counting convention.
+
+\paragraph{Formal certificate.}
+The Lean proof encodes the $160$ matrices by their four entries, adds the identity as a permutation of these codes, and proves disjointness of the annihilator and its translate. It verifies both degree counts at the extremal matrix and the concrete values from the source's Example 2.2. The contradiction uses the factor-two bound on the raw count.
+
+\begin{thebibliography}{1}
+\bibitem{bhat} V. K. Bhat, P. Singh and S. Negi, Zero divisor graph of endomorphism ring of direct product of groups, \emph{Utilitas Mathematica} 125 (2025), 93--102. Definition 1.3, Example 2.2 and Conjecture 2.4. DOI 10.61091/um125-06.
+\end{thebibliography}
+\end{document}
