@@ -1,0 +1,39 @@
+{
+  "target_id": "doi:10.5281/zenodo.18154045#2",
+  "title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "locator": "Conjecture 2, printed page 18. Example 5 and equation (13), pages 16–18.",
+  "pdf_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "pages": [
+    16,
+    17,
+    18
+  ],
+  "direction": "disprove",
+  "verbatim": "Conjecture 2. Let D be the set defined by D = {(d1 , d2 , d3 ) : d = d1 + d2 + d3 , dj+1 ̸≡ i + j (mod 3) if d1 ≡ i (mod 3), 1 ≤ j ≤ 2, 0 ≤ i ≤ 2}, and let Ad = {a0,d1 a1,d2 a2,d3 : 0 ≤ d1 , d2 , d3 ≤ m, (d1 , d2 , d3 ) ∈ D} . Then, for d = 0, 3, . . . , 3m, ∗ w3,m (d) Ad = w3,m (d) − 2 or, equivalently, ∗ w3,m (d) Ad = w3,m (d) + . 2",
+  "typeset_transcription": "On page 18 the cardinality bars enclose the set of indexed terms. The first right-hand side is w_{3,m}(d) − w*_{3,m}(d)/2, where the star denotes three pairwise different parts. The equivalent second formula is w̄_{3,m}(d) + w*_{3,m}(d)/2, with the bar denoting ordered partitions with a repeated part. The PDF text layer loses the overbar and reorders the displayed fractions.",
+  "supporting_quotes": [
+    "As we will see in Example 5, a relationship exists between the restricted integer partitions and the coefficients of the linear recurrence relations satisfied by the general conditional sequences. Finally, based on the observation and some numerical examples, we give a conjecture. For 1 ≤ N ≤ n, m ≥ 0, let wN,m (n) be the number of ordered partitions of the integer n into N parts each of size at least 0 but no larger than m (see [8]). ∗ Let wN,m (n) and wN,m (n) denote the number of ordered distinct and ordered non- distinct partitions of n into N parts each of size at least 0 but no larger than m, respectively.",
+    "Now, let Ad denote the number of the terms a0,d1 a1,d2 a2,d3 composing the coef- ficients Ad . Consider the number of ordered partitions of the integer d into 3 parts each of size at least 0 but no larger than 4."
+  ],
+  "examples": {
+    "triples": {
+      "locator": "Example 5, page 17, ten ordered triples with d=3.",
+      "published": "w3,4 (3) = |{(0, 0, 3), (0, 3, 0), (3, 0, 0), (0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0), (1, 1, 1)}|",
+      "assertion": "(triples 4 3).card = 10"
+    },
+    "terms": {
+      "locator": "Example 5, page 17, seven terms with d=3 after condition (13).",
+      "published": "A3 = |{(0, 0, 3), (0, 3, 0), (3, 0, 0), (0, 2, 1), (1, 0, 2), (2, 1, 0), (1, 1, 1)}|",
+      "assertion": "terms 4 3 = 7"
+    },
+    "distinctParts": {
+      "locator": "Example 5, page 17. The six permutations of (0,1,2) are exactly the pairwise-distinct entries in the displayed list.",
+      "published": "w3,4 (3) = |{(0, 0, 3), (0, 3, 0), (3, 0, 0), (0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0), (1, 1, 1)}|",
+      "assertion": "distinctParts 4 3 = 6"
+    }
+  }
+}

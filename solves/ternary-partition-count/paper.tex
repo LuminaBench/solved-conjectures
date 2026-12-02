@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=20mm,vmargin=15mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{The missing residue class in a restricted partition count}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (The missing residue class in a restricted partition count) /Author (\@author) >>}
+\makeatother
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\@title\par}\vspace{7pt}{\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For the restricted ordered triples in Conjecture~2 of G\"uday and Sahin, the proposed formula gives $73$ terms at $(m,d)=(12,18)$. The actual count is $85$. The discrepancy comes from triples whose parts are distinct integers in the same residue class modulo three.
+\end{abstract}
+
+Write $W$ for the number of ordered triples $(x,y,z)$ in $\{0,\ldots,m\}^3$ with sum $d$, where $3\mid d$. Write $D$ for the number with three different entries. In the notation of the posing paper, $W=w_{3,m}(d)$ and $D=w^*_{3,m}(d)$. The coefficient-term count $A$ retains triples satisfying
+\[
+            y\not\equiv x+1,\qquad z\not\equiv x+2 \pmod 3 .
+\]
+The index triple records exactly one term, as in the authors' Example~5. For a realization as numerical terms without collisions, take $a_{0,i}=2^i$, $a_{1,j}=3^j$, $a_{2,k}=5^k$. Unique factorization distinguishes all the products and gives the required lag-zero coefficient $1$ in each row.
+
+\paragraph{The correction.}
+Let $E$ count ordered triples whose entries are pairwise different integers and congruent modulo three. Then
+\[
+                 2A=2W-D+E .
+\]
+To see this, group the triples by the unordered multiset of their entries. Since the sum is zero modulo three, their residues are either all equal or all different. In the first case every ordering passes both restrictions. In the second case each of the three choices of first entry admits precisely one of the two orders of the remaining entries. Thus an unordered triple of three distinct entries contributes six retained orders when their residues agree and three otherwise. A triple with a repeated entry always has three equal residues, so all of its orders survive. The conjecture subtracts $D/2$ from $W$ and consequently discards $E/2$ too many terms.
+
+\paragraph{An interior witness.}
+At $m=12$ and $d=18$, the exact values are
+\[
+      W=127,\qquad D=108,\qquad E=24,\qquad A=85 .
+\]
+The unordered triples contributing to $E$ are
+$(0,6,12)$, $(1,7,10)$, $(2,5,11)$ and $(3,6,9)$.
+The conjectured count is $127-108/2=73$.
+All six orders of $(3,6,9)$ remain strictly inside the allowed range whenever $m\ge10$. The obstruction therefore persists for arbitrarily large upper bounds.
+
+\paragraph{Checks.}
+The published $m=4,d=3$ lists have ten ordered triples, six with three different entries, and seven terms after the restrictions. At $m=4,d=6$ the printed list omits the three accepted orders of $(1,2,3)$. Direct use of the restrictions gives $13$, which agrees with the conjectured formula at that input. The Lean disproof uses $(12,18)$. An independent program counts both by ordered enumeration and by unordered residue classes for all $1\le m\le45$ and $d=0,3,\ldots,3m$. The proposed formula fails in 820 of 1,080 cases. The corrected count agrees in all cases.
+
+\begin{thebibliography}{9}
+\bibitem{source} E. G\"uday and M. Sahin, Linear recurrence relations satisfied by the general conditional sequences, \emph{Integers} 26 (2026), A5, Example 5 and Conjecture 2, pp.~16--18. doi:10.5281/zenodo.18154045.
+\end{thebibliography}
+\end{document}

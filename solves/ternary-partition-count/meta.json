@@ -1,0 +1,29 @@
+{
+  "slug": "ternary-partition-count",
+  "title": "The missing residue class in a restricted partition count",
+  "short_title": "The missing residue class in a restricted partition count",
+  "original_authors": [
+    "Emre Güday",
+    "Murat Sahin"
+  ],
+  "original_paper_title": "Linear Recurrence Relations Satisfied by the General Conditional Sequences",
+  "source_id": "doi:10.5281/zenodo.18154045",
+  "source_url": "https://math.colgate.edu/~integers/aa5/aa5.pdf",
+  "source_version": "sha256:c03890cdf0f519b945e38b0788b413244c15e74761e27ddb640f9eb06fbebb7c",
+  "source_location": "Conjecture 2, printed page 18. Example 5 and equation (13), pages 16–18.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "The conjectured formula counts 73 terms where there are 85. Six orderings of three different parts can all pass the same residue test. This explains the discrepancy and gives the corrected count.",
+  "statement_markdown": "The conjectured formula counts 73 terms where there are 85. Six orderings of three different parts can all pass the same residue test. This explains the discrepancy and gives the corrected count.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "1,080 parameter pairs, 820 failures and 85 distinct positive monomials at m=12 and d=18. The corrected formula passes the full independent census.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
