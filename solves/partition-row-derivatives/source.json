@@ -1,0 +1,24 @@
+{
+  "target_id": "2108.00943#7",
+  "authors": [
+    "Madeline Locus Dawsey",
+    "Tyler Russell",
+    "Dannie Urban"
+  ],
+  "title": "Derivatives and Integrals of Polynomials Associated with Integer Partitions",
+  "locator": "Question 7 and Example 8, physical page 8 of v2. Equation (1) defines the unnormalized polynomial on page 2.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/2108.00943v2",
+  "pages": [
+    2,
+    8
+  ],
+  "verbatim": "Question 7. Is there a nice combinatorial interpretation of fλ (1)?",
+  "examples": {
+    "rowPolynomial": {
+      "locator": "Example 8, page 8. The first partition has row lengths 1,2,2,5 and its second derivative at one is 24.",
+      "published": "Example 8. Let λ1 = h11 , 22 , 30 , 40 , 51 i",
+      "assertion": "((Polynomial.derivative^[2]) (rowPolynomial 4 ![1,2,2,5])).eval 1 = 24"
+    }
+  }
+}

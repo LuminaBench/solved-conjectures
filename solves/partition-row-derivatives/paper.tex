@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Ordered cells in a row of a partition}
+\author{Luke Michael Ayre}
+\date{2 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (Ordered cells in a row of a partition) /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+The derivatives at one of a partition polynomial count ordered samples without replacement from a single marked row of its Ferrers diagram. This gives a finite counting interpretation for every derivative requested in Question~7 of Dawsey, Russell and Urban.
+\end{abstract}
+\paragraph{Theorem.}
+Let \(\lambda=(\lambda_1,\ldots,\lambda_\ell)\) be a partition, with a distinct row for each part. The authors' partition polynomial is
+\[
+ f_\lambda(x)=\sum_{a=1}^\ell x^{\lambda_a}.
+\]
+For every \(d\geq0\), \(f_\lambda^{(d)}(1)\) counts pairs \((a,\iota)\) where \(a\) is a row and \(\iota\) is an injection from \(\{1,\ldots,d\}\) to its cells.
+\paragraph{Proof.}
+A row of size \(s\) permits \(s(s-1)\cdots(s-d+1)\) ordered choices when \(d\leq s\), and zero otherwise. Differentiating its monomial \(x^s\) exactly \(d\) times and evaluating at one gives the same integer. Summing over the distinct rows proves the identity. When \(d=0\) each row contributes one empty injection. The empty diagram contributes zero at every order. \(\square\)
+\paragraph{Source and controls.}
+Dawsey, Russell and Urban ask for a combinatorial interpretation of the higher derivatives after giving a Stirling-number formula \cite{dru}. Abdulwahid explicitly computes the falling-factorial coefficients of the derivative in equation~(5) \cite{abd}. Here each factor records a successive choice of one unused cell in a specified row. For the two diagrams in Example~8 of \cite{dru}, the counts are
+\[
+ \begin{array}{c|rrrrrr}
+ \lambda\backslash d &0&1&2&3&4&5\\\hline
+ (5,2,2,1)&4&10&24&60&120&120\\
+ (4,3,2,1)&4&10&20&30&24&0
+ \end{array}
+\]
+The independent checker enumerates the injections themselves, differentiates integer coefficient arrays and compares the two results across all partitions of size at most eight, with every order through one beyond the width.
+\begin{thebibliography}{2}
+\bibitem{dru} M. L. Dawsey, T. Russell and D. Urban, Derivatives and integrals of polynomials associated with integer partitions, \emph{J. Integer Seq.} \textbf{25} (2022), Article 22.5.1. arXiv:2108.00943v2.
+\bibitem{abd} A. H. Abdulwahid, Partition differential equations and some combinatorial algebraic structures, \emph{Mathematics} \textbf{12} (2024), 3621. DOI 10.3390/math12223621.
+
+\end{thebibliography}
+\end{document}

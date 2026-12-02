@@ -1,0 +1,30 @@
+{
+  "slug": "partition-row-derivatives",
+  "title": "Ordered cells in a row of a partition",
+  "short_title": "Ordered cells in a row of a partition",
+  "original_authors": [
+    "Madeline Locus Dawsey",
+    "Tyler Russell",
+    "Dannie Urban"
+  ],
+  "original_paper_title": "Derivatives and Integrals of Polynomials Associated with Integer Partitions",
+  "source_id": "2108.00943",
+  "source_url": "https://arxiv.org/pdf/2108.00943v2",
+  "source_version": "2108.00943v2",
+  "source_location": "Question 7 on p. 8 of arXiv:2108.00943v2 and the corresponding Question 7 in Journal of Integer Sequences 25 (2022), Article 22.5.1. The first arXiv version calls this Question 2.",
+  "result_type": "Proof",
+  "plain_english_summary": "At every nonnegative order d, the derivative at one of a partition polynomial counts a choice of a Ferrers row and an ordered list of d distinct cells in that row. An empty list retains its marked row.",
+  "statement_markdown": "At every nonnegative order d, the derivative at one of a partition polynomial counts a choice of a Ferrers row and an ordered list of d distinct cells in that row. An empty list retains its marked row.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-02",
+  "check_summary": "The checker directly enumerates ordered cell tuples and iteratively differentiates the polynomial. It checks 351 degree-and-partition cases through size eight and independently reproduces both size-ten partitions in published Example 8.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
