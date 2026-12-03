@@ -1,0 +1,28 @@
+{
+  "target_id": "2405.20054#A.7(i)",
+  "title": "A brief conversation about subtraction games",
+  "locator": "Conjecture A.7, first formula in the piecewise display (a<b<2a), in the appendix by Koki Suetsugu. This is the first period branch of original 2019 Conjecture 1, pp. 38–39. All variables i,j,k,f are the source parameters.",
+  "direction": "prove",
+  "verbatim": "Conjecture A.7 (Abuku and Suetsugu [21]). Consider the case S=\\{a,b,a+b,a+2b\\} . Let i=\\left\\lfloor\\dfrac{b-a}{2a}\\right\\rfloor,~j=\\left\\lfloor\\dfrac{b-(2i+1)a}{a}\\right\\rfloor,~k=b-(2i+j+1)a and f=4(i+j)(i+1)a^{2}+(4i+3)ka+k^{2} . The sequence of nim-values \\{\\mathcal{G}_{\\mathbb{N}\\setminus S}(n)\\} is purely arithmetic periodic and the period is \\displaystyle\\left\\{\\begin{array}[]{ll}\\dfrac{f}{b-a}&(a<b<2a)\\\\ \\dfrac{f}{\\left\\lfloor\\dfrac{a+b-1}{2a}\\right\\rfloor a}&(b\\geqslant 2a,{\\rm gcd}(a,b)=a)\\\\ \\dfrac{f}{{\\rm gcd}(a,b)}&(b\\geqslant 2a,{\\rm gcd}(a,b)\\neq a).\\end{array}\\right.",
+  "examples": {
+    "legal": {
+      "locator": "Appendix A, explicit four-element control before Theorem A.5. Taking (a,b)=(3,2) realizes this published FES set; the raw legal predicate applies to any parameters.",
+      "published": "For example, if S=\\{2,3,5,7\\} , then the sequence of nim-values has a preperiod whose length is 2 .",
+      "assertion": "legal 3 2 1 0"
+    }
+  },
+  "supporting_quotes": [
+    "We represent p as the period and s as the saltus. We say the sequence is purely arithmetic periodic if \\mathcal{G}_{\\mathbb{N}\\setminus S}(n+p)=\\mathcal{G}_{\\mathbb{N}\\setminus S}(n)+s holds any n\\geqslant 0 .",
+    "In this variant of nim, the player can remove n stones where n is not in the given finite set S\\subset\\mathbb{N} ."
+  ],
+  "raw_object": {
+    "source_quote": "In this variant of nim, the player can remove n stones where n is not in the given finite set S\\subset\\mathbb{N} .",
+    "definitions": {
+      "legal": "In this variant of nim, the player can remove n stones where n is not in the given finite set S\\subset\\mathbb{N} ."
+    },
+    "encoding": "Natural numbers give heap sizes. A legal move removes any positive number except a,b,a+b,a+2b. The two mex clauses define the nimbers. In the full first range a<b<2a, p is a positive pure period and is least among positive eventual periods with a positive saltus. The four auxiliary quantities are the symbols i,j,k,f from the piecewise display, written before any simplification.",
+    "reductions_in_spec": []
+  },
+  "html_url": "https://arxiv.org/html/2405.20054v2#A1.Thmthm7",
+  "mathml_alttext_only": true
+}

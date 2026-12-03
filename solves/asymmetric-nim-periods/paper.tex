@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\title{Two exact periods for asymmetric four-exclusion Nim}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+In the one-heap game with forbidden removals $a,b,a+b,a+2b$, we establish the first two cases of the least-period conjecture of Suetsugu and Abuku. For $a<b<2a$ the least period is $2a+b$. For $b=ad$ with $d\ge2$ the least period is $4a\ceil{d/2}$. We give the individual nimbers and prove minimality even among periods with an arbitrary preperiod.
+\end{abstract}
+
+\section{The two period formulas}
+Write $G(n)$ for the least nonnegative integer absent from the nimbers of the legal moves from heap $n$. A pure arithmetic period $P$ with saltus $s$ satisfies $G(n+P)=G(n)+s$ for every $n\ge0$. An eventual period only requires the identity from some heap onward. Suetsugu and Abuku proposed three formulas for this game in 2019~\cite{abuku}, restated as Conjecture A.7 in~\cite{survey}.
+
+\begin{theorem}
+For positive $a,b$, the following are pure periods, and each is the least positive eventual arithmetic period in its stated range.
+\[
+\begin{array}{c|c|c}
+\text{condition}&P&s\\ \hline
+a<b<2a&2a+b&a\\
+b=ad,\ d\ge2&4a\ceil{d/2}&a\ceil{d/2}
+\end{array}
+\]
+\end{theorem}
+
+These are exactly the first and second expressions in the source. In the first case its indices are $i=j=0$ and $k=b-a$, so its numerator is $(b-a)(2a+b)$. In the second, $i=\lfloor(d-1)/2\rfloor$, $j=d-(2i+1)$, and $k=0$. Its denominator is $(i+j)a$ and its numerator is $4(i+j)(i+1)a^2$. The third case, $b\ge2a$ with $a\nmid b$, remains open here.
+
+\section{Three increasing runs}
+For $a<b<2a$, write $[m]$ for the word $0,1,\ldots,m-1$. The initial block is $[a][b][a]$, and subsequent blocks add $a$ to every symbol. For example, $(a,b)=(2,3)$ starts with $0,1,0,1,2,0,1$, followed by the same word increased by two.
+
+Here is the mex check. In the initial block, a label $r<a$ occurs at $r,a+r,a+b+r$. A label $a+r$ with $0\le r<b-a$ occurs only at $2a+r$. Equal labels within the block thus have forbidden differences. Across a period boundary, a later occurrence from the low triple, shifted by $P$, differs from the earlier high singleton by $b,a+b$, or $a+2b$. More distant blocks have disjoint label ranges.
+
+Within the initial block, first try reaching a smaller label $k$ at $a+k$ or, when $k<a$, at $k$. The three run intervals show that when both fail, $a+b+k<n$ and $k<a$. This last move has size strictly less than $a$. In later blocks, moves to lower labels at least $a$ translate back by $P$. For $k<a$, a move from $n\ge P$ to $k$ has size greater than $a+b$. Its only possible exclusion is $a+2b$, in which case the move to $a+k$ has legal size $2b$. These exclusion and reachability properties characterize the mex by induction. The drop from $b-1$ to zero occurs once per block. Any eventual period preserves this drop, so it is divisible by $P$.
+
+\section{Multiples of the smaller exclusion}
+First take $a=1$, $b=d\ge3$, and put $h=\ceil{d/2}$, $P=4h$. For every $0\le r<h$ assign the value $r$ at
+\[
+             2r,\quad 2r+1,\quad d+1+2r,
+\]
+and the value $h+r$ at $P-d+2r$. These $4h$ positions partition $[0,P)$. Extend the block by a saltus of $h$.
+
+For a low label the pairwise differences in the initial triple are $1,d,d+1$. The preceding occurrence of a high label, compared with its translated triple in the next block, gives differences $d,d+1,2d+1$. Hence equal labels cannot be reached. To reach a smaller low label $r$ inside the initial block, the heap is larger than $2r$. If subtracting down to $2r$ is forbidden, it cannot be at either of the other two positions of label $r$. The remaining differences are $d$ and $2d+1$, for which the move to $2r+1$ is legal. To reach a smaller high label in the initial block, move to its unique representative. The difference is even and lies between $2$ and $2h-2<d$. Translation handles all positive blocks except moves to values $r<h$, which can again use $2r$ or $2r+1$.
+
+Equal adjacent values start at residues $0,2,\ldots,2h-2$ modulo $P$. The last such pair is recognizable because the pair two steps later is unequal. Its unique residue forces every eventual period to be a multiple of $4h$. For $d=2$, the values are $\lfloor n/4\rfloor$, checked directly against the legal differences. Their least period is four.
+
+Finally consider arbitrary $a>0$. If $F$ is the game with exclusions $1,d,d+1,2d+1$, then the scaled game has
+\[
+              G(an+r)=aF(n)+r,\qquad 0\le r<a.
+\]
+Indeed, moves between different residues have legal sizes. Within one residue moves correspond exactly to legal moves of the smaller game. For a target label $aK+u$ below the current one, either $K<F(n)$ and a base move realizes $K$, or $K=F(n)$ and $u<r$. This proves the scaling identity directly from mex; it also recovers the scaling theorem of~\cite{abuku}.
+
+An eventual period of a sequence with a pure arithmetic period holds from zero: translate its two arguments into the tail by the same number of pure periods and cancel the common increment. Since $F(0)=F(1)=0$, the step from $a-1$ to $a$ in $G$ fails to increase by one. Every such exceptional step ends at a multiple of $a$. A period must therefore be divisible by $a$. Restriction to multiples of $a$ then gives a period for $F$, proving the claimed minimality after scaling.
+
+\begin{thebibliography}{9}
+\bibitem{abuku} K. Suetsugu and T. Abuku, \emph{All-but Nim with FES sets of size 4}, Game Programming Workshop 2019, pp.~34--40, \href{https://ipsj.ixsq.nii.ac.jp/record/199969/files/IPSJ-GPWS2019006.pdf}{Conjecture 1, p.~38}.
+\bibitem{survey} U. Larsson and I. Saha, with Appendix A by K. Suetsugu, \emph{A brief conversation about subtraction games}, Games of No Chance 6, MSRI Publications 71 (2025), \href{https://library.slmath.org/books/Book71/files/GONC6-02.pdf}{Conjecture A.7, pp.~39--40}.
+\end{thebibliography}
+\end{document}

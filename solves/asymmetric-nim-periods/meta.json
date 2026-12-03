@@ -1,0 +1,29 @@
+{
+  "slug": "asymmetric-nim-periods",
+  "title": "Two exact periods for asymmetric four-exclusion Nim",
+  "short_title": "Two exact periods in four-exclusion Nim",
+  "arxiv_id": "2405.20054v2",
+  "arxiv_url": "https://arxiv.org/abs/2405.20054v2",
+  "original_authors": [
+    "Urban Larsson",
+    "Indrajit Saha",
+    "Koki Suetsugu (Appendix A)"
+  ],
+  "original_paper_title": "A brief conversation about subtraction games",
+  "source_location": "Conjecture A.7, first and second cases in the period display, originally Conjecture 1 of Suetsugu and Abuku (2019). The first case is the locked headline.",
+  "result_type": "Proof",
+  "plain_english_summary": "When the fourth forbidden move is a+2b, two ranges of the 2019 conjecture have exact formulas from heap zero. For a<b<2a the least period is 2a+b. If b is an integer multiple d of a and d is at least two, the least period is 4a times the ceiling of d/2.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For exclusions {a,b,a+b,a+2b}, if a<b<2a, the least arithmetic period is 2a+b with saltus a. If b=ad and d≥2, put h=⌈d/2⌉. The least period is 4ah and the saltus is ah. Both identities hold from heap zero.",
+  "check_summary": "Raw legal moves and mex determine both formulas in Lean. A separate checker verifies 2,322 parameter pairs, 4,961,136 heap values, 230,139 literal option-set controls, minimal cyclic first-difference periods and two mutations.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
