@@ -1,0 +1,33 @@
+{
+  "target_id": "2405.20054#A.8",
+  "title": "A brief conversation about subtraction games",
+  "locator": "Appendix A by Koki Suetsugu, Conjecture A.8, preprint p. 14. Original Conjecture 2 in Suetsugu and Abuku (2019), p. 38.",
+  "direction": "prove",
+  "verbatim": "Conjecture A.8 (Abuku and Suetsugu [21]). The sequence of nim-values {GN\\S (n)} is purely arithmetic periodic if S = {a, b, a + b, 2a + b} and b > 2a.",
+  "examples": {
+    "legal": {
+      "locator": "Appendix A, p. 14, example before Theorem A.5. One may remove one stone for this listed set.",
+      "published": "{2, 3, 5, 7}",
+      "assertion": "legal 2 3 1 0"
+    }
+  },
+  "pdf_url": "https://arxiv.org/pdf/2405.20054v2",
+  "pages": [
+    13,
+    14,
+    15
+  ],
+  "supporting_quotes": [
+    "the player can remove n stones where n is not in the given finite set",
+    "there exist l ⩾ 0, s > 0 and p > 0",
+    "holds any n ⩾ 0."
+  ],
+  "raw_object": {
+    "source_quote": "In this variant of nim, the player can remove n stones where n is not in the given finite set",
+    "definitions": {
+      "legal": "the player can remove n stones where n is not in the given finite set"
+    },
+    "encoding": "A heap has nonnegative integer size. Its options are all strictly smaller heaps except for the four excluded positive differences. The two clauses on g characterize the mex of legal-option values. Pure arithmetic periodicity quantifies over positive period and saltus and all heaps starting at zero.",
+    "reductions_in_spec": []
+  }
+}

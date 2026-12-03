@@ -1,0 +1,29 @@
+{
+  "slug": "four-exclusion-nim",
+  "title": "Pure arithmetic periodicity for four excluded Nim moves",
+  "short_title": "Four excluded Nim moves",
+  "arxiv_id": "2405.20054v2",
+  "arxiv_url": "https://arxiv.org/abs/2405.20054v2",
+  "original_authors": [
+    "Urban Larsson",
+    "Indrajit Saha",
+    "Koki Suetsugu (Appendix A)"
+  ],
+  "original_paper_title": "A brief conversation about subtraction games",
+  "source_location": "Conjecture A.8 in the appendix by Koki Suetsugu, originally Conjecture 2 of Suetsugu and Abuku (2019)",
+  "result_type": "Proof",
+  "plain_english_summary": "A player may take any positive number of stones except a, b, a+b, or 2a+b. When b exceeds twice a, the game values repeat from the empty heap with a fixed positive increase. The construction works for every positive a, including pairs with common factors.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For every positive a and b > 2a, there are positive integers p and s such that the Sprague–Grundy values for exclusions {a,b,a+b,2a+b} satisfy G(n+p) = G(n)+s for every n ≥ 0.",
+  "check_summary": "Raw mex in Lean and an independent recurrence agree across 1,800 parameter pairs, 5,787,984 computed heap values and 173,742 literal option-set controls. The checker reproduces the published preperiod-two boundary example.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

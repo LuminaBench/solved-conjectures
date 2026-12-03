@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Pure arithmetic periodicity for four excluded Nim moves}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+In a one-heap subtraction game, suppose that the only forbidden removals are $a,b,a+b,2a+b$, where $a>0$ and $b>2a$. We prove that the Sprague--Grundy sequence repeats up to a positive additive constant starting at the empty heap. This resolves a 2019 conjecture of Suetsugu and Abuku. The proof constructs the heaps with each given nimber as a triple or quadruple and proves that these tiles repeat on every residue class modulo $a$.
+\end{abstract}
+
+\section{The game}
+The nimber $G(n)$ is the least nonnegative integer missing from the nimbers of the legal options of heap $n$. A finite set of excluded moves always gives an eventually arithmetic periodic sequence~\cite{survey}. A transient can really occur with four exclusions. The published example $\{2,3,5,7\}$ has least preperiod two. Suetsugu and Abuku proved pure periodicity for the family below when $2ma\le b\le(2m+1)a$ for some positive $m$, and conjectured it throughout $b>2a$~\cite{abuku,survey}.
+
+\begin{theorem}
+Let $a,b$ be positive integers with $b>2a$. With exclusions $a,b,a+b,2a+b$, there are positive integers $p$ and $s$ such that $G(n+p)=G(n)+s$ for every $n\ge0$.
+\end{theorem}
+
+For example, at $(a,b)=(2,7)$ one obtains a period of 38 and a saltus of 10. This pair lies in a gap between the previously proved intervals. The proof works without a coprimality hypothesis and constructs a common period without needing it to be least.
+
+\section{A tiling of the heaps}
+Write $c=a+b$. Divide heaps into lanes of residue $i$ modulo $a$, in increasing order along each lane. A short anchor $h$ owns $h,h+a,h+c,h+c+a$. A long anchor owns $h,h+c,h+c+a$. Thus every anchor places two consecutive marks in lane $i+c$. The construction must ensure that these marks land in exactly the cells declared incoming in that lane.
+
+For a residue $i$, let $[i]$ denote its representative in $\{0,\ldots,a-1\}$. Define
+\[
+  v_i=\left\lfloor\frac{[i-c]+c}{a}\right\rfloor,\qquad
+  e_i=v_i\bmod 2,\qquad B_i=v_i+e_i.
+\]
+Here $v_i\ge3$ and $B_i$ is even and at least four. In lane $i$ concatenate blocks indexed by $j=0,1,\ldots$. Block $j$ begins with $z$ vacant cells followed by $w$ incoming cells, where
+\[
+  z=B_{i-2jc}-e_{i-jc},\qquad w=B_{i-(2j+1)c}.
+\]
+On the vacant part, insert consecutive pairs consisting of a short anchor and its middle cell. If $z$ is odd the last vacancy is a long anchor. In particular, a long anchor has a short anchor exactly two lane steps behind it, and its next cell is incoming.
+
+To check the incoming marks, consider an entire source block. Each pair of vacant cells sends two marks, produced by its short anchor. A final singleton also sends two, spilling one mark into the first incoming cell of the source block when the outgoing signal is drawn before translation. The signal is therefore a run of $B_{i-2jc}$ ones followed by $w-e_{i-jc}$ zeros. These lengths are exactly the incoming run of block $j$ and the vacant run of block $j+1$ in lane $i+c$. The initial vacant run there has length $v_{i+c}=\lfloor([i]+c)/a\rfloor$, which is the lane displacement of the physical translation by $c$. Induction on $j$ now aligns the runs and verifies every mark, beginning at heap zero. Distinct source anchors in one lane are never adjacent, so their marks are disjoint. The constructed tiles partition the heaps.
+
+\section{Recovering the nimbers}
+Label each tile by the number of anchors strictly before its own anchor $h$. All positive differences inside a tile belong to the four exclusions, so no option has its own label. Conversely, take a heap $n$ and an anchor $h$ earlier than its owner. Usually $n$ can move to $h$ directly. If the difference is forbidden, only $h+a,h+b,h+c,h+c+a$ require checking. The last two belong to $h$. The heap $h+a$ belongs to $h$ for a short anchor. For a long anchor it is incoming from an anchor smaller than $h$, since $c>a$. Neither case can be $n$.
+
+It remains to test $n=h+b$. For a short anchor the move to $h+a$ is legal because $a<b-a<b$. For a long anchor, the short anchor two steps behind it owns $(h-2a)+c+a=h+b$, again ruling out $n$. Thus every smaller label is accessible. Induction on heap size identifies the labels with the actual mex values.
+
+Finally the blocks in each lane repeat after $a$ blocks, since their subscripts are residues modulo $a$. Write $L_i$ for the total length of the first $a$ blocks in lane $i$, and put $L=\prod_i L_i$. A shift by $p=aL$ preserves every role in every lane. It therefore translates each heap and its owner by $p$. The anchor ranks increase by the number $s$ of anchors in $[0,p)$, a positive integer since zero is an anchor. This proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{abuku} K. Suetsugu and T. Abuku, \emph{All-but Nim with FES sets of size 4}, Game Programming Workshop 2019, pp.~34--40 (Japanese), \href{https://ipsj.ixsq.nii.ac.jp/record/199969/files/IPSJ-GPWS2019006.pdf}{Conjecture 2, p.~38}.
+\bibitem{survey} U. Larsson and I. Saha, with Appendix A by K. Suetsugu, \emph{A brief conversation about subtraction games}, Games of No Chance 6, MSRI Publications 71 (2025), pp.~25--41, \href{https://library.slmath.org/books/Book71/files/GONC6-02.pdf}{Conjecture A.8 and Lemma A.9, p.~40}.
+\end{thebibliography}
+\end{document}
