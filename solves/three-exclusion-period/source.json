@@ -1,0 +1,34 @@
+{
+  "target_id": "1201.3299#12(i)",
+  "title": "Subtraction games with FES sets of size 3",
+  "locator": "Conjecture 12, page 5, first conditional (the multiple-of-2a branch), with eventual arithmetic periods defined on p. 1. The second conditional and endpoint data are discussed separately.",
+  "direction": "prove",
+  "verbatim": "Conjecture 12. Let a and b be such that b > 3a and gcd(a, b) = 1 and let p be the period of the nim sequence for the FES set {a, b, a + b}. If there exists an m that is a multiple of 2a with b < m < a + b p = 3am.",
+  "examples": {
+    "legal": {
+      "locator": "Page 6, first row of the second FES-set column. Removing one counter is legal in this listed game.",
+      "published": "{2, 7, 9}",
+      "assertion": "legal 2 7 1 0"
+    }
+  },
+  "pdf_url": "https://arxiv.org/pdf/1201.3299v1",
+  "pages": [
+    1,
+    5,
+    6
+  ],
+  "supporting_quotes": [
+    "We use G(n) to mean the nimber of a pile of size n",
+    "G(n + p) = G(n) + s. We call n0 the preperiod, p the period, and s the saltus.",
+    "Lemma 6 implies that the period is three times the saltus",
+    "m exists, then there is some other n with b < n < a + b such that p = 3an."
+  ],
+  "raw_object": {
+    "source_quote": "Formally, S = N \\ X for some finite set X",
+    "definitions": {
+      "legal": "An all-but subtraction game is a subtraction game where the subtraction set consists of all but finitely many of the natural numbers."
+    },
+    "encoding": "The heap and legal move predicate use the raw exclusions. The two conditions on g are the defining mex recurrence. The positive integer p is the least arithmetic period with some preperiod and saltus, as on page 1. For every multiple m of 2a strictly between b and a+b the conclusion is exactly the first conclusion of Conjecture 12. The paper's exact closed formula, restrictions for the second branch, and alternative period encodings are absent from the spec.",
+    "reductions_in_spec": []
+  }
+}

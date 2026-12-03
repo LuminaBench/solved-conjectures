@@ -1,0 +1,28 @@
+{
+  "slug": "three-exclusion-period",
+  "title": "The least arithmetic period of three-exclusion Nim",
+  "short_title": "The least period of three-exclusion Nim",
+  "arxiv_id": "1201.3299v1",
+  "arxiv_url": "https://arxiv.org/abs/1201.3299v1",
+  "original_authors": [
+    "Danny Sleator",
+    "Marla Slusky"
+  ],
+  "original_paper_title": "Subtraction games with FES sets of size 3",
+  "source_location": "Conjecture 12, first conditional on p. 5, with the full formula and the second conditional for a > 1 proved in the same file",
+  "result_type": "Proof",
+  "plain_english_summary": "When the only forbidden removals are a, b and a+b, the nimbers repeat with a fixed increase. For every coprime pair with b greater than three times a, this gives the exact least period and the increase, including the endpoints in the original data table.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "Put t = b mod 2a and M = b + min(t, 2a − t). For coprime positive a, b with b > 3a the least arithmetic period is 3aM and the saltus is aM. This supplies the integer left unspecified in Conjecture 12 for a > 1, and corrects the strict endpoint wording when a = 1.",
+  "check_summary": "Lean derives the least positive period from the raw legal moves and mex recurrence. The separate checker tests 840 coprime pairs, 7,502,664 heap values, 79,488 literal option-set mex values, least periods of first differences, and two negative controls.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ZZ}{\mathbb Z}
+\title{The least arithmetic period of three-exclusion Nim}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Suppose a player can remove any positive number of counters from a heap except $a$, $b$, and $a+b$, where $b>3a$ and $\gcd(a,b)=1$. If $t$ is the remainder of $b$ modulo $2a$, the least arithmetic period of the nimber sequence is $3a(b+\min(t,2a-t))$. We obtain the nimbers from an explicit tiling of residue classes. Two observable patterns have relatively prime occurrence counts over the proposed period, which rules out every shorter period. This determines the previously unspecified integer in Sleator and Slusky's Conjecture~12 and explains the endpoint values in their table.
+\end{abstract}
+
+\section{The formula}
+Let $G(n)$ be the least nonnegative integer absent from the nimbers of the legal options of heap $n$. Sleator and Slusky proved pure arithmetic periodicity for three exclusions~\cite{ss}. Their Conjecture~12 asks for the least positive arithmetic period $p$. The definition allows the identity $G(n+p)=G(n)+s$ to start after a preperiod. An eventual identity for this sequence holds from heap zero: translate both heaps forward by enough copies of a known pure period, apply the eventual identity, and cancel the same accumulated saltus. The locked theorem formalizes the first conditional of Conjecture~12. The full formula below also proves the second conditional for $a>1$. The conjecture also appears as Conjecture~A.4 in~\cite{survey}.
+\begin{theorem}
+If $a,b$ are coprime positive integers and $b>3a$, put
+\[
+ t=b\bmod 2a,\qquad M=b+\min(t,2a-t).
+\]
+The least arithmetic period is $P=3aM$, with saltus $aM$.
+\end{theorem}
+For $a>1$, coprimality excludes $t=0,a$. If $t>a$, then $M$ is the unique multiple of $2a$ in $(b,b+a)$. If $t<a$, that interval contains no multiple of $2a$, and $M=b+t$ lies strictly inside it. When $a=1$ there is no integer strictly between $b$ and $b+1$. Here $M$ is $b$ for even $b$ and $b+1$ for odd $b$, in agreement with the authors' table. For example $(a,b)=(2,7)$ has $M=8$, saltus $16$, and least period $48$.
+
+\section{Constructing the triples}
+Write $c=a+b$. A short anchor $h$ owns the three heaps $h,h+a,h+c$. A long anchor owns $h,h+b,h+c$. We construct a partition into these triples with the extra property that, for a long anchor $h$, heap $h+a$ belongs to an anchor smaller than $h$.
+
+These properties suffice to recover the actual game. Give each triple the rank of its anchor in increasing order, starting at zero. Differences within a triple are among $a,b,c$, so its label is absent from its options. To see all smaller labels from a heap $n$, fix an earlier anchor $h$. If the move to $h$ is forbidden, the possible heaps are $h+a,h+b,h+c$. The last belongs to $h$. The first belongs either to $h$ or to an even earlier anchor. The only case remaining is $n=h+b$ with $h$ short, and then $n$ can move to $h+a$ since $b-a$ is legal. Thus the ranks satisfy the mex recurrence.
+
+Arrange the heaps in lanes $i\in\ZZ/a\ZZ$ with spacing $a$, starting at the representative $[i]\in\{0,\ldots,a-1\}$. Use the letters $S,s,L,I$ for a short anchor, its short middle, a long anchor, and a cell occupied from another lane. Translation by $c$ takes lane $i$ to $i+c$. Set
+\[
+ u_i=\frac{[i-c]+c-[i]}{a},\quad e_i=u_i\bmod 2,\quad
+ H_i=(u_i-3e_i)/2.
+\]
+The $u_i$ are the initial lengths before any incoming cell. Since $c>4a$, each $u_i\ge4$ and $H_i\ge1$.
+
+In lane $i$, concatenate one block for each $j=0,1,\ldots$, in order. The block is
+\[
+ (Ss)^U(SsL)^e(IL)^V(II)^W(III)^f,
+\]
+where the exponents, with subscripts taken modulo $a$, are
+\[
+ \begin{aligned}
+ U&=H_{i-3jc}, & V&=H_{i-(3j+1)c}, & W&=H_{i-(3j+2)c},\\
+ e&=e_{i-2jc}, &&& f&=e_{i-(2j+1)c}.
+ \end{aligned}
+\]
+Every short anchor is followed by its middle. Every long anchor is followed by an incoming cell. To check the incoming cells, align the outgoing binary occupancy marks with a shift by $c$. A short anchor at $h$ marks $h+c$. A long anchor marks $h+c-a$ and $h+c$. Accordingly the five constituent words $Ss,SsL,IL,II,III$ emit, in that order,
+\[
+                 10,\quad 111,\quad 11,\quad 00,\quad 000.
+\]
+The terminal zero groups from one block give the initial vacancies of the next block in the successor lane. Indeed its initial vacancy length is $2W+3f$. The next alternating group has length $2U$, and the occupied group has length $2V+3e$. At the initial boundary the target lane has exactly $u_{i+c}$ vacant cells before the first translated coordinate. Induction over blocks now matches every emitted mark to exactly one incoming cell. Each incoming cell after a long anchor $h$ comes from $h+a-c$ or $h+a-b$, both strictly smaller than $h$. This proves the required partition and blocking property.
+
+\section{The period and its minimality}
+Put $E=\sum_i e_i$. Every lane cycles through $a$ blocks. In these blocks the $H$ subscripts run through $i-kc$ for $0\le k<3a$, and the $e$ subscripts through the same expression for $0\le k<2a$. Since $c$ is a unit modulo $a$, the combined length in one lane is
+\[
+ 6\sum_i(H_i+e_i)=3(c-E).
+\]
+Here $\sum_i u_i=c$ by counting the first $c$ heaps by residue. The two possible values of $u_i$ are $\lfloor c/a\rfloor$ and $\lfloor c/a\rfloor+1$. The larger occurs $c\bmod a$ times. In terms of $t=b\bmod 2a$, this gives $E=a-t$ if $t<a$ and $E=t-a$ otherwise. Hence $c-E=M$ and $\gcd(a,E)=1$. Translation by $P=3aM$ preserves all cells and their triples. Over the $a$ blocks in all lanes there are $aM$ anchors: each block has $U+2e+V$ anchors, and at each $j$ summing over $i$ gives $2\sum H_i+2E=M$. The mex ranks consequently increase by $aM$.
+
+An incoming cell is recognizable from the nimbers themselves. It has value different from both $G(n+b)$ and $G(n+c)$. An anchor shares its value with $n+c$, and a short middle shares its value with $n+b$. For a long middle the only later equal value is $a$ steps away, and an end has no later equal value. Every arithmetic period therefore preserves incoming occupancy, including across the cyclic boundary of a known period.
+
+In each lane, each block ends at an incoming cell followed by at least two vacancies. These ends are precisely the positions with that property, since the only interior alternation is $IL$ and the final incoming run has length at least two. There are $a^2$ ends in a period. Let $d$ be the odd one of $\lfloor c/a\rfloor$ and $\lfloor c/a\rfloor+1$. Count the ends followed by exactly $d$ vacancies. The initial run of the following block has length $2U+3e$. It equals $d$ precisely when $e=1$ and $U$ comes from an initially odd $u_i$. Indeed the two possible $u_i$ differ by one, whereas adding $3$ to an even initial value cannot produce its odd neighbor. The map $(i,j)\mapsto(i-3jc,i-2jc)$ is a bijection of the residue square: subtract its coordinates to recover $jc$ and hence $j$. Thus the count of these distinguished ends is $E^2$.
+
+If $p$ is any arithmetic period and a marker occurs $N$ times in $P$ cells, counting over $pP$ cells shows $P\mid pN$. Applying this to both counts gives $P\mid p$ since $\gcd(a^2,E^2)=1$. This proves minimality.
+
+\begin{thebibliography}{9}
+\bibitem{ss} D. Sleator and M. Slusky, \emph{Subtraction games with FES sets of size 3}, 2012, \href{https://arxiv.org/abs/1201.3299v1}{arXiv:1201.3299v1}, Lemma~6 and Conjecture~12.
+\bibitem{survey} U. Larsson and I. Saha, with an appendix by K. Suetsugu, \emph{A brief conversation about subtraction games}, in \emph{Games of No Chance 6}, MSRI Publications 71, 2025, Appendix~A, pp.~38--40, \href{https://doi.org/10.1017/9781009565486.003}{doi:10.1017/9781009565486.003}.
+\end{thebibliography}
+\end{document}
