@@ -1,0 +1,33 @@
+{
+  "slug": "prime-support-bipartite",
+  "title": "Prime supports determine optimal coprime labelings of balanced complete bipartite graphs",
+  "short_title": "Optimal coprime labels from prime supports",
+  "original_authors": [
+    "Berliner, Adam H.",
+    "Dean, Nathaniel",
+    "Hook, Jonelle",
+    "Marr, Alison",
+    "Mbirika, Aba",
+    "McBee, Cayla D."
+  ],
+  "original_paper_title": "Coprime and Prime Labelings of Graphs",
+  "source_location": "JIS 19 (2016), Article 16.5.8, Definition 13 and Conjecture 14, p. 9.",
+  "source_id": "1604.07698",
+  "source_url": "https://arxiv.org/abs/1604.07698v2",
+  "source_version": "1604.07698v2",
+  "result_type": "Proof",
+  "plain_english_summary": "For every balanced complete bipartite graph, an optimal coprime labeling can be built from a finite set of primes. Use the smallest eligible products on one side and the smallest positive common coprimes on the other.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For each positive n there is a finite prime set P whose first n smooth numbers greater than one and their first n positive common coprime labels realize the minimum coprime labeling of the complete bipartite graph K(n,n).",
+  "check_summary": "The proof compresses both parts of an optimal vertex labeling. The exact checker verifies 16 minima and their predecessor obstructions against OEIS A213273, with independent vertex enumeration through n = 6.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

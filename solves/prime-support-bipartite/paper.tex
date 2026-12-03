@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Prime supports determine optimal coprime labelings of balanced complete bipartite graphs}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Berliner and coauthors conjectured that a finite prime set determines an optimal coprime labeling of each $K_{n,n}$. We prove their construction works for every positive $n$. The primes may be taken from any optimal labeling after orienting its two parts. Replacing its labels in two successive steps preserves the upper bound and puts both parts in the required order.
+\end{abstract}
+A coprime labeling assigns distinct positive integers to vertices, with relatively prime labels on every edge. Write $M$ for the least possible largest label. For a finite set $P$ of primes, let $A(P,n)$ contain the $n$ smallest integers greater than one whose prime divisors all lie in $P$. This is the set of products of powers in Definition~13 of Berliner et al.~\cite{source}.
+\begin{theorem}
+For every $n\ge1$ there exists $P$ such that $A=A(P,n)$ and the $n$ smallest positive integers coprime to every member of $A$ give the two parts of a coprime labeling of $K_{n,n}$ with maximum $M$.
+\end{theorem}
+\begin{proof}
+Distinct prime labels give a feasible assignment, so an optimum exists. Choose one with parts $U,V$. At most one part contains $1$. Orient the parts so that all members of $U$ exceed $1$, and let $P$ be the union of their prime divisors. Each member of $U$ is a product of powers of $P$, so at least $n$ eligible products are at most $M$. The $n$ smallest therefore give a set $A$ within that bound.
+
+Every prime in $P$ divides some member of $U$. It is consequently coprime to every member of $V$. This remains true of every product of powers of those primes, including each label in $A$. Thus all $n$ members of $V$ qualify for the second part. The $n$ smallest positive common coprimes form a set $B$ within the same bound. The two sets are disjoint because all members of $A$ exceed one and are not coprime to themselves. The resulting labeling is feasible with maximum at most $M$ and optimality forces equality.
+\end{proof}
+For $n=12$ the source gives $P=\{2,7,11,13\}$ and $M=32$. An independent integer checker recovers the first sixteen minima in OEIS A213273 and excludes their predecessors. For $n\le6$ it also enumerates vertex-label choices directly.
+\begin{thebibliography}{9}\small
+\bibitem{source} A. H. Berliner, N. Dean, J. Hook, A. Marr, A. Mbirika and C. D. McBee, Coprime and prime labelings of graphs, \emph{J. Integer Seq.} \textbf{19} (2016), Article 16.5.8, pp. 8--9.
+\end{thebibliography}
+\end{document}
