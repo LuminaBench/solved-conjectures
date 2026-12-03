@@ -1,0 +1,29 @@
+{
+  "slug": "asymmetric-nim-nondivisible",
+  "title": "The least period in the nondivisible case of four-exclusion Nim",
+  "short_title": "The third period in four-exclusion Nim",
+  "arxiv_id": "2405.20054v2",
+  "arxiv_url": "https://arxiv.org/abs/2405.20054v2",
+  "original_authors": [
+    "Urban Larsson",
+    "Indrajit Saha",
+    "Koki Suetsugu (Appendix A)"
+  ],
+  "original_paper_title": "A brief conversation about subtraction games",
+  "source_location": "Conjecture A.7, third line in the period display. Originally Conjecture 1 of Suetsugu and Abuku (2019), pp. 38–39.",
+  "result_type": "Proof",
+  "plain_english_summary": "When four removals are forbidden, the pattern of heap values repeats with a fixed increase. This paper proves the exact shortest repeat length for every pair in the remaining case of the 2019 conjecture. Together with paper 80, it covers all three cases.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For exclusions {a,b,a+b,a+2b}, assume b≥2a and a does not divide b. Let E be the distance from b to a nearest multiple of 2a. The least eventual arithmetic period is (b²−aE)/gcd(a,b), and the shift holds from heap zero.",
+  "check_summary": "Lean derives the least period from raw legal moves and mex. A separate checker verifies the original source numerator, all shifts, and least cyclic first-difference periods for 612 parameter pairs and 2,874,280 raw heaps, with 55,050 direct option-set controls and two rejected mutations.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

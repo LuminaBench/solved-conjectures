@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\mex}{\operatorname{mex}}
+\title{The least period in the nondivisible case of four-exclusion Nim}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+In one-heap Nim, forbid the four removals $a,b,a+b,a+2b$. We prove the third case of Suetsugu and Abuku's 2019 period conjecture. For $b\ge 2a$ with $a\nmid b$, the least arithmetic period is $(b^2-aE)/\gcd(a,b)$, where $E$ is the distance from $b$ to the nearest multiple of $2a$. The shift starts at heap zero and remains least even when competitors may discard an initial segment. A tiling of the integer plane gives the nimber classes. Its missing corners determine every translation that could preserve the classes. Together with the two branches in paper 80, this settles the three cases in the conjecture's displayed formula.
+\end{abstract}
+
+\section{The game and its period}
+From a heap of size $n$, a player moves to any $m<n$ for which $n-m$ lies outside $\{a,b,a+b,a+2b\}$. Write $G(n)$ for the least nonnegative integer absent from the values of those options. A positive arithmetic period $P$ with saltus $s>0$ satisfies $G(n+P)=G(n)+s$. An eventual period satisfies the same condition for all $n$ beyond some threshold.
+\begin{theorem}
+Let $0<a$, $2a\le b$, and $d=\gcd(a,b)\ne a$. Put $R=b\bmod 2a$ and $E=\min(R,2a-R)$. Then
+\[
+                      P=\frac{b^2-aE}{d}
+\]
+is a period from heap zero. Every positive eventual arithmetic period is at least $P$.
+\end{theorem}
+Suetsugu and Abuku [1] use $i=\lfloor(b-a)/(2a)\rfloor$, $j=\lfloor(b-(2i+1)a)/a\rfloor$ and $k=b-(2i+j+1)a$. Their numerator $4(i+j)(i+1)a^2+(4i+3)ka+k^2$ equals $b^2-aE$, by division into the two halves of a residue interval of length $2a$. The same formula appears in Conjecture A.7 of [2]. Paper 80 [3] proves the branches $a<b<2a$ and $b\ge2a$ with $a\mid b$.
+
+For example, $a=3,b=7$ gives $E=1$ and $P=46$. The four forbidden removals are $3,7,10,17$. The first thirteen heap values, starting at zero, are
+\[
+                    0,1,2,0,1,2,3,4,5,3,0,1,2.
+\]
+Doubling both parameters doubles the period. The construction in Section 4 explains this scaling.
+
+\section{A tiling for coprime parameters}
+Assume first that $d=1$, and write $c=a+b$. Project a lattice point $(x,y)$ to the integer $cx+by$. For each $i\in\Z$ put
+\[
+ D_i=\lfloor ib/a\rfloor,\quad d_i=D_{i+1}-D_i,\quad
+ g_i=d_i\bmod 2,\quad f_i=1-g_i .
+\]
+Define four integer sequences, each zero at index zero, by the steps
+\[
+ (X_{i+1}-X_i,F_{i+1}-F_i)=(d_i-g_i,f_i),\qquad
+ (G_{j+1}-G_j,Y_{j+1}-Y_j)=(g_{-j-1},d_{-j-1}+g_{-j-1}).
+\]
+Place a rectangle indexed by $(i,j)$ at $(X_i-G_j,Y_j-F_i)$. Its width is $X_{i+1}-X_i$ and its height is $Y_{j+1}-Y_j$. Include its lower and left edges and exclude its upper and right edges. Delete its lower-left lattice point precisely when $F_i-F_{i-1}=G_j-G_{j-1}=1$.
+
+These clipped rectangles partition the lattice. To check uniqueness, suppose two rectangles meet and their horizontal indices differ by $u>0$. Their vertical indices must increase by some $v>0$. The widths and heights are at least two, while either drift per step is at most one. The shared point gives $2(u-1)+1\le v$ and $2(v-1)+1\le u$. Hence $u=v=1$, and the shared point was deleted from the later rectangle. For existence, fix $x$ and take the unique $i_j$ satisfying $X_{i_j}\le x+G_j<X_{i_j+1}$. The upper endpoints $Y_{j+1}-F_{i_j}$ strictly increase from $-\infty$ to $+\infty$. Their successive intervals assign every integer $y$ to a rectangle, including endpoints with a deleted corner.
+
+Both side lengths are even. Cut each rectangle into squares of four lattice points, carrying its deletion into the corresponding square. Under projection a full square at heap $h$ gives the four heaps $h,h+b,h+c,h+b+c$. A square with its first point deleted starts at $h+b$ and gives the three offsets $0,a,c$ from that new head. Over $a$ steps the horizontal and vertical block displacements are $(b-E,-(a-E))$ and $(-E,b+E)$. Each has weight $P=b^2-aE$. Their difference $(b,-c)$ generates the kernel of the projection. Consequently the projected classes partition $\Z$ and repeat after $P$.
+
+\section{Starting at heap zero and satisfying mex}
+Subtract the phase $(2q+1)b-a+1$ from every weight, with $q=\lfloor b/(2a)\rfloor$. For every $0\le s<b$ with $s\bmod 2a<a$ there is a full square headed at $s-b$. To see this, choose $i$ with $r=ib\bmod a=a-1-(s\bmod 2a)$, and put $t=\lfloor s/(2a)\rfloor$. The unshifted corner of rectangle $(i,-i)$ has weight $-r$. Local coordinates $(2t,2(q-t))$ therefore give the required head. If the point reaches the right edge, then $t=q$ and $r+R\ge a$. The outgoing horizontal drift is zero when the width is exactly $2q$. If the point reaches the top, the vertical drift is likewise zero. In each instance the neighboring rectangle contains a full lower-left square at that point.
+
+Restrict these squares to the nonnegative heaps. The surviving offsets from $s$ are $0,a,c$. The first two positions over all such $s$ cover $[0,b)$. Every class crossing zero meets that interval, since successive elements of a class differ by at most $b$. Disjointness now identifies every crossing class. Its old head $s-b$ becomes $s$, and every class that already had a nonnegative head starts at least at $b$. Thus truncation preserves the order of the surviving heads.
+
+Number the surviving classes in order, from zero. Two heaps in the same class have forbidden difference. For a full square with head $h$, the point of weight $h+a$ lies in a class with earlier head. In lattice coordinates it is one unit right and one unit down from the head. Inside a rectangle it belongs to the square below. At the bottom edge it belongs to the preceding rectangle in that column. If it were the first point after a deletion there, the current square would itself have a deleted corner. This proves the priority comparison at every full head.
+
+For any earlier class, try its head $h$ as an option of the current heap $n$. If $n-h$ is forbidden, the full-square priority comparison rules out $n=h+a$ for a later class. The other three forbidden offsets are in the full class. For a three-point class, $h+a$ is a legal option at either remaining excluded offset $h+b$ or $h+a+2b$, since $b>2a$. Hence all lower labels occur among the options, and the class number equals $G(n)$ by induction. Translating by $P$ advances a fixed positive number of surviving head ranks even at the initial heaps. This proves pure arithmetic periodicity.
+
+\section{Minimality and dilation}
+At heaps $n\ge b$, the three-point heads are detected from the values by
+\[
+ G(n)=G(n+a)=G(n+a+b),\qquad G(n)\ne G(n-b).
+\]
+An eventual arithmetic shift preserves this test. Moving sufficiently far by the known period transports the resulting equivalence to the entire signed set of three-point heads.
+
+Index the unit jumps of $F$ and $G$ by their attained integer values. Let $I(k)$ and $J(l)$ be the respective block indices. Set $A_k=X_{I(k)}$ and $B_l=Y_{J(l)}$. The deleted corners are precisely $(A_k-l,B_l-k)$. Both $A$ and $B$ increase by at least two per step. The next corner to the right exactly one unit lower is intrinsically determined: it is the corner at $(k+1,l)$. Indeed a change to $l'<l$ places a corner at that height to the left, and $l'>l$ places it strictly farther right. Interchanging the coordinates gives the vertical successor. Thus any translating symmetry has fixed event-index increments $u,v$, with $A_{k+u}-A_k$ and $B_{l+v}-B_l$ independent of $k,l$.
+
+Writing $Q=\lfloor b/a\rfloor$, the widths give $X_i=Qi$ for even $Q$, and $X_i=(Q-1)i+2F_i$ for odd $Q$. Likewise $Y_j=Qj+2G_j$ for even $Q$ and $Y_j=(Q+1)j$ for odd $Q$. The coefficients of the block indices are positive. Hence $I(k+u)-I(k)$ is a constant $z$. Since $I(k+a-E)=I(k)+a$, iteration gives $(a-E)z=au$. Coprimality gives $a-E\mid u$. The same argument gives $E\mid v$. The translation is therefore a sum of complete horizontal and vertical block displacements, with physical weight an integer multiple of $P$. Every eventual period lifts to such a translation by coprimality. This proves minimality.
+
+Finally write $a=dA,b=dB$, with $A,B$ coprime. If $H$ is the reduced nimber sequence, the raw mex rule gives $G(dn+r)=dH(n)+r$ for $0\le r<d$. Heaps of unequal residue are always legal options when the smaller precedes the larger. Within one residue the options reduce exactly to those for $H$. An eventual period translates first differences. Differences away from residue $d-1$ equal one, whereas $H(A)=0$ and $H(A-1)=A-1$ supply a non-unit difference at a block boundary. Pure periodicity transports this obstruction to arbitrarily large heaps. Every eventual period is consequently divisible by $d$, and division reduces it to an eventual period for $H$. Scaling the reduced least period gives $(b^2-aE)/d$.
+
+\begin{thebibliography}{3}
+\bibitem{sa} K. Suetsugu and T. Abuku, \emph{All-but Nim with FES sets of size 4}, Game Programming Workshop 2019, pp.~34--40, Conjecture~1. \href{https://ipsj.ixsq.nii.ac.jp/record/199969/files/IPSJ-GPWS2019006.pdf}{Original article}.
+\bibitem{lss} U. Larsson and I. Saha, with an appendix by K. Suetsugu, \emph{A brief conversation about subtraction games}, Conjecture A.7. \href{https://arxiv.org/abs/2405.20054v2}{arXiv:2405.20054v2}.
+\bibitem{p80} L. M. Ayre, \emph{Two exact periods for asymmetric four-exclusion Nim}, paper 80 (2026). \href{https://github.com/LuminaBench/solved-conjectures/tree/0430bd3754e7cf5808722ea7d938c76af2e822b3/solves/asymmetric-nim-periods}{Proof and manuscript}.
+\end{thebibliography}
+\end{document}
