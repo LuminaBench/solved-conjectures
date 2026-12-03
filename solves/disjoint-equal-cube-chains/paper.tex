@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Disjoint positive integer tuples with equal sums and equal cube sums}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Ren and Yang asked whether one can choose positive integer tuples with the same first and third power sums so that no entry occurs in two tuples. For every length $n\ge4$ and every $k\ge2$ we construct infinitely many primitive collections of $k$ such tuples. The construction also makes the entries within each tuple distinct. It uses rational curves for four base lengths and concatenates rows while avoiding previously used coordinates.
+\end{abstract}
+
+\section{The integer question}
+An integer chain consists of $k$ positive $n$-tuples with common sum $a$ and common sum of cubes $b$. It is primitive if the greatest common divisor of its $kn$ entries is one. Ren~\cite{ren} showed how to obtain disjoint chains when $n=4$ and conjectured an affirmative answer for $n\ge5$ in Question~9, restating Question~4 of Ren and Yang~\cite{ry}. In a chain the integers $a,b$ are fixed across its rows. They may vary from chain to chain.
+\begin{theorem}
+For every $n\ge4$ and $k\ge2$ there are infinitely many primitive sets of $k$ positive integer $n$-tuples with common sum and common sum of cubes. All $kn$ entries may be taken distinct.
+\end{theorem}
+For example, $(1,6,7,8,21)$ and $(2,3,4,15,19)$ have sum $43$ and cube sum $10\,333$. The proof treats arbitrary lengths and arbitrary numbers of rows.
+
+\section{Rational rows that avoid a prescribed finite set}
+Call $(n,S,T)$ admissible if for every finite $A\subset\mathbb Q$ there is a row of $n$ distinct positive rational numbers outside $A$, with sum $S$ and cube sum $T$. For $n=4$ put
+\[
+ u=\frac{t^2-1}{t^2+1},\qquad v=\frac{2t}{t^2+1}.
+\]
+The four entries $5+u,5-u,5+v,5-v$ have sum $20$ and cube sum $500+30(u^2+v^2)=530$. They are positive and distinct for integers $t\ge30$. Each coordinate is a nonconstant rational function. A prescribed value thus excludes only finitely many parameters for each coordinate.
+
+\newpage
+For $n=5,6,7$, put $m=n-2$ and start at $e=(1,\ldots,1,-1)$. Let $d$ have its first $m$ entries $t+1,\ldots,t+m$, its next entry $1$, and its last entry equal to minus the sum of the preceding entries. Write
+\[
+ Q=\sum_i e_i d_i^2,\qquad C=\sum_i d_i^3,\qquad h=-3Q/C,\qquad x=e+hd .
+\]
+The first moment of $x$ is $m$, since $\sum_i d_i=0$. The third moment is $m+3h^2Q+h^3C=m$, since $e_i^2=1$. As $t$ tends to infinity, $th$ tends to $-3/(m+1)$. The first $m$ entries tend to $(m-2)/(m+1)>0$, the next tends to $1$, and the last tends to $(2m-1)/(m+1)>1$. The first $m$ entries are distinct because their directions differ and $h\ne0$ for sufficiently large $t$.
+
+Every coordinate varies. For a short check, direct substitution at $t=30,31$ gives the signs of $x_i(31)-x_i(30)$ in the displayed order of the directions:
+\[
+\begin{array}{c|rrrrrrr}
+n=5 &-&-&+&+&-\\
+n=6 &-&-&+&+&+&-\\
+n=7 &-&-&-&+&+&+&-
+\end{array}
+\]
+Thus each coordinate avoids any fixed finite set for all but finitely many integer parameters. This proves admissibility for these three lengths.
+
+\section{Concatenation, normalization and infinitude}
+If $(n,S,T)$ and $(m,U,V)$ are admissible, first choose a length-$n$ row outside $A$. Adjoin its entries to $A$ and choose a length-$m$ row outside the enlarged set. Concatenation proves admissibility of $(n+m,S+U,T+V)$. Every integer $n\ge4$ is one of $4,5,6,7$ plus a nonnegative multiple of four. Fix corresponding $S,T$ and choose $k$ rows successively, adding all earlier entries to the forbidden set.
+
+Let $b$ be the least positive integer such that $bx/S$ is integral for every chosen entry $x$. Such an integer exists by clearing the denominators of the finitely many $x/S$. The resulting positive integer rows have sum $b$ and cube sum $(b/S)^3T$. A common divisor $d>1$ of all entries would divide $b$ by the row-sum identity. Then $b/d$ would also clear all denominators, contradicting minimality.
+
+Finally, from any finite list of earlier primitive chains, forbid all rational numbers $Sy/a$, where $y$ runs over the entries in one of their rows and $a$ is that row's sum. For every entry in the new chain, reversing the normalization gives precisely its chosen rational coordinate $x$. Hence the new chain cannot coincide with any earlier chain. This also distinguishes chains after permutations within rows. \hfill$\square$
+
+\begin{thebibliography}{9}\small
+\bibitem{ren} Z. Ren, A Diophantine system concerning sums of cubes, \emph{J. Integer Seq.} \textbf{16} (2013), Article 13.7.8, Question 9.
+\bibitem{ry} Z. Ren and D. Yang, A Diophantine problem from mathematical physics, \emph{JP J. Algebra Number Theory Appl.} \textbf{29} (2013), 119--132, Question 4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "target_id": "jis:13.7.8#9",
+  "title": "A Diophantine System Concerning Sums of Cubes",
+  "locator": "JIS 16 (2013), Article 13.7.8, p. 9 Question 9 and Example 8; equation (1) pp. 1–2 and Corollaries 3–4 pp. 2–3. The question restates Ren and Yang, Question 4.",
+  "direction": "prove",
+  "verbatim": "Question 9. Are there infinitely many n-tuples of positive integers, having no common element, with the same sum and the same sum of their cubes for n ≥ 4?",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Ren/ren7.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    9
+  ],
+  "examples": {
+    "cubeSum": {
+      "assertion": "cubeSum [150719584015, 2179482305, 4358964610, 66055079090] = 3712114854198399246457100577336000",
+      "locator": "Example 8, p. 9, first quadruple and the common cube sum (split over two lines in the PDF).",
+      "published": "with the same sum 223313110020 and the same sum of cubes 3712114854198399246457100577 336000."
+    }
+  },
+  "raw_object": {
+    "source_quote": "Ren and Yang [10] considered the positive integer solutions of the Diophantine chains",
+    "encoding": "Each finite set F is an unordered collection of k ordered n-tuples, stored as lists of natural numbers. Every entry is positive; all rows have a common sum and common sum of cubes. Distinct rows share no value. The last clause says every common divisor of all entries divides 1, exactly primitiveness. Infinitude is literal set infinitude of such collections for every n≥4 and k≥2, the original equation (1) domain. The common sums may vary with the collection as in the source. Types and conditions impose no repeated-entry construction or rational parametrization.",
+    "definitions": {
+      "cubeSum": "with the same sum and the same sum of cubes."
+    },
+    "reductions_in_spec": []
+  },
+  "supporting_quotes": [
+    "following eight 4-tuples of positive integers",
+    "(y1 , y2 , y3 , y4 ) =(150719584015, 2179482305, 4358964610, 66055079090),",
+    "sets of k 4-tuples of positive integers with the same sum and the same sum of cubes."
+  ]
+}

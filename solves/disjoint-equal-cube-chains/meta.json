@@ -1,0 +1,28 @@
+{
+  "slug": "disjoint-equal-cube-chains",
+  "title": "Disjoint positive integer tuples with equal sums and equal cube sums",
+  "short_title": "Disjoint tuples with equal sums and cube sums",
+  "original_authors": [
+    "Zhi Ren"
+  ],
+  "original_paper_title": "A Diophantine System Concerning Sums of Cubes",
+  "source_location": "Journal of Integer Sequences 16 (2013), Article 13.7.8, Question 9, p. 9; Diophantine chains, equation (1), pp. 1–2.",
+  "source_id": "jis:13.7.8",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Ren/ren7.pdf",
+  "source_version": "sha256:a7bd8563a3072f088582b3424c5ae7b3aa0eb3edfe592e8aa8daa75297f62a7d",
+  "result_type": "Proof",
+  "plain_english_summary": "For every length at least four, arbitrarily many lists of positive integers can share both their sum and their sum of cubes without sharing a single entry. There are infinitely many such collections even after removing all common scaling.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For all n ≥ 4 and k ≥ 2, infinitely many primitive sets of k pairwise disjoint positive integer n-tuples have equal first and third power sums. A collection is primitive when the greatest common divisor of all its entries equals one.",
+  "check_summary": "The Lean proof constructs the rational rows, clears their denominators minimally, and proves the integer collections are infinite. An independent checker tests 416 primitive families containing 32,604 entries in lengths 4 through 29.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
