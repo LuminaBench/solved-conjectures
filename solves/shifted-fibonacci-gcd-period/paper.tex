@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\lcm}{lcm}
+\title{The least period of the shifted Fibonacci gcd}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For each integer $a$ with $|a|\ge2$, we determine the least period of the sequence $\gcd(F_n+a,F_{n+1}+a)$ on the integer indices. The answer is a least common multiple over divisors of $a^4-1$. A test involving at most four residues decides which divisors contribute. The formula answers Problem 13 of Rahn and Kreh (2018). For example, the shifts $10$ and $-10$ give periods $120$ and $24$.
+\end{abstract}
+
+\section{Which moduli contribute?}
+Take $F_0=0$, $F_1=1$, and extend $F_{n+2}=F_{n+1}+F_n$ in both directions. Write $G_a(n)=\gcd(F_n+a,F_{n+1}+a)$, with the gcd nonnegative. Rahn and Kreh~\cite{rk} ask how to find the smallest period of $G_a$ when $|a|\ge2$. They give the exact periods for $a=\pm2,\pm3$ and compare these with a general period due to Spilker. Chen and Pan~\cite{cp} obtain periods for shifted Horadam sequences, and Ta\c{s}demir and Erta\c{s}~\cite{te} treat the shifts $\pm4$.
+
+Set $M=a^4-1$. For each divisor $d>1$ of $M$, let $z_d$ be the first positive index for which $d\mid F_{z_d}$. Write $c_d=F_{z_d+1}\bmod d$ and let $o_d$ be its multiplicative order. Call $d$ active if $-a$ belongs to $\{1,c_d,c_d^2,c_d^3\}$ modulo $d$.
+\begin{theorem}
+The least positive period of $G_a$ is
+\[
+ P_a=\lcm_{\substack{d\mid M,\ d>1\\d\ {\rm active}}}z_d o_d .
+\]
+The empty least common multiple is $1$. For every $t\ge0$, translation by $t$ preserves $G_a$ on all of $\mathbb Z$ exactly when $P_a$ divides $t$.
+\end{theorem}
+
+\noindent The formula also works using prime powers alone. Indeed, equality of two positive integers is equivalent to agreement of all their prime-power divisibility tests. In this problem $G_a(n)$ is always positive, since consecutive equal Fibonacci numbers would require $F_{n-1}=0$ and $|a|=1$.
+
+\newpage
+\section{Proof}
+Fix $d>1$. The transition $(x,y)\mapsto(y,x+y)$ is a permutation of the finite set of pairs modulo $d$. Its orbit from $(0,1)$ returns to the start and therefore has a positive zero index. The strong divisibility identity $\gcd(F_r,F_s)=F_{\gcd(r,s)}$ shows that $z=z_d$ divides every positive zero index. Indeed, if $F_s$ vanishes modulo $d$, then so does $F_{\gcd(z,s)}$, and minimality forces $\gcd(z,s)=z$.
+
+The Fibonacci addition formula now gives $F_{j+z}=cF_j\bmod d$ with $c=c_d$. The recurrence extends this identity to all $j\in\mathbb Z$. Cassini's identity at $z$ gives $c^2=(-1)^z\bmod d$, so $c$ is a unit and $c^4=1$. It follows that the orbit returns to $(0,1)$ exactly at multiples of $z\,o_d$. In particular its zero-index scalars, the second coordinates paired with first coordinate zero, are precisely $1,c,c^2,c^3$.
+
+The condition $d\mid G_a(n)$ is equivalent to
+\[
+ (F_{n-1},F_n)=(0,-a)\pmod d .
+\]
+At such a pair Cassini gives $a^2=(-1)^{n-1}\bmod d$, whence $d\mid M$. In particular, $-a$ is invertible modulo every possible $d$. The orbit visits $(0,-a)$ exactly when $d$ is active. If it visits, the return times from that point are the return times from $(0,1)$, since the two points differ by an invertible scalar and the transition is linear. Thus the indicator of $d\mid G_a(n)$ has least period $z\,o_d$ when $d$ is active, and is identically zero otherwise. Taking all divisibility tests proves the theorem. \hfill$\square$
+
+\section{An example with two different signs}
+For $a=\pm10$ one has $M=9999=3^2\cdot11\cdot101$. The following table uses only prime powers. A dash denotes a modulus that never divides the gcd.
+\[
+\begin{array}{c|rrr|rr}
+d&z_d&c_d&o_d&\text{contribution for }+10&\text{contribution for }-10\\\hline
+3&4&2&2&8&8\\
+9&12&8&2&24&24\\
+11&10&1&1&10&\text{--}\\
+101&50&1&1&\text{--}&\text{--}
+\end{array}
+\]
+Only modulus $11$ distinguishes the two signs. Its extra factor of five gives $P_{10}=120$, while $P_{-10}=24$.
+
+\begin{thebibliography}{9}\small
+\bibitem{rk} A. Rahn and M. Kreh, Greatest Common Divisors of Shifted Fibonacci Sequences Revisited, \emph{J. Integer Seq.} \textbf{21} (2018), Article 18.6.7, Problem 13.
+\bibitem{cp} K.-W. Chen and Y.-R. Pan, Greatest Common Divisors of Shifted Horadam Sequences, \emph{J. Integer Seq.} \textbf{23} (2020), Article 20.5.8, Theorem 7.
+\bibitem{te} F. Ta\c{s}demir and M. Erta\c{s}, On Greatest Common Divisors of Consecutive Shifted Fibonacci Sequences, \emph{C. R. Acad. Bulg. Sci.} \textbf{78} (2025), 805 ff.
+\end{thebibliography}
+\end{document}

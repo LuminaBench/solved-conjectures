@@ -1,0 +1,29 @@
+{
+  "slug": "shifted-fibonacci-gcd-period",
+  "title": "The least period of the shifted Fibonacci gcd",
+  "short_title": "The least period of the shifted Fibonacci gcd",
+  "original_authors": [
+    "Annalena Rahn",
+    "Martin Kreh"
+  ],
+  "original_paper_title": "Greatest Common Divisors of Shifted Fibonacci Sequences Revisited",
+  "source_location": "Journal of Integer Sequences 21 (2018), Article 18.6.7, p. 11, Problem 13; definitions on pp. 1 and 3.",
+  "source_id": "jis:18.6.7",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL21/Kreh/kreh6.pdf",
+  "source_version": "sha256:57315be8b96ae3c610ecd5794d8fb2cb2e3827d44eafd104af95b543f56d71f4",
+  "result_type": "Proof",
+  "plain_english_summary": "Add the same integer to consecutive Fibonacci numbers and take their greatest common divisor. For every shift of absolute value at least two, a finite divisor test gives the exact number of steps before the pattern repeats. Shifts +10 and −10 give periods 120 and 24.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For each integer a with |a| ≥ 2, take all divisors d of a⁴−1. If z is the first positive zero index of F modulo d and c = F(z+1) modulo d, retain d when −a is a power of c. The least period of gcd(F(n)+a,F(n+1)+a) on all integer indices is the least common multiple of z times the multiplicative order of c over the retained divisors.",
+  "check_summary": "Lean proves that the formula is positive and divides exactly the periods. An independent checker treats 74 signed shifts, checks 159,664 whole-cycle terms and compares 13,524 literal signed-index gcds.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
