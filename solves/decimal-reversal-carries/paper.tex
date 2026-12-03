@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Decimal reversal can preserve a product with carries}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Ezerman, Meyer and Solé conjectured that if the reversals of two nonpalindromes multiply to the reversal of their product, the original multiplication must be carry-free. We construct infinitely many counterexamples with the same second factor. Their units column already requires a carry. The construction separates three copies of a smaller product so that reversal preserves the block boundaries.
+\end{abstract}
+Write $R(x)$ for decimal reversal. If $x=\sum_i x_i10^i$ is the decimal expansion, write $P_x(T)=\sum_i x_i T^i$. A pair $(A,B)$ is palindromic when $R(AB)=R(A)R(B)$ and polynomial when $P_A P_B=P_{AB}$. Ezerman, Meyer and Solé~\cite{ems} found several palindromic pairs with carries when one factor is a palindrome. Their Conjecture~4 asserts that polynomiality follows if neither factor is a palindrome.
+\begin{theorem}
+For each $k\ge0$, the positive integers
+\[
+ A_k=7+70\,000\,007\cdot10^{k+8},\qquad B=858\,088
+\]
+are both nonpalindromes and satisfy $R(A_k B)=R(A_k)R(B)$, but $P_{A_k}P_B\ne P_{A_k B}$.
+\end{theorem}
+\begin{proof}
+In Table~1 of \cite{ems}, $7B=6\,006\,616=:C$ and $7R(B)=6\,166\,006=R(C)$. In $A_k$ the digit 7 occurs in positions $0,k+8,k+15$ counted from the units place. The gaps are $k+8$ and $7$, hence unequal. Also $R(B)=880\,858\ne B$.
+
+The integer $A_kB=C(1+10^{k+8}+10^{k+15})$ consists of three copies of the seven-digit block $C$. The copies occupy disjoint positions, and the two upper copies are adjacent. Reading the digits in reverse order gives
+\[
+ R(A_kB)=R(C)(1+10^7+10^{k+15})
+         =R(B)\,7(1+10^7+10^{k+15})=R(B)R(A_k).
+\]
+The constant coefficient of $P_{A_k}P_B$ is $7\cdot8=56$, whereas that of $P_{A_kB}$ is the units digit $6$. The two polynomials therefore differ. The numbers $A_k$ grow strictly with $k$.
+\end{proof}
+The argument uses both slots of the proposed implication. The asymmetric spacing supplies a nonpalindromic first factor, while the units digits preserve the carry from the published smaller pair. An independent checker computes decimal reversals and all raw convolution coefficients for 161 choices in this family and 791 additional choices with two varying gaps.
+\begin{thebibliography}{9}\small
+\bibitem{ems} M. F. Ezerman, B. Meyer and P. Solé, On polynomial pairs of integers, \emph{J. Integer Seq.} \textbf{18} (2015), Article 15.3.5, Table 1 and Conjecture 4. Preprint arXiv:1210.7593v2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "target_id": "1210.7593#4",
+  "title": "On Polynomial Pairs of Integers",
+  "locator": "JIS 18 (2015), Article 15.3.5, p. 5 Conjecture 4, pp. 2–3 definitions and examples.",
+  "direction": "disprove",
+  "verbatim": "Conjecture 4. If (A, B) is a palindromic pair, with neither A nor B a palindrome, then (A, B) is a polynomial pair.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL18/Ezerman/eze3.pdf",
+  "pages": [
+    2,
+    3,
+    5
+  ],
+  "examples": {
+    "reverseDecimal": {
+      "assertion": "reverseDecimal 25986 = 68952",
+      "locator": "page 2, the opening example 25986 = 213 × 122, reversed to 68952 = 221 × 312",
+      "published": "221 × 312 = 68952."
+    },
+    "digitPolynomial": {
+      "assertion": "digitPolynomial 12 = Polynomial.X + 2",
+      "locator": "page 3, the pair (12,21), for which the factor P(12,x) is x + 2",
+      "published": "P (12 × 21, x) = 2x2 + 5x + 2 = (x + 2)(2x + 1),"
+    }
+  },
+  "raw_object": {
+    "source_quote": "the product of the reversals is the reversal of the product.",
+    "encoding": "A and B are positive natural numbers, with a variable lower bound on A. The base-ten digit list is read backwards for reversal. Reading the original digits at the rational polynomial variable X is the literal polynomial of the paper. The two distinct nonpalindrome conditions, exact product reversal, and failure of the polynomial identity are explicit. Arbitrarily large A gives infinitely many counterexamples. Both factors end in nonzero digits, explicitly seven and eight. The construction fixes B at 858088. These conditions strengthen the counterexample and ensure reversal is involutive on both inputs.",
+    "definitions": {
+      "reverseDecimal": "the integer obtained by reading A backwards in base 10.",
+      "digitPolynomial": "Define the polynomial P (A, x)"
+    },
+    "reductions_in_spec": []
+  }
+}

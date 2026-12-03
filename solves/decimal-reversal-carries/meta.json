@@ -1,0 +1,30 @@
+{
+  "slug": "decimal-reversal-carries",
+  "title": "Decimal reversal can preserve a product with carries",
+  "short_title": "Decimal reversal with carries",
+  "original_authors": [
+    "Ezerman, Martianus Frederic",
+    "Meyer, Bertrand",
+    "Sole, Patrick"
+  ],
+  "original_paper_title": "On Polynomial Pairs of Integers",
+  "source_location": "JIS 18 (2015), Article 15.3.5, Table 1 and Conjecture 4, p. 5.",
+  "source_id": "1210.7593",
+  "source_url": "https://arxiv.org/abs/1210.7593v2",
+  "source_version": "1210.7593v2",
+  "result_type": "Disproof",
+  "plain_english_summary": "Two numbers can each change when read backwards, and their reversed forms can multiply to the reversed product even when the multiplication has carries. The paper gives infinitely many examples with the second factor fixed at 858,088.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "There are arbitrarily large A with B = 858088 such that A and B are both nonpalindromes, R(AB) = R(A)R(B), and the product of their decimal digit polynomials differs from the digit polynomial of AB.",
+  "check_summary": "The Lean proof separates three blocks, reverses the product, and compares the constant coefficients of rational digit polynomials. The independent checker tests 161 formal-family parameters and 791 two-gap variants.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
