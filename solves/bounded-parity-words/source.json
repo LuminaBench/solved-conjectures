@@ -1,0 +1,12 @@
+{
+  "target_id": "doi:10.37236/2178#5",
+  "title":"Parity Index of Binary Words and Powers of Prime Words",
+  "locator":"Electronic Journal of Combinatorics 19(3) (2012), P44, pp. 2–3 and 8, Conjecture 5",
+  "direction":"prove",
+  "verbatim":"Conjecture 5. Let f be a word such that |PId (f )| ⩽ 1 holds for any d. Then f is a power of a prime word.",
+  "examples":{"separate":{"locator":"p. 3, first paragraph of section 2","published":"In particular, words 0 and 1 are prime","assertion":"separate [false]"}},
+  "pdf_url":"https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i3p44/pdf",
+  "pages":[2,3,8,9],
+  "supporting_quotes":["A word f is a factor of a word x if f appears as a sequence of |f | consecutive bits of x.","A word b is a power of a word c if b = ck for some k ⩾ 1.","A word is called even if it contains an even number of 1s and odd otherwise.","Let in addition ∆(X) = e(X) − o(X)","PId (f ) = ∆(Fd (f ))"],
+  "raw_object":{"source_quote":"A word u is called f -free if it does not contain f as a factor.","encoding":"Lists of Booleans are finite binary words, with false and true denoting zero and one. Sections of d copies of the two-letter alphabet enumerate each length-d word once. The filters count even and odd words omitting the forbidden contiguous factor. The integer difference is the parity index in positive dimension. The predicate compares every nonempty proper prefix with the suffix of the same length. Concatenating k copies for some positive k is precisely a word power.","definitions":{"separate":"A word f of length d is prime if for any k, 1 ⩽ k ⩽ d − 1, the suffix of f of length k is different from the prefix of f of the same length."},"reductions_in_spec":[]}
+}

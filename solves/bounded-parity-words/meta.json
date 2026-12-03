@@ -1,0 +1,30 @@
+{
+  "slug": "bounded-parity-words",
+  "title": "Bounded parity index characterizes powers of unbordered binary words",
+  "short_title": "Bounded parity index of binary words",
+  "original_authors": [
+    "Aleksandar Ilić",
+    "Sandi Klavžar",
+    "Yoomi Rho"
+  ],
+  "original_paper_title": "Parity Index of Binary Words and Powers of Prime Words",
+  "source_location": "Electronic Journal of Combinatorics 19(3) (2012), P44, Conjecture 5 on p. 8",
+  "result_type": "Proof",
+  "plain_english_summary": "Count binary words of each length that avoid a given pattern and subtract the odd-parity count from the even-parity count. These differences stay bounded only when the pattern consists of repetitions of a word with no nonempty proper prefix equal to a suffix.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "If the absolute parity index of a binary pattern is at most one in every positive dimension, the pattern is a positive power of an unbordered word. The argument allows any finite uniform bound.",
+  "check_summary": "Lean proves the implication from literal even and odd counts of pattern-avoiding words. Independent automaton enumeration checks 4,094 patterns up to dimension 60, with direct enumeration for 1,260 pattern-dimension pairs.",
+  "source_id": "doi:10.37236/2178",
+  "source_url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i3p44/pdf",
+  "source_version": "sha256:75a91fece272e9d53318769d7223e1ad7f2bf28f32d6e020b5bbd3887d0cff9b",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

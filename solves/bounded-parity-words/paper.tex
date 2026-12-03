@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\varepsilon}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PI}{\operatorname{PI}}
+\title{Bounded parity index characterizes powers\\of unbordered binary words}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For a binary word $f$, the parity index in dimension $d$ is the number of even words of length $d$ avoiding $f$ minus the number of odd ones. We prove Conjecture~5 of Ilić, Klavžar and Rho. In fact any uniform bound on the absolute parity index forces $f$ to be a power of an unbordered word. The proof turns bounded signed counts into a divisibility relation for an overlap polynomial. An elementary sum-of-squares identity then pairs each overlap length with its complement.
+\end{abstract}
+
+\section{The characterization}
+Write $\wt(w)=(-1)^{\#1(w)}$. A word avoids $f$ if $f$ does not occur as a contiguous factor. Thus $\PI_d(f)$ is the sum of $\wt(w)$ over the avoiding words of length $d$. A word is \emph{unbordered}, or \emph{prime} in~\cite{ikr}, if it has no common prefix and suffix of length strictly between zero and its length.
+\begin{theorem}
+If $|\PI_d(f)|$ is bounded over the positive integers $d$, then $f$ is a positive power of an unbordered word.
+\end{theorem}
+The reverse implication, with the bound one, is Theorem~2 of~\cite{ikr}. Together the two results show that every binary pattern either has absolute parity index at most one everywhere or has unbounded absolute parity index. The first case consists exactly of powers of unbordered words. We may assume $f$ is nonempty, since the empty word is its own first power under the stated prefix convention. Put $n=|f|$.
+
+\section{A finite return of signed counts}
+For a word $g$, let $A_g(d)$ be the signed count of length-$d$ words avoiding $f$ that start with $g$. Write $A=A_{\varnothing}$, so $A(0)=1$, and observe that $A_f(d)=0$. If $b$ is a bit and $|bg|\le n$, put $e_{bg}=1$ when $bg$ is a prefix of $f$, and $e_{bg}=0$ otherwise. Then
+\begin{equation}
+ A_{bg}(d+1)=\wt(b)A_g(d)+e_{bg}A(d+1).\label{rec}
+\end{equation}
+To see this, prepend a bit to an avoiding word of length $d$. Among candidates starting with $bg$, the unrestricted signed sum is $\wt(b)A_g(d)$. Any newly forbidden word begins with $f$, since deleting its first bit restores avoidance. Such a word starts with $bg$ exactly when $bg$ is a prefix of $f$. Over both first bits the unrestricted signed sum is zero, so the signed sum of all newly forbidden words is $-A(d+1)$. Subtracting the rejected contribution gives~\eqref{rec}.
+
+Take $K\ge 1$ with $|A(d)|\le K$ for all $d$. Induction using~\eqref{rec} gives $|A_g(d)|\le (|g|+1)K$ for every $|g|\le n$. Consider the vector of these counts indexed by the $n+1$ suffixes of $f$, including the empty suffix. It takes only finitely many integer values. Equal vectors at positive times have equal predecessors. Indeed each proper suffix $g$ has a one-letter extension $bg$ to its left which is also a suffix, and~\eqref{rec} recovers $A_g(d)$ from the counts at time $d+1$ because $\wt(b)=\pm1$. The coordinate of the full word is always zero. Two equal vectors occur at times $a<b$. Stepping back $a$ times gives some $N=b-a>0$ for which every suffix count at time $N$ equals its value at time zero.
+
+\section{An integral overlap polynomial}
+Define polynomials $D_g\in\Z[X]$ along the suffixes of $f$ by
+\[
+ D_{\varnothing}=1,\qquad D_{bg}=e_{bg}+\wt(b)X D_g .
+\]
+Write $P_g=\sum_{d=0}^{N-1}A_g(d)X^d$, $P=P_{\varnothing}$ and $R=1-X^N$. Summing~\eqref{rec} with the time-$N$ return gives
+$P_{bg}=\wt(b)XP_g+e_{bg}(P-R)$. The correction uses $A_{bg}(0)=A_{bg}(N)=0$ and $A(0)=A(N)=1$. Induction on the suffix therefore gives
+\[
+ P_g=D_g(P-R)+\wt(g)X^{|g|}R.
+\]
+Set $D=D_f$. Since $P_f=0$, the polynomial $D$ divides $X^n R$. Its constant coefficient is one, so it is coprime to $X$ in $\Z[X]$. This follows directly by writing $D=1+XH$. Consequently $D\mid 1-X^N$.
+
+The recursion for $D$ also shows that its degree is $n$. For $0\le j\le n$, its $j$th coefficient is nonzero precisely when the suffix of $f$ of length $n-j$ is also a prefix. In that case the coefficient is the sign of the first $j$ letters. This signed overlap polynomial is related to the autocorrelation generating function discussed in Section~5 of~\cite{ikr}. The finite return above gives the needed divisibility directly from the word counts.
+
+\begin{lemma}
+If $p\in\Z[X]$ divides $1-X^N$ for $N>0$, its coefficient support is symmetric about half its degree.
+\end{lemma}
+\begin{proof}
+Write $pq=R$, and denote reflection through degree $h$ by $U^*(X)=X^h U(1/X)$, with the degree understood from the factor or product being reflected. Put $F=p^*q$ and reflect products through $N=\deg p+\deg q$. Multiplicativity and involutivity give $FF^*=RR^*$. Let $F_i=[X^i]F$. Comparing constant and middle coefficients yields
+\[
+ F_0F_N=-1,\qquad \sum_{i=0}^N F_i^2=2 .
+\]
+The two identities imply $(F_0+F_N)^2+\sum_{0<i<N}F_i^2=0$. Thus all interior coefficients vanish, $F_N=-F_0$, and $F=F_0R$. Cancelling $q$ gives $p^*=F_0p$ with $F_0\ne0$, which proves the assertion.
+\end{proof}
+
+\section{From overlaps to a word power}
+Call $r\in[0,n]$ a border length if the prefix and suffix of length $r$ agree, allowing $0$ and $n$. Applied to $D$, the lemma shows that $r$ is a border length exactly when $n-r$ is. Let $r$ be the least positive border length and $c$ the prefix of length $r$. Any nonempty proper border of $c$ would also be a shorter border of $f$, so $c$ is unbordered. Write $f=cu$. The complementary border of length $n-r$ gives $f=uc$ as well.
+
+For completeness, if a nonempty unbordered word $c$ commutes with $u$, then $u$ is a power of $c$ allowing exponent zero. If $0<|u|<|c|$, the equality $cu=uc$ makes $u$ both a prefix and a suffix of $c$, a contradiction. Otherwise, for nonempty $u$ write $u=cv$. Cancelling the initial $c$ gives $cv=vc$, and induction on $|u|$ finishes. Hence $f=cu$ is a positive power of $c$.
+
+\paragraph{Verification.}
+Lean enumerates length-$d$ binary words, filters for contiguous avoidance, and takes the integer difference of the even and odd counts. Its proof formalizes the finite return, the polynomial reflection argument and the word decomposition. A separate checker uses a prefix automaton to compute signed counts for all 4,094 nonempty patterns of length at most eleven in dimensions zero through sixty. It compares automaton counts with literal enumeration for the shorter patterns.
+
+\begin{thebibliography}{1}
+\bibitem{ikr}
+A. Ilić, S. Klavžar and Y. Rho, Parity index of binary words and powers of prime words, \emph{Electronic Journal of Combinatorics} \textbf{19}(3) (2012), P44. \href{https://doi.org/10.37236/2178}{doi:10.37236/2178}.
+\end{thebibliography}
+\end{document}
