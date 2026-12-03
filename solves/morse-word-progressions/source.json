@@ -1,0 +1,23 @@
+{
+  "target_id": "2101.02056#30",
+  "title": "On long arithmetic progressions in binary Morse-like words",
+  "locator": "arXiv:2101.02056v2, Conjecture 30, physical page 16; substitution (3) on page 10 and Definition 22 on page 11. Journal Conjecture 35.",
+  "direction": "prove",
+  "verbatim": "Conjecture 30. For all n, p, q \u2208 N+ , Q = p + q, n > 2, we have that \uf8f1 \uf8f4 \uf8f4 Ap,q (Qn \u22121) = Qn + Q + 2, if p = q = 1 and n even, \uf8f4 n n \uf8f2Ap,q (Q \u22121) = Q + Q, if p = q > 1 and n even, \uf8f4 \uf8f4 \uf8f4 n n max Ap,q (d) = Ap,q (Q +1) = Q + Q, if p = q = 1 and n odd, d\u2a7dQn +1 \uf8f4 n n Ap,q (Q +1) = Q + Q \u2212 1, if q > p = 1 or p > q = 1, \uf8f4 \uf8f4 \uf8f4 \uf8f4 \uf8f4 \uf8f3A (Qn +1) = Qn + Q \u2212 2, if p, q > 1 and p 6= q or n odd. p,q",
+  "pdf_url": "https://arxiv.org/pdf/2101.02056v2",
+  "pages": [
+    10,
+    11,
+    16
+  ],
+  "examples": {},
+  "supporting_quotes": [
+    "Definition 22. For a positive integer d, let Ap,q (d) denote the maximum length of a monochromatic arithmetic progression of difference d within the generalised Thue\u2013Morse word."
+  ],
+  "raw_object": {
+    "source_quote": "Consider the generalised Thue\u2013Morse substitution rules \u03b8p,q for p, q \u2208 N+ defined by [6] 0 7\u2192 0p 1q \u03b8p,q : (3) 1 7\u2192 1p 0q",
+    "encoding": "Bool represents the two letters. The block equations directly expand the source substitution on its fixed point starting with 0. The local run counts all equally spaced letters from the first through the last. The displayed maximum means attainment at the designated positive difference and a uniform exclusion of length one larger at every positive difference in range. The five source branches and their exceptional endpoint are literal in the headline.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}

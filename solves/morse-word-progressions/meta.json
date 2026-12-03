@@ -1,0 +1,31 @@
+{
+  "slug": "morse-word-progressions",
+  "title": "Extremal monochromatic progressions in binary Morse-like words",
+  "short_title": "Extremal progressions in Morse-like words",
+  "original_authors": [
+    "Ibai Aedo",
+    "Uwe Grimm",
+    "Yasushi Nagai",
+    "Petra Staynova"
+  ],
+  "original_paper_title": "On long arithmetic progressions in binary Morse-like words",
+  "source_location": "Conjecture 30, arXiv v2, p. 16; Conjecture 35 in Theoretical Computer Science 934 (2022), 65–80.",
+  "source_id": "2101.02056",
+  "source_url": "https://arxiv.org/abs/2101.02056v2",
+  "source_version": "2101.02056v2",
+  "result_type": "Proof",
+  "plain_english_summary": "In each of these infinite binary words, the longest equally spaced run of one letter occurs at one of two neighboring block differences. The proof covers every difference in the conjectured range and gives the maximum length in all five cases.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "Put Q=p+q and B=Qⁿ for positive p,q and n>2. Over positive differences d≤B+1, a longest monochromatic progression occurs at B−1 when p=q and n is even and at B+1 otherwise. Its length is B+Q+2 for the ordinary word at even n, B+Q for the other symmetric even cases or the ordinary odd case, B+Q−1 if exactly one of p,q is 1, and B+Q−2 otherwise.",
+  "check_summary": "The independent raw-substitution checker tests every possible starting position for 8,683 differences over 37 parameter triples, and verifies attainment at the stated endpoint. The Lean proof uses direct fixed-point and arithmetic-progression definitions.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

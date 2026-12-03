@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\xor}{\mathbin{\oplus}}
+\title{Extremal monochromatic progressions in binary Morse-like words}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\linespread{0.97}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For the binary substitution $0\mapsto0^p1^q$, $1\mapsto1^p0^q$, Aedo, Grimm, Nagai and Staynova conjectured the longest monochromatic arithmetic progression among all differences up to $(p+q)^n+1$. We prove their five-case formula. Projecting two parts of a progression onto the parent word handles differences that share a factor with the block length. In the coprime case a short overlap forces two changes of letter closer together than the substitution permits.
+\end{abstract}
+\section{The maximum}
+Fix positive $p,q$, put $Q=p+q$, and let $w$ be the infinite substitution fixed point starting with zero. Write $A(d)$ for the largest number of equal letters at positions $a,a+d,\ldots,a+(L-1)d$. Our result settles Conjecture 30 of the preprint of Aedo et al., published as Conjecture 35~\cite{aedo}.
+\begin{theorem}
+For $n\ge3$ put $B=Q^n$. The maximum of $A(d)$ over $1\le d\le B+1$ is attained as follows.
+\[
+\begin{array}{lll}
+\text{Parameters} & \text{Difference} & \text{Maximum}\\ \hline
+p=q=1,\ n\text{ even} & B-1 & B+Q+2\\
+p=q>1,\ n\text{ even} & B-1 & B+Q\\
+p=q=1,\ n\text{ odd} & B+1 & B+Q\\
+\min(p,q)=1,\ p\ne q & B+1 & B+Q-1\\
+p,q>1,\ p\ne q\ \text{or } n\text{ odd} & B+1 & B+Q-2
+\end{array}
+\]
+\end{theorem}
+The source established the values at the two distinguished differences and several restricted cases. The obstruction it identified for composite $Q$ is that a progression need not visit every residue modulo $B$. We use the residues that repeat. Throughout, a block of length $Q^s$ means a block aligned at a multiple of that length. Complementing a block preserves equality and inequality of letters.
+
+\section{Recognizing a block and projecting a progression}
+A change between positions $i-1$ and $i$ must have $i\equiv p$ or $0\pmod Q$. At residue $p$ it always occurs. At a block boundary $i=Q(u+1)$ it occurs exactly when $w(u)=w(u+1)$. Consequently two changes at positive distance have distance at least $m=\min(p,q)$.
+\begin{lemma}
+If two factors of length at least $Q^2+1$ agree up to a common complement, their starting positions agree modulo $Q$.
+\end{lemma}
+\begin{proof}
+Write $e$ for their displacement. A run of $Q$ adjacent edges includes a compulsory change. Looking at a compulsory change in each copy gives two possibilities. Either $e\equiv0$, or the displacement interchanges residues $0$ and $p$, which requires $Q=2p$ and $e\equiv p$. In the latter case every block boundary in the first factor is a compulsory change in the second. Among $Q$ consecutive parent edges there is a compulsory change, whose child boundary has no change. The factor length ensures the corresponding child edge lies inside it.
+\end{proof}
+At a fixed offset $r<M=Q^s$, equality of the letters at $Mu+r$ and $Mv+r$ is equivalent to equality of $w(u)$ and $w(v)$. This follows by induction on $s$. Suppose a monochromatic progression has indices $j=0,\ldots,L$ with $d\le M$. If $td=Me$, then the terms $j$ and $j+t$ share their offset and force the parents to agree at displacement $e$. As $j$ goes from $0$ to $L-t$, the parent index increases by at most one. Its range therefore supplies matching factors of length at least $1+\lfloor(L-t)d/M\rfloor$.
+
+\section{Eliminating the interior differences}
+Assume first $Q>2$. A difference divisible by $Q$ descends to $d/Q$ by taking parent letters. For $d=1$ a compulsory change ends any run of $Q+1$ letters. For $2\le d\le Q$, use $M=Q$ and $t=M$ in the projection with $L=B$. The resulting factor has more than $Q^2$ letters. For $Q<d\le B/Q$, use $M=B/Q$ and $t=M$. The common span is at least $(Q-1)d$, which reaches $Q^2$ if $d\ge Q+2$. When $d=Q+1$ the short phase test in the lemma already suffices, since a displacement of residue one could interchange phases only at $Q=2$. In each case a run longer than $B$ forces a removable factor $Q$.
+
+For $B/Q<d<B$ put $g=\gcd(d,B)$, $e=d/g$, $t=B/g$. If $g>1$, the full-scale projection gives span $(g-1)e$. This exceeds the short phase-test threshold since $d>Q^2$. Unless $Q\mid e$, the phase test forces $Q=2p$ and $e\equiv p\pmod Q$. Since $e$ is coprime to $t$, $p^3\mid B=gt$ implies $p^3\mid g$, hence $p^4\mid d$. For $p\ge3$, $d\ge p^4\ge2Q^2$. For $p=2$, $16\mid d$ and $d>16$, so the same bound holds. Now $(g-1)e\ge d/2\ge Q^2$, and the long phase test forces $Q\mid e$ after all.
+
+It remains to take $g=1$ and $k=B-d\ge2$. Every residue occurs among the first $B$ terms. Whenever $r<k$, two consecutive terms with offsets $r,r+d$ lie in the same block, so $w(r)=w(r+d)$. If $k>Q$, the short phase test gives $Q\mid d$ or $Q=2p$ and $p\mid d$, both excluded by coprimality. The case $k=Q$ is also excluded. For $k<Q$, the equal prefix and suffix of length $k$ cannot cross the compulsory change inside either end block. For example, if $p<k$, the change at prefix edge $p$ maps to suffix edge of residue $Q-k+p$, strictly between $p$ and $Q$. The other end gives $k\le q$ in the same way. Thus $2\le k\le m$.
+
+Two consecutive identical first-level blocks near the origin contain a run of $m$ letters flanked by at least $k$ opposite letters on both sides. If $p\le q$, use the first $p$ letters of the second block. If $q<p$, use the last $q$ of the first block. Start at the first letter after this run. Reading backwards in steps of $k$ crosses into the run and out again, with $\lfloor m/k\rfloor$ sampled letters inside. The chosen starting offset occurs among the first $B$ terms. The extra $Q-2$ steps available in a putative length $B+Q-1$ progression suffice to see both crossings. On these steps the parent index increases by one while the offset decreases by $k$. Each crossing therefore forces a parent change, and their positive separation $\lfloor m/k\rfloor<m$ is impossible.
+
+For $Q=2$, after removing powers of two, an odd interior difference has an overlap of at least three letters. The first three letters are $011$. If $d\equiv1\pmod4$, the first two letters of the other copy agree. If $d\equiv3\pmod4$, its second and third letters disagree. Both facts follow from the length-four blocks $0110$ and $1001$. The remaining difference $B$ descends to the preceding block scale.
+
+\section{The two diagonal differences}
+We describe the endpoint verification because it connects the extremal bound to actual positions in the infinite word. Put $c(t)=1$ if $t=1$, and $c(t)=t-1$ otherwise. For $d=B+1$ the exact length is $B+c(p)+c(q)$. For even $n$ and $p=q$ the exact length at $B-1$ is $B+2(c(p)+1)$.
+
+For attainment, write indices in blocks of length $B$. For $i,j<B$ the letter at $B(Bu+i)+j$ is $w(u)\xor w(i)\xor w(j)$, where $\xor$ is addition modulo two. The positive diagonal $i=j$ is consequently constant for a complete block. Choose a parent position $u$ whose left neighbor differs precisely if $q=1$, and whose right neighbor differs precisely if $p=1$. Such a position occurs at the start of a substitution block. For $q>1$ take the block following a compulsory parent change. If $q=1$, choose a boundary between two equal parent letters. The first $c(p)$ consecutive pairs at the beginning of the word have change bit $[p=1]$, and the last $c(q)$ pairs of a block have change bit $[q=1]$. These identities extend the diagonal by $c(q)$ terms on the left and $c(p)$ on the right. When $p=q$, reflection of a length-$B$ block complements its letters exactly when $n$ is odd. At even $n$ the descending diagonal through the same two-level block has equal letters, and gains one additional wrap term on each side. At odd $n$, a descent from offset zero to offset $B-1$ in the same parent block prevents a run longer than $B$ for every $p,q$.
+
+Here is an upper-bound argument independent of those constructions. On a stretch between wraps, the increasing low index and the parent index advance together. For the descending symmetric even diagonal, reflect the low index first. A monochromatic stretch then matches two factors of the word up to complement. In the ordinary binary case, ten matched letters determine phase modulo four: first align modulo two by the recognition lemma, then compare five even-offset parent letters and align again. In the other cases use phase modulo $Q$.
+
+In phase-aligned coordinates a neighboring cell is displaced by one residue. For the positive diagonal its matched prefix has at most $c(p)$ letters. When $p>1$, the edge at prefix position $p-1$ is constant in the prefix and compulsory in the shifted copy. When $p=1$ and $Q>2$, the first prefix edge changes while the shifted edge is constant. In the ordinary word the shifted pair at residues one and two is constant. At the suffix the same edge test gives length at most $c(q)$. For the descending symmetric even diagonal the displacement has opposite sign and the bounds are $c(p)+1$ on both ends. For $p>1$, the compulsory edge at $p$ in the prefix lands at the constant edge at $p-1$ in the shifted copy. For $p=1$, use the equal middle pair in the length-four word again.
+
+A run one longer than the sum of a full cell and the two caps meets at most three cells. If its second cell exceeds the phase-detection threshold, that cell aligns, and the first and third obey the two caps. If it does not, the first exceeds the threshold, so the second obeys its cap and there is no third. Either bound contradicts the proposed length. For the two smallest ordinary binary exponents, $n=3,4$, the kernel checks the few remaining endpoint inequalities in two adjacent 512-letter blocks. Every starting position is covered.
+
+For the asymmetric descending diagonal, a reversed level-two block cannot occur up to complement. Inside such a block there is a child boundary above an equal parent pair and a child boundary above an unequal pair. Reflection puts these two edges in the same residue class of the putative forward copy. Since one changes and the other does not, that residue must be zero. The compulsory edge of the reflected block now has residue $Q-p$ in the forward copy, so it can be compulsory or a boundary only if $Q=2p$, contrary to asymmetry. A run of $B+1$ visits a full reversed level-two block on one side of its wrap, since $B\ge2Q^2$. This excludes the last competing endpoint.
+
+\section{Verification}
+The Lean statement quantifies over the letters of the fixed point and explicitly requires a progression at the stated difference and the absence of one extra term at every allowed difference. The accompanying checker uses literal substitution. For each parameter triple it builds a superblock longer than the span of any tested progression and verifies the occurrence of all four parent pairs. It then checks the four corresponding pairs of superblocks by shifts and intersections of bit sets. This covers every start in the infinite word for each of the 8,683 tested differences. It also finds an explicit starting offset and parent pair at the claimed maximum for each of the 37 triples.
+
+\begin{thebibliography}{1}
+\bibitem{aedo} I. Aedo, U. Grimm, Y. Nagai and P. Staynova, Monochromatic arithmetic progressions in binary Thue--Morse-like words, \emph{Theoretical Computer Science} \textbf{934} (2022), 65--80. \href{https://doi.org/10.1016/j.tcs.2022.08.013}{doi:10.1016/j.tcs.2022.08.013}. Preprint \href{https://arxiv.org/abs/2101.02056v2}{arXiv:2101.02056v2}.
+\end{thebibliography}
+\end{document}
