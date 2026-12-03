@@ -1,0 +1,57 @@
+{
+  "target_id": "1209.4691#1",
+  "title": "On Additive Complexity of Infinite Words",
+  "locator": "Graham Banero, Journal of Integer Sequences 16 (2013), Article 13.1.5, pp. 2–3 and 6, Definition 2, Lemma 7 and Problems 9–10. Preprint arXiv:1209.4691v1, Lemma 2.2 and Problems 1–2.",
+  "direction": "prove",
+  "verbatim": "Problem 9. Prove or disprove the converse of Lemma 7.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Banero/banero3.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    16
+  ],
+  "examples": {
+    "factorSum": {
+      "assertion": "factorSum (Int.ofNat ∘ (· % 2)) 0 4 = 2 ∧ factorSum (Int.ofNat ∘ (· / 2 % 2)) 0 4 = 2",
+      "published": "ω1 = 010101 · · · and ω2 = 001100110011 · · ·",
+      "locator": "p. 6, first four symbols in both displayed periodic words"
+    },
+    "factorSlope": {
+      "assertion": "factorSlope (Int.ofNat ∘ (· % 2)) 0 4 = 1 / 2 ∧ factorSlope (Int.ofNat ∘ (· / 2 % 2)) 0 4 = 1 / 2",
+      "published": "ω1 = 010101 · · · and ω2 = 001100110011 · · ·",
+      "locator": "p. 6, first four symbols in both displayed periodic words"
+    },
+    "wordHasSlope": {
+      "assertion": "wordHasSlope (Function.const ℕ (1 : ℤ)) 1",
+      "published": "ω1 = 111 · · ·",
+      "locator": "p. 16, constant all-ones anchored component of the slope-one splice"
+    },
+    "boundedAdditive": {
+      "assertion": "boundedAdditive (Function.const ℕ (1 : ℤ))",
+      "published": "ω1 = 111 · · ·",
+      "locator": "p. 16, constant all-ones anchored component of the slope-one splice"
+    }
+  },
+  "raw_object": {
+    "source_quote": "For the remainder of this note, S, T will always denote sets of integers called alphabets,",
+    "encoding": "Natural positions index consecutive letters of each integer word. The finite cover of cardinality at most C is exactly a uniform bound on the number of distinct sums. The finite factor slope is its sum divided by its length; only positive lengths are compared. Infinite slopes are limits of the actual prefix slopes. The statement proves their existence, then gives the literal converse of Lemma 7 with independent starts and lengths and answers Problem 10 with infinitely many pairs of equal length. Unbounded lengths express infinitude because both alphabets are finite.",
+    "definitions": {
+      "factorSum": "We define the sum of B as",
+      "factorSlope": "For a finite word ω, the slope of ω is defined as",
+      "wordHasSlope": "The slope of an infinite word ω is",
+      "boundedAdditive": "is the number of distinct sums exhibited by factors of ω with length n."
+    },
+    "reductions_in_spec": []
+  },
+  "supporting_quotes": [
+    "If such an M exists, ω is said to have bounded additive complexity.",
+    "The slope of an infinite word ω is",
+    "If slope (ω1 ) 6= slope (ω2 ), there exists M ∈ N such that slope (B1 ) 6= slope (B2 ) whenever",
+    "Under what conditions are there infinitely many pairs",
+    "B1 ∈ F(ω1 ), B2 ∈ F(ω2 ) and |B1 |, |B2 | ≥ M ."
+  ]
+}

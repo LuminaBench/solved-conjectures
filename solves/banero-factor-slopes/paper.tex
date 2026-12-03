@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Equal-sum factors of two infinite words with the same slope}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Two sequences of integers with the same limiting prefix average agree in sum on arbitrarily long common intervals. One may prescribe a lower bound for the starting position and require the length to be a multiple of a given integer. Applied to infinite words, this proves the converse asked for in Problem 9 of Banero (2013) and answers Problem 10. The argument uses the integrality of the prefix sums and applies even when the additive complexity is unbounded.
+\end{abstract}
+
+\section{Banero's questions}
+For an infinite word $w=w_0w_1\cdots$ on a finite integer alphabet, put
+\[
+ S_w(i,n)=\sum_{j=0}^{n-1}w_{i+j}, \qquad P_w(n)=S_w(0,n).
+\]
+The slope of a factor of positive length is its sum divided by its length. The slope of the infinite word is the limit of $P_w(n)/n$, when it exists. Its additive complexity at length $n$ counts the distinct values of $S_w(i,n)$ as the starting position $i$ varies.
+
+Banero~\cite{banero} showed that words of bounded additive complexity and unequal slopes have no equal-slope factors once the two lengths are sufficiently large. Problem 9 asks for the converse. Problem 10 asks when equal-slope words have infinitely many pairs of equal-slope factors of the same length.
+
+\begin{theorem}
+Let $u,v$ be integer sequences for which $P_u(n)/n$ and $P_v(n)/n$ tend to the same real number. Given $J,K\ge0$ and an integer $b>K$, there are integers $i\ge J$ and $n>K$ such that $b\mid n$ and
+\[
+                         S_u(i,n)=S_v(i,n).
+\]
+\end{theorem}
+To use a prescribed modulus $d\ge1$ with an arbitrary length threshold $K$, choose $b=d(K+1)$. Taking arbitrarily large $K$ yields infinitely many distinct pairs of factors. Their matching positions and lengths give the desired common slopes.
+
+For completeness, the formal proof also derives existence of the slope under Banero's bounded-complexity hypothesis. Sliding a length-$n$ window by one changes its sum by at most the alphabet diameter $A$. If at most $C$ different sums occur, the largest is at most $AC$ above the initial sum. Thus $P_w(n)+AC$ is subadditive. Fekete's lemma gives its limiting average, and the correction $AC/n$ tends to zero.
+
+\newpage
+\section{Return of the prefix difference}
+Write $D(m)=P_u(m)-P_v(m)$. The hypothesis gives $D(m)/m\to0$. For the chosen $b$, there is an integer $H\ge\max(2,J)$ such that for all $m\ge H$,
+\[
+                    |D(m)| < \frac{m}{8b}.
+\]
+Consider the $4H+1$ endpoints $m_j=b(H+j)$ for $0\le j\le 4H$. They satisfy $H\le m_j\le 5bH$. Thus every $D(m_j)$ belongs to the integer interval $[-H,H]$, which has only $2H+1$ elements. There are $j<k$ with $D(m_j)=D(m_k)$. Subtracting the prefix sums gives
+\[
+              P_u(m_k)-P_u(m_j)=P_v(m_k)-P_v(m_j).
+\]
+Set $i=m_j$ and $n=b(k-j)$. These choices give $i\ge J$, $n\ge b>K$, and the required factor sums. \hfill$\square$
+
+\section{What the matching factors record}
+Banero's example compares $010101\ldots$ and $00110011\ldots$. Both start with a length-four factor of sum two. The two strings at those positions differ, and arbitrarily long equal-sum pairs can occur even when only finitely many strings are factors of both words.
+
+Unbounded prefix differences can occur as well. Take $u_i=1$ at positive square indices and $u_i=0$ elsewhere, and let $v_i=0$ for all $i$. Their slope is zero, although $D(m)$ grows on the order of $\sqrt m$. The increasingly long gaps between squares supply the common zero-sum intervals. The proof above also applies when several different sums occur on the matching intervals.
+
+The Lean theorem starts from the indexed integer letters, sums consecutive factors, and expresses the common slope by its real limit. The independent checker tests 22,580 ordered pairs of periodic words with equal averages and 200 prescribed strides in the square-index example.
+
+\begin{thebibliography}{9}\small
+\bibitem{banero} G. Banero, On Additive Complexity of Infinite Words, \emph{J. Integer Seq.} \textbf{16} (2013), Article 13.1.5, Lemma 7 and Problems 9--10. Preprint arXiv:1209.4691v1 uses Lemma 2.2 and Problems 1--2.
+\end{thebibliography}
+\end{document}
