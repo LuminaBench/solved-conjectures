@@ -1,0 +1,35 @@
+{
+  "target_id": "2307.12458#58",
+  "title": "Subtraction games in more than one dimension",
+  "locator": "arXiv:2307.12458v4, Definition 1 (p. 2), Definition 56 and Problem 58 (p. 30); journal DOI 10.1016/j.tcs.2024.114775",
+  "direction": "disprove",
+  "verbatim": "Problem 58. Are all 2-d eventually periodic rulesets strongly eventually periodic?",
+  "examples": {
+    "step": {
+      "locator": "p. 1, introduction, Crow’s first move from (5,6) to (4,3)",
+      "published": "After this, the two piles consist of 4 peanuts and 3 walnuts.",
+      "assertion": "step {(1, 3), (2, 1)} 5 6 4 3"
+    }
+  },
+  "pdf_url": "https://arxiv.org/pdf/2307.12458v4",
+  "pages": [
+    1,
+    2,
+    30
+  ],
+  "supporting_quotes": [
+    "The players take turns to collect either 1 peanut and 3 walnuts or 2 peanuts and 1 walnut.",
+    "Because of the normal play convention, any terminal position is in P.",
+    "We study finite vector subtraction, i.e. the instances for which |S| < ∞.",
+    "If all such lines have eventually periodic outcomes, then the ruleset S is eventually periodic.",
+    "both T and x′ can be upper bounded, then S is strongly eventually periodic."
+  ],
+  "raw_object": {
+    "source_quote": "An instance of vector subtraction is an impartial normal-play ruleset played on d-tuples of non-negative integers",
+    "encoding": "The finite set s excludes the zero vector. The predicate step says exactly that subtracting one move takes the first quadrant position to the second. The normal-play next-player win predicate is specified by its option recursion, which determines it uniquely by decreasing total heap size. The rational graph, infinite set of integer abscissae, positive period, nonnegative start, lattice preservation and equality at playable positions are those of Definition 56. A common natural bound on period and onset is equivalent to two separate bounds. The headline negates the whole implication over rulesets and their normal-play outcomes.",
+    "definitions": {
+      "step": "A move consists in subtracting some s ∈ S from x, for which x − s ⩾ 0."
+    },
+    "reductions_in_spec": []
+  }
+}

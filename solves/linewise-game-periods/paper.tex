@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\title{Unbounded onset of linewise periodicity\\in planar subtraction games}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Larsson, Saha and Yokoo ask whether eventual periodicity on every rational line in a planar subtraction game implies uniform bounds on the period and its onset. We give an infinite family of counterexamples. The smaller heap determines the outcome by a single congruence. For each game, lines of one fixed slope already force unbounded onset, even if the period may be chosen arbitrarily large.
+\end{abstract}
+
+\section{A periodic game on every rational line}
+A finite ruleset $S\subseteq \N^2\setminus\{(0,0)\}$ permits a player to subtract one of its vectors while keeping both heaps nonnegative. A player with no legal move loses. Write $P$ for a position losing for the player to move and $N$ for a winning position. For positive integers $p,q$ and rational $m$, consider the integer points on $y=px/q+m$. Definition~56 of~\cite{lsy} asks for a positive horizontal shift $T$ preserving this lattice and an onset $b$ beyond which the shift preserves every playable outcome. Eventual periodicity requires such a pair on each line with infinitely many lattice points. Strong eventual periodicity requires common upper bounds for the shifts and onsets.
+
+\begin{theorem}
+For each $k\ge 1$ the ruleset $S_k=\{1,\ldots,k\}^2$ is eventually periodic. Across lines of slope $1/(k+1)$ alone there is no common upper bound on the onset, even with unrestricted period. In particular $S_2$ answers Problem~58 of~\cite{lsy} negatively.
+\end{theorem}
+\begin{lemma}
+Put $K=k+1$. A position $(x,y)$ of $S_k$ is $P$ precisely when $K$ divides $\min(x,y)$.
+\end{lemma}
+\begin{proof}
+Every legal move decreases the smaller heap by at least one and at most $k$. From a multiple of $K$ no move can reach a multiple. If $r=\min(x,y)\bmod K$ is positive, the diagonal move $(r,r)$ is legal and reaches a multiple. These two facts give the normal-play recursion. Both heaps decrease at every move, so the recursion determines the outcome.
+\end{proof}
+On a fixed line the difference $y-x$ is affine in $x$, hence has a constant weak sign for sufficiently large $x$. There the same coordinate realizes the minimum. The shift $T=Kq$ changes the coordinates by $Kq$ and $Kp$, preserves integrality and preserves the residue of the minimum modulo $K$. This proves linewise eventual periodicity.
+
+\section{A lower bound independent of the period}
+Fix $k$ and take the line $y=x/K+kn$ for an integer $n\ge 1$. Its playable lattice points, in order, are
+\[
+ (x_i,y_i)=(Ki,i+kn),\qquad i=0,1,2,\ldots.
+\]
+For $i\le n$ the minimum is $Ki$, so all these points are $P$. For $i\ge n$ the minimum is $i+kn$. In particular, at $i=n+1$ the minimum is $Kn+1$ and the outcome is $N$. In the entire tail $i\ge n$, two consecutive points cannot both be $P$, since their smaller heaps differ by one and $K\ge 2$.
+
+Suppose a period starts by the abscissa $K(n-1)$. Lattice preservation at $x=0$ forces $T=Kj$ with $j\ge1$. The adjacent $P$-positions with indices $n-1,n$ must then shift to two $P$-positions of indices $n-1+j,n+j$. Both shifted indices lie in the tail, a contradiction. Consequently every period has onset greater than $K(n-1)$. Taking $n$ arbitrarily large proves the theorem. Measuring onset in primitive lattice steps gives the same obstruction, since the last consecutive losing pair has indices $n-1,n$.
+
+For the four-move example $S_2$ and $n=3$, the first four smaller heaps on $y=x/3+6$ are $0,3,6,9$. The next three are $10,11,12$. Those initial four losses are followed by the repeating tail $N,N,P$. Changing the intercept moves the crossover while the ruleset and the primitive direction stay fixed.
+
+\paragraph{Verification.}
+The accompanying Lean theorem starts from finite move vectors, legal subtraction and the normal-play option recursion. Its proof classifies the whole family and specializes to $k=2$ for Problem~58. The separate integer checker builds outcomes directly by legal moves for $1\le k\le7$ and $0\le x,y<155$. It also checks translated adjacent pairs and detects failure of the residue rule when the move $(1,1)$ is deleted from $S_2$.
+
+\begin{thebibliography}{1}
+\bibitem{lsy}
+U. Larsson, I. Saha and M. Yokoo, Subtraction games in more than one dimension, \emph{Theoretical Computer Science} (2024), article 114775.
+\href{https://doi.org/10.1016/j.tcs.2024.114775}{doi:10.1016/j.tcs.2024.114775}.
+\href{https://arxiv.org/abs/2307.12458v4}{arXiv:2307.12458v4}, Definition 56 and Problem 58.
+\end{thebibliography}
+\end{document}

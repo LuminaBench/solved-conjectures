@@ -1,0 +1,29 @@
+{
+  "slug": "linewise-game-periods",
+  "title": "Unbounded onset of linewise periodicity in planar subtraction games",
+  "short_title": "Unbounded onset in planar subtraction games",
+  "arxiv_id": "2307.12458v4",
+  "arxiv_url": "https://arxiv.org/abs/2307.12458v4",
+  "original_authors": [
+    "Urban Larsson",
+    "Indrajit Saha",
+    "Makoto Yokoo"
+  ],
+  "original_paper_title": "Subtraction games in more than one dimension",
+  "source_location": "Definition 56 and Problem 58, p. 30",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Each rational line in these games eventually repeats. Even among parallel lines, the point where repetition can begin has no common bound, however large a period is allowed.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For every k ≥ 1, the planar normal-play ruleset {1,…,k}² is eventually periodic and fails strong eventual periodicity. Its losing positions are exactly those for which k+1 divides the smaller heap.",
+  "check_summary": "Lean proves the normal-play classification, linewise periodicity and the absence of a common onset even for fixed slope. Independent direct game recursion checks 168,175 positions, translated pairs, the published move and a mutated ruleset.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
