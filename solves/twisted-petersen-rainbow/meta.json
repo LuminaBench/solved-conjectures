@@ -1,0 +1,29 @@
+{
+  "slug": "twisted-petersen-rainbow",
+  "title": "Two-rainbow domination on the generalized Petersen graphs P(5k,2k)",
+  "short_title": "Two-rainbow domination on Petersen graphs",
+  "original_authors": [
+    "Rija Erveš",
+    "Janez Žerovnik"
+  ],
+  "original_paper_title": "On 2-Rainbow Domination Number of Generalized Petersen Graphs P(5k,k)",
+  "source_location": "Symmetry 13 (2021), article 809, p. 11, Conjecture 2, equations (3) and (4).",
+  "source_id": "doi:10.3390/sym13050809",
+  "source_url": "https://res.mdpi.com/d_attachment/symmetry/symmetry-13-00809/article_deploy/symmetry-13-00809.pdf",
+  "source_version": "sha256:cbc09e6f856bc2de398942078ec2e5f9e43afa1fee713ef81c4667240b56d431",
+  "result_type": "Proof",
+  "plain_english_summary": "Every vertex left empty must see both colors on its neighbors. Ten possible local patterns explain precisely when the lowest weight is attainable. Ten repeatable colorings establish the conjectured upper bounds for every graph in the family.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-03",
+  "statement_markdown": "For every k≥3, the 2-rainbow domination number of P(5k,2k) equals 4k for k≡4,6 mod 10, equals 4k+1 for k≡1,3, lies between 4k+1 and 4k+2 for k≡0,5,7,8,9, and between 4k+1 and 4k+3 for k≡2.",
+  "check_summary": "Lean proves the full source statement from the raw vertex labels. A separate checker tests 1,000 widths and 5,025,000 vertices, enumerates 59,049 complete column assignments, and searches exact covers of the uncompressed graphs for all 20 widths from 3 to 22.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\G}{\gamma_{r2}}
+\title{Two-rainbow domination on the generalized Petersen graphs $P(5k,2k)$}
+\author{Luke Michael Ayre}
+\date{3 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Erveš and Žerovnik conjectured ten residue-dependent bounds on the minimum weight of a two-rainbow dominating function on $P(5k,2k)$. We prove all ten. Equality in the cubic counting bound forces a column into one of ten states. Consecutive columns move in a fixed direction around a ten-cycle, and the identification of the ends permits two residues. A repeatable strip of ten columns extends ten explicit initial colorings to every width.
+\end{abstract}
+
+\section{The bounds}
+The generalized Petersen graph $P(n,d)$ has vertices $u_i,v_i$ for $i\in\mathbb Z/n\mathbb Z$. Its edges join $u_i$ to $u_{i+1}$ and $v_i$, and $v_i$ to $v_{i+d}$. A labeling $f$ assigns a subset of $\{1,2\}$ to every vertex. An empty vertex must see both colors in the union of the labels of its neighbors. The weight is $W=\sum_z |f(z)|$, and $\G$ is the minimum weight.
+\begin{theorem}
+For every $k\ge3$, the minimum weight on $P(5k,2k)$ lies in the interval given below. Residues are taken modulo ten.
+\[
+\begin{array}{c|c}
+k\bmod 10&\text{possible minimum weight}\\ \hline
+4,6 & 4k\\
+1,3 & 4k+1\\
+0,5,7,8,9 & [4k+1,4k+2]\\
+2 & [4k+1,4k+3]
+\end{array}
+\]
+\end{theorem}
+This is Conjecture 2 of Erveš and Žerovnik~\cite{ez}. In particular $P(20,8)$ and $P(30,12)$ have minimum weights 16 and 24. The other two values in their Conjecture 1 are the previously known values for $P(5,2)$ and $P(10,4)$ recalled in the same paper. The integer-ratio family studied in~\cite{brz} has outer length an integer multiple of the inner jump. The ratio here is $5/2$.
+
+For a vertex $z$, put $L(z)=2|f(z)|+\sum_{w\sim z}|f(w)|$. Each $L(z)\ge2$. Cubicity gives $\sum_z L(z)=5W$, so $W\ge4k$. If $W=4k$, every $L(z)=2$. Then all occupied vertices carry one color and have empty neighbors. Each empty vertex has one neighbor of each color and a third empty neighbor.
+
+\newpage
+\section{When equality is possible}
+Write $i=t+rk$ with $r\in\mathbb Z/5\mathbb Z$. At a fixed $t$ the inner vertices form a five-cycle, with neighbors at rows $r-2$ and $r+2$. In this section encode empty, first color and second color by $0,1,2$. Let $V(r)$ and $U(r)$ denote the inner and outer labels in a column of equality weight.
+
+The inner triple $V(r),V(r-2),V(r+2)$ determines $U(r)$ whenever it is admissible. If $V(r)$ is occupied its neighbors must be empty. If $V(r)$ is empty and just one inner neighbor has a color, its spoke must provide the other color. If both colors already occur on the inner neighbors, the spoke must be empty. All other cases that fail the equality or the two-color requirement are discarded. Testing the $3^5$ possible inner columns leaves ten pairs $(U,V)$.
+
+Index these columns by starting with
+\[
+ U=(2,0,1,0,0),\qquad V=(0,0,0,1,2).
+\]
+Let $T$ send the label at row $r+1$ to row $r$ and exchange colors $1$ and $2$. The ten possibilities are the iterates $T^a(U,V)$ for $a\in\mathbb Z/10\mathbb Z$. Given three successive column indices $a,b,c$, apply the equality and color conditions at each of the five outer vertices in the middle column. The surviving triples have
+\[
+ (b-a,c-b)=(1,1)\quad\text{or}\quad(-1,-1)\pmod {10}.
+\]
+This local calculation tests $10^3$ triples, using the two outer horizontal neighbors and the inner spoke. Thus the sign cannot change along a walk. The column at $t+k$ is the column at $t$ with row $r+1$ read as row $r$. This transformation is $T^6$, since six shifts advance one row modulo five and exchange colors an even number of times. Consequently $k\equiv 6$ or $-k\equiv6\pmod {10}$. The integer lower bound improves to $4k+1$ at the remaining eight residues.
+
+\section{Extending a coloring}
+For a residue representative $b\in\{3,\ldots,12\}$, a seed consists of five rows of length $b$ in each layer. Its last outer entry in row $r$ is adjacent across the seam to the first entry in row $r+1$. The repeated strip has width ten. At row $r$ and column $x$ its label is the entry at $x+sr\pmod {10}$ of the corresponding array
+\[
+ U_*=(1,0,0,1,0,2,0,0,2,0),\qquad V_*=(0,2,2,0,0,0,1,1,0,0).
+\]
+Here $s$ is 4 or 6 as given on the next page. This strip meets the coloring condition cyclically in each row and has weight 40 over its ten columns.
+
+Prepend one strip, matching the first two columns of the seed with the first two of the strip. At the new first column the original seam still gives the required left neighbor. At the old first column the preceding strip ends at its ninth position, while the next column matches its first-position successor. At every other vertex the required neighborhood comes from one of the two input colorings. The first two columns continue to match, so the construction can be iterated.
+
+\newpage
+\section{Initial certificates}
+Each integer in the table encodes one row in base four, with column zero as the least significant digit. Digit 3 denotes a vertex bearing both colors. Within each line the five integers refer to rows $0$ through $4$. These data specify the entire coloring, including its seam directly.
+\begin{center}
+\small
+\begin{tabular}{r r c r r r r r}
+$b$&$s$&layer&row 0&row 1&row 2&row 3&row 4\\ \hline
+3 & 6 & $u$ & 33 & 32 & 4 & 18 & 8 \\
+ &  & $v$ & 8 & 37 & 18 & 0 & 0 \\
+4 & 4 & $u$ & 65 & 8 & 18 & 132 & 32 \\
+ &  & $v$ & 40 & 80 & 128 & 2 & 5 \\
+5 & 6 & $u$ & 577 & 288 & 132 & 274 & 520 \\
+ &  & $v$ & 40 & 5 & 258 & 640 & 80 \\
+6 & 6 & $u$ & 2113 & 288 & 132 & 1042 & 520 \\
+ &  & $v$ & 40 & 2053 & 1282 & 640 & 80 \\
+7 & 4 & $u$ & 4161 & 520 & 1042 & 9348 & 2144 \\
+ &  & $v$ & 2600 & 5456 & 8832 & 2 & 5 \\
+8 & 4 & $u$ & 18497 & 4616 & 4626 & 33924 & 8480 \\
+ &  & $v$ & 8488 & 23120 & 33920 & 2 & 5 \\
+9 & 6 & $u$ & 133185 & 16672 & 8324 & 99346 & 37384 \\
+ &  & $v$ & 20520 & 141317 & 83202 & 33408 & 80 \\
+10 & 6 & $u$ & 542785 & 74016 & 41092 & 295954 & 135688 \\
+ &  & $v$ & 40 & 526341 & 337154 & 168576 & 16464 \\
+11 & 4 & $u$ & 1181761 & 266760 & 2130962 & 2171012 & 540960 \\
+ &  & $v$ & 20520 & 163920 & 328320 & 2622722 & 1058821 \\
+12 & 6 & $u$ & 8783937 & 1196320 & 532612 & 4228114 & 2232840 \\
+ &  & $v$ & 20520 & 8431621 & 5326082 & 2949760 & 262224 \\
+\end{tabular}
+\end{center}
+For each row pair, one checks the inner jumps $\pm2$ in row coordinates, the outer neighbors and the two joining columns. The seed weights for $b=3,4,\ldots,12$ are respectively
+\[
+ 13,\ 16,\ 22,\ 24,\ 30,\ 34,\ 38,\ 42,\ 45,\ 51.
+\]
+Writing $k=b+10q$, the added $q$ strips increase weight by $40q$. This gives each upper endpoint in the theorem. The accompanying Lean proof checks the seed tables, the two local classifications, the seam and the passage from strips to all vertices of the graph. The independent checker also treats each possible vertex-color assignment as covering five color demands and runs an exact-cover search directly on the original graphs.
+
+\begin{thebibliography}{2}
+\bibitem{ez} R. Erveš and J. Žerovnik. On 2-rainbow domination number of generalized Petersen graphs $P(5k,k)$. \emph{Symmetry} 13 (2021), 809. \href{https://doi.org/10.3390/sym13050809}{doi:10.3390/sym13050809}.
+\bibitem{brz} S. Brezovnik, D. Rupnik Poklukar and J. Žerovnik. On 2-rainbow domination of generalized Petersen graphs $P(ck,k)$. \emph{Mathematics} 11 (2023), 2271. \href{https://doi.org/10.3390/math11102271}{doi:10.3390/math11102271}.
+\end{thebibliography}
+\end{document}
