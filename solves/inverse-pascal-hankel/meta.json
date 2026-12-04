@@ -1,0 +1,28 @@
+{
+  "slug": "inverse-pascal-hankel",
+  "title": "Hankel determinants of the diagonal sums of inverse Pascal-like matrices",
+  "short_title": "Inverse Pascal-like Hankel determinants",
+  "original_authors": [
+    "Paul Barry"
+  ],
+  "original_paper_title": "On the Inverses of a Family of Pascal-Like Matrices Defined by Riordan Arrays",
+  "source_location": "Section 4, unnumbered conjecture immediately following Proposition 18, p. 16. Also stated on p. 3.",
+  "source_id": "jis:13.5.6",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Barry3/barry252.pdf",
+  "source_version": "sha256:a49822a6429835bd9d26d9fcaa49cd799124dcbd472aa0dd07ad19b9098d679a",
+  "result_type": "Proof",
+  "plain_english_summary": "Barry predicted an exact formula for determinants made from diagonal sums of an inverse Pascal-like matrix. A change of basis reduces each determinant to one with three nonzero diagonals and proves his formula at every size.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-04",
+  "statement_markdown": "For the diagonal sums mₙ of T(r)⁻¹, the Hankel determinant det(mᵢ₊ⱼ)₀≤ᵢ,ⱼ≤ₙ is r^choose(n,2)(r+1)^ceil(n²/2) times the nth coefficient of (1+x−(r+2)x²−rx³)/(1−2(r+2)x²+r²x⁴).",
+  "check_summary": "An independent exact checker builds the original Pascal-like matrix, inverts it by forward substitution, and computes each Hankel determinant by fraction-free elimination. It also checks every entry of the transformed finite matrices.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

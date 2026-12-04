@@ -1,0 +1,44 @@
+{
+  "target_id": "jis:13.5.6#4.p16",
+  "title": "On the Inverses of a Family of Pascal-Like Matrices Defined by Riordan Arrays",
+  "locator": "Paul Barry, JIS 16 (2013), Article 13.5.6, unnumbered conjecture after Proposition 18 on printed p. 16. Reads h_n = r^choose(n,2) (r+1)^ceil(n²/2) [x^n] (1+x−(r+2)x²−r x³)/(1−2(r+2)x²+r²x⁴).",
+  "direction": "prove",
+  "verbatim": "We can conjecture the following expression for the Hankel transform of the diagonal sums: 2 3 2 1 + x − (r + 2)x − rx hn = r( 2 ) (r + 1)⌈ 2 ⌉ [xn ] n n . 1 − 2(r + 2)x2 + r2 x4",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Barry3/barry252.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    15,
+    16
+  ],
+  "examples": {
+    "pascalColumn": {
+      "assertion": "coeff 1 (pascalColumn 1) = 1",
+      "published": "The matrix T (1)",
+      "locator": "Section 1, p. 2. The second parameter in the displayed T(1) has leading term x."
+    },
+    "pascalInverseEntry": {
+      "assertion": "pascalInverseEntry 1 0 0 = 1",
+      "published": "The matrix inverse T (r)−1 begins",
+      "locator": "p. 2, displayed inverse matrix, leading entry 1."
+    },
+    "inverseDiagonalSum": {
+      "assertion": "inverseDiagonalSum 1 0 = 1",
+      "published": "1, −1, r + 2,",
+      "locator": "p. 15, initial diagonal sums."
+    }
+  },
+  "raw_object": {
+    "source_quote": "The Hankel transform [10, 11] of a sequence an is the sequence hn where hn = |ai+j |0≤i,j≤n .",
+    "encoding": "The second Riordan column parameter is x(1+rx)/(1−x). Its compositional inverse v defines the published inverse array (1−v,v) with entry [x^i](1−v)v^j. The literal finite diagonal sum is used at each i+j of the leading Hankel matrix. The final coefficient uses the two polynomials in the displayed conjecture. Equality at every rational parameter expresses the polynomial identity, including both degenerate specializations.",
+    "definitions": {
+      "pascalColumn": "T (r) = , 1−x 1−x",
+      "pascalInverseEntry": "= (1 − v(x), v(x)).",
+      "inverseDiagonalSum": "we can calculate the diagonal sums"
+    },
+    "reductions_in_spec": []
+  }
+}

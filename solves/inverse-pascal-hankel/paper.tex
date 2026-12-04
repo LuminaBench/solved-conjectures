@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\coef}[2]{[#1^{#2}]}
+\title{Hankel determinants of the diagonal sums of inverse Pascal-like matrices}
+\author{Luke Michael Ayre}
+\date{4 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Barry conjectured a closed form for the Hankel determinants of the diagonal sums of an inverse Riordan array. We give an explicit unit lower triangular change of basis that leaves the determinants unchanged and reduces the Hankel form to a tridiagonal matrix. Its continuant yields the predicted generating function at every size.
+\end{abstract}
+
+\section{The diagonal sums}
+For a Riordan array $(g,f)$, the entry in row $i$ and column $j$ is $\coef{x}{i}g(x)f(x)^j$. Set
+\[
+ T(r)=\left(\frac1{1-x},\frac{x(1+rx)}{1-x}\right),\qquad
+ m_n=\sum_{k=0}^{\lfloor n/2\rfloor}(T(r)^{-1})_{n-k,k}.
+\]
+Barry~\cite{barry} gives $m_0=1$, $m_1=-1$, $m_2=r+2$, and formulates the following conjecture immediately after Proposition 18.
+\begin{theorem}
+For every $n\ge0$, as an identity of polynomials in $r$,
+\[
+ H_n=\det(m_{i+j})_{0\le i,j\le n}
+ =r^{\binom n2}(r+1)^{\lceil n^2/2\rceil}\coef{x}{n}
+ \frac{1+x-(r+2)x^2-rx^3}{1-2(r+2)x^2+r^2x^4}.
+\]
+\end{theorem}
+
+Write $f(x)=x(1+rx)/(1-x)$ and let $v$ be its compositional inverse. The inverse Riordan array is $(1-v,v)$. Summing its columns with the required shifts gives the moment series
+\[
+ F(x)=\sum_{n\ge0}m_nx^n=\frac{1-v(x)}{1-xv(x)}.
+\]
+Write $u=r+1$, $\lambda=ru$, $D(x)=(1-rx)(1-ux)$, and set
+\[
+ t(x)=\frac{x}{D(x)},\qquad C(x)=1-rx-xt(x),\qquad B(x)=D(x)C(x).
+\]
+Substitution into $f$ gives $f(x/(1-rx))=t(x)$, so $v(t(x))=x/(1-rx)$. Substituting in $F$ and clearing the unit denominators yields
+\[
+ C(x)F(t(x))=1-ux.
+\]
+These substitutions take place in formal power series and use only denominators with constant term one.
+
+\section{A tridiagonal Gram matrix}
+Let $R_{ik}=\coef{x}{i} C(x)t(x)^k$. The matrix $R$ is lower triangular with diagonal one, so congruence by any leading truncation of $R$ preserves the leading Hankel determinant. The two-variable generating function of the transformed entries is
+\[
+ K(x,y)=C(x)C(y)
+ \frac{t(x)F(t(x))-t(y)F(t(y))}{t(x)-t(y)}.
+\]
+Indeed, $(sF(s)-tF(t))/(s-t)=\sum_{i,j\ge0}m_{i+j}s^it^j$ as a formal divided difference. Put $a(x)=x(1-ux)$. Since $xD(y)-yD(x)=(x-y)(1-\lambda xy)$,
+\[
+ (1-\lambda xy)K(x,y)
+ =\frac{a(x)B(y)-a(y)B(x)}{x-y}
+ =1-u(x+y)+2uxy+r\lambda xy(x+y)-\lambda^2x^2y^2 .
+\]
+Expanding $(1-\lambda xy)^{-1}$ shows that the only nonzero bands are the main diagonal and its two neighbors. The main diagonal entries and the upper diagonal entries, respectively, are
+\begin{align*}
+ d_0&=1,& d_1&=\lambda+2u,& d_j&=2u\lambda^{j-1}\quad(j\ge2),\\
+ e_0&=-u,& e_j&=-\lambda^j\quad(j\ge1).
+\end{align*}
+The lower diagonal is the transpose of the upper diagonal. In particular $H_0=1$ and $H_1=u$. Expansion along the last row gives $H_n=d_nH_{n-1}-e_{n-1}^2H_{n-2}$ for $n\ge2$.
+
+\section{Evaluation of the continuant}
+Define $V_0=1$, $V_1=u$, and $V_{n+2}=2uV_{n+1}-\lambda V_n$. Substitution in the determinant recurrence proves $H_n=\lambda^{\binom n2}V_n$ by induction. The substitution only multiplies powers of $\lambda$, so it includes $r=0$ and $r=-1$.
+
+Let $q_n$ denote the coefficient in the theorem. Its first four values are $1,1,r+2,r+4$ and
+\[
+ q_{n+4}=2(r+2)q_{n+2}-r^2q_n .
+\]
+Eliminating the intermediate terms in the recurrence for $V$ gives $V_{n+4}=2u(r+2)V_{n+2}-\lambda^2V_n$. The sequence $u^{\lceil n/2\rceil}q_n$ has the same first four values as $V_n$ and satisfies this last recurrence. Thus $V_n=u^{\lceil n/2\rceil}q_n$. The identity $\binom n2+\lceil n/2\rceil=\lceil n^2/2\rceil$ supplies the two powers in the theorem. All coefficients involved are polynomials, so equality at every rational specialization proves the polynomial identity.
+\begin{thebibliography}{1}
+\bibitem{barry} P. Barry, On the Inverses of a Family of Pascal-Like Matrices Defined by Riordan Arrays, \emph{Journal of Integer Sequences} \textbf{16} (2013), Article 13.5.6. \href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Barry3/barry252.pdf}{Primary source}.
+\end{thebibliography}
+\end{document}
