@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\fc}[2]{\binom{#1}{#2}_{F_s}}
+\title{Homogeneous Fibonacci expansions of shifted Fibonomials}
+\author{Luke Michael Ayre}
+\date{4 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Pita Ruiz Velasco conjectured that every shifted $s$-Fibonomial of fixed lower
+index $p$ is a rational linear combination of Fibonacci products of weight
+$p$. We prove the conjecture and give a choice of just $p$ products that works
+for every stride and every permitted shift. Their normalized polynomials have
+degrees $0$ through $p-1$, so the coefficients can be recovered by triangular
+elimination.
+\end{abstract}
+
+\section*{The expansion}
+Write $F_0=0$, $F_1=1$ and $F_{r+2}=F_{r+1}+F_r$. Given a positive stride
+$s$ and integers $N\ge p\ge1$, the $s$-Fibonomial coefficient is
+\[
+ \fc{N}{p}
+ =\frac{F_{sN}F_{s(N-1)}\cdots F_{s(N-p+1)}}{F_s F_{2s}\cdots F_{ps}}.
+\]
+Pita Ruiz Velasco calls a product $\prod_i F_{t_i sn}^{e_i}$ homogeneous of
+weight $p$ when $t_i$ and $e_i$ are positive integers with
+$\sum_i t_i e_i=p$. His Conjecture~19 asks whether $\fc{n+k}{p}$ can be
+expressed using these products for $0\le k<p$~\cite{pita}.
+
+\begin{theorem}
+Fix integers $s,p\ge1$ and $0\le k<p$. There are rational numbers
+$c_1,\dots,c_p$, depending only on $s,p,k$, such that for every nonnegative
+integer $n$ satisfying $n+k\ge p$,
+\[
+              \fc{n+k}{p}=\sum_{t=1}^p c_t F_{sn}^{\,p-t} F_{tsn}.
+\]
+\end{theorem}
+
+For instance, at $p=2$ the two products are $F_{sn}^2$ and $F_{2sn}$.
+Pita Ruiz Velasco's equation (100) gives
+\[
+ \fc{n+1}{2}=\frac12\left(\frac{F_{sn}^2}{F_s^2}
+                         +\frac{F_{2sn}}{F_{2s}}\right).
+\]
+Choosing $s=2$ and $n=3$ gives $(8^2+144/3)/2=56$, the middle entry of
+the published row for upper index four. For $p=4$ the five products listed in
+the source satisfy a nontrivial relation. The theorem only needs the four
+products indexed by $t=1,2,3,4$.
+
+\newpage
+\section*{Proof}
+Extend the Fibonacci recurrence to integer subscripts by
+$F_{-a}=(-1)^{a+1}F_a$ for $a>0$. Put $m=sn$. Since $k<p$ and $n+k\ge p$,
+we have $n\ge1$ and $z=F_m>0$. Set $x=F_{m-1}/z$. The Fibonacci addition
+formula, valid for every integer $a$, gives
+\begin{equation}
+ \frac{F_{m+a}}{z}=F_a x+F_{a+1}.\label{eq:add}
+\end{equation}
+Apply this formula to the shifts $a=sj$ with $k-p+1\le j\le k$. One of the
+shifts is zero. Its normalized factor is the constant $1$. Consequently
+\begin{equation}
+ \frac{1}{z^p}\fc{n+k}{p}=H(x),\qquad
+ H(X)=\frac{\displaystyle\prod_{j=k-p+1}^k (F_{sj}X+F_{sj+1})}
+             {\displaystyle\prod_{j=1}^p F_{sj}},
+ \qquad \deg H\le p-1.\label{eq:H}
+\end{equation}
+The coefficients of $H$ depend only on $s,p,k$. It remains to identify a
+basis of the polynomial space in \eqref{eq:H} whose values are allowed
+Fibonacci products after multiplying by $z^p$.
+
+For integers $a$ and $t\ge0$ define $Q_{0,a}=F_a$ and
+$Q_{t+1,a}(X)=XQ_{t,a}(X)+Q_{t,a+1}(X)$. The addition formula and induction
+on $t$ give
+\[
+ Q_{t,a}(x)=\frac{F_{tm+a}}{z^t}.
+\]
+Indeed, the two terms in the recurrence have numerator
+$F_{m-1}F_{tm+a}+F_m F_{tm+a+1}=F_{(t+1)m+a}$ after putting them over
+$z^{t+1}$. Pascal's identity also gives the polynomial explicitly,
+\[
+ Q_{t,a}(X)=\sum_{h=0}^t\binom{t}{h} F_{a+h} X^{t-h}.
+\]
+For $a=0$ the coefficient of $X^t$ vanishes. The coefficient of $X^{t-1}$
+is $tF_1=t$ for $t\ge1$. Thus $Q_{1,0},\ldots,Q_{p,0}$ have successive
+degrees $0,\ldots,p-1$ and nonzero leading coefficients. Subtracting
+successive rational multiples of these polynomials from the highest degree
+downward gives $H=\sum_{t=1}^p c_t Q_{t,0}$ with $c_t\in\Q$. Evaluating at
+$x$ and multiplying by $z^p$ gives the stated formula. Each summand uses
+$p-t$ copies of index $1$ and one of index $t$, with total weight $p$.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{pita} C. de J. Pita Ruiz Velasco, \emph{On $s$-Fibonomials},
+Journal of Integer Sequences \textbf{14} (2011), Article 11.3.7, pp.~1--39,
+Conjecture~19. \href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Pita/pita12.pdf}{Publisher's paper}.
+\end{thebibliography}
+\end{document}

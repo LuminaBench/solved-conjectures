@@ -1,0 +1,40 @@
+{
+  "target_id": "jis:11.3.7#19",
+  "title": "On s-Fibonomials",
+  "locator": "Claudio de Jesús Pita Ruiz Velasco, JIS 14 (2011), Article 11.3.7. The definition is equation (1) on p. 1. The s=2 control is panel (b), p. 2. Section 5, Conjecture 19, is printed on p. 36 and its displayed cases continue on p. 37.",
+  "direction": "prove",
+  "verbatim": "Conjecture 19. Any s-Fibonomial n+k \u0001 p , k = 0, 1, . . . , p − 1, can be written as a linear Fs combination of homogeneous terms Ft1 sn Ftk22sn · · · Ftkl sn k1 l where t1 k1 + t2 k2 + · · · + tl kl = p.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL14/Pita/pita12.pdf",
+  "pages": [
+    1,
+    2,
+    36,
+    37
+  ],
+  "supporting_quotes": [
+    "We use N for the natural numbers and N′ for N∪ {0}.",
+    "Throughout this work, s will denote a natural number.",
+    "(b) s = 2 (A034801 of Sloane’s Encyclopedia):",
+    "the way of representing the s-Fibonomials as linear combinations of homogeneous terms stated in our conjecture should be not unique."
+  ],
+  "examples": {
+    "fibonomial": {
+      "assertion": "fibonomial 2 4 2 = 56",
+      "published": "1 21z 56♭ 21 1",
+      "locator": "Physical p. 2, panel (b), s=2, row n=4, column k=2. The printed row reads 1, 21, 56, 21, 1. Subscripts on 21 and 56 mark patterns discussed under the three arrays."
+    }
+  },
+  "raw_object": {
+    "source_quote": "that is Fsn Fs(n−1) · · · Fs(n−k+1) \u0012 \u0013 n = . (1) k Fs Fs F2s · · · Fks",
+    "encoding": "Equation (1) gives the product of p consecutive step-s Fibonacci numbers ending at F_(sN), divided by the product F_s … F_(ps). In Conjecture 19 take N=n+k with 0≤k<p and p≤N, the domain of the defined coefficient. For positive s and p the family of allowed generators consists of functions of n on this entire domain. A list of positive indices adding to p specifies their product, and repeated entries give the indicated exponents. Membership of the resulting function in the rational linear span uses coefficients independent of n.",
+    "definitions": {
+      "fibonomial": "that is Fsn Fs(n−1) · · · Fs(n−k+1) \u0012 \u0013 n = . (1) k Fs Fs F2s · · · Fks"
+    },
+    "reductions_in_spec": []
+  },
+  "typographic_transcription": {
+    "p1_equation_1": "C_s(N,p) = (F_(sN) F_(s(N−1)) ⋯ F_(s(N−p+1)))/(F_s F_(2s) ⋯ F_(ps)).",
+    "p36_conjecture_19": "Any s-Fibonomial (n+k choose p)_(F_s), k=0,1,…,p−1, can be written as a linear combination of homogeneous terms F_(t₁sn)^k₁ F_(t₂sn)^k₂ ⋯ F_(t_l sn)^k_l where t₁k₁+t₂k₂+⋯+t_l k_l=p.",
+    "publisher_typesetting": "https://cs.uwaterloo.ca/journals/JIS/VOL14/Pita/pita12.tex"
+  }
+}

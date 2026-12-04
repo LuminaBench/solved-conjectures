@@ -1,0 +1,28 @@
+{
+  "slug": "homogeneous-fibonomial-expansions",
+  "title": "Homogeneous Fibonacci expansions of shifted Fibonomials",
+  "short_title": "Homogeneous expansions of shifted Fibonomials",
+  "original_authors": [
+    "Claudio de Jesús Pita Ruiz Velasco"
+  ],
+  "original_paper_title": "On s-Fibonomials",
+  "source_location": "Journal of Integer Sequences 14 (2011), Article 11.3.7, Section 5, Conjecture 19, p. 36. The source coefficient is equation (1), p. 1.",
+  "source_id": "jis:11.3.7",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL14/Pita/pita12.pdf",
+  "source_version": "sha256:a010d249e72565205bdbad9fd182e20cecc1fe4a0959d461eae5db28146ae829",
+  "result_type": "Proof",
+  "plain_english_summary": "A Fibonomial coefficient replaces each factor in the ordinary binomial product with a Fibonacci number. For every stride, lower index and permitted shift, the shifted coefficients can all be written as a rational linear combination of Fibonacci products with the required total weight. The same coefficients work at every valid input.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-04",
+  "statement_markdown": "For all positive s and p and 0 ≤ k < p, the function n ↦ (n+k choose p)_(F_s) on n+k ≥ p is in the rational linear span of the functions n ↦ ∏ᵢ F_(tᵢsn) with positive indices tᵢ summing to p.",
+  "check_summary": "The independent checker constructs the published triangle by its addition recurrence, derives the coefficients separately in Fibonacci and Lucas coordinates, and checks three source rows, eight degree-two specializations, 312 polynomial identities and 6,032 evaluations at valid upper indices.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
