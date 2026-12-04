@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Digit agreement for the trailing zeros of $(b^k)!$}
+\author{Luke Michael Ayre}
+\date{4 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Oller-Marc\'en and Grau asked how many digits in the base-$b$ trailing-zero
+count of $(b^k)!$ can differ from the first $k$ digits of its limiting slope.
+We prove that all but the final $\ell+1$ positions agree, where $\ell$ is the
+number of base-$b$ digits of $k$. A uniform integer error estimate and the
+denominator of the limiting slope together control a possible borrow across
+a digit boundary. The extra digit is needed already for $b=15$ and $k=13$.
+\end{abstract}
+
+\section*{The statement}
+Let $Z_b(n)$ be the number of trailing zeros of $n!$ in base $b\ge2$.
+Equivalently, $Z_b(n)$ is the greatest integer $e$ for which $b^e$ divides
+$n!$. Write $p^r\parallel b$ when $p$ is prime and $r$ is its exact exponent
+in $b$. Set
+\[
+  D=\max_{p^r\parallel b}r(p-1),\qquad
+  \vartheta(b)=\lim_{n\to\infty}\frac{Z_b(n)}{n}=\frac1D.
+\]
+Oller-Marc\'en and Grau~\cite{og} use the infinite base-$b$ expansion when
+the slope has two representations. Thus the numeral formed by its first $k$
+fractional digits is $H=\lceil b^k/D\rceil-1$. In base ten the slope is
+$1/4=0.24999\ldots$, giving $H=249999$ at $k=6$. The published count
+$Z_{10}(10^6)=249998$ differs in its last position.
+
+\begin{theorem}
+For every integer $b\ge2$ and $k\ge1$, the $k$ base-$b$ positions of
+$Z_b(b^k)$ and $H$ differ in at most $\ell+1$ places, where $\ell$ is the
+number of base-$b$ digits of $k$. The positions of index $j\ge\ell+1$,
+counting from the units place at index $0$, agree.
+\end{theorem}
+
+This proves Conjecture~23 of the journal article. To see that the additive
+constant can be attained, take $b=15$ and $k=13$. The two numerals are
+$486548767089839$ and $486548767089843$ in decimal. In base fifteen their
+final pairs of digits are $(10,14)$ and $(11,3)$ respectively. Their preceding
+eleven digits agree, while $k$ has just one base-fifteen digit.
+
+\newpage
+\section*{Proof}
+Write $N=b^k$ and $Z=Z_b(N)$. We first establish the two-sided estimate
+\begin{equation}
+                  0<N-DZ\le bk.\label{eq:deficit}
+\end{equation}
+Let $v_p(N!)$ be the exponent of $p$ in $N!$, and let $s_p(N)$ denote the
+sum of the base-$p$ digits of $N$. Legendre's formula gives
+$(p-1)v_p(N!)=N-s_p(N)$. Since $Z$ is the minimum of
+$\lfloor v_p(N!)/r\rfloor$ over $p^r\parallel b$, an index realizing
+$D=r(p-1)$ gives $DZ\le N-s_p(N)<N$.
+
+For the other inequality in \eqref{eq:deficit}, choose a prime attaining the
+minimum that defines $Z$. Write $b=p^r c$ and $v_p(N!)=rZ+h$, where
+$0\le h<r$. Multiplication by $p^{rk}$ appends zero digits in base $p$, so
+$s_p(N)=s_p(c^k)$. Since $c<p^c$ for every $c\ge1$, the integer $c^k$ has
+at most $ck$ base-$p$ digits. Thus
+\begin{align*}
+ N-DZ
+ &\le N-r(p-1)Z=s_p(c^k)+(p-1)h\\
+ &\le (p-1)(kc+r-1)
+ \le (p-1)kcr
+ \le bk.
+\end{align*}
+The middle inequality uses $(r-1)(kc-1)\ge0$. For the final inequality,
+$p^r=(1+(p-1))^r\ge r(p-1)$.
+
+If $k\le\ell+1$, the conclusion follows from the number of positions. If
+$k>\ell+1$, put $B=b^{\ell+1}$ and write $N=BC$. The definition of $\ell$
+gives $k<b^\ell$. Hence $N-DZ\le bk<B$. Write
+$C=Dq+u$ with $1\le u\le D$, by taking $q=\lfloor(C-1)/D\rfloor$. Then
+\[
+ DZ>N-B=B(Dq+u-1)\ge BDq,\qquad
+ Z\le H=\left\lfloor\frac{N-1}{D}\right\rfloor<B(q+1).
+\]
+It follows that $Z$ and $H$ both have quotient $q$ on division by $B$.
+Their digits agree above the last $\ell+1$ positions, as required.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{og} A. M. Oller-Marc\'en and J. M. Grau, \emph{On the Base-$b$
+Expansion of the Number of Trailing Zeros of $b^k!$}, Journal of Integer
+Sequences \textbf{14} (2011), Article 11.6.8, Conjecture~23.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf}{Journal version}.
+The preprint \href{https://arxiv.org/abs/1002.4175v1}{arXiv:1002.4175v1}
+labels the statement Conjecture~1.
+\end{thebibliography}
+\end{document}

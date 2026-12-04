@@ -1,0 +1,51 @@
+{
+  "target_id": "1002.4175#1",
+  "title": "On the Base-b Expansion of the Number of Trailing Zeros of b^k!",
+  "direction": "prove",
+  "verbatim": "Conjecture 23. The number of unequal digits between Zb (bk ) and the first k digits of the base-b expansion of ϑ(b) is smaller or equal than the number of digits of k plus 1.",
+  "locator": "Oller-Marcén and Grau, Journal of Integer Sequences 14 (2011), Article 11.6.8, Conjecture 23 on physical p. 15. Preprint arXiv:1002.4175v1 (2010), Conjecture 1 on physical p. 12. The journal explicitly specifies the nonterminating expansion and gives the six-digit example on p. 4.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf",
+  "pages": [
+    1,
+    2,
+    4,
+    15
+  ],
+  "supporting_quotes": [
+    "Let Zb (n) denote the number of trailing zeroes in the base-b expansion of n!.",
+    "if b = pr11 · · · prss , then Zb (n) 1 lim = min . n→∞ n 1≤i≤s ri (pi − 1)",
+    "Throughout the paper we will always consider the latter and we will understand the floor function as the truncation of the fractional part."
+  ],
+  "examples": {
+    "trailingCount": {
+      "assertion": "trailingCount 10 10 = 2",
+      "published": "Z10 (10) = 2,",
+      "locator": "Journal p. 2, first value in the decimal examples."
+    },
+    "slopeDen": {
+      "assertion": "slopeDen 10 = 4",
+      "published": "For instance, if b = 10 and k = 6 then ϑ(10) = 41 and we will consider 14 = 0.24999 · · · Thus ⌊ϑ(10)106 ⌋ will be interpreted as 249999 = 250000 − 1 = ϑ(10)106 − 1.",
+      "locator": "Journal p. 4, exact decimal value ϑ(10)=1/4."
+    },
+    "prefixNumeral": {
+      "assertion": "prefixNumeral 10 6 = 249999",
+      "published": "For instance, if b = 10 and k = 6 then ϑ(10) = 41 and we will consider 14 = 0.24999 · · · Thus ⌊ϑ(10)106 ⌋ will be interpreted as 249999 = 250000 − 1 = ϑ(10)106 − 1.",
+      "locator": "Journal p. 4, worked six-digit nonterminating truncation."
+    }
+  },
+  "raw_object": {
+    "source_quote": "Let Zb (n) denote the number of trailing zeroes in the base-b expansion of n!.",
+    "encoding": "trailingCount counts trailing base-b zeros as the greatest e with b^e dividing n!. slopeDen is the denominator D=max r(p−1) over exact prime-power factors p^r of the base, so the printed limiting density is 1/D. In the nonterminating expansion the numeral formed from the first k digits is ceil(b^k/D)−1, also the natural quotient (b^k−1)/D. The statement compares every one of the k positions directly by base-b division and remainder.",
+    "definitions": {
+      "trailingCount": "Let Zb (n) denote the number of trailing zeroes in the base-b expansion of n!.",
+      "slopeDen": "if b = pr11 · · · prss , then Zb (n) 1 lim = min . n→∞ n 1≤i≤s ri (pi − 1)",
+      "prefixNumeral": "Throughout the paper we will always consider the latter and we will understand the floor function as the truncation of the fractional part."
+    },
+    "reductions_in_spec": []
+  },
+  "typographic_transcription": {
+    "factorial_limit": "θ(b)=min_i 1/(r_i(p_i−1)), where b=∏p_i^(r_i).",
+    "worked_prefix": "θ(10)=1/4=0.24999… and its first six decimal digits give 249999.",
+    "version_comparison": "The final journal text adds the explicit convention for expansions with two representations. The source conjecture is identical in the two versions."
+  }
+}

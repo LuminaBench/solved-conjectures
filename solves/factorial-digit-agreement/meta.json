@@ -1,0 +1,30 @@
+{
+  "slug": "factorial-digit-agreement",
+  "title": "Digit agreement for the trailing zeros of (b^k)!",
+  "short_title": "Digit agreement for factorial trailing zeros",
+  "original_authors": [
+    "Antonio M. Oller-Marcén",
+    "José María Grau"
+  ],
+  "original_paper_title": "On the Base-b Expansion of the Number of Trailing Zeros of b^k!",
+  "source_location": "Conjecture 1, arXiv:1002.4175v1, p. 12. The journal version, JIS 14 (2011), Article 11.6.8, labels the statement Conjecture 23 on p. 15 and specifies the decimal truncation convention on p. 4.",
+  "source_id": "1002.4175",
+  "source_version": "1002.4175v1",
+  "source_url": "https://arxiv.org/abs/1002.4175v1",
+  "result_type": "Proof",
+  "plain_english_summary": "In every base, count the trailing zeros of the factorial of a power of that base. Compare the count with the same number of leading digits from its limiting slope. Agreement can fail only among the last one plus the number of digits of the exponent. A base-fifteen example needs that extra digit.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-04",
+  "statement_markdown": "For every base b ≥ 2 and exponent k ≥ 1, the base-b digits of Z_b(b^k) and the first k digits of the infinite expansion of ϑ(b) differ at no more positions than the number of base-b digits of k plus one.",
+  "check_summary": "An independent checker computes factorial valuations by repeated quotients, obtains the target digits by long division, and compares 7,536 parameter pairs. It also computes 205 factorials literally, checks the printed decimal data and verifies the sharp base-fifteen example.",
+  "journal_url": "https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
