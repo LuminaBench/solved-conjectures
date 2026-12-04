@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The number and lunar sum of decimal lunar divisors}
+\author{Luke Michael Ayre}
+\date{4 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Applegate, LeBrun and Sloane conjectured that the number of positive decimal lunar divisors of an integer greater than one is strictly smaller than their lunar sum. We locate a positive integer below or at the sum that cannot be a divisor. The choice depends only on the length and the units digit of the input.
+\end{abstract}
+
+In decimal lunar arithmetic, the sum of two digits is their maximum and their product is their minimum. In long multiplication the digit in column $j$ of $a\otimes b$ is
+\[
+ (a\otimes b)_j=\max_{i=0,\ldots,j}\min(a_i,b_{j-i}),
+\]
+where $a_i$ is the ordinary decimal digit of $a$ at $10^i$, padded with zeros. For example, $169\otimes248=12468$. The multiplicative unit is $9$. For $n>0$ let $D(n)$ be its set of positive lunar divisors. Write $d(n)=|D(n)|$ and let $\sigma(n)$ be their lunar sum. Its digit at position $i$ is $\max_{d\in D(n)}d_i$.
+\begin{theorem}
+For every integer $n>1$, $d(n)<\sigma(n)$.
+\end{theorem}
+This proves Conjecture 5 of the arXiv version of \cite{als}, numbered 26 in the journal. Every divisor is bounded by $\sigma(n)$ digit by digit, hence also in the ordinary numerical order. It suffices to exhibit a missing member of $\{1,\ldots,\sigma(n)\}$.
+
+Both $9$ and $n$ divide $n$ because $9\otimes n=n\otimes9=n$. If $2\le n\le9$, choose $1$. The units digit of $1\otimes m$ is at most one for every $m$, so $1$ cannot divide $n$. If $n\ge10$ has nonzero units digit, choose $10$. Every multiple of $10$ in lunar arithmetic ends in zero, and $\sigma(n)\ge n\ge10$.
+
+It remains to consider $n\ge10$ ending in zero. Write $10^k\le n<10^{k+1}$ and put $u=10^k+1$. Since $n$ is a divisor and its units digit is zero, the unit divisor $9$ increases the units digit of the lunar sum while every other digit of that sum dominates the corresponding digit of $n$. Therefore $\sigma(n)>n$ and $u\le\sigma(n)$.
+
+Suppose $u\otimes m=n$. The units digit of $u$ is one, so the units digit of $m$ must be zero. As $m>0$, its leading digit is positive at some $j\ge1$. Column $k+j$ of $u\otimes m$ contains the contribution $\min(1,m_j)=1$. But $k+j>k$, and every digit of $n$ beyond column $k$ is zero. This contradiction supplies the missing integer in the last case and proves the theorem.
+\begin{thebibliography}{1}
+\bibitem{als} D. Applegate, M. LeBrun and N. J. A. Sloane, Dismal Arithmetic, \emph{Journal of Integer Sequences} \textbf{14} (2011), Article 11.9.8. \href{https://arxiv.org/abs/1107.1130v2}{arXiv:1107.1130v2}.
+\end{thebibliography}
+\end{document}

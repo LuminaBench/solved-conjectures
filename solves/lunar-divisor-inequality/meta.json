@@ -1,0 +1,30 @@
+{
+  "slug": "lunar-divisor-inequality",
+  "title": "The number and lunar sum of decimal lunar divisors",
+  "short_title": "The lunar divisor inequality",
+  "original_authors": [
+    "David Applegate",
+    "Marc LeBrun",
+    "N. J. A. Sloane"
+  ],
+  "original_paper_title": "Dismal Arithmetic",
+  "source_location": "Conjecture 5, arXiv:1107.1130v2, p. 29 (Conjecture 26 in JIS Article 11.9.8).",
+  "source_id": "1107.1130",
+  "source_url": "https://arxiv.org/abs/1107.1130v2",
+  "source_version": "1107.1130v2",
+  "result_type": "Proof",
+  "plain_english_summary": "Lunar arithmetic adds digits by taking their maximum and multiplies them by taking their minimum. For every decimal integer greater than one, its positive lunar divisors are fewer than their lunar sum. The proof identifies a missing divisor inside the interval bounded by that sum.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-04",
+  "statement_markdown": "For every integer n > 1, the ordinary number of positive base-ten lunar divisors of n is strictly less than their base-ten lunar sum.",
+  "check_summary": "A multiplication-table enumerator computes every positive divisor independently from the raw maximum/minimum digit operations, checks the printed table, and tests the strict inequality for 13,755 base-and-input pairs.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "target_id": "1107.1130#5",
+  "title": "Dismal Arithmetic",
+  "locator": "Applegate, LeBrun and Sloane, arXiv:1107.1130v2, Conjecture 5 on p. 29. The journal version, JIS 14 (2011), Article 11.9.8, renumbers it Conjecture 26.",
+  "verbatim": "Conjecture 5. For all n > 1, d10 (n) < σ10 (n).",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/1107.1130v2",
+  "pages": [
+    1,
+    4,
+    5,
+    13,
+    14,
+    28,
+    29
+  ],
+  "examples": {
+    "decimalDigit": {
+      "assertion": "decimalDigit 169 1 = 6",
+      "published": "the dismal sum of 169 and 248 is 269",
+      "locator": "Figure 1 and p. 1. The tens digit of 169 is 6."
+    },
+    "productDigit": {
+      "assertion": "productDigit 169 248 2 = 4",
+      "published": "product is 12468 (Figure 1).",
+      "locator": "Figure 1 and p. 1. The hundreds digit of the product 12468 is 4."
+    },
+    "lunarDivisors": {
+      "assertion": "(lunarDivisors 2).card = 8",
+      "published": "2 2, 3, 4, 5, 6, 7, 8, 9 8 9",
+      "locator": "Table 5, p. 14, second row."
+    },
+    "lunarSigma": {
+      "assertion": "lunarSigma 2 = 9",
+      "published": "2 2, 3, 4, 5, 6, 7, 8, 9 8 9",
+      "locator": "Table 5, p. 14, second row."
+    }
+  },
+  "raw_object": {
+    "source_quote": "a divisor of a k-digit number n has at most k digits",
+    "encoding": "Decimal digit i has place value 10^i. The printed long-multiplication rule takes the maximum of the pairwise minimum digits in column k. The raw set contains every positive factor d with an actual positive cofactor m whose product digits equal those of n. Each factor of a k-digit input has at most k digits, as stated on p. 14. Checking all 2k columns includes the entire product of two such numerals. The divisor count is ordinary cardinality and the divisor sum uses the digitwise maximum over the same divisors.",
+    "definitions": {
+      "decimalDigit": "to denote the base b representation of the",
+      "productDigit": "their dismal product is similarly formed by using dismal arithmetic",
+      "lunarDivisors": "the dismal divisors of the numbers 1 through 12",
+      "lunarSigma": "the dismal sum-of-divisors function"
+    },
+    "reductions_in_spec": []
+  }
+}
