@@ -1,0 +1,37 @@
+{
+  "target_id": "1309.3441#7.1",
+  "title": "On the shape of subword complexity sequences of finite words",
+  "locator": "Hannah Vogel, arXiv:1309.3441v2, Definitions 1.2, 1.5, 7.1, Example 3.1, and Conjecture 7.1 (Enayati and Green), printed pp. 1–2, 5 and 26.",
+  "direction": "disprove",
+  "verbatim": "Conjecture 7.1 (Enayati and Green). a2 (n) ∼ 2n/2 .",
+  "pdf_url": "https://arxiv.org/pdf/1309.3441v2",
+  "pages": [
+    1,
+    2,
+    4,
+    5,
+    26,
+    27
+  ],
+  "examples": {
+    "factorCount": {
+      "assertion": "factorCount [true,false,true] 2 = 2",
+      "published": "w = 101",
+      "locator": "Example 3.1, p. 5, gives profile (2,2,1) for the word 101."
+    },
+    "profileCount": {
+      "assertion": "profileCount 3 = 2",
+      "published": "Note that there are only two distinct subword complexity sequences of binary words of length 3.",
+      "locator": "Example 3.1, p. 5, final sentence."
+    }
+  },
+  "raw_object": {
+    "source_quote": "A word u is a subword of a word w if there exist p, q ∈ A∗ such that w = puq.",
+    "encoding": "A binary word is its ordered list of bits. For each legal starting position factorCount takes exactly k consecutive letters and counts the distinct resulting lists. The image over all length-n binary words counts the distinct profiles at lengths one through n. The target negates asymptotic equivalence by using its ratio-limit definition.",
+    "definitions": {
+      "factorCount": "counts the number of distinct subwords of length n in w.",
+      "profileCount": "denote the number of distinct subword complexity se- quences of length n ≥ 1 over a k-letter alphabet."
+    },
+    "reductions_in_spec": []
+  }
+}

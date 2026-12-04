@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ind}{\mathbf{1}}
+\title{A subexponential bound for binary factor-complexity profiles}
+\author{Luke Michael Ayre}
+\date{4 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For a binary word $w$ of length $n$, let $p_w(k)$ be the number of distinct contiguous factors of length $k$. Enayati and Green conjectured that the number of distinct profiles $(p_w(1),\ldots,p_w(n))$ is asymptotic to $2^{n/2}$. We give an explicit subexponential upper bound. At a suitable length, few factor occurrences have a rare preceding bit. Each such occurrence controls a single interval of subsequent factor lengths.
+\end{abstract}
+Write $a_2(n)$ for the number of profiles. Vogel~\cite{vogel} records the conjecture in Section 7 and gives the initial counts. For instance, the eight length-three words yield just $(1,1,1)$ and $(2,2,1)$.
+\begin{theorem}
+For a positive integer $M$ with $M^2\ge(n+1)\lfloor\log_2(n+1)\rfloor$,
+\[
+ a_2(n)\le(n+2)^{3M+2}.
+\]
+Consequently $\log a_2(n)=O(\sqrt{n\log n}\,\log n)$ and $a_2(n)/2^{n/2}\to0$.
+\end{theorem}
+\paragraph{A scale with few marked starts.}
+For a binary string $u$, let $f(u)$ be its occurrence count in the fixed word $w$, allowing overlaps. Put $f(\varnothing)=n+1$. An occurrence either starts the word or has one preceding bit, so
+\[
+ f(0u)+f(1u)+\ind_{\{u\text{ is a prefix of }w\}}=f(u).
+\]
+For each length $m$, mark the positive starts (using zero-based indices) of occurrences of $u$ whose preceding bit $b$ satisfies $2f(bu)\le f(u)$. Both bits may qualify. Let $R_m$ count the marks. With $H(s)=s\lfloor\log_2 s\rfloor$ for $s>0$ and $H(0)=0$, a marked child of count $s$ pays for its $s$ marks through the decrease in the logarithm. Precisely, if $f(u)=t$ and $s=f(bu)$, then
+\[
+ H(s)+s\ind_{\{2s\le t\}}\le s\lfloor\log_2 t\rfloor\qquad(t>0).
+\]
+Summing over both children and then over $|u|=m$ shows that the total potential at level $m+1$, plus $R_m$, is bounded by the potential at level $m$. The zero-count cases contribute nothing. Summing from $0$ to $M-1$ gives a scale $m<M$ with $M R_m\le H(n+1)$, hence $R_m\le M$.
+\newpage
+\paragraph{Recovering the higher counts.}
+Fix this scale and call its set of marked starts $E$. For $i\in E$ let $L_i$ be the largest common-prefix length of the suffix beginning at $i$ with a suffix at an earlier start in $E$. Let $U_i$ be its largest common-prefix length with a suffix at a positive start preceded by the opposite bit. An empty maximum is zero.
+
+For $k\ge m$, every length-$k$ factor occurring after both bits has a marked occurrence. Indeed, at least one of the two preceding-bit counts for its initial $m$ letters is at most half their total occurrence count. Choose an occurrence of the full length-$k$ factor preceded by that bit. For $k>0$ the earliest marked occurrence $i$ of such a factor is characterized by
+\[
+ L_i<k\le U_i .
+\]
+The upper inequality supplies an occurrence after the opposite bit. The lower inequality says that no earlier marked suffix begins with the same factor. Thus the number of factors with two left extensions equals the number of intervals $(L_i,U_i]$ containing $k$.
+
+Let $D$ be the longest prefix of $w$ repeated at a positive start, with $D=0$ if there is no nonempty such prefix. For $1\le k<n$ the only possible factor with no left extension is the initial prefix, and this happens precisely when $k>D$. All other factors have one or two left extensions. Grouping the length-$(k+1)$ factors by their last $k$ letters gives, for $k\ge \max(1,m)$,
+\[
+ p_w(k+1)=p_w(k)+\#\{i\in E:L_i<k\le U_i\}-\ind_{\{k>D\}} .
+\]
+
+\paragraph{Counting encodings.}
+Store the $M+1$ values $p_w(0),\ldots,p_w(M)$, setting $p_w(0)=1$ and values beyond $n$ to zero. Store $M$ pairs of interval endpoints, using $(0,0)$ for unused slots, and store $D$. These $3M+2$ entries each have at most $n+2$ possible values. The recurrence reconstructs the entire profile, proving the bound. Taking $M$ to be the positive ceiling of $\sqrt{H(n+1)}$ gives the stated growth estimate.
+
+\paragraph{Verification.}
+The Lean proof starts from finite lists of bits and sets of contiguous factors. It proves the finite bound and refutes asymptotic equivalence on the subsequence $n=4\cdot2^{8t}$, $t\ge8$, where $a_2(n)\le2^{n/4}$. The independent checker enumerates factors directly, reconstructs profiles from the marked intervals, and checks the published initial counts. A second reconstruction uses common-prefix lengths of lexicographically adjacent suffixes.
+\begin{thebibliography}{9}
+\bibitem{vogel} H. Vogel, \emph{On the shape of subword complexity sequences of finite words}, arXiv:1309.3441v2 (2014), Example 3.1, Definition 7.1 and Conjecture 7.1. \href{https://arxiv.org/abs/1309.3441v2}{arXiv:1309.3441v2}.
+\bibitem{oeis} OEIS Foundation, \emph{Number of distinct subword complexity profiles for binary strings of length n}, entry \href{https://oeis.org/A282949}{A282949}.
+\end{thebibliography}
+\end{document}
