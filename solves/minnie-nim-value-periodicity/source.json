@@ -1,0 +1,35 @@
+{
+  "target_id": "doi:10.5281/zenodo.10802373#11",
+  "title": "The Self-Referential Impartial Game MINNIE",
+  "direction": "prove",
+  "verbatim": "Is it true that each row and column is eventually periodic?",
+  "locator": "Mullen and Nowakowski, INTEGERS 20 (2020), article G8, p. 9, Question 11, second sentence. The first sentence asks separately for an explicit formula. Table 6, p. 10, gives the source control and the zero-coordinate boundary. Section 1 defines the move rule and Section 3 defines nim-values.",
+  "pdf_url": "https://math.colgate.edu/~integers/ug8/ug8.pdf",
+  "pages": [
+    2,
+    4,
+    9,
+    10
+  ],
+  "supporting_quotes": [
+    "What is the explicit formula for nim-values in two-heap minnie?",
+    "a player may remove no more than the number of tokens in the smallest (non-empty) heap from any heap.",
+    "This game is the same as one heap nim.",
+    "the nim-value of a position A is equal to the mex of the set of nim-values of options of A."
+  ],
+  "examples": {
+    "heapValue": {
+      "assertion": "heapValue 3 4 = 5",
+      "published": "3 3 0 2 1 5 3 2 1 0 3 2 1 0 3 2 1 0",
+      "locator": "Table 6, p. 10, row labeled 3. Its first entry after the row label is column zero; the entry at column four is 5."
+    }
+  },
+  "raw_object": {
+    "source_quote": "the nim-value of a position A is equal to the mex of the set of nim-values of options of A.",
+    "encoding": "A coordinate of zero represents a one-heap position and has nim-value equal to the other coordinate, including zero for an empty game. A positive pair has both kinds of option for t=1 through the smaller heap, and its nim-value is the least excluded option value. The scan to the option list length is the finite definition of mex, since a list of that length cannot contain all smaller integers and its length as well. Eventual periodicity quantifies a positive period and a threshold, then every later index. The theorem characterizes all rows and columns, including the one-heap boundary explicitly displayed in the primary table.",
+    "definitions": {
+      "heapValue": "the nim-value of a position A is equal to the mex of the set of nim-values of options of A."
+    },
+    "reductions_in_spec": []
+  }
+}

@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Eventual periodicity of two-heap MINNIE nim-values}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Mullen and Nowakowski asked whether the rows and columns of the two-heap MINNIE nim-value table eventually repeat. We prove that they do for every fixed positive heap size. The zero row and column both enumerate the nonnegative integers. The proof bounds the possible nim-values in any positive strip, then shows that a finite window of preceding columns determines the next column.
+\end{abstract}
+
+\section{The game and its boundary}
+A move removes at least one token from one heap and at most as many tokens as the smallest nonempty heap contains. Under normal play the nim-value $G(a,b)$ is the least nonnegative integer absent from the values of the legal options. For one heap, $G(a,0)=G(0,a)=a$. For positive $a,b$ the options have coordinates
+\[
+(a-t,b),\quad (a,b-t),\qquad 1\leq t\leq\min(a,b).
+\]
+In particular $G(a,b)\leq 2\min(a,b)$, since the mex of a list of $k$ values is at most $k$. Induction on $a+b$ gives $G(a,b)=G(b,a)$ by interchanging the two kinds of option.
+
+\begin{theorem}
+For each $a\geq 0$, there exist integers $p>0$ and $N\geq0$ such that $G(a,n+p)=G(a,n)$ for all $n\geq N$ if and only if $a>0$. The same statement holds with the coordinates exchanged.
+\end{theorem}
+This answers the periodicity question in the second sentence of Question 11 of Mullen and Nowakowski~\cite{MN}. Their Table 6 includes the zero row and column. The first sentence asks separately for an explicit formula for the nim-values.
+
+\section{A finite window determines its successor}
+Fix $A>0$, and retain rows $1$ through $A$. Put $K=2A+1$. A state consists of $A$ consecutive columns starting at some $b\geq K$. Its $A^2$ entries all belong to $\{0,\ldots,2A\}$.
+
+To construct the next column $c=b+A$, process its rows in increasing order. From $(a,c)$ every subtraction from the second heap lands in the stored window. A subtraction from the first heap lands either in an already computed positive row of the new column or at $(0,c)$. The latter option has value $c>2A$. It cannot affect the mex, since the mex is at most $2a\leq 2A$. Thus, for every candidate mex value at most $2a$, membership in the option set is determined by the stored window and the earlier entries in the new column. This proves that equal windows yield equal successor windows, even when their starting columns differ.
+
+There are at most $(2A+1)^{A^2}$ states. Two windows starting at distinct columns $x<y$ must therefore agree. Induction on the succeeding column, and within each column on its row, propagates that equality indefinitely. Row $A$ has the period $y-x>0$ from column $x$ onward. Symmetry handles the columns. On the boundary a putative period $p$ would require $N+p=N$.
+
+\paragraph{Exact checks.}
+A separate program computes the legal options and takes their mex directly. It reproduces 84 entries of Table 6 and checks 154,000 positive positions in rows 1 through 14. The first five observed tail periods are $2,4,4,36,72$. The proof applies to all positive rows regardless of these finite observations.
+
+\begin{thebibliography}{9}
+\bibitem{MN} T. Mullen and R. Nowakowski, The Self-Referential Impartial Game MINNIE, \emph{Integers} \textbf{20} (2020), G8, especially Question 11 and Table 6. \href{https://math.colgate.edu/~integers/ug8/ug8.pdf}{Journal PDF}.
+\end{thebibliography}
+\end{document}

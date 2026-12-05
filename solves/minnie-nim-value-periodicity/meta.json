@@ -1,0 +1,29 @@
+{
+  "slug": "minnie-nim-value-periodicity",
+  "title": "Eventual periodicity of two-heap MINNIE nim-values",
+  "short_title": "Which rows of MINNIE eventually repeat?",
+  "original_authors": [
+    "Todd Mullen",
+    "Richard Nowakowski"
+  ],
+  "original_paper_title": "The Self-Referential Impartial Game MINNIE",
+  "source_location": "Question 11, second sentence, INTEGERS 20 (2020), article G8, p. 9. Table 6 on p. 10 includes the boundary.",
+  "source_id": "doi:10.5281/zenodo.10802373",
+  "source_url": "https://math.colgate.edu/~integers/ug8/ug8.pdf",
+  "source_version": "sha256:be2c1874e657ac2180fe45f706c38733a2a711dd83ead42996462461a7cd0dab",
+  "result_type": "Proof",
+  "plain_english_summary": "Fix a positive heap size in two-heap MINNIE. As the other heap grows, the full sequence of nim-values eventually repeats. The zero row and column instead list the natural numbers in order.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "For every nonnegative heap size a, row a is eventually periodic if and only if a is positive. The same equivalence holds for column a.",
+  "check_summary": "A separate mex table checks 154,000 positive positions, 84 printed values including the boundary, and eventual repetition on the tested range for all 14 positive rows.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
