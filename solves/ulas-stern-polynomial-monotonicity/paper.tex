@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{A uniform failure of eventual monotonicity for Stern polynomials}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For a fixed even parameter, Ulas conjectured that a family of Stern polynomials eventually increases on the real line. At parameter 18 we exhibit two rational arguments in reversed value order for every index from four onward. A uniform estimate gives the same reversal for every even parameter at least 18 and every index at least 40.
+\end{abstract}
+Maciej Ulas defines the Stern polynomials by \(B_0=0\), \(B_1=1\), \(B_{2j}=tB_j\), and \(B_{2j+1}=B_j+B_{j+1}\). His paper \emph{Strong arithmetic property of certain Stern polynomials} introduces the indices
+\[
+           p_{k,n}=2^{2n+k}-3\cdot2^{n+k-1}+2^k-3.
+\]
+Conjecture 4.2(1) predicts that for each fixed even \(k\ge2\) there is a threshold beyond which \(B_{p_{k,n}}\) has exactly one real root and increases on the whole real line. The result below refutes the monotonicity assertion. The author credits experiments with \(2\le k\le10\) before stating the conjecture~\cite[p.~16]{ulas}.
+
+\textbf{Theorem.} Set \(a=-4/5\), \(b=-2/3\). For every \(n\ge4\),
+\[
+              B_{p_{18,n}}(a)>B_{p_{18,n}}(b).
+\]
+Thus the same ordered pair disproves weak monotonicity for every proposed threshold at the fixed even parameter 18.
+
+\section*{Reduction to a quadratic}
+
+Write \(V_{k,n}(t)=B_{p_{k,n}}(t)\) and \(y=t^{n-1}\). In the proof of Theorem 2.3 of his paper, Ulas derives an explicit evaluation of \(V_{k,n}\). We give a derivation from the binary index to make the evaluation independently reproducible. For \(n,k\ge2\) the bit string of \(p_{k,n}\) is
+\[
+       1^{n-1}\,0\,1\,0^{n-1}\,1^{k-2}\,0\,1 .
+\]
+Indeed, reading the runs as shifts and additions gives \(2^{2n+k}-3\cdot2^{n+k-1}+2^k-3\). At a common argument \(t\), appending a binary zero to an index sends its Stern pair \((A,B)=(B_j,B_{j+1})\) to \((tA,A+B)\). Appending a one sends it to \((A+B,tB)\). A run of \(m\) identical bits uses the geometric sum \((1-t^m)/(1-t)\). Put \(s=(1-y)/(1-t)\), \(h=(1+t)s+y\), and
+\[
+           D=(1+t)\frac{1-t^{k-2}}{1-t}+t^{k-2}
+             =\frac{1+t-2t^{k-1}}{1-t}.
+\]
+The first four runs send the initial pair \((0,1)\) to \((yh,t(s+y)+sh)\). The final three runs project a pair \((A,B)\) to the first coordinate \((1+t)A+DB\). Hence
+\[
+          V_{k,n}(t)=(1+t)yh+D\big(t(s+y)+sh\big).
+\]
+This quadratic expression in \(y\) is also Ulas's formula after collecting like powers~\cite[proof of Theorem~2.3]{ulas}.
+
+For the bounds, write the quadratic as \(L+Cy+Qy^2\). One convenient collection of coefficients is
+\[
+\begin{aligned}
+ A_0&=D/(1-t),& A_1&=1+t-A_0, & B_0&=(1+t)/(1-t), & B_1&=-2t/(1-t),\\
+ L&=A_0 B_0+tA_0,& C&=A_0 B_1+A_1 B_0-t^2 A_0, & Q&=A_1 B_1 .
+\end{aligned}
+\]
+In particular \(L=(1+t-2t^{k-1})H(t)\), where \(H(t)=(1+2t-t^2)/(1-t)^3\).
+
+\section*{The fixed parameter}
+
+At \(k=18\), rational substitution gives
+\[
+ L(a)-L(b)=\frac{27859681043284508}{6568408355712890625}>\frac1{250},
+\]
+and
+\[
+ |C(a)|+|Q(a)|+|C(b)|+|Q(b)|
+ =\frac{39284704387061489776}{98526125335693359375}<\frac25.
+\]
+Since \(|b|<|a|=4/5\), the difference between the actual and limiting gaps has absolute value bounded by \((2/5)(4/5)^{n-1}\). For \(n\ge22\), this is at most \((2/5)(4/5)^{21}<1/250\). For \(4\le n\le21\), the minimum gap obtained by the two original binary recurrences is
+\[
+ \frac{5333437385970756532171552207845393516681460132}
+ {1658599848141001821340978494845330715179443359375}>0.
+\]
+These two estimates cover every \(n\ge4\). The real-root count in the conjecture is a separate assertion.
+
+\section*{Uniform extension}
+
+The following additional analytic result uses the same two rational evaluation points. For every even \(k\ge18\) and every \(n\ge40\), one has \(V_{k,n}(a)>V_{k,n}(b)\).
+
+At these arguments, \(H(a)=-155/729\) and \(H(b)=-21/125\). As \(k-1\) is odd, the limiting gap is bounded below by
+\[
+\begin{aligned}
+ L(a)-L(b)
+ &\ge (1+a)H(a)-(1+b)H(b)+2H(a)|a|^{17}\\
+ &=\frac{1228}{91125}-\frac{310}{729}(4/5)^{17}
+ =\frac{16069316596}{4119873046875}>\frac1{300}.
+\end{aligned}
+\]
+The discarded term from the evaluation at \(b\) is nonnegative. For either \(t=a\) or \(b\),
+\[
+         0\le A_0=\frac{1+t+2|t|^{k-1}}{(1-t)^2}
+           \le\frac{1/3+2}{(1+2/3)^2}=\frac{21}{25}<1.
+\]
+It follows that \(|A_1|,|B_0|,|B_1|\le1\), hence \(|C|\le3\) and \(|Q|\le1\). For the two evaluations combined, the error is at most \(8(4/5)^{n-1}\), which for \(n\ge40\) is at most \(8(4/5)^{39}<1/300\). This proves the extension uniformly across both parameters.
+
+The fixed-parameter theorem is the target of the formal certificate. The accompanying independent checker verifies the exact rational estimates and reconstructs 1,649 original parameter pairs from their raw binary indices.
+\begin{thebibliography}{9}
+\bibitem{ulas} M. Ulas, \emph{Strong arithmetic property of certain Stern polynomials}, \href{https://arxiv.org/abs/1909.10844v1}{arXiv:1909.10844v1} (2019), Theorem~2.3 and Conjecture~4.2(1).
+\href{https://doi.org/10.5486/PMD.2020.8683}{Published version}.
+\end{thebibliography}
+\end{document}

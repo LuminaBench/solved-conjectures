@@ -1,0 +1,35 @@
+{
+  "title": "Strong arithmetic property of certain Stern polynomials",
+  "target_id": "1909.10844#4.2(1)",
+  "direction": "disprove",
+  "locator": "Ulas, arXiv:1909.10844v1 (2019), Conjecture 4.2(1), p. 16, the eventual monotonicity assertion. Section 1 defines the Stern polynomials and Theorem 2.3 gives the indices. The separate root-count assertion is outside this claim.",
+  "verbatim": "(1) If k ≡ 0 (mod 2), then there is ck ∈ N+ such that the polynomial Bpk,n (t) has exactly one real root for n ∈ N≥ck . Moreover, under the same as- sumptions on k, n, the function y = Bpk,n (t) is increasing for t ∈ R.",
+  "pdf_url": "https://arxiv.org/pdf/1909.10844v1",
+  "pages": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    16
+  ],
+  "supporting_quotes": [
+    "B0 (t) = 0, B1 (t) = 1 and for n ∈ N+ we have B2n (t) = tBn (t), B2n+1 (t) = Bn (t) + Bn+1 (t).",
+    "where pk,n = 22n+k − 3 · 2n+k−1 + 2k − 3,"
+  ],
+  "examples": {
+    "sternPair": {
+      "assertion": "(sternPair 2 0).1=0",
+      "published": "B0 (t) = 0, B1 (t) = 1",
+      "locator": "Defining initial values in section 1, with t=2."
+    }
+  },
+  "raw_object": {
+    "source_quote": "B0 (t) = 0, B1 (t) = 1 and for n ∈ N+ we have B2n (t) = tBn (t), B2n+1 (t) = Bn (t) + Bn+1 (t).",
+    "definitions": {
+      "sternPair": "B0 (t) = 0, B1 (t) = 1 and for n ∈ N+ we have B2n (t) = tBn (t), B2n+1 (t) = Bn (t) + Bn+1 (t)."
+    },
+    "encoding": "The pair records consecutive Stern polynomial evaluations at a real argument. Appending a binary digit applies the printed even and odd recurrences directly. The positive threshold, even parameter, original polynomial index, and two ordered real arguments appear literally. An inverse strict inequality refutes increasing in either monotonicity convention.",
+    "reductions_in_spec": []
+  }
+}

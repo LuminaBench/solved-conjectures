@@ -1,0 +1,28 @@
+{
+  "original_authors": [
+    "Maciej Ulas"
+  ],
+  "original_paper_title": "Strong arithmetic property of certain Stern polynomials",
+  "source_id": "1909.10844",
+  "source_url": "https://arxiv.org/abs/1909.10844v1",
+  "source_version": "1909.10844v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "ulas-stern-polynomial-monotonicity",
+  "title": "A uniform failure of eventual monotonicity for Stern polynomials",
+  "short_title": "Eventual monotonicity fails for Stern polynomials",
+  "source_location": "Conjecture 4.2(1), p. 16 of arXiv:1909.10844v1 (2019). The explicit polynomial evaluation also appears in the proof of Theorem 2.3.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Ulas predicted that these polynomials would eventually increase along the entire real line for each fixed even parameter. At parameter 18, the value at −4/5 exceeds the value at −2/3 at every index n from 4 onward. This refutes the proposed threshold.",
+  "statement_markdown": "For k=18 and every n≥4, the Stern polynomial at Ulas’s original index takes a strictly larger value at −4/5 than at −2/3. This refutes the monotonicity clause of Conjecture 4.2(1).",
+  "check_summary": "The independent exact checker evaluates 1,649 original index pairs and verifies the rational bounds in the manuscript. Lean proves that the same two arguments reverse the order for all n≥4 at k=18.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}
