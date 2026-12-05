@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Five gaps in an advanced complementary sequence}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let $a,b$ be increasing complementary sequences of positive integers, indexed from zero, with $b_0=1$ and $a_n=b_n+b_{2n}$. We prove Conjecture 18 of Kimberling and Moses: successive indices $i$ at which $b_{3i+1}=4i+2$ differ by exactly five possible amounts. A lower value is forced at indices $1$ and $5$ modulo $9$, which gives a uniform bound on the gap. Five finite pairs show sharpness.
+\end{abstract}
+
+\section{The irregular term}
+Kimberling and Moses~\cite{KM} showed that exactly one term in each block of three terms of $b$ can vary between two choices. They gave numerical examples of five gaps between lower choices and conjectured that these exhaust the possibilities.
+\begin{theorem}
+Let $L=\{i\geq0:b_{3i+1}=4i+2\}$. Then
+\[
+\{j-i:i,j\in L,\ i<j,\ (i,j)\cap L=\varnothing\}=\{1,2,3,4,5\}.
+\]
+\end{theorem}
+
+The indicator $e_i=\mathbf 1_{i\in L}$ satisfies
+\[
+ e_{3i}=0,\qquad e_{3i+1}=1-e_i,\qquad e_{3i+2}=1-e_{2i+1}.
+\]
+This recurrence also appears in the proof of the density conjecture~\cite{density}. We recall how it connects to the original pair. Define $e$ by the displayed recurrence, then put
+\[
+ A_i=4i+2+e_i,\qquad
+ (B_{3i},B_{3i+1},B_{3i+2})=(4i+1,4i+3-e_i,4i+4).
+\]
+These increasing sequences partition the positive integers block by block. Substitution in each of the three residue classes gives $A_i=B_i+B_{2i}$. To see uniqueness, suppose the earlier $a$-terms agree with $A$ through index $n-1$. Every term $b_j$ with $j\leq 2n$ lies below $a_n$, and $B_j$ lies below $A_n$. Proceed in order through these $j$. If $B_j<b_j$, then $B_j$ must be an earlier $a$-term or an earlier $b$-term: it lies below $a_n$ and $b_j$. The earlier terms agree in the two sequences, contradicting disjointness or strict increase. Interchanging the pairs excludes $b_j<B_j$. The defining equation now gives $a_n=A_n$. This identifies the recurrence with the source's actual lower choices.
+
+\section{Two forced positions}
+For every $q\geq0$ the recurrence gives
+\[
+ e_{9q+1}=1-e_{3q}=1,\qquad
+ e_{9q+5}=1-e_{2(3q+1)+1}=1-e_{3(2q+1)}=1.
+\]
+In increasing order these two residue classes alternate at distances four and five. Every index has a strictly later forced mark within five steps. A gap between consecutive marks therefore has length at most five.
+
+For the reverse inclusion, the following consecutive marked positions give one witness for each distance. The labels in the table start at one, as in the displayed sequence of Conjecture 18. Subtracting one from each endpoint gives the subscripts of $e$.
+\[
+\begin{array}{c|ccccc}
+\text{distance}&1&2&3&4&5\\ \hline
+\text{consecutive positions}&14,15&6,8&8,11&2,6&69,74
+\end{array}
+\]
+Evaluation of the recurrence gives a one at each indicated endpoint and a zero at each interior index. Together with the uniform bound this proves the theorem. The accompanying exact checker also generates $100{,}000$ terms of $a$ directly from the complement rule and checks the two forced classes through one million indices.
+
+\begin{thebibliography}{9}
+\bibitem{KM} C. Kimberling and P. J. C. Moses, Complementary Equations with Advanced Subscripts, \emph{J. Integer Seq.} \textbf{24} (2021), 21.3.3, Theorem 17 and Conjecture 18. \href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Journal article}.
+\bibitem{density} L. M. Ayre, The two-fifths density in a complementary sequence (2026), Section 1. \href{https://github.com/LuminaBench/solved-conjectures/tree/6bceafedad419c16e505b6358be59bb3cdf3ef76/solves/kimberling-moses-rounding-density}{Verified paper and recurrence}.
+\end{thebibliography}
+\end{document}

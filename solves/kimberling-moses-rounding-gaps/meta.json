@@ -1,0 +1,29 @@
+{
+  "slug": "kimberling-moses-rounding-gaps",
+  "title": "Five gaps in an advanced complementary sequence",
+  "short_title": "Exactly five gaps between lower rounding choices",
+  "original_authors": [
+    "Clark Kimberling",
+    "Peter J. C. Moses"
+  ],
+  "original_paper_title": "Complementary Equations with Advanced Subscripts",
+  "source_location": "Conjecture 18, Journal of Integer Sequences 24 (2021), Article 21.3.3, p. 15.",
+  "source_id": "jis:21.3.3",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf",
+  "source_version": "sha256:6a3960f8265c40450610ace2f1d66dcbc00be8f6ee601d03deee771e47ed37be",
+  "result_type": "Proof",
+  "plain_english_summary": "Mark the positions where the irregular term of the complementary sequence takes its lower value. The distances between consecutive marks are precisely one through five. Two fixed residue classes guarantee a mark within the next five positions.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "In the increasing positive complementary pair satisfying b(0)=1 and a(n)=b(n)+b(2n), the differences of successive indices i with b(3i+1)=4i+2 form exactly the set {1,2,3,4,5}.",
+  "check_summary": "The checker constructs 100,000 source terms directly, compares 66,666 full irregular positions with the indicator, and checks both forced residue classes through a million indices.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
