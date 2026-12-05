@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{The two-fifths density in a complementary sequence}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let $a$ and $b$ be increasing complementary sequences in the positive integers, indexed from zero, with $b_0=1$ and $a_n=b_n+b_{2n}$. We prove that $b_{3i+1}=4i+2$ on a set of indices of natural density $2/5$, settling Conjecture 19 of Kimberling and Moses. On any arithmetic progression of step prime to three, a centered count over $3^k$ consecutive terms has absolute value at most $3\cdot2^k$.
+\end{abstract}
+
+\section{The irregular term}
+Kimberling and Moses~\cite{KM} showed that $b_{3i}=4i+1$, $b_{3i+2}=4i+4$, and $b_{3i+1}$ equals either $4i+2$ or $4i+3$. They asked for the limiting proportion of the lower values. An earlier MathOverflow discussion~\cite{MO} contains proofs of the block structure and an empirical $40/60$ split. The numerical answer by Wolfgang interchanges the two rounding labels. We use the indices in the journal's equation (16), beginning at zero.
+\begin{theorem}
+For the pair defined above,
+\[
+ \lim_{N\to\infty}\frac{1}{N}\#\{0\le i<N:b_{3i+1}=4i+2\}=\frac25 .
+\]
+\end{theorem}
+
+Define a binary sequence by
+\[
+ e_{3i}=0,\qquad e_{3i+1}=1-e_i,\qquad
+ e_{3i+2}=1-e_{2i+1}.
+\]
+The indices on the right are smaller than those on the left. Now put
+\[
+ A_i=4i+2+e_i,\qquad
+ (B_{3i},B_{3i+1},B_{3i+2})=(4i+1,4i+3-e_i,4i+4).
+\]
+In each block of four positive integers the middle two are divided between $A$ and $B$. Both sequences increase strictly and cover the positive integers without overlap. Substituting the three residue classes of $n$ gives $A_n=B_n+B_{2n}$. For instance, at $n=3i+2$ the sum is $(4i+4)+(8i+7-e_{2i+1})=12i+11-e_{2i+1}=A_{3i+2}$.
+
+The pair is unique, as in the original paper. Suppose $a_u=A_u$ for $u<n$. Every term $b_j$ for $j\le2n$ lies below $a_n=b_n+b_{2n}$, and likewise $B_j<A_n$. Compare these two prefixes in order. If $b_j<B_j$, then $b_j<A_n$. It cannot belong to $A$ because all earlier $A$ terms agree with the corresponding $a$ terms. Thus it equals some $B_t$ with $t<j$. The already matched prefixes give $b_t=b_j$, contradicting strict increase. The opposite inequality is excluded by interchanging the two pairs. Hence $a_n=A_n$ as well. In particular $e_i$ is exactly the indicator of the lower value.
+
+\section{A centered sum on arithmetic progressions}
+Put $w(i)=5e_i-2$. The three recurrences become
+\[
+ w(3i)=-2,\qquad w(3i+1)=1-w(i),\qquad
+ w(3i+2)=1-w(2i+1).
+\]
+Write $T(a,d,n)=\sum_{j=0}^{n-1}w(a+dj)$ for nonnegative $a$ and positive $d$. If $3\nmid d$, the terms at positions $3j,3j+1,3j+2$ meet all three residue classes. For some fixed offsets $u$ and $v$, their sum is
+\[
+ -w(u+dj)-w(v+2dj).
+\]
+Indeed, if $a+dr=3u+1$ with $r\in\{0,1,2\}$, the residue-one indices reduce to the progression $u+dj$. If $a+dr'=3m+2$, the residue-two indices reduce to $2m+1+2dj$, so $v=2m+1$. The three constants $-2,1,1$ cancel. The steps $d$ and $2d$ both remain prime to three.
+
+Consequently $T(a,d,3n)=-T(u,d,n)-T(v,2d,n)$. Since $|w|\le3$, induction gives the uniform bound
+\[
+ |T(a,d,3^k)|\le 3\cdot2^k .
+\]
+For $N=q3^k+r$ with $0\le r<3^k$, splitting an ordinary prefix into $q$ such blocks and a remainder gives
+\[
+ \frac{|T(0,1,N)|}{N}\le3(2/3)^k+\frac{3\cdot3^k}{N}.
+\]
+Fix $k$ and let $N$ grow, then let $k$ grow. The centered average tends to zero. Since $T(0,1,N)=5\sum_{i<N} e_i-2N$, the asserted density follows.
+
+\paragraph{Verification.}
+The Lean theorem starts with arbitrary increasing complementary sequences and the original equation. It proves the epsilon definition of this limit. The independent checker constructs 100,000 terms of $a$ directly by filling the increasing complement $b$. It also finds 400,036 lower values in the first million recurrence values and checks the finite residue classes through modulus $3^{10}$.
+\begin{thebibliography}{9}
+\bibitem{KM} C. Kimberling and P. J. C. Moses, Complementary equations with advanced subscripts, \emph{J. Integer Seq.} \textbf{24} (2021), Article 21.3.3, Theorem 17 and Conjecture 19. \href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Journal article}.
+\bibitem{MO} \emph{Simple-looking sequences A and B defined by a complementary equation}, MathOverflow question 336348 (2019), answers by I. Bogdanov, Deld, J. B. Dobson and Wolfgang. \href{https://mathoverflow.net/questions/336348}{Discussion and dated answers}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,65 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Conjecture 19. The limiting proportion of si ’s of the form 4i + 2 is 2/5. | **Definition (`lowerCount`):** Given a function $s$ from the natural numbers $\mathbb{N} = \{0, 1, 2, \dots\}$ to $\mathbb{N}$, `lowerCount s` is a function from $\mathbb{N}$ to $\mathbb{N}$ defined recursively by: - At $0$: `lowerCount s 0` equals $0$. - At $n + 1$ (for any natural number $n \in \mathbb{N}$): `lowerCount s (n + 1)` equals `lowerCount s n` plus $1$ if $s(n) = 4n + 2$, and plus $0$ otherwise (if $s(n) \neq 4n + 2$). **Theorem (`check_lowerCount`):** Let $f : \mathbb{N} \to \mathbb{N}$ be the function that maps each natural number index $i \in \mathbb{N}$ to the $i$-th element (0-indexed) of the finite list $[3, 6, 11, 15, 19, 22]$ when $0 \le i < 6$ (specifically, $0 \mapsto 3$, $1 \mapsto 6$, $2 \mapsto 11$, $3 \mapsto 15$, $4 \mapsto 19$, $5 \mapsto 22$), and maps $i$ to the default value $0$ when $i \ge 6$. Then `lowerCount f 6` equals $2$. **Proposition:** For all functions $a : \mathbb{N} \to \mathbb{N}$ and $b : \mathbb{N} \to \mathbb{N}$ (where $\mathbb{N} = \{0, 1, 2, \dots\}$), if: 1. $a$ is strictly monotone (for all $m, n \in \mathbb{N}$, if $m < n$, then $a(m) < a(n)$), 2. $b$ is strictly monotone (for all $m, n \in \mathbb{N}$, if $m < n$, then $b(m) < b(n)$), 3. $b(0) = 1$, 4. for every natural number $n \in \mathbb{N}$, both $0 < a(n)$ and $0 < b(n)$, 5. for all natural numbers $i, j \in \mathbb{N}$, $a(i) \neq b(j)$, 6. for every natural number $x \in \mathbb{N}$, if $0 < x$, then there exists a natural number $i \in \mathbb{N}$ such that $a(i) = x$, or there exists a natural number $j \in \mathbb{N}$ such that $b(j) = x$, and 7. for every natural number $n \in \mathbb{N}$, $a(n) = b(n) + b(2n)$, then for every real number $\varepsilon \in \mathbb{R}$, if $0 < \varepsilon$, then there exists a natural number $N_0 \in \mathbb{N}$ such that for every natural number $N \in \mathbb{N}$, if $N_0 \le N$ and $0 < N$, then $$\left\| \frac{\operatorname{lowerCount}(i \mapsto b(3i + 1),\, N)}{N} - \frac{2}{5} \right\| < \varepsilon,$$ where $i \mapsto b(3i + 1)$ is the function from $\mathbb{N}$ to $\mathbb{N}$ mapping each $i \in \mathbb{N}$ to $b(3i + 1)$, both $\operatorname{lowerCount}(i \mapsto b(3i + 1), N)$ and $N$ are cast from $\mathbb{N}$ to $\mathbb{R}$, and the division, subtraction, $2/5$, and absolute value are taken in $\mathbb{R}$. | gemini-4-neon-high · PASS · The specification faithfully formalizes Conjecture 19 of Kimberling and Moses (JIS 24 (2021), Article 21.3.3, pp. 1, 2, 13, 15) without pre-reduction, and the blind translation matches the locked Lean specification accurately. Specifically: (1) Domains, admissibility, and complementary pair conditions match pp. 1-2 and Theorem 17 (p. 13): a, b : N -> N (zero-indexed, matching N0 = N U {0}) are strictly increasing (StrictMono), take positive integer values (0 < a n and 0 < b n, matching N = {1, 2, ...}), are disjoint (a i != b j), cover every positive integer (0 < x -> (exists i, a i = x) or (exists j, b j = x), which together with strict monotonicity ensures infinite complements), satisfy the initial condition b 0 = 1, and obey the raw complementary equation a n = b n + b (2*n) for all n >= 0. Because a unique solution exists (established in the paper on p. 2 and constructively witnessed by KM.A, KM.B in the proof), the universal quantification over all admissible pairs (a, b) is non-vacuous and faithfully targets the unique solution. (2) No pre-reduction appears in the specification: neither Theorem 17's congruence bounds (4i+2 <= b_{3i+1} <= 4i+3, etc.) nor the recursive bit/weight characterization is assumed in the spec; all reductions are properly placed inside namespace KM in the proof. (3) The irregular subsequence s(i) = b(3*i+1) from equation (16) (p. 15), the indicator count lowerCount checking s n = 4*n + 2 over prefixes 0 <= i < N, and the epsilon-N natural-density limit equal to 2/5 (with 0 < N preventing division by zero at N = 0) match Conjecture 19 in exact statement and prove polarity. (4) The cited published example s(i) = (3, 6, 11, 15, 19, 22, ...) from equation (16) is directly checked by check_lowerCount, confirming that 2 of the first 6 entries (6 at i=1 and 22 at i=5, matching the 0-based indexing of Theorem 17 and equation (16)) satisfy s(i) = 4i + 2. |
+
+Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3. Conjecture 19 and equation (16), p. 15. Theorem 17, p. 13, defines the unique complementary pair in the conjecture. The definition of complementary increasing sequences in positive integers appears on p. 2.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 7c8a941d1926cb7b2e5044bd556f7dc5a07b792c44186450f03b71c06caa6009
+Proof.lean SHA256 66572a1e7cc32da678b1c338c29785beb40b96ea084598220eb19edbc1d236c8
+verify.py SHA256 784dba2878e152a5e290891f4757115a19a1d77491c049f0bdb589137c11e103
+Independent checker: exit 0
+{
+ "greedy_A": 100000,
+ "greedy_B": 199999,
+ "indicator_tests": 1000000,
+ "number_of_ones": 400036,
+ "first_one_based": [
+  2,
+  6,
+  8,
+  11,
+  14,
+  15,
+  18,
+  20,
+  24,
+  26,
+  29,
+  33,
+  35,
+  38,
+  42,
+  45,
+  47,
+  48,
+  50,
+  51
+ ],
+ "gap_witnesses": {
+  "4": [
+   1,
+   5
+  ],
+  "2": [
+   5,
+   7
+  ],
+  "3": [
+   7,
+   10
+  ],
+  "1": [
+   13,
+   14
+  ],
+  "5": [
+   68,
+   73
+  ]
+ },
+ "exact_classes_to_modulus": 59049,
+ "mutation_rejected": true
+}

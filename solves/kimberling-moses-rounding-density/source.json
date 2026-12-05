@@ -1,0 +1,34 @@
+{
+  "target_id": "jis:21.3.3#19",
+  "title": "Complementary Equations with Advanced Subscripts",
+  "direction": "prove",
+  "verbatim": "Conjecture 19. The limiting proportion of si ’s of the form 4i + 2 is 2/5.",
+  "locator": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3. Conjecture 19 and equation (16), p. 15. Theorem 17, p. 13, defines the unique complementary pair in the conjecture. The definition of complementary increasing sequences in positive integers appears on p. 2.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf",
+  "pages": [
+    1,
+    2,
+    13,
+    15
+  ],
+  "supporting_quotes": [
+    "Theorem 17. The solution of the complementary equation an = bn + b2n , with b0 = 1,",
+    "(an ) and (bn ) are strictly increasing complementary sequences",
+    "Let N = {1, 2, . . .} and N0 = N ∪ {0}."
+  ],
+  "examples": {
+    "lowerCount": {
+      "assertion": "lowerCount (List.getD [3,6,11,15,19,22] · 0) 6 = 2",
+      "published": "s(i) := (b3i+1 ) = (3, 6, 11, 15, 19, 22, 27, 30, 35, 39, 42, 47, 51, 54, 67, . . .),",
+      "locator": "Equation (16), p. 15. Of its first six entries, 6 and 22 equal 4i+2 at zero-based indices 1 and 5."
+    }
+  },
+  "raw_object": {
+    "source_quote": "Conjecture 19. The limiting proportion of si ’s of the form 4i + 2 is 2/5.",
+    "encoding": "The original positive complementary pair is strictly increasing, disjoint and covers every positive integer. Its initial term and defining equation are imposed directly. The counter records occurrences of the stated form in the published irregular sequence s(i)=b(3i+1). The epsilon condition is the natural-density limit on prefixes beginning at i=0, the convention of equation (16).",
+    "definitions": {
+      "lowerCount": "Conjecture 19. The limiting proportion of si ’s of the form 4i + 2 is 2/5."
+    },
+    "reductions_in_spec": []
+  }
+}
