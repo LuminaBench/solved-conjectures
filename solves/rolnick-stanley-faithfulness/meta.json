@@ -1,0 +1,28 @@
+{
+  "original_authors": [
+    "David Rolnick"
+  ],
+  "original_paper_title": "On the classification of Stanley sequences",
+  "source_id": "1408.1940",
+  "source_url": "https://arxiv.org/abs/1408.1940v1",
+  "source_version": "1408.1940v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "rolnick-stanley-faithfulness",
+  "title": "A regular Stanley sequence missing a small member of its core",
+  "short_title": "A counterexample to Stanley sequence faithfulness",
+  "source_location": "Conjecture 2.11, p. 9, arXiv:1408.1940v1 (2014). The conjecture is absent from the 2017 journal edition.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Changing three entries in the first block produces a regular Stanley sequence whose independent core contains 3. The new sequence misses 3 even though the largest integer omitted by its core is 18. The construction gives examples with arbitrarily large character.",
+  "statement_markdown": "Rolnick’s 2014 preprint Conjecture 2.11 fails. A regular Stanley sequence of character 19 and shift 1 lacks the core term 3 below the largest omitted integer 18.",
+  "check_summary": "Independent direct greedy enumeration through 10,000 checks both sequences, all 68 modular covers and 64 repair cases. Lean proves the greedy rules and block recurrences at every required index.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

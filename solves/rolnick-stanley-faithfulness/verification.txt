@@ -1,0 +1,90 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Definition. Let S(A) = {an } and S(A′ ) = {a′n } be Stanley sequences. We say that S(A) is faithful to S(A′ ) if, for each a′n < ω(A′ ) there exists some m for which am = a′n . Conjecture 2.11. Every regular sequence is faithful to its core. | **Definition (`blockIndex`)** For every natural number $k \in \mathbb{N}$ (where $\mathbb{N} = \{0, 1, 2, \dots\}$) and every integer $s \in \mathbb{Z}$, `blockIndex(k, s)` is the natural number obtained by computing the integer $2^k - s$ (with $2$ viewed as an integer raised to the natural-number exponent $k$) and converting that integer to a natural number by clamping negative values to $0$ (that is, $2^k - s$ if $2^k - s \ge 0$, and $0$ if $2^k - s < 0$). **Theorem (`check_blockIndex`)** `blockIndex(3, 0)` equals $8$ (as natural numbers, with $3 \in \mathbb{N}$ and $0 \in \mathbb{Z}$). **Proposition** There exist functions $a : \mathbb{N} \to \mathbb{N}$ and $f : \mathbb{N} \to \mathbb{N}$, and integers $s \in \mathbb{Z}$ and $\mathrm{chi} \in \mathbb{Z}$, such that all three of the following conditions hold: 1. For every function $g : \mathbb{N} \to \mathbb{N}$, if $g = a$ or $g = f$, then all four of the following hold: - $g(0) = 0$. - $g$ is strictly increasing: for all natural numbers $x, y \in \mathbb{N}$, if $x < y$, then $g(x) < g(y)$. - For all natural numbers $i, j, k \in \mathbb{N}$, if $i < j$ and $j < k$, then $g(i) + g(k) \ne 2 \cdot g(j)$. - There exists a natural number $N \in \mathbb{N}$ such that for every natural number $n \in \mathbb{N}$ with $n \ge N$, $g(n + 1)$ is the least element of the set $$S_g(n) = \{ z \in \mathbb{N} \mid g(n) < z \text{ and for all } i, j \in \mathbb{N}, \text{ if } i < j \text{ and } j \le n, \text{ then } g(i) + z \ne 2 \cdot g(j) \};$$ that is, $g(n + 1) \in S_g(n)$ and for every natural number $z \in S_g(n)$, $g(n + 1) \le z$. 2. There exists a natural number $L \in \mathbb{N}$ such that for every natural number $k \in \mathbb{N}$ with $k \ge L$, all four of the following hold: - For every natural number $i \in \mathbb{N}$, if $i < 2^k$, then $f(2^k + i) = f(2^k) + f(i)$ (in $\mathbb{N}$). - Viewed as integers in $\mathbb{Z}$, $f(2^k) = 2 \cdot f(2^k - 1) - \mathrm{chi} + 1$, where $2^k - 1$ is evaluated using truncated natural-number subtraction in $\mathbb{N}$. - For every natural number $i \in \mathbb{N}$, if $i < 2^k$, then $a(\mathrm{blockIndex}(k, s) + i) = a(\mathrm{blockIndex}(k, s)) + f(i)$ (in $\mathbb{N}$). - Viewed as integers in $\mathbb{Z}$, $a(\mathrm{blockIndex}(k, s)) = 2 \cdot a(\mathrm{blockIndex}(k, s) - 1) - \mathrm{chi} + 1$, where $\mathrm{blockIndex}(k, s) - 1$ is evaluated using truncated natural-number subtraction in $\mathbb{N}$ (yielding $0$ if $\mathrm{blockIndex}(k, s) = 0$). 3. There exist natural numbers $w \in \mathbb{N}$ and $i \in \mathbb{N}$ such that all three of the following hold: - $w$ is the greatest element of the set $$T = \{ z \in \mathbb{N} \mid (\text{for all } j \in \mathbb{N},\; f(j) \ne z) \text{ and } (\text{for all } j, k \in \mathbb{N}, \text{ if } j < k, \text{ then } f(j) + z \ne 2 \cdot f(k)) \};$$ that is, $w \in T$ and for every natural number $z \in T$, $z \le w$. - $f(i) < w$ (strict inequality in $\mathbb{N}$). - For every natural number $m \in \mathbb{N}$, $a(m) \ne f(i)$. | gemini-4-neon-high · PASS · The literal blind translation accurately matches locked_spec across all definitions, domains, quantifiers, and truncation/clamping semantics, and locked_spec faithfully formalizes the disproof of Conjecture 2.11 from Rolnick (arXiv:1408.1940v1, pp. 1, 2, 4, 7, 8, 9) without pre-reduction. Specifically: (1) Polarity and target match the 'disprove' direction of Conjecture 2.11 ('Every regular sequence is faithful to its core'), asserting the existence of Stanley sequences a and f, shift s : Int, and shared character chi : Int such that f is independent with character chi, a is regular with core f and shift s, w is the greatest element of O(A'), and some core term f i < w is absent from a. (2) Both a and f are required to be strictly increasing 3-free sequences in N starting at 0 (matching the paper's p. 4 root-position convention, and strictly strengthening a disproof) that follow the literal p. 1 greedy Stanley sequence rule via IsLeast past a finite seed N; the covering-based characterization (greedy_enum) and mod-84 ternary construction are kept properly in the proof rather than pre-reduced into the spec. (3) Independence of f and regularity of a match the published block recurrences on pp. 2 and 7; although blockIndex k s clamps ((2:Z)^k - s).toNat at 0 and subtracts 1 in N, universal quantification over all k >= L ensures that for all k large enough that 2^k - s >= 1 (which still satisfies k >= L), blockIndex k s and blockIndex k s - 1 coincide exactly with the integer indices 2^k - s and 2^k - s - 1, preventing spurious witnesses. Likewise 2^k >= 1 for all k : Nat, so 2^k - 1 never underflows. (4) The omitted set O(A') and omega(A') are encoded directly from p. 4 via IsGreatest on nonnegative integers neither in the range of f nor expressible as 2 * f k - f j for j < k (equivalently f j + z = 2 * f k in N since f j < f k), and non-faithfulness directly negates the p. 9 definition. (5) The sole helper definition blockIndex is checked against the cited published example (Example 2.5, p. 8: blockIndex 3 0 = 8 for block Gamma_3 of S(0,1,4) with sigma = 0). |
+
+Conjecture 2.11 on p. 9 of the original arXiv:1408.1940v1 (2014). Definitions on pp. 1, 2, 4, and 9. The later European Journal of Combinatorics edition omits this conjecture.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 a9706c179310a3c952c8176b0849be4ac2bfc432ff0437598f0988bb80d26149
+Proof.lean SHA256 dcb7054b0a2d539a774df24928e57a5b58160919dae076ce09fa1c01bcfd7ceb
+verify.py SHA256 06fda8c80874b123d4a9aab476283585eb5f148fae39772132c7f9ba296a9304
+Independent checker: exit 0
+{
+  "modulus": 84,
+  "core_modular_covers": 68,
+  "new_residues": [
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      4,
+      0,
+      3
+    ],
+    [
+      28,
+      0,
+      51
+    ]
+  ],
+  "repairs": 64,
+  "max_repair_lower": 107,
+  "core_omitted": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "changed_omitted": [
+    3,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    70,
+    79,
+    82,
+    83,
+    97,
+    98,
+    101,
+    102
+  ],
+  "raw_seed": [
+    0,
+    1,
+    4,
+    5,
+    19,
+    20,
+    22,
+    23,
+    28,
+    29,
+    31,
+    32,
+    47,
+    48,
+    50,
+    84,
+    85,
+    87,
+    88,
+    103
+  ],
+  "independent_greedy_agreements": 20002
+}

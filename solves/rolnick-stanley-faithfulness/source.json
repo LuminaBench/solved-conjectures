@@ -1,0 +1,39 @@
+{
+  "title": "On the classification of Stanley sequences",
+  "target_id": "1408.1940#2.11",
+  "direction": "disprove",
+  "locator": "Conjecture 2.11 on p. 9 of the original arXiv:1408.1940v1 (2014). Definitions on pp. 1, 2, 4, and 9. The later European Journal of Combinatorics edition omits this conjecture.",
+  "verbatim": "Definition. Let S(A) = {an } and S(A′ ) = {a′n } be Stanley sequences. We say that S(A) is faithful to S(A′ ) if, for each a′n < ω(A′ ) there exists some m for which am = a′n . Conjecture 2.11. Every regular sequence is faithful to its core.",
+  "pdf_url": "https://arxiv.org/pdf/1408.1940v1",
+  "pages": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9
+  ],
+  "examples": {
+    "blockIndex": {
+      "assertion": "blockIndex 3 0 = 8",
+      "published": "As with most regular sequences we will consider, σ = 0.",
+      "locator": "Example 2.5 p. 8, Γ₃ at index eight of S(0,1,4) with zero shift."
+    }
+  },
+  "supporting_quotes": [
+    "A set of non-negative integers is 3-free if no three elements form an arithmetic progression.",
+    "smallest integer greater than an such that {a0 , . . . , an+1 } is 3-free.",
+    "We say that a Stanley sequence S(A) = {an } is independent if there exists a constant",
+    "We say that a Stanley sequence S(A) = {an } is regular if there exist constants λ, σ",
+    "hold whenever 0 ≤ i < 2k .",
+    "We let ω(A) denote the largest element of O(A)."
+  ],
+  "raw_object": {
+    "source_quote": "We refer to the sequence {a′n } as the core of S(A) and the constant σ as the shift index.",
+    "encoding": "Strictly increasing natural-number sequences represent the nonnegative integer sets. Distinct increasing triples may not be in arithmetic progression and after a seed the next term is the least legal extension. The shared character and signed shift index appear in the published independent and regular block equations. IsGreatest selects the greatest nonnegative integer outside the core that cannot be covered by two distinct core elements. The witness is a smaller core member missing from the regular sequence.",
+    "definitions": {
+      "blockIndex": "We refer to the sequence {a′n } as the core of S(A) and the constant σ as the shift index."
+    },
+    "reductions_in_spec": []
+  }
+}

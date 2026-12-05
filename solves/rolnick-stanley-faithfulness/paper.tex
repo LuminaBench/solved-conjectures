@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{A regular Stanley sequence missing a small member of its core}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+David Rolnick conjectured in 2014 that every regular Stanley sequence is faithful to its core. Faithfulness requires the sequence to contain each core member strictly below the largest integer omitted by the core. We construct a regular sequence with character 19 and shift index 1 whose independent core contains 3 and omits 18, although the regular sequence lacks 3. A ternary product gives infinitely many such examples. The conjecture occurs on printed page 9 of the author's preprint. The journal edition omits it and gives the number 2.11 to a proposition concerning the character~\cite{rolnick}.
+\end{abstract}
+\section*{Construction}
+
+Write \(T\) for the nonnegative integers whose ternary digits lie in \(\{0,1\}\). Take \(q=84\) and use the following two residue sets.
+
+\[
+\begin{aligned}
+F&=\{0,1,3,4,19,20,22,23,28,29,31,32,47,48,50,51\},\\
+G&=\{0,1,4,5,19,20,22,23,28,29,31,32,47,48,50\}.
+\end{aligned}
+\]
+
+Let \(C=qT+F\). Replace the initial block \(F\) of \(C\) by \(G\), leaving each positive block \(qt+F\) in place for \(t\in T\). Call the resulting set \(S\). Its greedy seed is \(G\cup\{84,85,87,88,103\}\). The seed for \(C\) is \(F\).
+
+An integer \(n\) is covered by a set if \(n=2y-x\) for members \(x<y\). An omitted integer belongs neither to the set nor to the integers it covers. A 3-free set with a finite initial segment as seed agrees with the greedy continuation precisely when it covers every missing integer beyond that seed. Indeed, a covering pair always precedes the integer it covers.
+
+\section*{The independent core}
+
+Two finite properties of \(F\) suffice. First, \(2b-a\equiv c\pmod{84}\) with \(a,b,c\in F\) forces \(a=b=c\). Second, every residue outside \(F\) has a representation \(2b-a\pmod{84}\) with \(a<b\) in \(F\). Both follow by direct comparison of the displayed sixteen integers. The second comparison checks all 68 remaining residues. This is the modular construction of Moy and Rolnick~\cite{moy}.
+
+The set \(T\) is 3-free. In any equation \(X+Z=2Y\) in \(T\), reduction modulo 3 forces all three lowest digits to agree, and division by 3 repeats the argument. Every \(d\ge 0\) also admits \(d=2Y-X\) with \(X,Y\in T\) and \(X\le Y\). Construct \((X,Y)\) digitwise by sending the digits \(0,1,2\) to \((0,0),(1,1),(0,1)\), respectively. The inequality is strict when \(d\notin T\).
+
+Reducing any progression in \(C\) modulo 84 forces equal residues and then a progression in \(T\). To cover a missing integer \(qt+e\ge q\) with \(e\notin F\), choose \(a<b\) in \(F\) with \(2b-a=e+qc\). The integer \(c\) is either 0 or 1. Represent \(t-c=2Y-X\) as above. The required endpoints are \(qX+a<qY+b\). If \(e\in F\), then \(t\notin T\), and the strict representation of \(t\) gives a cover with both residues \(e\). Checking the initial block gives exactly the omitted integers \(9,10,\ldots,18\), all below the maximum seed member 51. Thus \(C\) is a Stanley sequence.
+
+\section*{Repairing the affected progressions}
+
+In passing from \(C\) to \(S\), two members, 3 and 51, disappear and one member, 5, enters. Checking every integer through 700 directly gives a 3-free initial segment of \(S\). Its omitted integers in this range are
+
+\[
+3,11,12,13,14,15,16,17,18,70,79,82,83,97,98,101,102.
+\]
+
+Consider an arithmetic progression \(x<y<n\) in \(S\) with \(n>700\). Since \(y>350\), both \(y\) and \(n\) are in \(C\). Its first member must be 5. Write \(y=84t+f\), so \(t>0\). The only possibilities with \(2f-5\bmod 84\in F\) are \((f,2f-5)=(3,1),(4,3),(28,51)\). In all three cases the quotient of \(n\) is \(2t\), which has a ternary digit 2 because \(0<t\in T\). This excludes the proposed progression.
+
+For coverage, take \(n>700\) outside \(S\). It also lies outside \(C\). Choose a cover in \(C\). Its middle member has the form \(84t+f>350\), with \(t\ge4\) and \(t\in T\). If the smaller endpoint has disappeared, denote it by \(a\in\{3,51\}\). Write \(i=t\bmod3\). For each of the 64 triples \((i,f,a)\in\{0,1\}\times F\times\{3,51\}\), the following finite condition holds.
+
+\[
+\exists\ v\in\{0,1\},\ h\in F,\ x\in S\cap[0,107]\quad
+x=168(v-i)+2h-2f+a.
+\]
+
+To check the condition, iterate over the 32 pairs \((v,h)\), evaluate the displayed expression and check the stated range and membership. Replace the units digit of \(t\) by \(v\), obtaining \(t'=t-i+v\in T\). Since \(t'\ge3\), the new middle endpoint \(84t'+h\) is a member of \(S\) greater than \(x\). The finite identity gives \(2(84t'+h)-x=n\). This proves coverage beyond 700. All omitted integers listed above precede 103, so \(S\) agrees with the greedy continuation from the stated twenty-term seed.
+
+\section*{Identifying the core}
+
+Let \(c_j,s_j\) denote the increasing enumerations of \(C,S\), starting at index zero. The \(m\)-th element of \(T\) is obtained by reading the binary expansion of \(m\) in base 3. The sixteen residues per block therefore give, for \(k\ge4\) and \(0\le i<2^k\),
+
+\[
+c_{2^k}=84\,3^{k-4},\quad
+c_{2^k-1}=42(3^{k-4}-1)+51,\quad
+c_{2^k+i}=c_{2^k}+c_i.
+\]
+
+In particular \(c_{2^k}=2c_{2^k-1}-19+1\), proving independence with character 19. After the first block, \(s_j=c_{j+1}\) for every \(j\ge15\). Hence for \(k\ge5\) and \(0\le i<2^k\),
+
+\[
+s_{2^k-1+i}=s_{2^k-1}+c_i,\qquad
+s_{2^k-1}=2s_{2^k-2}-19+1.
+\]
+
+These are the defining recurrences for regularity with shift 1 and core \(C\). Rolnick's uniqueness proposition identifies \(C\) as the core. Its member 3 lies strictly below its largest omitted integer 18. The set \(S\) lacks 3, proving the claimed failure of faithfulness.
+
+\clearpage
+\section*{Infinitely many characters}
+
+For any set \(X\), put \(D(X)=\{3x,3x+1:x\in X\}\). If \(X\) is a Stanley sequence, so is \(D(X)\). In a progression, reduction modulo 3 forces all three digits to agree and descends to \(X\). For a missing number \(3m+r\) with \(r=0,1\), coverage is equivalent to coverage of \(m\) in \(X\). For \(r=2\), a member \(m\in X\) gives the covering pair \(3m,3m+1\), and a representation \(m=2b-a\), \(a<b\), gives \(3a,3b+1\). Thus all sufficiently large missing integers are covered.
+
+Doubling the number of indices multiplies the shift by 2. The new pair of terms at indices \(2j,2j+1\) has values \(3x_j,3x_j+1\); the second regularity recurrence therefore multiplies the character by 3. The first recurrence gives the new core \(D(C)\). A lost core member \(p\) gives the lost member \(3p\), and an omitted core integer \(u>p\) gives the omitted integer \(3u+1\). Iteration produces failures of faithfulness with pairwise distinct characters \(19\cdot3^j\), \(j\ge0\).
+
+The accompanying Python checker exhausts the two modular tests, the 64 repair conditions, the complete initial comparison through 700 and an independent greedy replay through 10,000.
+\begin{thebibliography}{9}
+\bibitem{rolnick} D. Rolnick, \emph{On the classification of Stanley sequences},
+\href{https://arxiv.org/abs/1408.1940v1}{arXiv:1408.1940v1} (2014), Conjecture 2.11, p.~9.
+Journal edition: \emph{European Journal of Combinatorics} \textbf{59} (2017), 51--70.
+\bibitem{moy} R. A. Moy and D. Rolnick, \emph{Novel structures in Stanley sequences},
+\href{https://arxiv.org/abs/1502.06013}{arXiv:1502.06013} (2015).
+\end{thebibliography}
+\end{document}
