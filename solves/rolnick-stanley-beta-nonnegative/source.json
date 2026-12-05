@@ -1,0 +1,40 @@
+{
+  "title": "On the classification of Stanley sequences",
+  "target_id": "1408.1940#2.8",
+  "direction": "prove",
+  "locator": "Conjecture 2.8, arXiv v1 p. 9 and European Journal of Combinatorics 59 (2017), 51–70. Definitions in sections 1 and 2.",
+  "verbatim": "Conjecture 2.8. β(A) ≥ 0 for all regular Stanley sequences S(A).",
+  "pdf_url": "https://arxiv.org/pdf/1408.1940v1",
+  "pages": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9
+  ],
+  "examples": {
+    "blockIndex": {
+      "assertion": "blockIndex 3 0 = 8",
+      "published": "As with most regular sequences we will consider, σ = 0.",
+      "locator": "Example 2.5 p. 8, Γ₃ at index eight of S(0,1,4) with zero shift."
+    }
+  },
+  "supporting_quotes": [
+    "A set of non-negative integers is 3-free if no three elements form an arithmetic progression.",
+    "smallest integer greater than an such that {a0 , . . . , an+1 } is 3-free.",
+    "We say that a Stanley sequence S(A) = {an } is independent if there exists a constant",
+    "We say that a Stanley sequence S(A) = {an } is regular if there exist constants λ, σ",
+    "Note that while α(A) and β(A) must evidently be rational",
+    "hold whenever 0 ≤ i < 2k .",
+    "a2k −σ(A) = α · 3k + β · 2k ."
+  ],
+  "raw_object": {
+    "source_quote": "We refer to the sequence {a′n } as the core of S(A) and the constant σ as the shift index.",
+    "encoding": "The sequences consist of nonnegative strictly increasing integers. All triples are tested for an arithmetic progression. After a finite seed, the next term is the least extension preserving 3-freeness. The next hypothesis gives the source’s eventual independent and regular block equations, with its two equations defining the rational coefficients. The shift has unrestricted integer sign. The toNat convention applies only to indexing, and all displayed laws are eventual.",
+    "definitions": {
+      "blockIndex": "We refer to the sequence {a′n } as the core of S(A) and the constant σ as the shift index."
+    },
+    "reductions_in_spec": []
+  }
+}

@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\dilate}[2]{#1\mathbin{\cdot}#2}
+\title{The secondary coefficient of a regular Stanley sequence}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A regular Stanley sequence has an independent core. At the start of each
+sufficiently large block its value is $\alpha 3^k+\beta 2^k$, while
+the corresponding value of the core is $\alpha 3^k$.
+We prove Rolnick's conjecture that $\beta\ge0$.
+If a block begins below its core counterpart, the deficit doubles at each
+successive level. Greediness in the core supplies all residue classes needed
+to turn this growing deficit into a three-term arithmetic progression.
+\end{abstract}
+
+\section{The conjecture}
+A Stanley sequence starts with a finite increasing list of nonnegative
+integers containing no nonconstant three-term arithmetic progression.
+After this seed, each new entry is the least integer greater than the current
+maximum that preserves this property. We use Rolnick's normalization in
+which the first entry is zero.
+
+Write $S=(a_n)_{n\ge0}$ for a regular Stanley sequence and
+$S'=(a'_n)_{n\ge0}$ for its independent core.
+Let $\sigma$ be its shift index and $\lambda$ the common character of $S$
+and $S'$. Put
+\[
+ F_k=\{a'_i:0\le i<2^k\},\quad m_k=\max F_k,\quad
+ c_k=a'_{2^k},\quad b_k=a_{2^k-\sigma}.
+\]
+Rolnick proved that $c_k=\alpha3^k$ and $b_k=\alpha3^k+\beta2^k$
+for all sufficiently large $k$ \cite[Prop.~2.6]{rolnick}.
+In the preprint, the expansion is Proposition~2.7
+\cite[p.~9]{preprint}. The sign of $\beta$ is Conjecture~2.8 in both
+editions. Rolnick and Venkataramana also stated the sign question in their study of the leading growth coefficient \cite[Sec.~4]{growth}.
+
+\begin{theorem}
+Every regular Stanley sequence has $\beta\ge0$.
+\end{theorem}
+
+Fix an index $l$ from which the defining identities for regularity and
+independence hold at every level. Their block identities read
+\[
+ F_{k+1}=F_k\cup(c_k+F_k),\qquad
+ 2m_k=c_k+\lambda-1,\qquad
+ B_k=b_k+F_k\quad(k\ge l),
+\]
+where $B_k$ consists of the $2^k$ successive entries of $S$ beginning at
+index $2^k-\sigma$. The final point of $B_k$ is $b_k+m_k$.
+The next block begins at $2(b_k+m_k)-\lambda+1$, by regularity. Applying
+the same calculation to the core gives
+\begin{equation}
+ b_{k+1}=2b_k+c_k,\qquad c_{k+1}=3c_k.\label{eq:rec}
+\end{equation}
+
+\section{Residues and ternary digits}
+Write $q=c_l$, $F=F_l$, and $M=\max F$. The integer $q$ is positive.
+For a set $E$, write $\dilate{2}{E}=\{2x:x\in E\}$, and use ordinary
+sumset notation for sums of independently chosen elements.
+Let $T_h$ consist of the integers with $h$ ternary digits in $\{0,1\}$,
+including leading zeros. Iterating the core block identity gives
+\begin{equation}
+ F_{l+h}=F+qT_h,\qquad
+ m_{l+h}-F_{l+h}=(M-F)+qT_h.\label{eq:digits}
+\end{equation}
+Indeed, each new block translates the preceding one by $q3^h$.
+The involution that complements each of the $h$ digits preserves $T_h$,
+which gives the second identity.
+
+\begin{lemma}
+With $H=\dilate{2}{F}+(M-F)+(M-F)$ and $C=\max H$, every integer
+$n$ satisfying $C\le n\le q(3^h-1)$ has a representation
+\[
+ n=2u+(M-v)+(M-w)+q(t_1+t_2),\quad
+ u,v,w\in F,\quad t_1,t_2\in T_h.
+\]
+\end{lemma}
+\begin{proof}
+Every core entry is congruent modulo $q$ to an element of $F$, by
+\eqref{eq:digits}. For a prescribed residue choose an integer beyond the
+core seed in that residue class. If it is a core entry $x$, write $x=2x-x$.
+Otherwise it was skipped by the greedy rule, so it is $2y-x$ for earlier
+core entries $x<y$. Indeed, when the first larger entry was chosen, this
+smaller candidate could only have been excluded by completing an arithmetic
+progression. Hence $\dilate{2}{F}-F$ meets every residue modulo $q$.
+A translate of this difference set is contained in $H$ by fixing $w\in F$,
+so $H$ also meets every residue.
+
+Choose $h_0\in H$ congruent to $n$. Since $0\le h_0\le C\le n$,
+the integer $(n-h_0)/q$ lies between $0$ and $3^h-1$.
+Split each of its ternary digits as a sum of two digits from $\{0,1\}$.
+This gives $t_1,t_2\in T_h$ with the required sum.
+\end{proof}
+
+\section{The progression across consecutive blocks}
+Suppose $b_l<c_l$ and put $\delta=c_l-b_l$. By \eqref{eq:rec},
+$c_{l+j}-b_{l+j}=2^j\delta$ for every $j\ge0$. Set $k=l+h+1$.
+The difference between the final point of $B_{k-1}$ and $b_k-m_k$ is
+\begin{align*}
+ D&=b_{k-1}+m_{k-1}-(b_k-m_k)\\
+  &=\tfrac12(c_k-b_k)+\lambda-1
+   =2^h\delta+\lambda-1.
+\end{align*}
+Choose $h$ sufficiently large that $C\le D\le q(3^h-1)$. For an explicit
+choice, $h=2(C+\delta+|\lambda|+q+2)$ works by the binomial bound
+$3^h\ge 2^h+h2^{h-1}$.
+
+Apply the lemma to $D$. By \eqref{eq:digits} and $T_h\subseteq T_{h+1}$,
+the two terms $(M-v)+qt_1$ and $(M-w)+qt_2$ are deficits from
+$m_k$ and $m_{k-1}$, respectively. Since $F\subseteq F_k$, this gives
+$u,v'\in F_k$ and $w'\in F_{k-1}$ such that
+\[
+ D=2u+(m_k-v')+(m_{k-1}-w').
+\]
+Substituting the definition of $D$ yields
+\[
+ b_{k-1}+w'=2(b_k+u)-(b_k+v').
+\]
+The first term $b_{k-1}+w'$ comes from the preceding block, so it is strictly
+smaller than $b_k+u$. The equality forces $b_k+u<b_k+v'$. These three
+entries of $S$ form a nonconstant arithmetic progression, a contradiction.
+We have proved $b_l\ge c_l$ at every sufficiently large level $l$.
+Since $b_l-c_l=\beta2^l$, the theorem follows.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{rolnick}
+D.~Rolnick, \href{https://doi.org/10.1016/j.ejc.2016.06.004}{On the
+classification of Stanley sequences}, \emph{European J. Combin.}
+\textbf{59} (2017), 51--70.
+\bibitem{preprint}
+D.~Rolnick, \emph{On the classification of Stanley sequences},
+\href{https://arxiv.org/abs/1408.1940v1}{arXiv:1408.1940v1}, 2014.
+\bibitem{growth}
+D.~Rolnick and P.~S. Venkataramana,
+\href{https://doi.org/10.1016/j.disc.2015.04.006}{On the growth of Stanley
+sequences}, \emph{Discrete Math.} \textbf{338} (2015), 1928--1937.
+\end{thebibliography}
+\end{document}

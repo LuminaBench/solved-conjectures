@@ -1,0 +1,998 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Conjecture 2.8. β(A) ≥ 0 for all regular Stanley sequences S(A). | **Definition `blockIndex`:** Given a natural number $k \in \mathbb{N}$ (where $\mathbb{N} = \{0, 1, 2, \dots\}$) and an integer $s \in \mathbb{Z}$, `blockIndex k s` is the natural number in $\mathbb{N}$ obtained by computing $2^k - s$ in the integers $\mathbb{Z}$ and applying `.toNat` (which yields $2^k - s$ as a natural number when $2^k - s \ge 0$, and $0$ when $2^k - s < 0$). **Theorem `check_blockIndex`:** In $\mathbb{N}$, `blockIndex 3 0` equals $8$. **Final proposition:** For all functions $a, f : \mathbb{N} \to \mathbb{Z}$, all integers $s, \text{chi} \in \mathbb{Z}$, and all rational numbers $\alpha, \beta \in \mathbb{Q}$, suppose both of the following hypotheses hold: 1. For every function $g : \mathbb{N} \to \mathbb{Z}$, if $g = a$ or $g = f$, then all four of the following conditions hold: - $0 \le g(0)$ in $\mathbb{Z}$ (inclusive). - $g$ is strictly monotone (strictly increasing): for all $x, y \in \mathbb{N}$, if $x < y$ (strict), then $g(x) < g(y)$ (strict) in $\mathbb{Z}$. - For all $i, j, k \in \mathbb{N}$, if $i < j$ (strict) and $j < k$ (strict), then $g(i) + g(k) \neq 2 \cdot g(j)$ in $\mathbb{Z}$. - There exists a natural number $N \in \mathbb{N}$ (which may depend on $g$) such that for every natural number $n \in \mathbb{N}$ with $n \ge N$ (inclusive), the integer $g(n + 1)$ is the least element (in $\mathbb{Z}$) of the set $$\{ z \in \mathbb{Z} \mid g(n) < z \text{ (strict) and for all } i, j \in \mathbb{N}, \text{ if } i < j \text{ (strict) and } j \le n \text{ (inclusive), then } g(i) + z \neq 2 \cdot g(j) \text{ in } \mathbb{Z} \};$$ that is, $g(n + 1)$ belongs to this set, and for every $z \in \mathbb{Z}$ in this set, $g(n + 1) \le z$ (inclusive). 2. There exists a natural number $L \in \mathbb{N}$ such that for every natural number $k \in \mathbb{N}$ with $k \ge L$ (inclusive), all six of the following equations hold: - For every natural number $i \in \mathbb{N}$ with $i < 2^k$ (strict upper bound; implicitly $0 \le i < 2^k$), $f(2^k + i) = f(2^k) + f(i)$ in $\mathbb{Z}$ (with $2^k + i$ computed in $\mathbb{N}$). - $f(2^k) = 2 \cdot f(2^k - 1) - \text{chi} + 1$ in $\mathbb{Z}$ (where $2^k - 1$ is truncated subtraction in $\mathbb{N}$, which equals ordinary $2^k - 1$ since $2^k \ge 1$). - For every natural number $i \in \mathbb{N}$ with $i < 2^k$ (strict upper bound), $a(\text{blockIndex } k\ s + i) = a(\text{blockIndex } k\ s) + f(i)$ in $\mathbb{Z}$ (with $\text{blockIndex } k\ s + i$ computed in $\mathbb{N}$). - $a(\text{blockIndex } k\ s) = 2 \cdot a((\text{blockIndex } k\ s) - 1) - \text{chi} + 1$ in $\mathbb{Z}$ (where $(\text{blockIndex } k\ s) - 1$ is truncated subtraction in $\mathbb{N}$, returning $0$ if $\text{blockIndex } k\ s = 0$). - The integer $f(2^k)$ cast into $\mathbb{Q}$ equals $\alpha \cdot 3^k$ in $\mathbb{Q}$. - The integer $a(\text{blockIndex } k\ s)$ cast into $\mathbb{Q}$ equals $\alpha \cdot 3^k + \beta \cdot 2^k$ in $\mathbb{Q}$. Then $0 \le \beta$ in $\mathbb{Q}$ (inclusive). | gemini-4-neon-high · PASS · The literal blind translation matches locked_spec (and theorem result in the proof) clause for clause, and locked_spec faithfully formalizes Conjecture 2.8 of Rolnick (arXiv:1408.1940v1) in the prove direction with no pre-reductions. Specifically: (1) Stanley sequences S(A) are accurately encoded as functions g : ℕ → ℤ satisfying 0 ≤ g 0, StrictMono g, global 3-freeness (∀ i < j < k, g i + g k ≠ 2 * g j), and eventual greedy extension (∃ N, ∀ n ≥ N, g (n + 1) is the least integer > g n avoiding 3-APs with {g 0, ..., g n}), which is equivalent to starting from a nonempty finite 3-free seed A = {g 0, ..., g N} of nonnegative integers; (2) independence of the core f with integer character chi and regularity of a with core f, unrestricted integer shift s, and shared character chi match equations (3)–(4) and the Section 2 definitions verbatim for all sufficiently large k, where blockIndex k s = ((2:ℤ)^k - s).toNat equals 2^k - s ≥ 1 and blockIndex k s - 1 = 2^k - s - 1 without truncation regardless of the sign of s; (3) the rational constants α, β : ℚ are pinned down via their literal defining eventual equations f (2^k) = α * 3^k and a (blockIndex k s) = α * 3^k + β * 2^k from Propositions 2.4 and 2.7 (the source explicitly notes α(A) and β(A) are rational); (4) the cited published example for the sole helper definition blockIndex (blockIndex 3 0 = 8, corresponding to the starting index 8 of block Γ₃ in S(0, 1, 4) with σ = 0 from Example 2.5) is checked by check_blockIndex; and (5) the conclusion 0 ≤ β matches Conjecture 2.8 (β(A) ≥ 0 for all regular Stanley sequences) in polarity and prove direction. |
+
+Conjecture 2.8, arXiv v1 p. 9 and European Journal of Combinatorics 59 (2017), 51–70. Definitions in sections 1 and 2.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 56874d875adf8961fcf969bc608f866998b053c2a35364396e90ff873b29f7bd
+Proof.lean SHA256 83e2cc03df1a578562299b29f7b6d5eb495feb1d65d3da57bc7f8e923ccfd15c
+verify.py SHA256 a06b815d837b13c750a069dc2e3f932f9e60613102a012c7558993de5d71ae4d
+Independent checker: exit 0
+{
+ "tested_negative_deficits": [
+  {
+   "seed": [
+    0
+   ],
+   "raw_terms": 1025,
+   "base_level": 1,
+   "base_modulus": 3,
+   "character": 0,
+   "deficit_at_base": 1,
+   "tail_digits": 3,
+   "interval_endpoint": 7,
+   "AP": [
+    109,
+    227,
+    345
+   ]
+  },
+  {
+   "seed": [
+    0
+   ],
+   "raw_terms": 1025,
+   "base_level": 1,
+   "base_modulus": 3,
+   "character": 0,
+   "deficit_at_base": 2,
+   "tail_digits": 2,
+   "interval_endpoint": 7,
+   "AP": [
+    28,
+    65,
+    102
+   ]
+  },
+  {
+   "seed": [
+    0,
+    1
+   ],
+   "raw_terms": 1025,
+   "base_level": 1,
+   "base_modulus": 3,
+   "character": 0,
+   "deficit_at_base": 1,
+   "tail_digits": 3,
+   "interval_endpoint": 7,
+   "AP": [
+    109,
+    227,
+    345
+   ]
+  },
+  {
+   "seed": [
+    0,
+    1
+   ],
+   "raw_terms": 1025,
+   "base_level": 1,
+   "base_modulus": 3,
+   "character": 0,
+   "deficit_at_base": 2,
+   "tail_digits": 2,
+   "interval_endpoint": 7,
+   "AP": [
+    28,
+    65,
+    102
+   ]
+  },
+  {
+   "seed": [
+    0,
+    2
+   ],
+   "raw_terms": 1025,
+   "base_level": 1,
+   "base_modulus": 3,
+   "character": 2,
+   "deficit_at_base": 1,
+   "tail_digits": 3,
+   "interval_endpoint": 9,
+   "AP": [
+    112,
+    229,
+    346
+   ]
+  },
+  {
+   "seed": [
+    0,
+    2
+   ],
+   "raw_terms": 1025,
+   "base_level": 1,
+   "base_modulus": 3,
+   "character": 2,
+   "deficit_at_base": 2,
+   "tail_digits": 2,
+   "interval_endpoint": 9,
+   "AP": [
+    31,
+    67,
+    103
+   ]
+  },
+  {
+   "seed": [
+    0,
+    3
+   ],
+   "raw_terms": 1025,
+   "base_level": 2,
+   "base_modulus": 9,
+   "character": 6,
+   "deficit_at_base": 1,
+   "tail_digits": 5,
+   "interval_endpoint": 37,
+   "AP": [
+    3244,
+    6497,
+    9750
+   ]
+  },
+  {
+   "seed": [
+    0,
+    3
+   ],
+   "raw_terms": 1025,
+   "base_level": 2,
+   "base_modulus": 9,
+   "character": 6,
+   "deficit_at_base": 2,
+   "tail_digits": 4,
+   "interval_endpoint": 37,
+   "AP": [
+    1057,
+    2123,
+    3189
+   ]
+  },
+  {
+   "seed": [
+    0,
+    3
+   ],
+   "raw_terms": 1025,
+   "base_level": 2,
+   "base_modulus": 9,
+   "character": 6,
+   "deficit_at_base": 3,
+   "tail_digits": 3,
+   "interval_endpoint": 29,
+   "AP": [
+    327,
+    681,
+    1035
+   ]
+  },
+  {
+   "seed": [
+    0,
+    3
+   ],
+   "raw_terms": 1025,
+   "base_level": 2,
+   "base_modulus": 9,
+   "character": 6,
+   "deficit_at_base": 4,
+   "tail_digits": 3,
+   "interval_endpoint": 37,
+   "AP": [
+    328,
+    665,
+    1002
+   ]
+  },
+  {
+   "seed": [
+    0,
+    3
+   ],
+   "raw_terms": 1025,
+   "base_level": 2,
+   "base_modulus": 9,
+   "character": 6,
+   "deficit_at_base": 5,
+   "tail_digits": 3,
+   "interval_endpoint": 45,
+   "AP": [
+    320,
+    653,
+    986
+   ]
+  },
+  {
+   "seed": [
+    0,
+    3
+   ],
+   "raw_terms": 1025,
+   "base_level": 2,
+   "base_modulus": 9,
+   "character": 6,
+   "deficit_at_base": 6,
+   "tail_digits": 2,
+   "interval_endpoint": 29,
+   "AP": [
+    84,
+    195,
+    306
+   ]
+  },
+  {
+   "seed": [
+    0,
+    6
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 12,
+   "deficit_at_base": 1,
+   "tail_digits": 7,
+   "interval_endpoint": 139,
+   "AP": [
+    88432,
+    176891,
+    265350
+   ]
+  },
+  {
+   "seed": [
+    0,
+    6
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 12,
+   "deficit_at_base": 2,
+   "tail_digits": 6,
+   "interval_endpoint": 139,
+   "AP": [
+    29383,
+    58793,
+    88203
+   ]
+  },
+  {
+   "seed": [
+    0,
+    6
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 12,
+   "deficit_at_base": 3,
+   "tail_digits": 5,
+   "interval_endpoint": 107,
+   "AP": [
+    9705,
+    19506,
+    29307
+   ]
+  },
+  {
+   "seed": [
+    0,
+    6
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 12,
+   "deficit_at_base": 4,
+   "tail_digits": 5,
+   "interval_endpoint": 139,
+   "AP": [
+    9700,
+    19427,
+    29154
+   ]
+  },
+  {
+   "seed": [
+    0,
+    6
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 12,
+   "deficit_at_base": 5,
+   "tail_digits": 4,
+   "interval_endpoint": 91,
+   "AP": [
+    3160,
+    6408,
+    9656
+   ]
+  },
+  {
+   "seed": [
+    0,
+    6
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 12,
+   "deficit_at_base": 6,
+   "tail_digits": 4,
+   "interval_endpoint": 107,
+   "AP": [
+    3144,
+    6384,
+    9624
+   ]
+  },
+  {
+   "seed": [
+    0,
+    9
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 18,
+   "deficit_at_base": 1,
+   "tail_digits": 7,
+   "interval_endpoint": 145,
+   "AP": [
+    88432,
+    176901,
+    265370
+   ]
+  },
+  {
+   "seed": [
+    0,
+    9
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 18,
+   "deficit_at_base": 2,
+   "tail_digits": 6,
+   "interval_endpoint": 145,
+   "AP": [
+    29383,
+    58803,
+    88223
+   ]
+  },
+  {
+   "seed": [
+    0,
+    9
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 18,
+   "deficit_at_base": 3,
+   "tail_digits": 5,
+   "interval_endpoint": 113,
+   "AP": [
+    9732,
+    19491,
+    29250
+   ]
+  },
+  {
+   "seed": [
+    0,
+    9
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 18,
+   "deficit_at_base": 4,
+   "tail_digits": 5,
+   "interval_endpoint": 145,
+   "AP": [
+    9700,
+    19437,
+    29174
+   ]
+  },
+  {
+   "seed": [
+    0,
+    9
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 18,
+   "deficit_at_base": 5,
+   "tail_digits": 4,
+   "interval_endpoint": 97,
+   "AP": [
+    3160,
+    6410,
+    9660
+   ]
+  },
+  {
+   "seed": [
+    0,
+    9
+   ],
+   "raw_terms": 1025,
+   "base_level": 3,
+   "base_modulus": 27,
+   "character": 18,
+   "deficit_at_base": 6,
+   "tail_digits": 4,
+   "interval_endpoint": 113,
+   "AP": [
+    3171,
+    6369,
+    9567
+   ]
+  },
+  {
+   "seed": [
+    0,
+    18
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 36,
+   "deficit_at_base": 1,
+   "tail_digits": 8,
+   "interval_endpoint": 291,
+   "AP": [
+    796784,
+    1593833,
+    2390882
+   ]
+  },
+  {
+   "seed": [
+    0,
+    18
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 36,
+   "deficit_at_base": 2,
+   "tail_digits": 7,
+   "interval_endpoint": 291,
+   "AP": [
+    265343,
+    530951,
+    796559
+   ]
+  },
+  {
+   "seed": [
+    0,
+    18
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 36,
+   "deficit_at_base": 3,
+   "tail_digits": 7,
+   "interval_endpoint": 419,
+   "AP": [
+    265296,
+    530673,
+    796050
+   ]
+  },
+  {
+   "seed": [
+    0,
+    18
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 36,
+   "deficit_at_base": 4,
+   "tail_digits": 6,
+   "interval_endpoint": 291,
+   "AP": [
+    88196,
+    176657,
+    265118
+   ]
+  },
+  {
+   "seed": [
+    0,
+    18
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 36,
+   "deficit_at_base": 5,
+   "tail_digits": 6,
+   "interval_endpoint": 355,
+   "AP": [
+    88213,
+    176528,
+    264843
+   ]
+  },
+  {
+   "seed": [
+    0,
+    18
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 36,
+   "deficit_at_base": 6,
+   "tail_digits": 6,
+   "interval_endpoint": 419,
+   "AP": [
+    88149,
+    176379,
+    264609
+   ]
+  },
+  {
+   "seed": [
+    0,
+    27
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 54,
+   "deficit_at_base": 1,
+   "tail_digits": 8,
+   "interval_endpoint": 309,
+   "AP": [
+    796784,
+    1593851,
+    2390918
+   ]
+  },
+  {
+   "seed": [
+    0,
+    27
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 54,
+   "deficit_at_base": 2,
+   "tail_digits": 7,
+   "interval_endpoint": 309,
+   "AP": [
+    265343,
+    530969,
+    796595
+   ]
+  },
+  {
+   "seed": [
+    0,
+    27
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 54,
+   "deficit_at_base": 3,
+   "tail_digits": 7,
+   "interval_endpoint": 437,
+   "AP": [
+    265296,
+    530703,
+    796110
+   ]
+  },
+  {
+   "seed": [
+    0,
+    27
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 54,
+   "deficit_at_base": 4,
+   "tail_digits": 6,
+   "interval_endpoint": 309,
+   "AP": [
+    88196,
+    176675,
+    265154
+   ]
+  },
+  {
+   "seed": [
+    0,
+    27
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 54,
+   "deficit_at_base": 5,
+   "tail_digits": 6,
+   "interval_endpoint": 373,
+   "AP": [
+    88213,
+    176534,
+    264855
+   ]
+  },
+  {
+   "seed": [
+    0,
+    27
+   ],
+   "raw_terms": 1025,
+   "base_level": 4,
+   "base_modulus": 81,
+   "character": 54,
+   "deficit_at_base": 6,
+   "tail_digits": 6,
+   "interval_endpoint": 437,
+   "AP": [
+    88149,
+    176409,
+    264669
+   ]
+  },
+  {
+   "seed": [
+    0,
+    54
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 108,
+   "deficit_at_base": 1,
+   "tail_digits": 10,
+   "interval_endpoint": 1131,
+   "AP": [
+    21522215,
+    43044728,
+    64567241
+   ]
+  },
+  {
+   "seed": [
+    0,
+    54
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 108,
+   "deficit_at_base": 2,
+   "tail_digits": 9,
+   "interval_endpoint": 1131,
+   "AP": [
+    7173308,
+    14346914,
+    21520520
+   ]
+  },
+  {
+   "seed": [
+    0,
+    54
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 108,
+   "deficit_at_base": 3,
+   "tail_digits": 8,
+   "interval_endpoint": 875,
+   "AP": [
+    2390352,
+    4781499,
+    7172646
+   ]
+  },
+  {
+   "seed": [
+    0,
+    54
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 108,
+   "deficit_at_base": 4,
+   "tail_digits": 8,
+   "interval_endpoint": 1131,
+   "AP": [
+    2390339,
+    4780976,
+    7171613
+   ]
+  },
+  {
+   "seed": [
+    0,
+    54
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 108,
+   "deficit_at_base": 5,
+   "tail_digits": 7,
+   "interval_endpoint": 747,
+   "AP": [
+    796400,
+    1593188,
+    2389976
+   ]
+  },
+  {
+   "seed": [
+    0,
+    54
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 108,
+   "deficit_at_base": 6,
+   "tail_digits": 7,
+   "interval_endpoint": 875,
+   "AP": [
+    796029,
+    1592853,
+    2389677
+   ]
+  },
+  {
+   "seed": [
+    0,
+    81
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 162,
+   "deficit_at_base": 1,
+   "tail_digits": 10,
+   "interval_endpoint": 1185,
+   "AP": [
+    21522215,
+    43044755,
+    64567295
+   ]
+  },
+  {
+   "seed": [
+    0,
+    81
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 162,
+   "deficit_at_base": 2,
+   "tail_digits": 9,
+   "interval_endpoint": 1185,
+   "AP": [
+    7173308,
+    14346941,
+    21520574
+   ]
+  },
+  {
+   "seed": [
+    0,
+    81
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 162,
+   "deficit_at_base": 3,
+   "tail_digits": 8,
+   "interval_endpoint": 929,
+   "AP": [
+    2390352,
+    4781553,
+    7172754
+   ]
+  },
+  {
+   "seed": [
+    0,
+    81
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 162,
+   "deficit_at_base": 4,
+   "tail_digits": 8,
+   "interval_endpoint": 1185,
+   "AP": [
+    2390339,
+    4781003,
+    7171667
+   ]
+  },
+  {
+   "seed": [
+    0,
+    81
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 162,
+   "deficit_at_base": 5,
+   "tail_digits": 8,
+   "interval_endpoint": 1441,
+   "AP": [
+    2390083,
+    4780500,
+    7170917
+   ]
+  },
+  {
+   "seed": [
+    0,
+    81
+   ],
+   "raw_terms": 1025,
+   "base_level": 5,
+   "base_modulus": 243,
+   "character": 162,
+   "deficit_at_base": 6,
+   "tail_digits": 7,
+   "interval_endpoint": 929,
+   "AP": [
+    796029,
+    1592907,
+    2389785
+   ]
+  },
+  {
+   "seed": [
+    0,
+    162
+   ],
+   "raw_terms": 1025,
+   "base_level": 6,
+   "base_modulus": 729,
+   "character": 324,
+   "deficit_at_base": 1,
+   "tail_digits": 11,
+   "interval_endpoint": 2371,
+   "AP": [
+    193707103,
+    387416567,
+    581126031
+   ]
+  },
+  {
+   "seed": [
+    0,
+    162
+   ],
+   "raw_terms": 1025,
+   "base_level": 6,
+   "base_modulus": 729,
+   "character": 324,
+   "deficit_at_base": 2,
+   "tail_digits": 10,
+   "interval_endpoint": 2371,
+   "AP": [
+    64566940,
+    129136241,
+    193705542
+   ]
+  },
+  {
+   "seed": [
+    0,
+    162
+   ],
+   "raw_terms": 1025,
+   "base_level": 6,
+   "base_modulus": 729,
+   "character": 324,
+   "deficit_at_base": 3,
+   "tail_digits": 10,
+   "interval_endpoint": 3395,
+   "AP": [
+    64566645,
+    129134184,
+    193701723
+   ]
+  },
+  {
+   "seed": [
+    0,
+    162
+   ],
+   "raw_terms": 1025,
+   "base_level": 6,
+   "base_modulus": 729,
+   "character": 324,
+   "deficit_at_base": 4,
+   "tail_digits": 9,
+   "interval_endpoint": 2371,
+   "AP": [
+    21520219,
+    43042799,
+    64565379
+   ]
+  },
+  {
+   "seed": [
+    0,
+    162
+   ],
+   "raw_terms": 1025,
+   "base_level": 6,
+   "base_modulus": 729,
+   "character": 324,
+   "deficit_at_base": 5,
+   "tail_digits": 9,
+   "interval_endpoint": 2883,
+   "AP": [
+    21519707,
+    43041875,
+    64564043
+   ]
+  },
+  {
+   "seed": [
+    0,
+    162
+   ],
+   "raw_terms": 1025,
+   "base_level": 6,
+   "base_modulus": 729,
+   "character": 324,
+   "deficit_at_base": 6,
+   "tail_digits": 9,
+   "interval_endpoint": 3395,
+   "AP": [
+    21519924,
+    43040742,
+    64561560
+   ]
+  }
+ ],
+ "positive_beta_one_half": {
+  "3": 31,
+  "4": 89,
+  "5": 259,
+  "6": 761,
+  "7": 2251,
+  "8": 6689,
+  "9": 19939,
+  "10": 59561,
+  "11": 178171
+ }
+}

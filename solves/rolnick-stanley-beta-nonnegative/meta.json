@@ -1,0 +1,28 @@
+{
+  "slug": "rolnick-stanley-beta-nonnegative",
+  "title": "The secondary coefficient of a regular Stanley sequence",
+  "short_title": "A lower bound for regular Stanley sequences",
+  "original_authors": [
+    "David Rolnick"
+  ],
+  "original_paper_title": "On the classification of Stanley sequences",
+  "source_location": "Conjecture 2.8, European Journal of Combinatorics 59 (2017), 51–70; first posted in August 2014.",
+  "source_id": "1408.1940",
+  "source_url": "https://arxiv.org/abs/1408.1940v1",
+  "source_version": "1408.1940v1",
+  "result_type": "Proof",
+  "plain_english_summary": "A Stanley sequence repeatedly adds the smallest number that avoids a three-term arithmetic progression. Rolnick showed that the starts of the blocks in a regular sequence grow as a sum of two exponential terms. The smaller term always has a nonnegative coefficient: a negative coefficient would eventually force three equally spaced entries.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "statement_markdown": "For every regular Stanley sequence S(A), the secondary coefficient β(A) in the eventual block-start formula is nonnegative, resolving Rolnick’s Conjecture 2.8.",
+  "check_summary": "An independent greedy construction tests 11 different cores and verifies 54 explicit arithmetic progressions that a hypothetical negative coefficient would force.",
+  "verified_date": "2026-12-05",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
