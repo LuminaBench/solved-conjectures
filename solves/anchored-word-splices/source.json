@@ -1,0 +1,37 @@
+{
+  "target_id": "1209.4691#4",
+  "title": "On Additive Complexity of Infinite Words",
+  "direction": "prove",
+  "locator": "Graham Banero, Journal of Integer Sequences 16 (2013), Article 13.1.5, Problem 32 and Definition 30 on physical page 16. Preprint arXiv:1209.4691v1, Problem 4.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Banero/banero3.pdf",
+  "pages": [
+    2,
+    3,
+    4,
+    12,
+    16
+  ],
+  "verbatim": "Problem 32. Prove or disprove the following conjecture: every word with bounded additive complexity and rational slope is a splice of a finite set of eventually anchored words, each of which has the same slope.",
+  "supporting_quotes": [
+    "The additive complexity of",
+    "The slope of an infinite word",
+    "we say that φ anchors",
+    "A splice of",
+    "then ω is eventually anchored."
+  ],
+  "examples": {
+    "wordBlock": {
+      "assertion": "wordBlock Int.ofNat 1 0 = []",
+      "published": "The identity element of S ∗ , called the empty word, has length 0 and sum 0, and is a factor of every word.",
+      "locator": "p. 2, empty factor convention."
+    }
+  },
+  "raw_object": {
+    "source_quote": "Problem 32. Prove or disprove the following conjecture: every word with bounded additive complexity and rational slope is a splice of a finite set of eventually anchored words, each of which has the same slope.",
+    "encoding": "An infinite integer word has finite range. Its additive complexity bounds the number of sums among all factors of each length. The slope is the limit of the original prefix averages. Each stream has the same slope and eventually equals the image of an infinite word under a finite non-erasing substitution which maps every input to bounded additive complexity. The literal row-by-row block concatenations form prefixes of the whole word, have unbounded total length, and are prefixes of their stream when restricted to a single column. Indexing begins at zero.",
+    "definitions": {
+      "wordBlock": "An infinite word over S is a sequence"
+    },
+    "reductions_in_spec": []
+  }
+}

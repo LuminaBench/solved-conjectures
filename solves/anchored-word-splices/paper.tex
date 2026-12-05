@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{lemma}{Lemma}
+\title{A periodic-stream decomposition for words\\of bounded additive complexity}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter\special{pdf:docinfo << /Author (\@author) >>}\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Banero asked whether every infinite word of bounded additive complexity and rational slope is a finite splice of eventually anchored words of the same slope. We prove this and obtain eventually periodic component words. The proof reduces the word to a walk on finitely many integer states, then assigns its letters to streams according to the closed excursions through these states.
+\end{abstract}
+Let $w_0,w_1,\ldots$ take values in a finite integer alphabet. For every $n$, suppose the sums of factors of length $n$ take at most $K$ distinct values. Let $P_n=\sum_{i<n}w_i$ and assume $P_n/n\to p/q$ with $q>0$. Our claim concerns the literal splice of Banero's Definition 30: in round $j$, take one finite block from each stream in a fixed order, allowing empty blocks. All the letters taken from any stream must form prefixes of that stream.
+
+\section*{A finite walk}
+Put $S_i(n)=P_{i+n}-P_i$. If $M$ bounds the absolute letter values, then
+$|S_{i+1}(n)-S_i(n)|=|w_{i+n}-w_i|\le2M$.
+Starting at $S_0(n)$, a new extremum increases the maximum observed distance by at most $2M$ and requires a previously unseen value. Consequently $|S_i(n)-P_n|\le C=2MK$, uniformly in $i,n$. Splitting a prefix into $j$ successive length-$n$ factors gives $|P_{jn}-jP_n|\le jC$.
+For each $n>0$, divide by $j$ and let $j$ tend to infinity. We obtain $|P_n-np/q|\le C$.
+Thus the integers $X_n=qP_n-np$ lie in a finite set $V$. The displacement of a finite block $u$ of letters is
+$\delta(u)=q\sum u-p|u|$. For the block from time $a$ up to time $b$, this equals $X_b-X_a$.
+
+\section*{Painting an interval}
+Give each letter a stream label or leave it unassigned. The projection onto a label reads the letters carrying that label in their original order.
+For an interval whose interior states belong to a list of $d$ allowed vertices, we construct a painting with the following properties. Each used label is a pair $(h,u)$, with $h<d$, where $u$ is nonempty, has zero displacement and has length at most $2^d$. Its projection is a whole number of copies of $u$. The unassigned letters have total displacement $X_b-X_a$ and length at most $2^d$.
+
+\newpage
+When $d=0$, the interval contains at most one edge, which we leave unassigned. Add a new allowed vertex $v$ to a list of $d$ vertices. Split the interval at its interior visits to $v$. Each piece has a painting by induction. In any piece with both endpoints $v$, its unassigned letters form a word $u$ of zero displacement. If $u$ is nonempty, assign those letters the fresh label $(d,u)$. Equal labels concatenate whole copies in chronological order. Earlier labels and their projections persist. At most two boundary pieces retain any unassigned letters, so their combined length is at most $2^{d+1}$. Their displacement is still the displacement of the interval. This proves the assertion. The formal proof splits at one visit at a time and bounds the residual length by $2^d$ for each endpoint different from $v$.
+
+\section*{Returning to the infinite word}
+Some state $v$ occurs at an unbounded set of times. After an initial finite prefix, cut the walk into successive positive-length excursions from $v$ back to $v$. Paint each using every vertex in $V$. Assign the remaining unassigned word in each excursion one last fresh label of its own type; it has zero displacement. There are only finitely many labels over all excursions. Indeed the level is bounded, the word length is bounded by $2^{|V|}$ and the original alphabet is finite.
+
+For each label $(h,u)$ take the infinite periodic stream $uuu\cdots$. The letters demanded from it after any number of complete excursions form a power of $u$. At an intermediate time they form a prefix of that power. Assign the initial prefix to one extra stream, continuing it periodically with the letters of any complete excursion. All component words have slope $p/q$. A periodic word $uuu\cdots$ is anchored: the one-letter morphism with image $u$ sends every infinite input to this word, and a length-$n$ factor has at most $|u|$ possible sums according to its starting residue. An initial prefix yields an eventually anchored word.
+
+Use one round per original position. Its unique nonempty block is that position's letter in its assigned stream. The rounds recover $w$ and obey every component-prefix condition. If one wants every retained stream to contribute infinitely often, discard the finitely used streams after their last contributions; give the whole prefix through that time to one infinitely used stream and start the other remaining streams at their current phases. Their tails remain periodic with the same slope.
+
+\section*{Independent verification}
+An independent stack algorithm removes a simple cycle at each repeated vertex. It checks edge coverage and repeated-block order for all three-state walks through nine positions and 250 seeded twelve-state walks. Across 29,773 tests it verifies 212,290 cycle extractions. The accompanying Lean proof establishes the universal statement directly.
+
+\noindent G. Banero, \emph{On Additive Complexity of Infinite Words}, Journal of Integer Sequences 16 (2013), Article 13.1.5, Definition 30 and Problem 32. \href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Banero/banero3.pdf}{Journal article}.
+\end{document}

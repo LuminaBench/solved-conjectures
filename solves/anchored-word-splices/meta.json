@@ -1,0 +1,28 @@
+{
+  "slug": "anchored-word-splices",
+  "title": "A periodic-stream decomposition for words of bounded additive complexity",
+  "short_title": "Splitting an infinite word into periodic streams",
+  "original_authors": [
+    "Graham Banero"
+  ],
+  "original_paper_title": "On Additive Complexity of Infinite Words",
+  "source_location": "Problem 32, Journal of Integer Sequences 16 (2013), Article 13.1.5, p. 16. Problem 4 in arXiv:1209.4691v1.",
+  "source_id": "1209.4691",
+  "source_url": "https://arxiv.org/abs/1209.4691v1",
+  "source_version": "1209.4691v1",
+  "result_type": "Proof",
+  "plain_english_summary": "An infinite sequence of integers has bounded additive complexity when blocks of any fixed length have only a bounded number of possible sums. If its average tends to a rational number, its letters can be distributed among finitely many streams, each eventually periodic with that same average, while preserving the order in every stream.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "Every integer word over a finite alphabet with bounded additive complexity and rational slope is a splice of finitely many eventually anchored words of that slope, in the sense of Banero’s Definition 30. The construction gives eventually periodic component streams.",
+  "check_summary": "A separate stack-based algorithm verifies edge coverage, chronological order, block periodicity and zero displacement for 29,773 walks, including every walk through nine positions on three states and 250 seeded length-1,000 walks on twelve states.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
