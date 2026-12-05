@@ -1,0 +1,29 @@
+{
+  "slug": "prescribed-palindromic-periods",
+  "title": "Prescribed palindromic periods for greedy continued fractions",
+  "short_title": "Which periods can a greedy continued fraction have?",
+  "original_authors": [
+    "John Greene",
+    "Jesse Schmieg"
+  ],
+  "original_paper_title": "Continued Fractions with Non-Integer Numerators",
+  "source_location": "Conjecture 37, Journal of Integer Sequences 20 (2017), Article 17.1.2, p. 23.",
+  "source_id": "jis:17.1.2",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL20/Greene/greene3.pdf",
+  "source_version": "sha256:bb28cee3a86bb1bbf5c774fea03b584bdd7dce3f1517cd87dd3489b2c35328e7",
+  "result_type": "Proof",
+  "plain_english_summary": "For every rational numerator at least one, every positive even length occurs as the shortest repeating block of digits for infinitely many square roots. For integer numerators, every positive odd length occurs as well. The interior of each block reads the same forwards and backwards.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "Both parts of Greene and Schmieg’s Conjecture 37 hold for the greedy expansion of square roots of nonsquare positive integers. The final digit of each period is twice the initial digit.",
+  "check_summary": "An independent exact quadratic-irrational checker computes the greedy digits and their least period on 4,968 constructed inputs. It also reproduces the source’s worked example with numerator 12 and radicand 7.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

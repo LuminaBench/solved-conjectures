@@ -1,0 +1,42 @@
+{
+  "target_id": "jis:17.1.2#37",
+  "title": "Continued Fractions with Non-Integer Numerators",
+  "direction": "prove",
+  "verbatim": "Conjecture√37. For every k ≥ 1 and every rational z ≥ 1 there are infinitely many integers n for which n has a maximal cfz expansion of period 2k with palindromic behavior as in Theorem 34. √ For every k ≥ 0 and every integer z ≥ 1 there are infinitely many integers n for which n has a maximal cfz expansion of period 2k + 1 with palindromic behavior as in Theorem 34.",
+  "locator": "JIS 20 (2017), Article 17.1.2, numbered Conjecture 37, p. 23, both sentences. Referred palindromic pattern in Theorem 34, p. 21; greedy choice on pp. 6–7; Equation (41) control on p. 24.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL20/Greene/greene3.pdf",
+  "pages": [
+    6,
+    7,
+    21,
+    23,
+    24
+  ],
+  "supporting_quotes": [
+    "The expansion in which the maximal choice is always made is called the maximal expansion.",
+    "One canonical choice is an = ⌊xn ⌋, the largest possible choice for an .",
+    "where for each j with 1 ≤ j ≤ k − 1, aj = ak−j . That is, the sequence a1 , a2 , . . . , ak−1 is palindromic."
+  ],
+  "examples": {
+    "greedyQuot": {
+      "assertion": "⌊greedyQuot 12 (Real.sqrt 7) 1⌋ = 18",
+      "published": "9m2 − 2m = [3m − 1, 24m − 6, 24m − 4 ]16m−4 ,",
+      "locator": "Equation (41) on p. 24, specialized at m = 1. The displayed maximal expansion of √7 has numerator 12 and first post-initial digit 18."
+    }
+  },
+  "raw_object": {
+    "source_quote": "One canonical choice is an = ⌊xn ⌋, the largest possible choice for an .",
+    "encoding": "The real complete quotient starts at the square root, then z divided by its fractional part gives the next complete quotient. Its floor is the greedy maximal digit. The raw claim includes both infinite-radicand quantifiers and each specified least period. Beginning after the initial digit a, the final digit in each full period is 2a and the interior list of digits is palindromic.",
+    "definitions": {
+      "greedyQuot": "One canonical choice is an = ⌊xn ⌋, the largest possible choice for an ."
+    },
+    "reductions_in_spec": []
+  },
+  "typographic_transcription": {
+    "definition": "x₀=x; aᵢ=⌊xᵢ⌋; xᵢ₊₁=z/(xᵢ−aᵢ).",
+    "example41": "√(9m²−2m)=[3m−1,24m−6,overline(24m−4)]_(16m−4).",
+    "journal_latex": "https://cs.uwaterloo.ca/journals/JIS/VOL20/Greene/greene3.tex",
+    "journal_pin": "sha256:bb28cee3a86bb1bbf5c774fea03b584bdd7dce3f1517cd87dd3489b2c35328e7",
+    "conjecture": "For every rational z≥1, all positive even least periods occur for infinitely many n. For every integer z≥1, all positive odd least periods occur for infinitely many n. In both clauses the period ends in twice the initial digit and has palindromic interior."
+  }
+}

@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Prescribed palindromic periods for greedy continued fractions}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For every rational numerator $z\ge1$ and every positive even length, the square roots of infinitely many nonsquare integers have a greedy continued fraction of that least period. Every positive odd length also occurs when $z$ is integral. The interior of each period is palindromic, and its final digit is twice the initial digit. We construct the radicands explicitly. Alternately scaling complete quotients of an ordinary continued fraction supplies the rational numerators.
+\end{abstract}
+
+\section{The period problem}
+Given $z\ge1$ and a starting value $x$, put $x_0=x$, $a_i=\lfloor x_i\rfloor$ and $x_{i+1}=z/(x_i-a_i)$. Greedily taking the floor at each step gives the maximal expansion in the terminology of Greene and Schmieg~\cite{GS}. Their Theorems 34 and 35 relate palindromic periods to a quadratic equation, and their construction on page 22 produces infinitely many radicands once a suitable period is known to occur. Thalagoda studied related expansions with irrational numerators~\cite{T}. Greene and Schmieg’s Conjecture 37 asks for existence at every admissible length and numerator.
+
+\begin{theorem}
+Let $z\in\mathbb Q$ with $z\ge1$. For every positive even $L$, there are arbitrarily large nonsquare integers $n$ for which the greedy digits of $\sqrt n$, after the initial digit $a$, have least period $L$. The interior word $a_1\cdots a_{L-1}$ is a palindrome and $a_L=2a$. If $z$ is an integer, this holds also for every positive odd $L$.
+\end{theorem}
+
+\section{An integral construction}
+Fix integers $p\ge1$, $C\ge1$, and $c=2C\ge p$. Write $h=L-1$. Starting with $(u_0,v_0)=(1,0)$, form
+\[
+ (u_{j+1},v_{j+1})=(cu_j+pv_j,u_j).
+\]
+Then $u_j>0$ and $pv_j\le u_j$ for all $j$. Write $(u,v)=(u_h,v_h)$. With a positive integer $m$, put
+\[
+ a=C+mu,\qquad b=p(1+2mv),\qquad n=a^2+b .
+\]
+We have $0<b\le2a$ since $p\le c$ and $pv\le u$. Hence $a<x=\sqrt n<a+1$. In particular $n$ is nonsquare and grows without bound with $m$.
+
+Set $T=a+x$, $B_0=T$, and $B_{j+1}=c+p/B_j$. Every $B_j$ exceeds $c$ because $T>2a>c$. The continuant recursion gives
+\[
+ B_h\{vT+(u-cv)\}=uT+pv.
+\]
+Indeed the initial equation reads $B_0=T$, and substituting $c+p/B_j$ on the left gives the equation for the next pair of continuants. The factor $vT+(u-cv)=u+v(T-c)$ is positive. Now $x^2-a^2=p(1+2mv)$ and $2a=c+2mu$ imply
+\[
+ (x-a)(uT+pv)=p\{vT+(u-cv)\}.
+\]
+Cancellation yields $(x-a)B_h=p$. Thus the first complete quotient for numerator $p$ is $B_h$, and the successive quotients run down to $B_0=a+x$. Its digit is $2a$, and its fractional part $x-a$ returns the process to $B_h$. These formulas include the one-digit period $h=0$.
+
+\section{Alternating scales}
+Choose $s\ge1$ with $c>sp$ and $D=sc$ integral. Suppose $s=1$ or $h$ is odd. For $0\le r\le h$ set $\alpha_r=s$ for even $r$ and $\alpha_r=1$ for odd $r$. The complete quotients for numerator $z=sp$ are
+\[
+ Y_r=\alpha_r B_{h-r},\qquad 0\le r\le h .
+\]
+Indeed $Y_0=sp/(x-a)$ and $Y_h=T$, since $\alpha_h=1$. For $r<h$ subtract the integer $\alpha_rc$ from $Y_r$. The remainder $\alpha_rp/B_{h-r-1}$ lies strictly between zero and one, since $B_{h-r-1}>c>sp$. Its reciprocal multiplied by $sp$ equals $Y_{r+1}$, by $\alpha_r\alpha_{r+1}=s$. The last digit is $2a$ and the next quotient is again $Y_0$.
+
+Increase $m$ until $2a>\max(c,D)$. The last digit now occurs exactly once in the period, which rules out every shorter period. If $s=1$, the interior word is constant. Otherwise $h$ is odd and the interior word has odd length, alternating $D,c,D,\ldots,D$. It is therefore palindromic.
+
+For integral $z$ and odd $L$, take $p=z$, $s=1$, and $C=z+1$. For rational $z=P/Q\ge1$ in lowest terms and even $L$, take $p=1$, $s=P/Q$, and $C=Q(P+1)$. Then $D=2P(P+1)$ is integral, $c>z$ and $h$ is odd. This proves both assertions.
+
+\paragraph{Verification.}
+The Lean theorem uses the greedy floor recurrence directly and quantifies over every bound on $n$. A separate exact checker derives the digits in $\mathbb Q(\sqrt n)$ using integer square roots. It verifies the return of the complete quotient, least period and palindrome in 4,968 cases, including lengths one through 24 and three size thresholds. As a source control it reproduces the first recurring digit 18 for $z=12$, $n=7$ in equation (41) of~\cite{GS}.
+
+\begin{thebibliography}{1}
+\bibitem{GS} J. Greene and J. Schmieg, Continued fractions with non-integer numerators, \emph{J. Integer Seq.} \textbf{20} (2017), Article 17.1.2, Theorems 34--35 and Conjecture 37. \href{https://cs.uwaterloo.ca/journals/JIS/VOL20/Greene/greene3.pdf}{Journal article}.
+\bibitem{T} K. Thalagoda, Continued fractions with irrational numerators, M.S. thesis, University of Minnesota, 2018, Section 4. \href{https://hdl.handle.net/11299/200155}{University repository}.
+\end{thebibliography}
+\end{document}
