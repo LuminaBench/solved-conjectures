@@ -1,0 +1,42 @@
+{
+  "title": "Chocolate Numbers",
+  "target_id": "1509.06093#2",
+  "direction": "prove",
+  "locator": "Ji, Khovanova, Park and Song, arXiv:1509.06093v1, opening definition, Figure 1, Table 1, definition of Bn=A2,n and Conjecture 2 (p. 15); JIS 19 (2016), Art. 16.1.7, Section 5.3, Conjecture 22, printed p. 16.",
+  "verbatim": "Conjecture 2. For any positive integer m, for sufficiently large indices, the sequence Bn becomes periodic modulo m.",
+  "pdf_url": "https://arxiv.org/pdf/1509.06093v1",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    15
+  ],
+  "supporting_quotes": [
+    "Each break divides one piece into two, and in each successive break, a single piece is chosen and is broken along a grid line it contains. Two breaks are considered distinguishable if they break different pieces or along different grid lines.",
+    "Bn = A2,n"
+  ],
+  "examples": {
+    "gridMoves": {
+      "assertion": "(gridMoves [(1,1)]).length=2",
+      "published": "2 1 4 56 1712 92800",
+      "locator": "Figure 1 depicts the horizontal and vertical first choices among its four 2 by 2 histories; Table 1 gives the full counts."
+    },
+    "gridHistories": {
+      "assertion": "gridHistories 2 [(1,0)]=1 \u2227 gridHistories 4 [(1,1)]=4 \u2227\n    gridHistories 6 [(1,2)]=56",
+      "published": "2 1 4 56 1712 92800",
+      "locator": "Table 1, row 2, widths 1, 2 and 3; Figure 1 displays the four width-two histories."
+    }
+  },
+  "raw_object": {
+    "source_quote": "Each break divides one piece into two, and in each successive break, a single piece is chosen and is broken along a grid line it contains. Two breaks are considered distinguishable if they break different pieces or along different grid lines.",
+    "definitions": {
+      "gridMoves": "Each break divides one piece into two, and in each successive break, a single piece is chosen and is broken along a grid line it contains. Two breaks are considered distinguishable if they break different pieces or along different grid lines.",
+      "gridHistories": "Each break divides one piece into two, and in each successive break, a single piece is chosen and is broken along a grid line it contains. Two breaks are considered distinguishable if they break different pieces or along different grid lines."
+    },
+    "encoding": "Each board is an ordered list of current rectangular pieces. The pair (h,w) denotes a piece with h horizontal and w vertical internal grid lines, hence h+1 by w+1 cells. Each legal move selects an actual list occurrence and one of its internal grid lines, replacing this piece by its geometrically ordered children. Equal dimensions on different pieces give distinct move occurrences. The enumeration stops on all unit pieces. Each split increases the number of pieces by one, and there are only 2(n+1) unit cells, so the area fuel bound allows every history to finish. No first-cut factorization, interleaving coefficient, recurrence, factorial or polynomial model appears in the specification.",
+    "reductions_in_spec": []
+  }
+}

@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Eventual periodicity of the chocolate numbers modulo every integer}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let $B_n$ count the ordered ways to break a $2$ by $n$ chocolate bar
+into unit squares. For every positive integer $m$, we prove that
+the residues $B_n\bmod m$ are eventually periodic. This settles
+Conjecture~22 of Ji, Khovanova, Park and Song. Differentiation on
+a finite ring gives a sequence of polynomials whose constant terms are
+the chocolate numbers modulo $m$.
+\end{abstract}
+
+\section*{Chocolate bars and a differential equation}
+At each move one chooses a remaining rectangle and breaks it along a
+single horizontal or vertical grid line. The pieces retain their
+positions of origin, so choices on distinct pieces are counted
+separately. Ji, Khovanova, Park and Song introduced the sequence
+$B_n$ for bars of height two and proved its recurrence
+\cite[Thm.~8]{jkps}. In particular,
+\[
+ B_1=1,\quad B_2=4,\quad B_3=56,\quad B_4=1712.
+\]
+A first cut parallel to the long sides leaves two one-dimensional
+bars. Each has $(n-1)!$ possible cut orders. Interleaving them gives
+$\binom{2n-2}{n-1}(n-1)!^2=(2n-2)!$ possibilities. A perpendicular
+cut at position $i$ leaves bars of widths $i$ and $n-i$, with
+$2i-1$ and $2(n-i)-1$ cuts remaining. Thus for $n\ge1$,
+\begin{equation}
+ B_n=(2n-2)!+\sum_{i=1}^{n-1}\binom{2n-2}{2i-1}B_iB_{n-i}.
+ \label{eq:rec}
+\end{equation}
+Set $y(x)=\sum_{n\ge1} B_n x^{2n-1}/(2n-1)!$ in $\mathbb Q[[x]]$.
+Multiplying the coefficient of $x^{2n-2}$ in $y^2$ by $(2n-2)!$
+produces the sum in~\eqref{eq:rec}. Since both sides are even
+power series,
+\begin{equation}
+ y'=(1-x^2)^{-1}+y^2,\qquad y(0)=0. \label{eq:riccati}
+\end{equation}
+The source paper derives the corresponding Riccati equation in a
+different variable \cite[Lem.~12]{jkps}. Salio uses
+\eqref{eq:riccati} in proving the prime eventual-vanishing criterion
+\cite{salio}. The source paper also determines the residues modulo three
+and proves all-modulus periodicity for its auxiliary product $P_n$
+\cite[Thm.~17 and Lem.~21]{jkps}.
+
+\section*{A finite ring of derivatives}
+\begin{theorem}
+For each integer $m\ge1$ there are integers $N\ge1$ and $t\ge1$
+such that $B_{n+t}\equiv B_n\pmod m$ for all $n\ge N$.
+\end{theorem}
+\begin{proof}
+The case $m=1$ holds with $N=t=1$. For $m\ge2$, work in
+\[
+ A=\Z[X,Y,(1-X^2)^{-1}]
+ \quad\text{with the derivation}\quad
+ D=\frac{\partial}{\partial X}
+   +\bigl((1-X^2)^{-1}+Y^2\bigr)\frac{\partial}{\partial Y}.
+\]
+The derivative of $(1-X^2)^{-1}$ is $2X(1-X^2)^{-2}$, so $D$ maps
+$A$ into itself. For every $f\in A$, substitution $X=x$,
+$Y=y(x)$ commutes with differentiation by~\eqref{eq:riccati} and the
+chain rule. Hence
+\[
+ (D^{\,2n-1}Y)(0,0)=y^{(2n-1)}(0)=B_n.
+\]
+
+The ideal $I=(m,X^m,Y^m)$ is stable under $D$. Indeed, $D(m)=0$,
+$D(X^m)=mX^{m-1}$ and $D(Y^m)=mY^{m-1}D(Y)$.
+Consequently $D$ induces a map on $A/I$. In this quotient the inverse
+of $1-X^2$ is the finite sum $\sum_{0\le 2j<m}X^{2j}$.
+Every element is represented by a linear combination of the $m^2$
+monomials $X^iY^j$ with $0\le i,j<m$ and coefficients in $\Z/m\Z$.
+The quotient therefore has at most $m^{m^2}$ elements. Evaluation
+at $(0,0)$ followed by reduction modulo $m$ factors through $A/I$.
+
+The class of $D^{2n-1}Y$ in $A/I$ evolves by the fixed map $D^2$ as
+$n$ increases. Two of the first $m^{m^2}+1$ classes coincide.
+Applying the same map repeatedly gives equal classes at every pair
+of corresponding later indices. Evaluation gives the claimed
+congruences for $B_n$.
+\end{proof}
+
+\paragraph{Numerical controls.}
+The accompanying checker traverses the ordered list of positioned rectangles
+for all legal cuts at widths one through four, and a second enumerator
+checks widths one through six. It checks $110$ terms from~\eqref{eq:rec} and records
+full polynomial-state collisions for $16$ moduli. Writing $(N,t)$
+for a repeated state at indices $N$ and $N+t$, the checker obtains
+$(2,3)$ modulo $6$, $(4,27)$ modulo $9$, and $(3,9)$ modulo $12$.
+These are certified periods of the stated tails.
+
+\begin{thebibliography}{9}
+\bibitem{jkps}
+C.~Ji, T.~Khovanova, R.~Park, and A.~Song,
+\emph{Chocolate numbers}, J. Integer Seq. \textbf{19} (2016),
+Article 16.1.7, Conjecture 22, p.~16.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL19/Khovanova/khova9.pdf}{Journal text}.
+The 2015 preprint numbers the assertion Conjecture~2 on p.~15.
+\href{https://arxiv.org/abs/1509.06093}{arXiv:1509.06093}.
+\bibitem{salio}
+Salio, \emph{Chocolate numbers modulo $p$: a proof of Conjecture 1 of
+Ji, Khovanova, Park and Song}, December 2026, Step~1 and Remark~5.
+\href{https://github.com/Saliodev/solved-conjectures/tree/main/solves/chocolate-numbers-conjecture-1}{Manuscript and formalization}.
+\end{thebibliography}
+\end{document}

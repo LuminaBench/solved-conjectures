@@ -1,0 +1,317 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Conjecture 2. For any positive integer m, for sufficiently large indices, the sequence Bn becomes periodic modulo m. | **Definition `gridMoves`** A function taking a finite list of pairs of natural numbers (`ℕ = {0, 1, 2, ...}`) and returning a finite list of finite lists of pairs of natural numbers, defined recursively on the input list as follows: - On the empty list `[]`, `gridMoves []` is the empty list `[]`. - On a nonempty list whose first element is the pair `(h, w)` of natural numbers and whose remaining tail is `rest`, `gridMoves ((h, w) :: rest)` is the concatenation, in order, of the following three lists: 1. For each natural number `j` with `0 ≤ j < h` (in increasing order `0, 1, ..., h - 1`; empty when `h = 0`), the list formed by prepending `(j, w)` and then `(h - 1 - j, w)` to `rest` (using natural-number subtraction). 2. For each natural number `j` with `0 ≤ j < w` (in increasing order `0, 1, ..., w - 1`; empty when `w = 0`), the list formed by prepending `(h, j)` and then `(h, w - 1 - j)` to `rest` (using natural-number subtraction). 3. For each list `tail` in `gridMoves rest` (in order), the list formed by prepending `(h, w)` to `tail`. **Definition `gridHistories`** A function taking a natural number and a finite list of pairs of natural numbers (`board`) and returning a natural number, defined recursively on its first argument as follows: - When the first argument is `0`: if every pair `p` in `board` equals `(0, 0)` (which holds vacuously if `board` is empty), then `gridHistories 0 board = 1`; otherwise `gridHistories 0 board = 0`. - When the first argument is `t + 1` (for a natural number `t ≥ 0`): if every pair `p` in `board` equals `(0, 0)`, then `gridHistories (t + 1) board = 1`; otherwise `gridHistories (t + 1) board` is the sum (in `ℕ`, equal to `0` if the list is empty) of `gridHistories t b` taken over all lists `b` in `gridMoves board` (counted with multiplicity as they appear in the list). **Theorem `check_gridMoves`** The length of the list `gridMoves [(1, 1)]` (where `[(1, 1)]` is the one-element list containing the pair `(1, 1)`) equals `2`. **Theorem `check_gridHistories`** All three of the following equalities hold: 1. `gridHistories 2 [(1, 0)] = 1`, 2. `gridHistories 4 [(1, 1)] = 4`, and 3. `gridHistories 6 [(1, 2)] = 56`. **Final Proposition** For every natural number `m ∈ ℕ`, if `0 < m` (that is, `m ≥ 1`), then there exist natural numbers `N ∈ ℕ` and `T ∈ ℕ` such that `0 < T` (that is, `T ≥ 1`) and, for every natural number `n ∈ ℕ` satisfying `n ≥ N`, the remainder of `gridHistories (2 * (n + T + 1)) [(1, n + T)]` upon division by `m` equals the remainder of `gridHistories (2 * (n + 1)) [(1, n)]` upon division by `m`. | gemini-4-neon-high · PASS · The locked Lean specification and its literal blind translation faithfully capture Conjecture 2 of Ji, Khovanova, Park, and Song (arXiv:1509.06093v1) without any pre-reduction in the specification. Specifically: (1) Encoding of pieces and breaks: representing a board as an ordered `List (ℕ × ℕ)` where `(h, w)` denotes an `(h+1) × (w+1)` piece with `h` horizontal and `w` vertical internal grid lines directly mirrors the source process. In `gridMoves`, selecting a piece by list position and an internal grid line by index `j < h` or `j < w` replaces that piece with its two sub-pieces while keeping all moves in a multiplicity-preserving list, faithfully distinguishing breaks on different pieces (even of identical dimensions) and along different grid lines. (2) Enumeration and fuel: `gridHistories` recursively sums over `gridMoves` and stops with `1` once every piece is `(0, 0)` (a `1 × 1` unit square). For a `2 × (n+1)` bar `[(1, n)]`, every complete dissection requires `2(n+1) - 1 = 2n + 1` breaks, so the area fuel `2*(n+1)` always suffices and `gridHistories (2*(n+1)) [(1, n)]` equals `A_{2, n+1} = B_{n+1}` for all `n : ℕ` (covering the exact domain `k ≥ 1` of `B_k`). No recurrence, interleaving/binomial formula, factorial identity, or polynomial reduction appears in the specification—all reductions remain inside the proof. (3) Coverage of cited examples: `check_gridMoves` checks the 2 initial horizontal/vertical cuts of the `2 × 2` bar (Figure 1), and `check_gridHistories` verifies `B_1 = 1`, `B_2 = 4`, and `B_3 = 56` (Table 1, row 2, and Section 3.3) using the same `2*(n+1)` fuel formula. (4) Quantifiers, domains, boundary cases, and polarity: `∀ m : ℕ, 0 < m → ∃ N T : ℕ, 0 < T ∧ ∀ n ≥ N, gridHistories (2*(n+T+1)) [(1, n+T)] % m = gridHistories (2*(n+1)) [(1, n)] % m` accurately states that for every positive integer `m` (including `m = 1`), the sequence `B_k` is eventually periodic modulo `m` with a positive period `T ≥ 1`, matching the `prove` direction and the exact statement of `theorem result`. |
+
+Ji, Khovanova, Park and Song, arXiv:1509.06093v1, opening definition, Figure 1, Table 1, definition of Bn=A2,n and Conjecture 2 (p. 15); JIS 19 (2016), Art. 16.1.7, Section 5.3, Conjecture 22, printed p. 16.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 6c9953edee02880c36b4071202f11c0ef805464b3b14f8851037e6e911ccc761
+Proof.lean SHA256 4a1d6be161485fcc360f44f93ca7c1a956430d2fcf19703d730d2317e7793809
+verify.py SHA256 3791fa2216feef5a9e060ab3b6490fe634f73d7411f9507439d04081e6049376
+Independent checker: exit 0
+{
+  "literal_ordered_rectangle_histories": [
+    1,
+    4,
+    56,
+    1712
+  ],
+  "ordered_cut_counts": [
+    1,
+    4,
+    56,
+    1712,
+    92800,
+    7918592
+  ],
+  "sequence": "A261747 (n >= 1)",
+  "independently_checked_recurrence_terms": 110,
+  "full_polynomial_orbits": [
+    {
+      "modulus": 1,
+      "first_repeated_state": 1,
+      "next_occurrence": 2,
+      "certified_period": 1,
+      "first_values": [
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 2,
+      "first_repeated_state": 2,
+      "next_occurrence": 3,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 3,
+      "first_repeated_state": 2,
+      "next_occurrence": 5,
+      "certified_period": 3,
+      "first_values": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 4,
+      "first_repeated_state": 2,
+      "next_occurrence": 3,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 5,
+      "first_repeated_state": 13,
+      "next_occurrence": 14,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        4,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0,
+        4,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 6,
+      "first_repeated_state": 2,
+      "next_occurrence": 5,
+      "certified_period": 3,
+      "first_values": [
+        1,
+        4,
+        2,
+        2
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 7,
+      "first_repeated_state": 4,
+      "next_occurrence": 25,
+      "certified_period": 21,
+      "first_values": [
+        1,
+        4,
+        0,
+        4,
+        1,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        1,
+        4,
+        1
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 8,
+      "first_repeated_state": 3,
+      "next_occurrence": 4,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        4,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 9,
+      "first_repeated_state": 4,
+      "next_occurrence": 31,
+      "certified_period": 27,
+      "first_values": [
+        1,
+        4,
+        2,
+        2,
+        1,
+        5,
+        8,
+        7,
+        2,
+        5,
+        4,
+        8,
+        2,
+        1
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 10,
+      "first_repeated_state": 13,
+      "next_occurrence": 14,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        4,
+        6,
+        2,
+        0,
+        2,
+        6,
+        0,
+        2,
+        0,
+        0,
+        4,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 11,
+      "first_repeated_state": 56,
+      "next_occurrence": 57,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        4,
+        1,
+        7,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 12,
+      "first_repeated_state": 3,
+      "next_occurrence": 12,
+      "certified_period": 9,
+      "first_values": [
+        1,
+        4,
+        8,
+        8,
+        4,
+        8,
+        8,
+        4,
+        8,
+        8,
+        4
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 15,
+      "first_repeated_state": 13,
+      "next_occurrence": 22,
+      "certified_period": 9,
+      "first_values": [
+        1,
+        4,
+        11,
+        2,
+        10,
+        2,
+        11,
+        10,
+        2,
+        5,
+        10,
+        14,
+        5,
+        10
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 16,
+      "first_repeated_state": 4,
+      "next_occurrence": 5,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        4,
+        8,
+        0
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 18,
+      "first_repeated_state": 4,
+      "next_occurrence": 31,
+      "certified_period": 27,
+      "first_values": [
+        1,
+        4,
+        2,
+        2,
+        10,
+        14,
+        8,
+        16,
+        2,
+        14,
+        4,
+        8,
+        2,
+        10
+      ],
+      "raw_terms_checked": 110
+    },
+    {
+      "modulus": 20,
+      "first_repeated_state": 13,
+      "next_occurrence": 14,
+      "certified_period": 1,
+      "first_values": [
+        1,
+        4,
+        16,
+        12,
+        0,
+        12,
+        16,
+        0,
+        12,
+        0,
+        0,
+        4,
+        0
+      ],
+      "raw_terms_checked": 110
+    }
+  ]
+}
