@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\Npos}{\mathbb Z_{>0}}
+\newcommand{\Rpos}{R_{\mathrm{pos}}}
+\newcommand{\Rval}{R_{\mathrm{rec}}}
+\title{The record sets of Kimberling's left--right filling permutation}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Dekking conjectured that the record positions and record values of Kimberling's
+left--right filling permutation are disjoint and described the proposed
+complement of their union using Stewart's choral sequence. Their intersection
+is exactly $\{1\}$. We prove the proposed complement formula for every
+positive integer. The proof uses Dekking's classification of the entries of the
+permutation and the first nonzero ternary digit of a record-position index.
+\end{abstract}
+
+\section{The two record sets}
+Start with $\Pi(1)=1$. At step $v\ge2$, write $v$ in position
+$v-\lfloor v/2\rfloor$ if that position is vacant. Otherwise write it in
+position $v+\lfloor v/2\rfloor$. This gives Kimberling's permutation A026136.
+A position $j$ is a record position if $\Pi(j)>\Pi(i)$ for every $1\le i<j$.
+Write $\Rpos$ for the set of such positions and $\Rval$ for
+$\{\Pi(j):j\in\Rpos\}$. These are the ranges of A026138 and A026139.
+They both start at $1$, as Dekking's own lists show
+\cite[pp.~5--6]{dekking}.
+
+Let $s_1s_2\cdots=001001011\cdots$ be the fixed point beginning in $0$
+of the substitution $0\mapsto001$, $1\mapsto011$.
+Dekking's conjecture appears in Section~3 of \cite[p.~15]{dekking} and in
+\cite[p.~10]{preprint}. With positions numbered from $1$, its assertion about the complement reads as follows.
+
+\begin{theorem}
+On all positive integers,
+\[
+ \Npos\setminus(\Rpos\cup\Rval)=\{2n:n\ge1,\ s_n=1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $r(m)=1$ if $m+1\in\Rpos$ and $r(m)=0$ otherwise, for $m\ge0$.
+Dekking's Theorem~3 and the proof of his Proposition~7
+\cite[pp.~3, 5--6]{dekking} give $\Pi(j)=2j-1$ at every record,
+and characterize the record positions by their residue modulo $3$.
+Including the initial record separately, this says
+\[
+ r(0)=1,\qquad
+ r(3q)=r(q),\qquad r(3q+1)=1,\qquad r(3q+2)=0
+ \quad(q\ge0).
+\]
+In particular $\Rval=\{2m+1:r(m)=1\}$. For $m>0$,
+write $m=3^a u$ with $3\nmid u$. The displayed recursion says
+$r(m)=1$ exactly when $u\equiv1\pmod3$. Doubling $m$ interchanges the
+two nonzero residues of $u$, so $r(2m)=1-r(m)$.
+The odd integer $2m+1$ belongs to $\Rpos$ when $r(2m)=1$ and to
+$\Rval$ when $r(m)=1$. Thus every odd integer lies in the union. At $m=0$ the integer $1$ is a member of both record sets.
+
+Every record value is odd. Thus the even integer $2n$ misses the union
+exactly when $e(n)=1-r(2n-1)$ equals $1$. For $q\ge0$ the same recursion
+gives
+\[
+ e(3q+1)=0,\qquad e(3q+2)=e(q+1),\qquad e(3q+3)=1.
+\]
+Indeed, the three arguments of $r$ are $6q+1$, $6q+3$ and $6q+5$.
+The letters $s_{3q+1},s_{3q+2},s_{3q+3}$ are respectively $0,s_{q+1},1$,
+since the image of either letter $x$ is $0x1$. Both sequences start in
+$0$, and the middle index $q+1$ is smaller than $3q+2$. Induction
+gives $e(n)=s_n$ for every $n\ge1$.
+\end{proof}
+
+\paragraph{The disjointness conjecture.} Since all record values are odd, the doubled-index calculation in the proof also shows that $\Rpos\cap\Rval=\{1\}$. Each larger odd integer is a member of exactly one of the two sets. This settles the first sentence of the printed conjecture separately.
+
+For example, the first seven missing integers are $6,12,16,18,24,30,34$.
+Dividing them by two gives $3,6,8,9,12,15,17$, the first seven positions
+of $1$ in the choral sequence. The accompanying Python checker constructs
+the permutation by placing each value in turn and constructs the choral
+sequence by substitution.
+
+\section*{Recovering the record test from the filling rule}
+The formal proof also derives the record test directly from the permutation.
+By step $2j-1$, position $j$ has been filled: the algorithm either finds it
+occupied or puts $2j-1$ there. Thus every even value $2j$ goes right to
+position $3j$. A right destination is strictly larger than every earlier
+destination, so a filled position keeps its value. At the odd step $2j+1$,
+the left position is $j+1$ and the right position is $3j+1$.
+
+Let $t(j)$ indicate that $2j+1$ lands on the left. No earlier left placement
+can occupy $j+1$. A position congruent to $2$ modulo $3$ cannot be a right
+destination, whereas each positive multiple of $3$ has already received an
+even value by its left test. Position $3j+1$ can be occupied ahead of its
+left test precisely when the earlier odd value $2j+1$ went right, for $j>0$.
+These cases give $t(0)=1$, $t(3j)=t(j)$, $t(3j+1)=1$, and $t(3j+2)=0$.
+
+A left placement at position $p$ is a record because its value $2p-1$
+exceeds the bound $2i-1$ at every earlier position $i$. A right placement
+has value at most $p$. For $p\ge7$ choose the largest $i<p$ congruent to
+$2$ modulo $3$. At $i$ the left test succeeds, and $2i-1\ge p$.
+The six initial positions settle the remaining cases. This proves
+$t(j)=r(j)$ directly and justifies reading a position at the finite
+stage used in the Lean statement.
+
+\begin{thebibliography}{9}
+\bibitem{dekking}
+F.~M. Dekking,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL23/Dekking/dekk5.pdf}
+{Permutations of $\mathbb N$ generated by left-right filling algorithms},
+\emph{J. Integer Seq.} \textbf{23} (2020), Article~20.4.7.
+\bibitem{preprint}
+F.~M. Dekking, \emph{Permutations of $\mathbb N$ generated by left-right
+filling algorithms}, \href{https://arxiv.org/abs/2001.08915v1}
+{arXiv:2001.08915v1}, 24 January 2020.
+\end{thebibliography}
+\end{document}
