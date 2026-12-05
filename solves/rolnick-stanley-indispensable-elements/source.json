@@ -1,0 +1,39 @@
+{
+  "title": "On the classification of Stanley sequences",
+  "target_id": "1408.1940#4.7",
+  "direction": "disprove",
+  "locator": "arXiv:1408.1940v1, Conjecture 4.7, printed page 24 (2014). European Journal of Combinatorics 59 (2017), Conjecture 4.3. Definitions on preprint pp. 1, 2, 7 and 8.",
+  "verbatim": "Given a dependent Stanley sequence S(A), we say that an element of S(A) is deletable if deleting it yields another (dependent) Stanley sequence. We have as yet been unable to derive a general formulation for which elements of a Stanley sequence are deletable. Conjecture 4.7. Every dependent Stanley sequence contains infinitely many deletable elements.",
+  "pdf_url": "https://arxiv.org/pdf/1408.1940v1",
+  "pages": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    24
+  ],
+  "examples": {
+    "blockIndex": {
+      "assertion": "blockIndex 3 0 = 8",
+      "published": "As with most regular sequences we will consider, σ = 0.",
+      "locator": "Example 2.5 p. 8, Γ₃ at index eight of S(0,1,4) with zero shift."
+    }
+  },
+  "supporting_quotes": [
+    "A set of non-negative integers is 3-free if no three elements form an arithmetic progression.",
+    "smallest integer greater than an such that {a0 , . . . , an+1 } is 3-free.",
+    "We say that a Stanley sequence S(A) = {an } is independent if there exists a constant",
+    "We say that a Stanley sequence S(A) = {an } is regular if there exist constants λ, σ",
+    "hold whenever 0 ≤ i < 2k .",
+    "We say that a sequence is dependent if it is regular but not independent."
+  ],
+  "raw_object": {
+    "source_quote": "We refer to the sequence {a′n } as the core of S(A) and the constant σ as the shift index.",
+    "encoding": "The indexed sequence is 3-free and greedily takes the least admissible increase after a finite seed. Independent and regular sequences satisfy the two printed block recurrences. Dependent means regular and not independent for any character. Deletion skips exactly one index in increasing order. A finite set of deletable indices is equivalently bounded in the natural numbers. The seed may begin at any nonnegative integer, both before and after deletion.",
+    "definitions": {
+      "blockIndex": "We refer to the sequence {a′n } as the core of S(A) and the constant σ as the shift index."
+    },
+    "reductions_in_spec": []
+  }
+}

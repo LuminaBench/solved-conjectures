@@ -1,0 +1,28 @@
+{
+  "original_authors": [
+    "David Rolnick"
+  ],
+  "original_paper_title": "On the classification of Stanley sequences",
+  "source_id": "1408.1940",
+  "source_url": "https://arxiv.org/abs/1408.1940v1",
+  "source_version": "1408.1940v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "rolnick-stanley-indispensable-elements",
+  "title": "A dependent Stanley sequence with no deletable elements",
+  "short_title": "A Stanley sequence with no deletable terms",
+  "source_location": "Conjecture 4.3, §4.1, European Journal of Combinatorics 59 (2017), 51–70. Conjecture 4.7 on p. 24 of arXiv:1408.1940v1 (2014).",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Rolnick conjectured that every dependent Stanley sequence contains infinitely many terms that can be deleted. In the example proved here, deleting even one term leaves arbitrarily large gaps that the greedy rule would have to fill. This holds for every term, including all fifteen terms of the initial block.",
+  "statement_markdown": "There is a dependent Stanley sequence with no deletable terms. For every one-term deletion, the resulting sequence fails the greedy rule after every finite seed.",
+  "check_summary": "An independent checker reconstructs the greedy sequence and its core through 10,000 and enumerates all covering pairs at 3,447 witnesses over nine ternary scales. The Lean proof treats every index and every possible finite seed.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

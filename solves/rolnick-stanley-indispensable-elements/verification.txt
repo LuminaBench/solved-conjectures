@@ -1,0 +1,162 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Given a dependent Stanley sequence S(A), we say that an element of S(A) is deletable if deleting it yields another (dependent) Stanley sequence. We have as yet been unable to derive a general formulation for which elements of a Stanley sequence are deletable. Conjecture 4.7. Every dependent Stanley sequence contains infinitely many deletable elements. | **Definition `blockIndex`:** For every natural number $k \in \mathbb{N}$ (non-negative integer) and every integer $s \in \mathbb{Z}$, `blockIndex(k, s)` is the natural number in $\mathbb{N}$ obtained by taking the integer $2^k - s$ and converting it to a natural number via truncation at $0$ (that is, $2^k - s$ if $2^k - s \ge 0$, and $0$ if $2^k - s < 0$). **Theorem `check_blockIndex`:** `blockIndex(3, 0)` equals $8$ (in $\mathbb{N}$). **Final proposition:** Define the following local predicates: - For a function $g : \mathbb{N} \to \mathbb{N}$, `stanley(g)` holds if and only if all three of the following conditions hold: 1. $g$ is strictly increasing: for all natural numbers $x, y \in \mathbb{N}$, if $x < y$, then $g(x) < g(y)$. 2. For all natural numbers $i, j, k \in \mathbb{N}$, if $i < j$ and $j < k$, then $g(i) + g(k) \neq 2 \cdot g(j)$. 3. There exists a natural number $N \in \mathbb{N}$ such that for every natural number $n \in \mathbb{N}$ with $n \ge N$, the value $g(n + 1)$ is the least element of the set of all natural numbers $z \in \mathbb{N}$ satisfying both $g(n) < z$ and that for all natural numbers $i, j \in \mathbb{N}$, if $i < j$ and $j \le n$, then $g(i) + z \neq 2 \cdot g(j)$ (meaning $g(n + 1)$ belongs to this set and $g(n + 1) \le z$ for every $z$ in this set). - For a function $g : \mathbb{N} \to \mathbb{N}$ and an integer $\chi \in \mathbb{Z}$, `independent(g, χ)` holds if and only if there exists a natural number $L \in \mathbb{N}$ such that for every natural number $k \in \mathbb{N}$ with $k \ge L$, both of the following hold: 1. For every natural number $i \in \mathbb{N}$ with $i < 2^k$, $g(2^k + i) = g(2^k) + g(i)$. 2. Viewing the natural-number outputs of $g$ as integers in $\mathbb{Z}$, $g(2^k) = 2 \cdot g(2^k - 1) - \chi + 1$, where $2^k - 1$ is evaluated with natural-number (truncated) subtraction. - For a function $g : \mathbb{N} \to \mathbb{N}$, `dependent(g)` holds if and only if all three of the following conditions hold: 1. `stanley(g)` holds. 2. There exist a function $f : \mathbb{N} \to \mathbb{N}$ and integers $s, \chi \in \mathbb{Z}$ such that: - `stanley(f)` holds; - `independent(f, χ)` holds; and - there exists a natural number $L \in \mathbb{N}$ such that for every natural number $k \in \mathbb{N}$ with $k \ge L$, both of the following hold: - for every natural number $i \in \mathbb{N}$ with $i < 2^k$, $g(\text{blockIndex}(k, s) + i) = g(\text{blockIndex}(k, s)) + f(i)$; and - viewing the natural-number outputs of $g$ as integers in $\mathbb{Z}$, $g(\text{blockIndex}(k, s)) = 2 \cdot g(\text{blockIndex}(k, s) - 1) - \chi + 1$, where $\text{blockIndex}(k, s) - 1$ is evaluated with natural-number subtraction truncated at $0$ (so it equals $0$ when $\text{blockIndex}(k, s) = 0$). 3. It is not the case that there exists an integer $\chi \in \mathbb{Z}$ such that `independent(g, χ)` holds. The proposition asserts: There exists a function $a : \mathbb{N} \to \mathbb{N}$ such that `dependent(a)` holds, and there exists a natural number $N \in \mathbb{N}$ such that for every natural number $j \in \mathbb{N}$ with $j \ge N$, it is not the case that there exists a function $b : \mathbb{N} \to \mathbb{N}$ such that both `dependent(b)` holds and for every natural number $n \in \mathbb{N}$, $b(n) = a(n)$ if $n < j$, and $b(n) = a(n + 1)$ otherwise (that is, if $n \ge j$). | gemini-4-neon-high · PASS · The literal blind translation, Lean definitions, cited example check, and target theorem faithfully match the verbatim source (Rolnick, arXiv:1408.1940v1, Conjecture 4.7 and definitions on pp. 1, 2, 7, 8, 24) with no pre-reductions in the specification. 1. Definitions & encodings: - `stanley g` requires `StrictMono g`, global 3-freeness (`g i + g k ≠ 2 * g j` for `i < j < k`), and an eventual greedy step (`∃ N, ∀ n ≥ N, IsLeast {z \| g n < z ∧ ∀ i < j ≤ n, g i + z ≠ 2 * g j} (g (n + 1))`). This exactly captures `S(A)` for an arbitrary finite non-empty 3-free seed `A = {g 0, ..., g N} ⊂ ℕ`, without artificially forcing `g 0 = 0` (matching p. 1 and properly accommodating deletion of `a 0 = 0`). - `independent g chi` captures the two eventual block recurrences for `k ≥ L` and `0 ≤ i < 2^k` with character `chi : ℤ` (any constant solving the recurrence is necessarily an integer, and `2^k - 1` never underflows in `ℕ` since `2^k ≥ 1`). - `dependent g` combines `stanley g`, regularity via an independent Stanley core `f` of character `chi : ℤ` and shift index `s : ℤ` using `blockIndex k s = ((2 : ℤ)^k - s).toNat`, and non-independence (`¬ ∃ chi : ℤ, independent g chi`). Under the outer eventual quantifier `∃ L, ∀ k ≥ L`, `blockIndex k s` and `blockIndex k s - 1` are exact (`2^k - s ≥ 1`) for all sufficiently large `k`, avoiding any truncation artifact. 2. Published example coverage: - `check_blockIndex : blockIndex 3 0 = 8` matches Example 2.5 (p. 8), where `S(0, 1, 4)` has shift index `σ = 0` and block `Γ₃` starts at index `2^3 - 0 = 8`. 3. Target theorem, polarity, and absence of pre-reductions: - Conjecture 4.7 states that every dependent Stanley sequence contains infinitely many deletable elements (where deleting an element yields another `(dependent)` Stanley sequence). In the `disprove` direction, the target asserts the existence of a dependent Stanley sequence `a` and a bound `N : ℕ` such that no index `j ≥ N` is deletable (`∀ j ≥ N, ¬ ∃ b, dependent b ∧ ∀ n, b n = if n < j then a n else a (n + 1)`), which is the exact negation of containing infinitely many deletable elements (and retains `dependent b` verbatim from the source, while also being equivalent to `stanley b` for infinitude since deleting one term can yield an independent sequence at most once). - No reductions appear in `locked_spec`: the specification keeps the exact existential finiteness bound `∃ N, ∀ j ≥ N` rather than strengthening to zero deletable elements (`N = 0`), and all constructions and reductions reside in the proof. |
+
+arXiv:1408.1940v1, Conjecture 4.7, printed page 24 (2014). European Journal of Combinatorics 59 (2017), Conjecture 4.3. Definitions on preprint pp. 1, 2, 7 and 8.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 39f11b8452e09b925006dbc83331c04ed7f6f5e94518c4c3b613e3101eb5cc4d
+Proof.lean SHA256 e6c43b4105173005fd3858c4afeb8b9abceb51c3b44364980634f1f041c673e6
+verify.py SHA256 862c426ce1a88cf8c95030a1c3093cbd3e4acf13c9e45fd8f87ca67d15e50cc4
+Independent checker: exit 0
+{
+  "construction": {
+    "modulus": 84,
+    "core_modular_covers": 68,
+    "new_residues": [
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        3
+      ],
+      [
+        28,
+        0,
+        51
+      ]
+    ],
+    "repairs": 64,
+    "max_repair_lower": 107,
+    "core_omitted": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "changed_omitted": [
+      3,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      70,
+      79,
+      82,
+      83,
+      97,
+      98,
+      101,
+      102
+    ],
+    "raw_seed": [
+      0,
+      1,
+      4,
+      5,
+      19,
+      20,
+      22,
+      23,
+      28,
+      29,
+      31,
+      32,
+      47,
+      48,
+      50,
+      84,
+      85,
+      87,
+      88,
+      103
+    ],
+    "independent_greedy_agreements": 20002
+  },
+  "deletions": {
+    "cases": 3447,
+    "bound": "All original members with quotient less than 100, all nine ternary scales from 3^5 through 3^13, and all possible ordered covering pairs at those points.",
+    "witness": {
+      "raw_seed": [
+        0,
+        1,
+        4,
+        5,
+        19,
+        20,
+        22,
+        23,
+        28,
+        29,
+        31,
+        32,
+        47,
+        48,
+        50,
+        84,
+        85,
+        87,
+        88,
+        103
+      ],
+      "example_deletion": 84,
+      "nondeletable_in_initial_block": 15,
+      "scales": [
+        {
+          "scale": 5,
+          "cases": 383
+        },
+        {
+          "scale": 6,
+          "cases": 383
+        },
+        {
+          "scale": 7,
+          "cases": 383
+        },
+        {
+          "scale": 8,
+          "cases": 383
+        },
+        {
+          "scale": 9,
+          "cases": 383
+        },
+        {
+          "scale": 10,
+          "cases": 383
+        },
+        {
+          "scale": 11,
+          "cases": 383
+        },
+        {
+          "scale": 12,
+          "cases": 383
+        },
+        {
+          "scale": 13,
+          "cases": 383
+        }
+      ]
+    },
+    "structure": "The low ternary digits of the witness force the only smaller endpoint. Removing that member leaves infinitely many unfilled positions, with explicit separate witnesses for the first two exceptional residues.",
+    "distance": 0
+  }
+}
