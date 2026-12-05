@@ -1,0 +1,30 @@
+{
+  "slug": "optimal-jumping-sequences",
+  "title": "An off-orbit integer at infinite depth in optimal jumping sequences",
+  "short_title": "Optimal jumps leave the rounded exponential orbit",
+  "original_authors": [
+    "Steve Butler",
+    "Ron Graham",
+    "Nan Zang"
+  ],
+  "original_paper_title": "Jumping Sequences",
+  "source_location": "Conjecture 8, Journal of Integer Sequences 11 (2008), Article 08.4.5, p. 10. The corresponding conjecture in arXiv:0807.2890v1 is unnumbered.",
+  "source_id": "0807.2890",
+  "source_url": "https://arxiv.org/abs/0807.2890v1",
+  "source_version": "0807.2890v1",
+  "result_type": "Disproof",
+  "plain_english_summary": "To jump from a larger integer to a smaller one, pay their ratio. Some integer occurs arbitrarily deep in minimum-cost jump patterns even though it never appears in the sequence obtained by repeatedly multiplying by e and rounding. A strictly cheaper 552-jump route between two rounded-orbit terms forces the discrepancy.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "There is a positive integer in every iterate image of the least optimal predecessor for ratio costs that is absent from the rounded exponential orbit starting at one.",
+  "check_summary": "An independent exact-rational program reconstructs 925 roundings of e, checks the 552-edge alternative and determines the sign of a single rational cost difference with a 1,022,056-bit numerator.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

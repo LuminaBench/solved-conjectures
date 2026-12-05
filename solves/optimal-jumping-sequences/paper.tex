@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An off-orbit integer at infinite depth\\in optimal jumping sequences}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A jump from $n$ down to $k$ costs $n/k$. Butler, Graham and Zang conjectured that the integers occurring arbitrarily deep in optimal jump patterns belong to the orbit obtained by multiplying by $e$ and rounding. We prove that this set contains an integer outside the orbit. A competing path of 552 jumps between two orbit members has strictly smaller cost than the orbit segment. A finite-branching argument transfers this strict inequality to the infinite-depth set.
+\end{abstract}
+\section*{The infinite-depth set}
+Let $b(1)=0$ and $a(1)=1$. For $n>1$ define
+\[
+ b(n)=\min_{1\le k<n}\{n/k+b(k)\},\qquad
+ a(n)=\min\{k:1\le k<n,\ n/k+b(k)=b(n)\}.
+\]
+Write $a^h$ for $h$ iterations of $a$ on the positive integers and set
+$X=\bigcap_{h\ge0}a^h(\mathbb Z_{>0})$. Let $d_0=1$ and
+$d_{i+1}=\lfloor e d_i+1/2\rfloor$. These definitions are those of the journal article \cite{bgz}, with the multiplication-and-rounding instruction in its Theorem 6 specifying the preceding term of the recursion.
+\begin{theorem}
+Some $x\in X$ differs from $d_i$ for every $i\ge0$.
+\end{theorem}
+First, $a(X)\subseteq X$, since $a(a^h(n))=a^h(a(n))$. If $k=a(n)$ then $n\le4k$. Otherwise the intermediate point $2k$ would lower the cost, since $n/(2k)+2<n/k$. In particular $n\le4^h a^h(n)$ for every $h$.
+
+Fix $K\ge1$. For each $h$, start at $N=4^h(K+1)$. After $h$ steps the current integer is still above $K$. Continue down until it is at most $4K$. The first such value after the first $h$ steps exceeds $K$, either by the initial inequality or because the preceding value was greater than $4K$. It belongs to $a^h(\mathbb Z_{>0})$. The sets of points in $(K,4K]$ with this property are nested, finite and nonempty, so have a common member. Thus $X$ is unbounded.
+
+Suppose every member of $X$ is on the orbit. Each ratio $d_{i+1}/d_i$ exceeds two, since $e>5/2$. If $d_{i+1}\in X$, its parent is an earlier orbit term. Should it skip $d_i$, the ratios $u$ and $v$ from the parent to $d_i$ and from $d_i$ to $d_{i+1}$ both exceed two. The inequality $uv>u+v$ would then give a cheaper path. Hence $a(d_{i+1})=d_i$. By unboundedness and closure under $a$, every orbit term lies in $X$, and every orbit segment realizes the optimal cost difference between its endpoints.
+\newpage
+\section*{A cheaper segment}
+For a real number $t$ put $R(t)=\lfloor t+1/2\rfloor$. Construct a competitor $y_{373},\ldots,y_{925}$ as follows. Set
+\[
+ y_{373}=d_{373},\qquad y_{374}=d_{374}-1,\qquad
+ y_{j+1}=R(e y_j)\quad(374\le j<385).
+\]
+For $1\le h\le540$ put
+\[
+ y_{385+h}=d_{385+h}+
+ R\!\left(\frac{d_{385+h}(y_{385}-d_{385})(540-h)}
+                   {540d_{385}}\right).
+\]
+The construction gives $y_{925}=d_{925}$. All entries are positive and strictly increase. To verify the cost improvement, set $S=10^{355}$ and for $373\le i<925$ form
+\[
+ g_i=\left\lceil S\left(\frac{y_{i+1}}{y_i}
+                         -\frac{d_{i+1}}{d_i}\right)\right\rceil .
+\]
+Exact integer calculation gives
+\[
+ \sum_{i=373}^{924}g_i=-870532698451643898219986096 .
+\]
+Consequently the competitor has smaller total cost. Summing the defining inequalities for $b$ along the competitor bounds $b(d_{925})-b(d_{373})$ by this smaller total. This contradicts the equalities just proved along the orbit, establishing the theorem.
+
+\subsection*{Reproducible certificate}
+Write $T_0=1$ and $T_{m+1}=(m+1)T_m+1$. Then $T_m/m!=\sum_{j=0}^m1/j!$. With $m=264$, put $D=265!\,265$, $L=T_{264}\,265^2$, and $U=L+266$. The Taylor bound gives $L\le eD\le U$. The Lean certificate tests the two inequalities
+\[
+ 2d_{i+1}D\le 2d_iL+D,\qquad 2d_iU+D<2(d_{i+1}+1)D
+\]
+for each of the 925 steps, establishing every orbit entry. For each competitor edge it checks positivity, strict increase and the integer inequality obtained by multiplying its scaled cost difference by $y_i d_i$. It checks the endpoint equalities and the sign of the sum of the integer upper bounds. The file \texttt{Proof.lean} proves the real Taylor enclosure, the incidence of an off-orbit point at every depth, and the comparisons in the preceding argument.
+
+The independent program \texttt{verify.py} regenerates both paths and sums the exact rational edge differences with a balanced addition tree. The reduced numerator of the difference is negative and has 1,022,056 bits. Its denominator has 1,023,145 bits. The program reports hashes of their magnitudes, making it possible to compare a second computation without printing the two large integers.
+\begin{thebibliography}{1}
+\bibitem{bgz} S. Butler, R. Graham and N. Zang, Jumping Sequences,
+\emph{Journal of Integer Sequences} \textbf{11} (2008), Article 08.4.5, Conjecture 8.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL11/Butler/butler8.pdf}{Journal article}.
+\end{thebibliography}
+\end{document}

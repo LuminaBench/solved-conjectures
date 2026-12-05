@@ -1,0 +1,46 @@
+{
+  "target_id": "0807.2890#8",
+  "title": "Jumping Sequences",
+  "locator": "Journal of Integer Sequences 11 (2008), Article 08.4.5, Conjecture 8 on p. 10. Theorem 6 defines the orbit. The corresponding conjecture in arXiv:0807.2890v1 is unnumbered.",
+  "verbatim": "Conjecture 8. For the weight function w(i, j) = j/i the set A\u221e = {1, 3, 8, 22, 60, . . .}, is composed of the elements in the integer sequence introduced in Theorem 6.",
+  "direction": "disprove",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL11/Butler/butler8.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    9,
+    10
+  ],
+  "examples": {
+    "jumpingCost": {
+      "assertion": "jumpingCost 1 = 0",
+      "published": "b(1) = 0",
+      "locator": "p. 2"
+    },
+    "jumpingParent": {
+      "assertion": "jumpingParent 1 = 1",
+      "published": "a(1) = 1",
+      "locator": "p. 2"
+    },
+    "nearestExpOrbit": {
+      "assertion": "nearestExpOrbit 0 = 1",
+      "published": "d(0) = 1",
+      "locator": "p. 9"
+    }
+  },
+  "supporting_quotes": [
+    "The set A\u221e is the set of numbers that appear arbitrarily deep in jump patterns.",
+    "multiply by e and then round at each stage"
+  ],
+  "raw_object": {
+    "source_quote": "The set A\u221e is the set of numbers that appear arbitrarily deep in jump patterns.",
+    "encoding": "For every iteration depth, a positive starting integer reaches the named x. The raw recurrence minimizes exact rational total cost at every positive n. Its least minimizing index is the first jump. The orbit uses the preceding index in accordance with the explicit instruction to multiply by e, round, and the printed initial terms. The target supplies a positive member at every depth outside that orbit.",
+    "definitions": {
+      "jumpingCost": "the minimum possible weight of all jumping patterns between n and 1",
+      "jumpingParent": "lowest k that achieves the minimum for b(n).",
+      "nearestExpOrbit": "multiply by e and then round at each stage"
+    },
+    "reductions_in_spec": []
+  }
+}
