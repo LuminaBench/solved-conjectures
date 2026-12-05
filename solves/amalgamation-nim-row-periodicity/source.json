@@ -1,0 +1,36 @@
+{
+  "title": "Amalgamation Nim",
+  "target_id": "doi:10.5281/zenodo.10842684#conclusion",
+  "direction": "prove",
+  "locator": "INTEGERS 21 (2021) G2, §7, physical p. 13. Normal-play rules p. 2, L(j) and its period convention p. 4.",
+  "pdf_url": "https://math.colgate.edu/~integers/vg2/vg2.pdf",
+  "pages": [
+    2,
+    4,
+    13
+  ],
+  "verbatim": "However, it should be possible to prove that L (j) is eventually periodic,",
+  "examples": {
+    "losing": {
+      "locator": "Theorem 2(ii), p. 4, take a=1 and pad with an empty heap.",
+      "published": "Two non-empty heaps: the only P-positions are [a, a]",
+      "assertion": "losing 0 1 1"
+    }
+  },
+  "supporting_quotes": [
+    "A player can remove any non-zero number of coins from any heap;",
+    "A player can select any two non-empty heaps and replace them by a single heap containing the total number of coins in the original two heaps.",
+    "the player who makes the last legal move declared the winner.",
+    "We use L (j) = {[a2 , a3 ] : [j, a2 , a3 ] ∈ P, a2 ⩽ a3 }",
+    "For a set of pairs S, let S +pN = {[a + kp, b + kp] : [a, b] ∈ S, k ⩾ 0}.",
+    "We say that S + pN is periodic with period p if there is no p0 < p and set T such that S + pN = T + p0 N."
+  ],
+  "raw_object": {
+    "source_quote": "A player can select any two non-empty heaps and replace them by a single heap containing the total number of coins in the original two heaps.",
+    "encoding": "An ordered triple stores the three actual heap sizes. Removing coins reduces one coordinate. A legal merger replaces two nonempty heaps by their sum and pads the resulting position with zero. Losing means every option wins for the next player under the explicit last-move-wins convention. The finite exceptional pairs and the finite repeating set generate exactly the oriented losing pairs in the source, with the least possible positive period.",
+    "definitions": {
+      "losing": "the player who makes the last legal move declared the winner."
+    },
+    "reductions_in_spec": []
+  }
+}

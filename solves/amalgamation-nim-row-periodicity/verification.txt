@@ -1,0 +1,284 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| However, it should be possible to prove that L (j) is eventually periodic, | **Definition (`losing`):** For all natural numbers $a, b, c \in \mathbb{N}$ (nonnegative integers, i.e., $0, 1, 2, \dots$), `losing a b c` is a proposition defined recursively as the conjunction of the following six statements: 1. For every natural number $x \in \mathbb{N}$ strictly less than $a$ ($x < a$), `losing x b c` does not hold. 2. For every natural number $x \in \mathbb{N}$ strictly less than $b$ ($x < b$), `losing a x c` does not hold. 3. For every natural number $x \in \mathbb{N}$ strictly less than $c$ ($x < c$), `losing a b x` does not hold. 4. If $0 < a$ and $0 < b$, then `losing 0 (a + b) c` does not hold. 5. If $0 < a$ and $0 < c$, then `losing 0 (a + c) b` does not hold. 6. If $0 < b$ and $0 < c$, then `losing 0 (b + c) a` does not hold. Recursion is justified by strict decrease of the natural-number measure $2(a + b + c) + \min(a, 1) + \min(b, 1) + \min(c, 1)$ on every recursive call (discharged by `omega`). **Theorem (`check_losing`):** The proposition `losing 0 1 1` holds. **Final Proposition:** For every natural number $a \in \mathbb{N}$, there exists a natural number $p \in \mathbb{N}$ such that all three of the following hold: 1. $0 < p$ ($p$ is strictly positive). 2. There exist finite sets $E$ and $S$ of ordered pairs of natural numbers ($E, S \subseteq \mathbb{N} \times \mathbb{N}$ finite) such that, for every natural number $b \in \mathbb{N}$ and every natural number $c \in \mathbb{N}$: - $b \le c$ and `losing a b c` holds - if and only if - either $(b, c) \in E$, or there exists an ordered pair $u = (u_1, u_2) \in S$ and a natural number $k \in \mathbb{N}$ (including $k = 0$) such that $b = u_1 + k \cdot p$ and $c = u_2 + k \cdot p$. 3. For every natural number $q \in \mathbb{N}$, if $0 < q$, and if there exist finite sets $E$ and $S$ of ordered pairs of natural numbers ($E, S \subseteq \mathbb{N} \times \mathbb{N}$ finite) such that, for every natural number $b \in \mathbb{N}$ and every natural number $c \in \mathbb{N}$: - $b \le c$ and `losing a b c` holds - if and only if - either $(b, c) \in E$, or there exists an ordered pair $u = (u_1, u_2) \in S$ and a natural number $k \in \mathbb{N}$ (including $k = 0$) such that $b = u_1 + k \cdot q$ and $c = u_2 + k \cdot q$, then $p \le q$. | gemini-4-neon-high · PASS · The Lean specification, literal blind translation, published-example check, and target theorem faithfully match the verbatim source (INTEGERS 21 (2021) G2, pp. 2, 4, 13) with no pre-reductions in the specification. 1. Game rules and `losing` definition: On p. 2, normal-play Amalgamation Nim has two move types on non-negative integer heap lists (with zero heaps removable/paddable): removing any non-zero number of coins from any heap, or merging any two non-empty heaps into a single heap of their sum; the player making the last legal move wins. Since neither move increases the number of non-empty heaps, 3-heap positions remain within 3-tuples `(a, b, c) : ℕ × ℕ × ℕ`. The recursive definition `losing a b c` directly encodes the normal-play P-position condition (every legal move goes to a non-losing position): the three coin-removal moves (`x < a`, `x < b`, `x < c`) and the three legal merges of two positive heaps padded with `0` (`0 < a → 0 < b → ¬losing 0 (a + b) c`, etc.), with `losing 0 0 0` holding vacuously. No algebraic reductions (such as replacing two-heap moves by `a + b = c`, symmetry, or uniqueness of a partner) are baked into the specification; all of those (`pair`, `merges`, `options`, `swap`, `partner`, etc.) are proved inside the proof. 2. Coverage of cited published example: Theorem 2(ii) (p. 4) states that for two non-empty heaps the P-positions are `[a, a]` for `a = 1, 2, ...`. Padding `[1, 1]` with an empty heap gives `[0, 1, 1]`, and `check_losing : losing 0 1 1` is proved directly from `losing` in the locked specification. 3. Target theorem, domains, quantifiers, and polarity: The verbatim target on p. 13 states "it should be possible to prove that L(j) is eventually periodic" (direction: prove), where p. 4 defines `L(j) = {[a_2, a_3] : [j, a_2, a_3] ∈ P, a_2 ≤ a_3}` (with non-negative heap sizes `0 ≤ a_1` as in Theorem 2), `S + pℕ = {[a + kp, b + kp] : [a, b] ∈ S, k ≥ 0}`, the non-periodic part `L_1(j)` and periodic part `L_2(j)`, and minimal period `p`. The target proposition quantifies over all `a : ℕ`, asserts existence of a strictly positive period `p > 0` and finite sets `E, S : Finset (ℕ × ℕ)` such that `(b ≤ c ∧ losing a b c)` holds iff `(b, c) ∈ E` or `(b, c) = (u.1 + k * p, u.2 + k * p)` for some `u ∈ S` and `k : ℕ` (`k ≥ 0`), and asserts minimality of `p` among all positive periods `q > 0`. Both the finite-exceptional-plus-periodic-ray encoding and the `k ≥ 0` convention match p. 4 literally, and `theorem result` matches the locked specification verbatim. 4. Blind translation accuracy: The blind translation accurately and literally renders every quantifier, domain (`ℕ`, `Finset (ℕ × ℕ)`), recursive clause, termination measure, `check_losing`, and the final proposition. |
+
+INTEGERS 21 (2021) G2, §7, physical p. 13. Normal-play rules p. 2, L(j) and its period convention p. 4.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 a23090efbe2a1cad7c550f4a9e133e28f8029581ac78aeedc4f6a00487712ea4
+Proof.lean SHA256 86f3c073f20ecc32c5f3f11865f2b397a700b56c5dc5fc9caa8211cd64cdd975
+verify.py SHA256 39ac79ea0ba0ecae11a25f884ddd97aabe1e01eac8e4b4045dec99a37433ef6d
+Independent checker: exit 0
+{
+  "raw_box": [
+    19,
+    45,
+    45
+  ],
+  "raw_positions": 42320,
+  "raw_losing": 872,
+  "rows": [
+    {
+      "fixed_heap": 0,
+      "cutoff": 0,
+      "period": 1,
+      "same_phase_positions": [
+        3,
+        4
+      ],
+      "lower_period_lcm": 1,
+      "equal_used_mask": 7,
+      "radius": 3,
+      "offsets_sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae"
+    },
+    {
+      "fixed_heap": 1,
+      "cutoff": 2,
+      "period": 4,
+      "same_phase_positions": [
+        4,
+        8
+      ],
+      "lower_period_lcm": 1,
+      "equal_used_mask": 51,
+      "radius": 4,
+      "offsets_sha256": "3933f386ae1e577c0d80a1be33bf2fe04819e8b9f17247fac15efb130bc222fa"
+    },
+    {
+      "fixed_heap": 2,
+      "cutoff": 3,
+      "period": 2,
+      "same_phase_positions": [
+        8,
+        12
+      ],
+      "lower_period_lcm": 4,
+      "equal_used_mask": 171,
+      "radius": 5,
+      "offsets_sha256": "449714d46e4615194466953876e6c34a339f178203a306a148228fd63e6b8792"
+    },
+    {
+      "fixed_heap": 3,
+      "cutoff": 12,
+      "period": 2,
+      "same_phase_positions": [
+        12,
+        16
+      ],
+      "lower_period_lcm": 4,
+      "equal_used_mask": 63,
+      "radius": 6,
+      "offsets_sha256": "6fe80e591679be5a9316af2fcdc0cda5770f69f69c138be9fb5dfdd1b1ed11cc"
+    },
+    {
+      "fixed_heap": 4,
+      "cutoff": 13,
+      "period": 4,
+      "same_phase_positions": [
+        16,
+        20
+      ],
+      "lower_period_lcm": 4,
+      "equal_used_mask": 415,
+      "radius": 7,
+      "offsets_sha256": "c796809c1586ce871a513d832271a1b11e82449eabe23960b03c9858e445fb17"
+    },
+    {
+      "fixed_heap": 5,
+      "cutoff": 16,
+      "period": 4,
+      "same_phase_positions": [
+        16,
+        20
+      ],
+      "lower_period_lcm": 4,
+      "equal_used_mask": 255,
+      "radius": 8,
+      "offsets_sha256": "a75f0402e9ed05a3b8ff0145e7f25f03e7d650d08dde447ca37fb6a3263aee2c"
+    },
+    {
+      "fixed_heap": 6,
+      "cutoff": 16,
+      "period": 4,
+      "same_phase_positions": [
+        16,
+        20
+      ],
+      "lower_period_lcm": 4,
+      "equal_used_mask": 511,
+      "radius": 9,
+      "offsets_sha256": "09beccebd5258000f47131cde49b16367de714bd0a09c20446e85df96e6b5539"
+    },
+    {
+      "fixed_heap": 7,
+      "cutoff": 17,
+      "period": 8,
+      "same_phase_positions": [
+        20,
+        28
+      ],
+      "lower_period_lcm": 4,
+      "equal_used_mask": 6783,
+      "radius": 10,
+      "offsets_sha256": "a8e48010edd31299fa7da1a54060793ed4e9080db6672bb278e76bdc213fef76"
+    },
+    {
+      "fixed_heap": 8,
+      "cutoff": 20,
+      "period": 40,
+      "same_phase_positions": [
+        24,
+        64
+      ],
+      "lower_period_lcm": 8,
+      "equal_used_mask": 61567,
+      "radius": 11,
+      "offsets_sha256": "8bf8a406b6cdca8a8b2b45efef0b01220d3bd3b21c7d4e53c888252c47727ac9"
+    },
+    {
+      "fixed_heap": 9,
+      "cutoff": 16,
+      "period": 40,
+      "same_phase_positions": [
+        40,
+        80
+      ],
+      "lower_period_lcm": 40,
+      "equal_used_mask": 123135,
+      "radius": 12,
+      "offsets_sha256": "fbafa43130d000413879184727a5563b5ace92a9690f054f29eb6123cdf66db7"
+    },
+    {
+      "fixed_heap": 10,
+      "cutoff": 18,
+      "period": 160,
+      "same_phase_positions": [
+        40,
+        200
+      ],
+      "lower_period_lcm": 40,
+      "equal_used_mask": 54271,
+      "radius": 13,
+      "offsets_sha256": "53d4494d1ff4a12c5f3e66c77b6df2ed9d3945a3325bc9a1df858f46c86cfea0"
+    },
+    {
+      "fixed_heap": 11,
+      "cutoff": 29,
+      "period": 960,
+      "same_phase_positions": [
+        160,
+        1120
+      ],
+      "lower_period_lcm": 160,
+      "equal_used_mask": 709887,
+      "radius": 14,
+      "offsets_sha256": "1981b2465cd8b329ea930d4fd0536ca736e8ed9bdb2dbb0f41245a871d635534"
+    },
+    {
+      "fixed_heap": 12,
+      "cutoff": 30,
+      "period": 2880,
+      "same_phase_positions": [
+        960,
+        3840
+      ],
+      "lower_period_lcm": 960,
+      "equal_used_mask": 1323007,
+      "radius": 15,
+      "offsets_sha256": "6ca6873200706447b5dff52bb988adb5175309f2f70d746cf152aaa989006d7f"
+    },
+    {
+      "fixed_heap": 13,
+      "cutoff": 31,
+      "period": 11520,
+      "same_phase_positions": [
+        2880,
+        14400
+      ],
+      "lower_period_lcm": 2880,
+      "equal_used_mask": 3966975,
+      "radius": 16,
+      "offsets_sha256": "e29610ee36c84b999d71f6178ee8d8c1871daacfb71128f3d50f64cc995cd83d"
+    },
+    {
+      "fixed_heap": 14,
+      "cutoff": 233,
+      "period": 11520,
+      "same_phase_positions": [
+        11520,
+        23040
+      ],
+      "lower_period_lcm": 11520,
+      "equal_used_mask": 15736831,
+      "radius": 17,
+      "offsets_sha256": "6fa473fef5665a5990a44a03dba533aadfbc160632a46e5e5f3a80ad6fc5908e"
+    },
+    {
+      "fixed_heap": 15,
+      "cutoff": 233,
+      "period": 16,
+      "same_phase_positions": [
+        11520,
+        23040
+      ],
+      "lower_period_lcm": 11520,
+      "equal_used_mask": 17496063,
+      "radius": 18,
+      "offsets_sha256": "56f9b46e2dd303763988801545d8bbaa7130d9d3815f0f48e73aaaccb2f136c2"
+    },
+    {
+      "fixed_heap": 16,
+      "cutoff": 232,
+      "period": 16,
+      "same_phase_positions": [
+        11520,
+        23040
+      ],
+      "lower_period_lcm": 11520,
+      "equal_used_mask": 99227647,
+      "radius": 19,
+      "offsets_sha256": "ba64608d24de21d6598979237ce5bf56e826ebf36f82cd80bc375819447c6685"
+    },
+    {
+      "fixed_heap": 17,
+      "cutoff": 94,
+      "period": 18,
+      "same_phase_positions": [
+        11520,
+        23040
+      ],
+      "lower_period_lcm": 11520,
+      "equal_used_mask": 167446527,
+      "radius": 20,
+      "offsets_sha256": "881693de980c34dde9c3efa17becd49269b5991aafcd99cb3e38012a9d6f8e96"
+    },
+    {
+      "fixed_heap": 18,
+      "cutoff": 86,
+      "period": 180,
+      "same_phase_positions": [
+        11520,
+        23040
+      ],
+      "lower_period_lcm": 11520,
+      "equal_used_mask": 743043071,
+      "radius": 21,
+      "offsets_sha256": "730251b8cecf6437493371e78bda9b1d432c731c89935ee0f5c4fcd626990b87"
+    },
+    {
+      "fixed_heap": 19,
+      "cutoff": 86,
+      "period": 180,
+      "same_phase_positions": [
+        11520,
+        23040
+      ],
+      "lower_period_lcm": 11520,
+      "equal_used_mask": 796143615,
+      "radius": 22,
+      "offsets_sha256": "60dca6f11fb3730735066f5eca599139db10999c80761ce799e1511149433872"
+    }
+  ]
+}

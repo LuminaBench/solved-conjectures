@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\mex}{\operatorname{mex}}
+\title{Diagonal periodicity in three-heap Amalgamation Nim}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+In Amalgamation Nim a move either reduces one heap or replaces two nonempty
+heaps by their sum. Locke and Handley asked whether the losing three-heap
+positions with one fixed heap are eventually periodic under simultaneous
+translation of the other two. We prove this for every fixed heap. The unique
+losing partner has bounded displacement from the given heap, and the last
+finitely many displacements determine each subsequent one.
+\end{abstract}
+
+\section{Losing partners}
+We use normal play, so the player making the last move wins. A position
+is a $P$-position if the player about to move loses under optimal play.
+Write
+\[
+ L(a)=\{(b,c)\in\N^2:b\le c,\ (a,b,c)\text{ is a }P\text{-position}\}.
+\]
+These are the sets defined on page~4 of Locke and Handley
+\cite{lh}. Their Section~7, on page~13, asks whether every $L(a)$ is
+eventually periodic. Page~12 gives experimental periods for $8\le a\le11$.
+
+\begin{theorem}
+For every $a\ge0$, there are finite sets $E,B\subseteq\N^2$ and an
+integer $p>0$ such that
+\[
+ L(a)=E\ \cup\ \{(u+kp,v+kp):(u,v)\in B,\ k\ge0\}.
+\]
+There is a least positive period of the eventual diagonal pattern.
+\end{theorem}
+
+Locke and Handley's Theorem~1 supplies a unique $f_a(b)$ with
+$(a,b,f_a(b))$ a $P$-position. We derive the recursion that controls this
+partner. The empty position loses. A position with two heaps loses precisely
+when they are equal. An unequal pair can be made equal, whereas reducing an
+equal pair makes it unequal and merging two positive equal heaps leaves a
+single positive heap.
+
+Fix $a,b$. Let $M(a,b)$ consist of those $c\ge0$ for which two positive
+heaps in $(a,b,c)$ sum to the third. There are at most three such $c$.
+Define
+\[
+ X_a(b)=\{f_a(t):t<b\}\cup\{f_i(b):i<a\}\cup M(a,b).
+\]
+Membership $c\in X_a(b)$ means a move other than reducing the third heap
+can reach a losing position. At $c=\mex X_a(b)$, all smaller third heaps
+belong to $X_a(b)$ and are therefore winning. No other move can win.
+Every larger third heap can be reduced to this same losing partner. Thus
+\[
+ f_a(b)=\mex X_a(b).
+\]
+Since $X_a(b)$ has at most $a+b+3$ elements, $f_a(b)\le a+b+3$.
+Interchanging the last two heaps gives $f_a(f_a(b))=b$, which also implies
+$f_a(b)\ge b-a-3$.
+
+\section{A finite history for all lower rows}
+Fix $a$ and put $d=a+3$. For $0\le i\le a$ write
+$g_i(b)=f_i(b)-b$. All these signed offsets lie in $[-d,d]$.
+Take $b\ge2d$. For $s\in[-d,d]$, an earlier output $f_i(t)=b+s$,
+$t<b$, exists precisely when
+\[
+ s=g_i(b-h)-h\quad\text{for some }1\le h\le2d.
+\]
+The forward implication follows from $h=b-t=g_i(t)-s$.
+The other implication follows by substitution.
+
+The remaining exclusions for row $i$ at $b$ are the offsets
+$g_j(b)$ for $j<i$ and, for $i>0$, the two offsets $-i$ and $i$.
+Indeed $b>i$, so a merge can leave equal heaps only when $c=b-i$ or
+$c=b+i$. For $i=0$ there is no merge to two equal heaps.
+The value $g_i(b)$ is the least offset in $[-d,d]$ that escapes these
+exclusions and the earlier outputs. This follows from the mex rule and
+the two displacement bounds.
+
+Let $V_b=(g_0(b),\ldots,g_a(b))$. Given
+$V_{b-2d},\ldots,V_{b-1}$, compute the entries of $V_b$ in order from
+$i=0$ to $i=a$. Each exclusion is known when needed.
+There are finitely many possible histories. Two histories eventually
+agree, and determinism makes their continuations agree at every later
+step. In particular there are $N$ and $p>0$ with
+$f_a(b+p)=f_a(b)+p$ for every $b\ge N$.
+
+Take $E$ to be the pairs in $L(a)$ with first coordinate below $N$,
+and take $B$ to be those with first coordinate in $[N,N+p)$.
+Both sets are finite by uniqueness of the partner. For $b\ge N$ write
+$b=u+kp$ with $N\le u<N+p$. Then $f_a(b)=f_a(u)+kp$,
+so the condition $b\le f_a(b)$ is exactly $u\le f_a(u)$.
+This gives the stated generating sets. The nonempty set of positive
+eventual periods has a least element.\hfill$\square$
+
+\section{Prior periodicity results and finite checks}
+Dress, Flammenkamp and Pink proved additive periodicity for mex sequences
+with additively periodic forbidden sets \cite[Remark~5]{dfp}. Landman
+gave a finite-state proof for Wythoff's game \cite{landman}, and Askgaard
+studied bounds on periods for these permutations \cite{askgaard}.
+The partner recursion above identifies the forbidden sets from the rules
+of unrestricted Amalgamation Nim.
+
+An accompanying checker compares the partners to direct normal-play
+recursion and records exact repeated states. For $a=11$ it finds the
+period $960$ listed by Locke and Handley. For $a=12$ and $a=13$ the
+least additive periods of the directed partner functions are $2880$ and
+$11520$, with preperiods $30$ and $31$. A period of a directed partner
+function gives a period for its unordered losing pairs by the argument above.
+
+\begin{thebibliography}{9}
+\bibitem{lh} S.~C. Locke and B.~Handley,
+\href{https://math.colgate.edu/~integers/vg2/vg2.pdf}{Amalgamation Nim},
+\emph{Integers} \textbf{21} (2021), G2.
+\bibitem{dfp} A.~Dress, A.~Flammenkamp and N.~Pink,
+\href{https://doi.org/10.1006/aama.1998.0632}{Additive periodicity of the
+Sprague--Grundy function of certain Nim games}, \emph{Adv. Appl. Math.}
+\textbf{22} (1999), 249--270.
+\bibitem{landman} H.~Landman, A simple FSM$^2$-based proof of the
+additive periodicity of the Sprague--Grundy function of Wythoff's game,
+in \emph{More Games of No Chance}, Cambridge Univ. Press, 2002.
+\bibitem{askgaard} J.~Askgaard,
+\href{https://math.colgate.edu/~integers/vg3/vg3.pdf}{On the additive
+period length of the Sprague--Grundy function of certain Nim games},
+\emph{Integers} \textbf{21} (2021), G3.
+\end{thebibliography}
+\end{document}

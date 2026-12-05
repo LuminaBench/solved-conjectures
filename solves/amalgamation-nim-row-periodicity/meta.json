@@ -1,0 +1,29 @@
+{
+  "slug": "amalgamation-nim-row-periodicity",
+  "title": "Eventual periodicity in three-heap Amalgamation Nim",
+  "short_title": "The losing positions in Amalgamation Nim repeat",
+  "original_authors": [
+    "S. C. Locke",
+    "B. Handley"
+  ],
+  "original_paper_title": "Amalgamation Nim",
+  "source_location": "Section 7, INTEGERS 21 (2021), G2, p. 13; the definition of L(j) is on p. 4.",
+  "source_id": "doi:10.5281/zenodo.10842684",
+  "source_url": "https://math.colgate.edu/~integers/vg2/vg2.pdf",
+  "source_version": "sha256:2ce1a577c2bcc4a1d91127e6357373912fa31ee01fc67b0f8daa2b740ad1a6d9",
+  "result_type": "Proof",
+  "plain_english_summary": "In Amalgamation Nim a player can remove coins from one heap or merge two heaps. With one heap fixed, all losing pairs of other heap sizes eventually repeat under a common shift. A bounded memory of earlier losing pairs determines the next one.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "statement_markdown": "For every fixed heap size j, the unordered pair set L(j) of normal-play losing three-heap positions is a finite set of exceptions together with finitely many diagonally periodic rays. A least positive period exists.",
+  "check_summary": "Independent unrestricted move recursion checks 42,320 positions. Exact finite state repetitions certify 20 row periods, including periods 2,880 at heap 12 and 11,520 at heap 13.",
+  "verified_date": "2026-12-05",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
