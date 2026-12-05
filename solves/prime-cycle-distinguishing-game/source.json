@@ -1,0 +1,33 @@
+{
+  "title": "A New Game Invariant of Graphs: the Game Distinguishing Number",
+  "target_id": "1410.3359#6.2",
+  "locator": "Gravier, Meslem, Schmidt and Slimani, DMTCS 19(1), article 2 (2017), Conjecture 6.2; arXiv:1410.3359v7.",
+  "direction": "prove",
+  "verbatim": "Conjecture 6.2 If Cp is a cycle of prime order p ≥ 11, then DG (Cp ) = 2.",
+  "pdf_url": "https://arxiv.org/pdf/1410.3359v7",
+  "pages": [
+    1,
+    2,
+    14
+  ],
+  "examples": {
+    "cycleGame": {
+      "assertion": "¬cycleGame 5 1 Finset.univ (Function.const _ 0) true",
+      "locator": "Section 6 records D_G(C5)=3. This finite control tests failure with a one-color palette from the empty starting position.",
+      "published": "DG (C5 ) = DG (C7 ) = 3."
+    }
+  },
+  "raw_object": {
+    "source_quote": "the Gentle wins if the coloring is distinguishing and the Rascal wins otherwise.",
+    "encoding": "Vertices are residues modulo p. Two vertices are adjacent exactly when they differ by one around the undirected cycle. U is the set of uncolored vertices and the board stores colors at the remaining positions. Gentle and Rascal alternate legal vertex and color choices. With U empty, every adjacency-preserving permutation preserving colors must fix each vertex. A win for two colors and no win for one is exactly minimum positive palette size two.",
+    "definitions": {
+      "cycleGame": "the Gentle wins if the coloring is distinguishing and the Rascal wins otherwise."
+    },
+    "reductions_in_spec": []
+  },
+  "supporting_quotes": [
+    "A distinguishing d-coloring is a coloring c : V (G) → {1, · · · , d} invariant only under the trivial automorphism.",
+    "the Gentle and the Rascal, with antagonist goals.",
+    "minimum of colors needed to ensure that the Gentle has a winning strategy for the game on G, assuming he is playing first."
+  ]
+}

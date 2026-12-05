@@ -1,0 +1,58 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Conjecture 6.2 If Cp is a cycle of prime order p ≥ 11, then DG (Cp ) = 2. | **Definition (`cycleGame`):** Given natural numbers $p \in \mathbb{N}$ and $d \in \mathbb{N}$, a finite set $U$ of elements of $\mathrm{ZMod}\ p$ (the ring of integers modulo $p$), a function $C : \mathrm{ZMod}\ p \to \mathrm{Fin}\ d$ (where $\mathrm{Fin}\ d$ is the finite set of natural numbers strictly less than $d$, i.e., $\{0, 1, \dots, d - 1\}$), and a Boolean $G \in \{\text{true}, \text{false}\}$, the proposition $\mathrm{cycleGame}(p, d, U, C, G)$ is defined recursively by the cardinality $\|U\|$ of $U$ (which strictly decreases in every recursive call because removing a member $x \in U$ strictly reduces $\|U\|$) as follows: - If $U$ is nonempty (contains at least one element): - If $G = \text{true}$: there exists an element $x \in U$ and there exists an element $t \in \mathrm{Fin}\ d$ such that $\mathrm{cycleGame}(p, d, U \setminus \{x\}, C[x \mapsto t], \text{false})$ holds, where $U \setminus \{x\}$ is $U$ with $x$ erased and $C[x \mapsto t]$ is the function equal to $t$ at $x$ and equal to $C(z)$ at every $z \in \mathrm{ZMod}\ p$ with $z \neq x$. - Otherwise (if $G = \text{false}$): for every element $x \in U$ and for every element $t \in \mathrm{Fin}\ d$, $\mathrm{cycleGame}(p, d, U \setminus \{x\}, C[x \mapsto t], \text{true})$ holds. - Otherwise (if $U$ is empty): - For every bijection $\sigma : \mathrm{ZMod}\ p \simeq \mathrm{ZMod}\ p$, if 1. for all $x \in \mathrm{ZMod}\ p$ and all $y \in \mathrm{ZMod}\ p$, $(y = x + 1 \text{ or } x = y + 1)$ holds if and only if $(\sigma(y) = \sigma(x) + 1 \text{ or } \sigma(x) = \sigma(y) + 1)$ holds (with addition in $\mathrm{ZMod}\ p$), and 2. for all $x \in \mathrm{ZMod}\ p$, $C(\sigma(x)) = C(x)$, then for all $x \in \mathrm{ZMod}\ p$, $\sigma(x) = x$. **Theorem (`check_cycleGame`):** It is not the case that $\mathrm{cycleGame}(5, 1, \mathrm{univ}, C_0, \text{true})$ holds, where $\mathrm{univ}$ is the finite set of all elements of $\mathrm{ZMod}\ 5$ and $C_0 : \mathrm{ZMod}\ 5 \to \mathrm{Fin}\ 1$ is the constant function mapping every element of $\mathrm{ZMod}\ 5$ to $0 \in \mathrm{Fin}\ 1$. **Final proposition:** For every natural number $p \in \mathbb{N}$ such that $p \neq 0$, if $p$ is prime and $11 \le p$, then both of the following hold: 1. $\mathrm{cycleGame}(p, 2, \mathrm{univ}, C_0^{(2)}, \text{true})$ holds, where $\mathrm{univ}$ is the finite set of all elements of $\mathrm{ZMod}\ p$ and $C_0^{(2)} : \mathrm{ZMod}\ p \to \mathrm{Fin}\ 2$ is the constant function mapping every element of $\mathrm{ZMod}\ p$ to $0 \in \mathrm{Fin}\ 2$; and 2. it is not the case that $\mathrm{cycleGame}(p, 1, \mathrm{univ}, C_0^{(1)}, \text{true})$ holds, where $\mathrm{univ}$ is the finite set of all elements of $\mathrm{ZMod}\ p$ and $C_0^{(1)} : \mathrm{ZMod}\ p \to \mathrm{Fin}\ 1$ is the constant function mapping every element of $\mathrm{ZMod}\ p$ to $0 \in \mathrm{Fin}\ 1$. | gemini-4-neon-high · PASS · The literal blind translation accurately matches locked_spec and the target theorem in proof. The definition cycleGame faithfully encodes the distinguishing game on the cycle graph C_p from Gravier, Meslem, Schmidt, and Slimani (DMTCS 2017, arXiv:1410.3359v7): vertices are ZMod p with undirected cycle adjacency (y = x + 1 ∨ x = y + 1) (exact for all p ≥ 3, covering both p ≥ 11 and the cited examples C_5, C_7); U tracks uncolored vertices starting from Finset.univ so the dummy initial constant coloring Function.const _ 0 is completely overwritten before termination; Gentle (G = true, ∃) and Rascal (G = false, ∀) alternate choosing an uncolored vertex x ∈ U and a color t ∈ Fin d until U is empty; and at termination Gentle wins iff every adjacency-preserving bijection σ : ZMod p ≃ ZMod p that preserves colors is the identity. No mathematical reductions (such as dihedral classification of automorphisms, reduction to reflections, matching/pairing strategies, or finite/periodic certificates) appear in the specification—all reductions remain in the proof. The target theorem has the exact domain, quantifiers, boundary condition (Nat.Prime p and 11 ≤ p, with [NeZero p] merely supplying the Lean Fintype instance for ZMod p), and prove polarity of Conjecture 6.2, and asserting cycleGame p 2 Finset.univ (Function.const _ 0) true ∧ ¬cycleGame p 1 Finset.univ (Function.const _ 0) true is literally equivalent to D_G(C_p) = 2 because 1 is the unique positive integer strictly less than 2 (d ∈ N*). Finally, cycleGame covers the cited published examples D_G(C_5) = D_G(C_7) = 3 in full generality over p and d, and check_cycleGame verifies the consistent finite control ¬cycleGame 5 1 Finset.univ (Function.const _ 0) true (noting that it checks only the d = 1 failure consequence rather than the sharp d = 2 failure and d = 3 win bounds for C_5 and C_7). |
+
+Gravier, Meslem, Schmidt and Slimani, DMTCS 19(1), article 2 (2017), Conjecture 6.2; arXiv:1410.3359v7.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 dec881de1edc9011ec7efa8552d54f44913c8cf7a202e5e35cb3db409e52f12a
+Proof.lean SHA256 412778f7f477e0a03a3335e043c941ce3c525c1652c1249e7b9686f691fd8f91
+verify.py SHA256 cf1a9bf3e65bd2b2835ecbed778278e678a2bfffbf498483274a50b865f1e2a3
+Independent checker: exit 0
+{
+  "raw_terminal_colorings": 52064,
+  "adaptive": {
+    "11": 32,
+    "13": 64,
+    "17": 256,
+    "19": 512,
+    "23": 2048,
+    "29": 16384,
+    "31": 32768
+  },
+  "fixed_prime_orders": [
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139
+  ],
+  "direct_large_axes": {
+    "149": 149,
+    "151": 151,
+    "211": 211,
+    "223": 223,
+    "1009": 1009
+  },
+  "large_threshold": 149
+}

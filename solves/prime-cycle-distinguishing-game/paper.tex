@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\FF}{\mathbb F}
+\title{Two colors suffice in the distinguishing game on prime cycles}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Gentle and Rascal alternate choosing an uncolored vertex of a cycle and
+assigning it a color. Gentle wins if the final coloring is preserved only
+by the identity. We prove that when Gentle moves first, two colors suffice
+on every cycle of prime order at least eleven. This settles Conjecture~6.2
+of Gravier, Meslem, Schmidt and Slimani. For all sufficiently large orders,
+the strategy prescribes which adjacent pairs have equal or opposite colors
+using two fixed sets of residues modulo~37.
+\end{abstract}
+
+\begin{theorem}
+If $p\ge 11$ is prime, then $D_{\mathcal G}(C_p)=2$.
+\end{theorem}
+Gravier, Meslem, Schmidt and Slimani proved that three colors suffice at odd
+prime orders at least five and that three are necessary at orders five and
+seven~\cite[Thm.~1.2 and Conj.~6.2]{gravier}.
+Schmidt previously reported computer wins with two colors for
+$p=11,13,17,19$~\cite[pp.~110--111]{schmidt}.
+The present result supplies a strategy for every prime order in the conjecture.
+
+\section*{Pairs and reflections}
+Label the vertices of $C_p$ by $\FF_p$ in cyclic order.
+An automorphism is determined by the image of $0$ and which of its two neighbors
+is the image of $1$. Indeed, the next image must be the neighbor different
+from the preceding image. It follows that the automorphisms are the
+translations and the reflections $r_c(x)=c-x$. A nonzero translation has a
+single orbit because $p$ is prime. Thus it suffices to force a nonconstant
+word and exclude each $r_c$. A single color always preserves translation by one.
+
+Gentle can prescribe the xor of the bits on each member of a set of disjoint
+vertex pairs. He reserves one unpaired vertex for his opening move, arbitrarily
+pairs the remaining unpaired vertices, and prescribes any xor on those new
+pairs. The number of additional vertices is even since $p$ is odd. Whenever
+Rascal plays a vertex, Gentle colors its mate to realize the prescribed xor.
+Induction on completed rounds shows that the mate is available.
+
+\begin{lemma}
+Let $A,B\subseteq\FF_p$ be disjoint. Suppose the edges
+$\{a,a+1\}$, $a\in A\cup B$, are pairwise disjoint and
+$A+B+1=\FF_p$. Then Gentle wins with two colors.
+\end{lemma}
+\begin{proof}
+Prescribe xor zero on the edges starting in $A$ and xor one on those starting
+in $B$. The latter set is nonempty, so the word uses both colors. For each
+$c$, choose $a\in A$ and $b\in B$ with $c=a+b+1$.
+Then $r_c$ interchanges $a$ with $b+1$ and $a+1$ with $b$.
+A color-preserving reflection would force the two xors to agree.
+\end{proof}
+
+\section*{A uniform construction}
+In $\mathbb Z/37\mathbb Z$, take the representative sets
+\[
+ A_0=\{0,3,5,10,12,17,22,32,34\},\qquad
+ B_0=\{7,15,19,24,26,28,30\}.
+\]
+Their sixteen edges have thirty-two distinct endpoints. Direct addition gives
+$A_0+B_0=\mathbb Z/37\mathbb Z$.
+For $p\ge149$, take $A$ and $B$ to be the integer starts in $[0,p-2]$
+whose residues modulo 37 lie in $A_0$ and $B_0$ respectively. The edges
+remain disjoint, including across the cut between $p-1$ and $0$.
+
+For $c\in\FF_p$, choose $n\in[74,p+73]$ congruent to $c-1$ modulo $p$.
+Take $a\in A_0$, $b\in B_0$ with $n\equiv a+b\pmod {37}$.
+The smallest admissible sum $a+b$ is at most $64\le n$. The greatest
+admissible integers $a'\equiv a$ and $b'\equiv b$ in $[0,p-2]$ both
+lie in $[p-38,p-2]$. Their sum is at least $2p-76\ge p+73\ge n$.
+Every integer in $[a+b,a'+b']$ congruent to $a+b$ modulo 37 occurs as the
+sum of two permitted starts. Indeed, if their numbers of available steps
+are $u,v$, an integer $k\in[0,u+v]$ splits as
+$\min(k,u)+(k-\min(k,u))$. Hence $A+B+1=\FF_p$, as required.
+
+\section*{The finite orders}
+For primes $37\le p<149$, Table~\ref{tab:fixed} gives the pair starts in the lemma.
+For the seven smaller primes, Gentle colors $0$ with bit zero. If Rascal
+chooses $x\ne0$, multiply vertex labels by $x^{-1}$, sending this choice to $1$.
+This relabeling sends each translation to a translation and each reflection
+to a reflection under conjugation, so it preserves the objective of the
+game. Legal choices still range over all uncolored vertices.
+
+For each possible bit of Rascal, Table~\ref{tab:adaptive} specifies Gentle's
+next move and a perfect matching of the uncolored vertices. Gentle then plays
+the mate after every Rascal choice. The finite verification tests every
+orientation of every matched pair. In total it examines 52,064 binary words.
+For each word it verifies that both colors occur and that the word appears
+in no cyclic shift of its reversal. The latter condition excludes all $p$
+reflections. Here is pseudocode for this exhaustive verification.
+\begin{verbatim}
+for row in Table 1:
+    for choices in all binary lists of length number_of_pairs(row):
+        put the three prescribed bits at 0, 1, g
+        for each pair (a,b) with prescribed xor d and choice t:
+            word[a] = t
+            word[b] = t xor d
+        assert both 0 and 1 occur in word
+        assert word is not a substring of reverse(word) + reverse(word)
+\end{verbatim}
+The accompanying standalone Python checker also tests all intermediate
+sumsets and the base modulus. Neither the verification nor the strategy uses
+the order in which Rascal later visits the pairs.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrcrl}
+\hline $p$ & Rascal bit & $(g,\text{bit})$ & xor mask & endpoint string\\
+\hline
+11 & 0 & $(6,1)$ & \texttt{3} & \texttt{7529384a} \\
+11 & 1 & $(5,0)$ & \texttt{5} & \texttt{697a2843} \\
+13 & 0 & $(5,1)$ & \texttt{9} & \texttt{2cb84a9763} \\
+13 & 1 & $(5,0)$ & \texttt{1e} & \texttt{b386724c9a} \\
+17 & 0 & $(15,1)$ & \texttt{c} & \texttt{d48a397eg6b52c} \\
+17 & 1 & $(9,0)$ & \texttt{b} & \texttt{75e34a6f2g8bcd} \\
+19 & 0 & $(2,1)$ & \texttt{65} & \texttt{h46i7c538deb9fga} \\
+19 & 1 & $(18,0)$ & \texttt{56} & \texttt{95e6b2fc8dh7ga43} \\
+23 & 0 & $(17,1)$ & \texttt{fb} & \texttt{5a79i8jb2km3de6cl4gf} \\
+23 & 1 & $(20,0)$ & \texttt{2b} & \texttt{blm98g7c5f36ehidj4a2} \\
+29 & 0 & $(17,1)$ & \texttt{6f1} & \texttt{cs8oai3k2r7jlbfdqg95e4m6np} \\
+29 & 1 & $(17,0)$ & \texttt{1e11} & \texttt{85n6c4badjkm79f3seol2qrgpi} \\
+31 & 0 & $(27,1)$ & \texttt{34fc} & \texttt{ibe6u2hc5tfgl978n43ajdompsqk} \\
+31 & 1 & $(12,0)$ & \texttt{3e43} & \texttt{2jbhk984snifpgrqoda5tm3l6e7u} \\
+\hline
+\end{tabular}
+\caption{The three marked vertices are $0,1,g$.
+Read the endpoint string in consecutive pairs. The alphabet
+$0,\ldots,9,\mathrm a,\ldots,\mathrm u$ encodes vertices $0$ through $30$.
+Bit $i$ of the hexadecimal xor mask gives the xor of pair $i$, starting at
+bit zero.}\label{tab:adaptive}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\begin{tabular}{rll}
+\hline $p$ & equal starts $A$ & opposite starts $B$ \\
+\hline
+37 & \texttt{500421429} & \texttt{55088080} \\
+41 & \texttt{92008020} & \texttt{12a0054250a} \\
+43 & \texttt{40409400248} & \texttt{120a0154800} \\
+47 & \texttt{55524051} & \texttt{14aa00001204} \\
+53 & \texttt{811200010442} & \texttt{a2800a4945110} \\
+59 & \texttt{800105428800} & \texttt{24a0aa820080245} \\
+61 & \texttt{40089080225282} & \texttt{1508820414800028} \\
+67 & \texttt{a444540405004042} & \texttt{201110150a0550a10} \\
+71 & \texttt{2022252a0814001041} & \texttt{a8880004141548214} \\
+73 & \texttt{100a502004421002820} & \texttt{2200489210882a8204} \\
+79 & \texttt{1111201004290414a888} & \texttt{44440a85510050800222} \\
+83 & \texttt{80428808155528840002} & \texttt{42908214280000210a4a8} \\
+89 & \texttt{a122a0aa01010028508010} & \texttt{4080a0094484901021485} \\
+97 & \texttt{14040905400aa229008154020} & \texttt{150a0500a400880541400a8a} \\
+101 & \texttt{5004404085542a1008a009041} & \texttt{251091420008082a20920204} \\
+103 & \texttt{50402505088482050002288542} & \texttt{50a8050422028a05490821008} \\
+107 & \texttt{502440840200801451154228084} & \texttt{2811210904a254104400882410} \\
+109 & \texttt{54290892800080222a15220020a} & \texttt{1010042002a4a2a88808008aa8a0} \\
+113 & \texttt{41204252a890400128480142200} & \texttt{12080a0800020502240102a80884a} \\
+127 & \texttt{2800004410484502aa028888408aa481} & \texttt{12a55114501104800a822210a200028} \\
+131 & \texttt{200884910801428040a0140a42204525} & \texttt{10522100442a4102912054140108a1000} \\
+137 & \texttt{4802022400429480281421041240120150} & \texttt{1014850814910002502810821400a405404} \\
+139 & \texttt{10882215142040025000411101445021201} & \texttt{2228880410509280529084424110488094} \\
+\hline
+\end{tabular}
+\caption{Hexadecimal bit masks for the disjoint adjacent pairs.
+Bit $i$ represents the edge starting at vertex $i$.}\label{tab:fixed}
+\end{table}
+
+\begin{thebibliography}{2}
+\bibitem{gravier} S. Gravier, K. Meslem, S. Schmidt and S. Slimani,
+\emph{A New Game Invariant of Graphs: the Game Distinguishing Number},
+Discrete Mathematics and Theoretical Computer Science \textbf{19}(1), article~2
+(2017). \href{https://doi.org/10.23638/DMTCS-19-1-2}{doi:10.23638/DMTCS-19-1-2}.
+\bibitem{schmidt} S. Schmidt, \emph{Jeux à objectif compétitif sur les graphes},
+doctoral thesis, Université Grenoble Alpes (2016).
+\href{https://theses.fr/2016GREAM085}{NNT 2016GREAM085}.
+\end{thebibliography}
+\end{document}

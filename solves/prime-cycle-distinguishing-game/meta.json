@@ -1,0 +1,31 @@
+{
+  "slug": "prime-cycle-distinguishing-game",
+  "title": "Two colors suffice in the distinguishing game on prime cycles",
+  "short_title": "Two colors break every symmetry of a prime cycle",
+  "original_authors": [
+    "Sylvain Gravier",
+    "Kahina Meslem",
+    "Simon Schmidt",
+    "Souad Slimani"
+  ],
+  "original_paper_title": "A New Game Invariant of Graphs: the Game Distinguishing Number",
+  "source_location": "Gravier, Meslem, Schmidt and Slimani, DMTCS 19(1), Article 2 (2017), Conjecture 6.2, p. 14.",
+  "source_id": "1410.3359",
+  "source_url": "https://arxiv.org/abs/1410.3359v7",
+  "source_version": "1410.3359v7",
+  "result_type": "Proof",
+  "plain_english_summary": "Two players take turns coloring the vertices of a cycle. When its length is a prime of at least eleven, the first player can use just two colors to break every rotation and reflection, whatever the second player does.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "statement_markdown": "For every prime p ≥ 11, the Gentle-first game distinguishing number of the cycle Cₚ is exactly 2.",
+  "check_summary": "The independent checker enumerates 52,064 terminal colorings across seven small prime cycles, checks 23 intermediate prime sum-covers, and verifies the modulus-37 construction used for all larger primes.",
+  "verified_date": "2026-12-05",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
