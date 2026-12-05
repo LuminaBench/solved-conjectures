@@ -1,0 +1,34 @@
+{
+  "target_id": "1805.09368#17",
+  "title": "Cumulative subtraction games",
+  "direction": "disprove",
+  "verbatim": "Conjecture 17. In a game were optimal play includes sacrifices by both play- ers, Negative’s sacrifice is smaller than Positive’s sacrifice.",
+  "locator": "arXiv:1805.09368v3, Conjecture 17, p. 21. The journal edition, Electronic Journal of Combinatorics 26 (2019), P4.52, calls this Conjecture 37 on p. 17. Definitions 2, 3 and 6 in the versioned preprint specify the outcome, canonical optimal action and sacrifice.",
+  "pdf_url": "https://arxiv.org/pdf/1805.09368v3",
+  "pages": [
+    2,
+    3,
+    21
+  ],
+  "supporting_quotes": [
+    "is a mapping from the set of non-terminal positions to the maximum action s, such that o(x) = s − o(x − s).",
+    "A greedy action is max{s ∈ S | s ≤ x}, and a sacrifice is any action that is not greedy.",
+    "unique optimal play sequence is 10; 13; 10; 2, and the first two actions are both sacrifices.",
+    "Positive sacrifices 4 while Negative sacrifices 1)."
+  ],
+  "examples": {
+    "gameState": {
+      "assertion": "gameState [2,3] 7 7 = (1,[2])",
+      "published": "Example 1. Consider the game (S = {2, 3}, x = 7). The optimal action is opt(7) = 2 because o(5) = 1 and o(4) = 3 so o(7) = max{−3+3, −1+2} = 1.",
+      "locator": "Preprint p. 3, Example 1. The other action scores zero, so 2 is the unique optimum."
+    }
+  },
+  "raw_object": {
+    "source_quote": "Positive is the ‘maximizer’ and Negative is the ‘minimizer’. Optimal play is reflected in the outcome function.",
+    "encoding": "A finite list of distinct positive actions encodes the game. The signed score and all maximizing legal actions are computed by backward induction, with one unit of recursion fuel per possible turn. At each position the initial fuel equals the heap, which suffices because each legal move removes at least one. A complete play chooses the greatest maximizing action as in Definition 3. Positive moves at even zero-based indices and Negative at odd indices. The sacrifice size is greatest legal action minus action taken. The conclusion negates the asserted strict ordering of the players’ positive sacrifices.",
+    "definitions": {
+      "gameState": "Note that the maximizing action in Definition 2 might not be unique."
+    },
+    "reductions_in_spec": []
+  }
+}

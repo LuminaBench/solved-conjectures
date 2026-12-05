@@ -1,0 +1,30 @@
+{
+  "slug": "cumulative-subtraction-sacrifices",
+  "title": "Reversing the order of sacrifices in cumulative subtraction games",
+  "short_title": "The second player can make the larger sacrifice",
+  "original_authors": [
+    "Gal Cohensius",
+    "Urban Larsson",
+    "Reshef Meir",
+    "David Wahlstedt"
+  ],
+  "original_paper_title": "Cumulative subtraction games",
+  "source_location": "Conjecture 17 in arXiv:1805.09368v3, p. 21. Conjecture 37 in the journal edition, EJC 26 (2019), P4.52, p. 17.",
+  "result_type": "Disproof",
+  "plain_english_summary": "In these take-away games both players choose less than the largest legal move. Their unique optimal choices cost the first player 2k and the second 3k for every integer k at least nine.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "There are infinitely many primitive five-action games with a unique optimal play in which Negative’s sacrifice exceeds Positive’s by an arbitrarily large amount.",
+  "check_summary": "An independent minimax implementation recovers the published example, the four unique moves, and 37,620 value bounds across 99 parameters.",
+  "arxiv_id": "1805.09368v3",
+  "arxiv_url": "https://arxiv.org/abs/1805.09368v3",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

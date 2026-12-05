@@ -1,0 +1,42 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| Conjecture 17. In a game were optimal play includes sacrifices by both play- ers, Negative’s sacrifice is smaller than Positive’s sacrifice. | **Definition (`gameState`):** `gameState` is a function taking a list of natural numbers `S` (domain: `List ℕ`), a first natural number (domain: `ℕ`), and a second natural number (domain: `ℕ`), and returning an ordered pair consisting of an integer and a list of natural numbers (codomain: `ℤ × List ℕ`), defined by recursion on its first natural-number argument as follows: - When the first natural number is `0` and the second natural number is arbitrary, `gameState` returns the pair `(0, [])` (the integer `0` and the empty list of natural numbers). - When the first natural number is `f + 1` (for a natural number `f`) and the second natural number is `h` (a natural number): - First, filter `S` to retain those elements `s` (of type `ℕ`) satisfying `0 < s` (strictly greater than `0`) and `s ≤ h` (less than or equal to `h`), keeping their original order. - Then, perform a right fold over that filtered list starting from the initial accumulator `(0, [])` (the integer `0` and the empty list of natural numbers), where for each element `s` (in `ℕ`) and current accumulator `best` (in `ℤ × List ℕ`): - Let `v` (an integer, in `ℤ`) be `s` coerced to an integer minus (in `ℤ`) the first component of `gameState S f (h - s)` (where `h - s` is truncated natural-number subtraction). - If the second component of `best` equals the empty list `[]`, or the first component of `best` is strictly less than `v` (`best.1 < v`), return the pair `(v, [s])` (the integer `v` and the one-element list containing `s`). - Otherwise, if the first component of `best` equals `v` (`best.1 = v`), return the pair `(v, s :: best.2)` (the integer `v` and the list obtained by prepending `s` to the second component of `best`). - Otherwise (when `best.2` is nonempty and `v < best.1`), return `best`. **Theorem (`check_gameState`):** Evaluating `gameState` on the list of natural numbers `[2, 3]`, the natural number `7`, and the natural number `7` equals the pair `(1, [2])` (the integer `1` and the one-element list of natural numbers `[2]`). **Final Proposition (of type `Prop`):** It is **not** the case that for every list of natural numbers `S` (`S : List ℕ`), every natural number `H` (`H : ℕ`), and every list of natural numbers `play` (`play : List ℕ`), if: 1. `S` has no duplicate elements (`S.Nodup`), 2. `S` is not equal to the empty list (`S ≠ []`), and 3. for every natural number `s` belonging to `S`, `0` is strictly less than `s` (`0 < s`), then—defining: - `heap` as the function taking a natural number `i` (`i : ℕ`) to `H - (play.take i).sum` (in `ℕ`, using truncated natural-number subtraction, where `play.take i` is the prefix of `play` of length at most `i` and `.sum` is the sum of its elements in `ℕ`), - `options` as the function taking a natural number `i` (`i : ℕ`) to `(gameState S (heap i) (heap i)).2` (the second component, a list of natural numbers, of `gameState` applied to `S`, `heap i`, and `heap i`), and - `loss` as the function taking a natural number `i` (`i : ℕ`) to `((S.filter (fun s => decide (s ≤ heap i))).foldr max 0) - play[i]!` (in `ℕ`, using truncated natural-number subtraction: the right fold with `max` and initial value `0 : ℕ` over the elements `s` of `S` satisfying `s ≤ heap i`, minus the 0-indexed `i`-th element of `play`, which defaults to `0` if `i` is out of bounds)— if furthermore: 4. for every natural number `i` (`i : ℕ`), if `i` is strictly less than `play.length` (`i < play.length`), then both: - the `i`-th element `play[i]!` belongs to `options i`, and - `play[i]!` equals the right fold of `options i` with `max` and initial value `0 : ℕ`, and 5. `options` applied to `play.length` equals the empty list `[]`, then for every natural number `i` (`i : ℕ`) and every natural number `j` (`j : ℕ`), if: - `i` is strictly less than `play.length` (`i < play.length`), - `j` is strictly less than `play.length` (`j < play.length`), - `i` modulo `2` equals `0` (`i % 2 = 0`), - `j` modulo `2` equals `1` (`j % 2 = 1`), - `0` is strictly less than `loss i` (`0 < loss i`), and - `0` is strictly less than `loss j` (`0 < loss j`), then `loss j` is strictly less than `loss i` (`loss j < loss i`). | gemini-4-neon-high · PASS · The literal blind translation matches the Lean specification (`gameState`, `check_gameState`, and the negated universal proposition) accurately in every type, quantifier, let-binding, and boundary condition. The specification faithfully formalizes arXiv:1805.09368v3 Definitions 2, 3, and 6 and Conjecture 17 without pre-reduction: (1) `S : List ℕ` with `S.Nodup`, `S ≠ []`, and `∀ s ∈ S, 0 < s` encodes a nonempty finite set of positive integer actions, and `H : ℕ` covers all non-terminal starting positions (negative positions are immediately terminal); (2) `gameState S f h` computes the backward-induction outcome `o(h)` (Definition 2) together with all maximizing legal actions `0 < s ≤ h`, properly initializing from the first legal move (`best.2 = []`) rather than clamping negative single-move values at `0`, and passing fuel `f = heap i` suffices by strong induction since every legal move removes at least `1` and `h = 0` is terminal; (3) `check_gameState : gameState [2, 3] 7 7 = (1, [2])` directly verifies the cited published Example 1 (`o(7) = 1`, `opt(7) = 2`); (4) `play` is constrained to follow Definition 3's canonical maximum maximizing action (`play[i]! ∈ options i ∧ play[i]! = (options i).foldr max 0`) to termination (`options play.length = []`), ensuring `heap i = H - (play.take i).sum` and `loss i = greedy(heap i) - play[i]!` never underflow and `play[i]!` is only evaluated in bounds; (5) `0 < loss i` and `loss i` faithfully capture Definition 6's sacrifice and sacrifice size (matching Example 5 where Positive sacrifices `14 - 10 = 4` and Negative sacrifices `14 - 13 = 1`), with Positive on even indices (`i % 2 = 0`) and Negative on odd indices (`j % 2 = 1`); and (6) the outer negation `¬ (∀ ... → loss j < loss i)` matches the `disprove` polarity for Conjecture 17, keeping all counterexample reductions strictly inside the proof. |
+
+arXiv:1805.09368v3, Conjecture 17, p. 21. The journal edition, Electronic Journal of Combinatorics 26 (2019), P4.52, calls this Conjecture 37 on p. 17. Definitions 2, 3 and 6 in the versioned preprint specify the outcome, canonical optimal action and sacrifice.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 e8b357e0265004917fa2f16f2788312243d4d80ed01394bc19f62e85259b8a1b
+Proof.lean SHA256 3af505b15a855f8ba69717344f8df7ac79dad2ec474def846fd10d46ef72cad6
+verify.py SHA256 21454457493e74b89414a2f63b0e32aa7e395fc762ebb56354e8921646eb1af4
+Independent checker: exit 0
+{
+  "original_value": 14,
+  "original_actions": [
+    [
+      19,
+      18,
+      21,
+      8
+    ],
+    [
+      2,
+      3,
+      0,
+      0
+    ]
+  ],
+  "comparison_hypotheses": [
+    8,
+    17,
+    18,
+    19,
+    21
+  ],
+  "source_example36": true,
+  "adversarial_mutation_rejected": true,
+  "parameter_instances": 99,
+  "state_inequalities": 37620,
+  "max_k": 257
+}

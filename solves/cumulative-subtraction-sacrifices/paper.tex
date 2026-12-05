@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Reversing the order of sacrifices in cumulative subtraction games}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Cohensius, Larsson, Meir and Wahlstedt conjectured that when both players sacrifice on an optimal play, the second player makes the smaller sacrifice. We construct five-action games with a unique optimal play in which the first player sacrifices $2k$ and the second sacrifices $3k$, for every $k\ge9$. The action sets have greatest common divisor one.
+\end{abstract}
+
+\section{The comparison}
+In a cumulative subtraction game with finite action set $S\subset\mathbb N_{>0}$, the players alternately remove a legal number $s\in S$ of counters from a heap. Positive maximizes and Negative minimizes the final signed difference of their takes. The value from heap $h$ with zero initial score, expressed from the moving player's viewpoint, is $V(h)=\max_{s\in S,\,s\le h}(s-V(h-s))$. A terminal position has value zero. A sacrifice is a move smaller than the greatest legal move. Its size is the amount forgone.
+
+In Example 36 of~\cite{CLMW}, the first two players sacrifice four and one in a game with actions $\{2,10,13,14\}$. Conjecture 37 asks whether the second sacrifice must be smaller whenever both players sacrifice. The corresponding preprint labels are Example 5 and Conjecture 17.
+
+\begin{theorem}
+For every integer $k\ge9$, take the starting heap $73k+9$ and the action set
+\[
+ S_k=\{8k+1,17k+1,18k+1,19k+1,21k+1\}.
+\]
+The sole optimal play removes $19k+1,18k+1,21k+1,8k+1$, in that order. Its two sacrifices have sizes $2k$ and $3k$. Their difference is unbounded.
+\end{theorem}
+
+\section{Transport from a finite game}
+Use the base actions $S=\{8,17,18,19,21\}$ and the same recurrence to compute $V$. Consider a transformed position $kR+t$ with $0\le t\le9$ and $0\le R\le8t+1$. A move $ks+1$ is legal exactly when $s\le R$. Indeed, $s>R$ implies $ks+1\ge kR+k+1>kR+t$. If $s\le R$, then $R\ge8$ forces $t\ge1$, giving legality in the transformed game. The successor has parameters $(R-s,t-1)$ and still obeys the bounds.
+
+Let $W$ be the transformed value. Induction on $t$ shows that
+\[
+ kV(R)\le W(kR+t)\le kV(R)+1.
+\]
+Both values vanish at a terminal position. Otherwise the bounds at a child place the score of $ks+1$ between $k(s-V(R-s))$ and $k(s-V(R-s))+1$. Taking the maximum gives the assertion. Thus whenever the best base move is unique, its integer margin of at least one gives a strict margin of at least $k-1$ after the transformation.
+
+The following rows give the exact base scores $s-V(R-s)$ from backward induction. A dash indicates an illegal action.
+\[
+\begin{array}{c|rrrrr|c}
+R & 8 & 17 & 18 & 19 & 21 & \text{unique best}\\\hline
+73&-13&3&5&14&13&19\\
+54&4&-4&5&0&4&18\\
+36&-13&-2&0&2&13&21\\
+15&8&-&-&-&-&8
+\end{array}
+\]
+The remaining base heap is seven. Starting at $(R,t)=(73,9)$, each of the four strict preferences therefore persists. At both of the first two moves $21k+1$ is legal. The last two moves are greedy. Finally, a common divisor of all the actions divides $(18k+1)-(17k+1)=k$, hence also divides $(17k+1)-17k=1$.
+
+\section{Verification}
+The Lean development uses the original backward induction and retains every maximizing action. Its recursion budget equals the heap in the source statement, which suffices because every legal move removes a positive number of counters. For each of the 112 reachable pairs $(R,t)$, it proves a signed affine value in $k$ and the exact list of maximizing actions for all $k\ge9$. The four singleton lists, the empty terminal list and the four sacrifice sizes establish the theorem independently of how ties elsewhere are resolved.
+
+The standalone Python checker uses a heap-indexed dynamic program and a separate full game-history calculation on the base example. It checks the published control, the four moves and all 37,620 interval comparisons for 99 values of $k$, reaching $k=257$.
+\begin{thebibliography}{1}
+\bibitem{CLMW} G. Cohensius, U. Larsson, R. Meir and D. Wahlstedt, Cumulative subtraction games, \emph{Electron. J. Combin.} \textbf{26}(4) (2019), P4.52. \href{https://doi.org/10.37236/7904}{Journal article}. \href{https://arxiv.org/abs/1805.09368v3}{Versioned preprint}.
+\end{thebibliography}
+\end{document}
