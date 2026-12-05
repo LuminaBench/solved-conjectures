@@ -1,0 +1,41 @@
+{
+  "target_id": "1006.1959#14",
+  "title": "Bijections from Weighted Dyck Paths to Schröder Paths",
+  "direction": "prove",
+  "verbatim": "Conjecture 15. The lengths of the paths corresponding to 231-avoiding permutations of [n] using the above construction have the Narayana distribution; that is, X X q pathlen(π) = q 2n N (n, k)q 2k , (15) π∈Sn (231) k≥0 where N (n, k) is a Narayana number. We also have p X X pathlen(π) 1 − q2 + q4 − 1 − 2q 2 − q 4 − 2q 6 + q 8 q = . (16) n≥0 π∈Sn (231) 2q 4",
+  "locator": "Dan Drake, Journal of Integer Sequences 13 (2010), Article 10.9.2. Conjecture 15 and both equations (15)–(16), physical p. 19; append and lift construction and Propositions 13–14, pp. 17–18. The pinned preprint arXiv:1006.1959v2 has the same target at Conjecture 14, equations (13)–(14), physical p. 15.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL13/Drake/drake.pdf",
+  "pages": [
+    17,
+    18,
+    19
+  ],
+  "supporting_quotes": [
+    "To begin with, the empty permutation corresponds to the empty path. Given a nonempty permutation π of length n, if πn = n, find the path corresponding to π1 · · · πn−1 and append the steps Ud to that path.",
+    "given an odd-special Dyck path of the kind produced by this procedure, find an upstep leaving from the x-axis and let Q be the subpath consisting of that upstep and everything following it. The lift operation, illustrated in Figure 11, replaces Q with a path consisting of two upsteps, then Q, then an ordinary downstep and a special downstep.",
+    "Proposition 14. Assume that P ↔ π. The kth special step of P ends on the x-axis if and only if the first k entries of π form a permutation of [k]. 17",
+    "The lengths appear to have the Narayana distribution; see sequence A001263"
+  ],
+  "examples": {
+    "drakeCount": {
+      "assertion": "drakeCount 2 6 = 1",
+      "published": "2 q6 + q4",
+      "locator": "Journal p. 19, Table 2, left columns. The order-two row is q^6+q^4, with coefficient one at length six."
+    }
+  },
+  "raw_object": {
+    "source_quote": "where pathlen(π) is the length of the path corresponding to π using the construction above.",
+    "encoding": "drakeCount n ell is the number of permutations of 1,…,n having no triple of positions with relative order 231 whose odd-special Dyck path, obtained by Drake’s increasing-value append and suffix-lift insertion rule, has exactly ell steps. The empty permutation contributes one at length zero. The locked claim requires all positive-order length rows and the aggregate series across all nonnegative orders. The square root is the branch with constant term one. The enumeration considers all length-n lists with letters in 1 through n and discards repetitions, giving every permutation of that alphabet once.",
+    "definitions": {
+      "drakeCount": "where pathlen(π) is the length of the path corresponding to π using the construction above."
+    },
+    "reductions_in_spec": []
+  },
+  "typographic_transcription": {
+    "first_display": "For n≥1, ∑_{π∈S_n(231)} q^pathlen(π) = q^(2n)∑_{k≥0} N(n,k)q^(2k), with N(n,k)=binom(n,k)binom(n,k+1)/n in the zero-based convention of Table 2.",
+    "second_display": "∑_{n≥0}∑_{π∈S_n(231)} q^pathlen(π) = (1−q²+q⁴−√(1−2q²−q⁴−2q⁶+q⁸))/(2q⁴).",
+    "zero_based_convention": "Table 2 starts with coefficient one at length 2n; k=0 denotes the first entry. The sum over all orders includes the empty permutation and therefore has constant term one.",
+    "author_source": "https://arxiv.org/src/1006.1959v2",
+    "corollary_descent_reference": "https://arxiv.org/abs/1208.1052"
+  }
+}

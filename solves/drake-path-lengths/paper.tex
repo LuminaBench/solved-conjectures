@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The length distribution of Drake's\\permutation-indexed Dyck paths}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter\special{pdf:docinfo << /Author (\@author) >>}\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Drake assigns an odd-special Dyck path to each permutation avoiding 231.
+We prove both identities in his Conjecture 15. A maximum-entry decomposition converts the path length into a statistic on ordered binary trees. A cyclic shift counts these trees by size and right children, and splitting a tree at its root gives the unrestricted generating function.
+\end{abstract}
+\section*{From the original paths to binary trees}
+Write $C(n,\ell)$ for the number of paths of length $\ell$ constructed from 231-avoiding permutations of $[n]$ by Drake's append and lift operations. Then for $n\ge1$,
+\[
+ C(n,2n+2k)=\frac1n\binom nk\binom n{k+1}\qquad (0\le k<n).
+\]
+All other counts are zero. For instance, at $n=3$ the lengths $6,8,10$ occur with multiplicities $1,3,1$.
+
+Insert the permutation entries in increasing order. If the new largest entry sits at the right end of the current permutation, Drake appends an upstep and a special downstep. Otherwise he lifts a terminal subpath, adding two upsteps and two downsteps. The split point affects the shape of the path but preserves its old steps. An entry triggers a lift precisely when a smaller entry lies to its right in the final permutation. Thus the length is $2n+2k$ where $k$ counts these entries.
+
+Write a nonempty avoiding permutation as $L\,n\,R$. Every value of $L$ is smaller than every value of $R$, since any inversion across the split would form a 231 with $n$. Consequently the left values are $1,\ldots,|L|$, and the right values are the next $|R|$ integers. Both standardized subwords avoid 231. Conversely, this rule constructs an avoiding permutation from any ordered pair of smaller ones. Recursive splitting gives a bijection with ordered binary trees on $n$ nodes. An entry has a smaller successor to its right exactly when its node has a nonempty right subtree. Indeed the property persists inside the two subwords, and the maximum contributes exactly when $R$ is nonempty.
+
+\newpage
+\section*{Counting by the number of right children}
+In preorder, record for each node the two bits marking the presence of its left and right children. For a tree with $k$ right children, the $n-1$ edges consist of $k$ right edges and $n-1-k$ left edges. There are
+$\binom nk\binom n{n-1-k}$ unrestricted sequences of these bit pairs. Assign each pair the increment given by its bit sum minus one. Their total is $-1$.
+
+A sequence encodes a tree if its proper prefix sums are nonnegative. Start with one open slot for the root. Reading a node consumes one slot and creates its indicated children, with the left slot visited first. The prefix condition keeps a slot available until the final entry, when the last one closes. This also reconstructs the tree uniquely.
+
+Exactly one of the $n$ marked cyclic starting positions has that prefix property. In the list of partial sums including the final $-1$, cut immediately after the first occurrence of the minimum, taking the end as the original start. On the suffix the sums relative to the cut are nonnegative. After wrapping, the earlier sums are strictly larger than the minimum, which offsets the total $-1$. Conversely, any valid start forces those same weak and strict inequalities. Counting the start marks gives $nC(n,2n+2k)=\binom nk\binom n{k+1}$. Every nonempty tree has at most $n-1$ right children.
+
+\section*{Summing over all sizes}
+Let $F(q)=\sum_{n,\ell\ge0} C(n,\ell)q^\ell$, including the empty path. At the root a tree with an empty right child contributes $q^2F$. A tree with a nonempty right child contributes $q^4F(F-1)$. Hence
+\[
+ F=1+q^2F+q^4F(F-1).
+\]
+Completing the square shows that $R=1-q^2+q^4-2q^4F$ has constant term one and square $1-2q^2-q^4-2q^6+q^8$. This determines the square-root branch over rational formal power series and gives
+\[
+ F(q)=\frac{1-q^2+q^4-\sqrt{1-2q^2-q^4-2q^6+q^8}}{2q^4}.
+\]
+The Lean proof starts with the actual append/lift path enumeration. An independent program reconstructs the paths for all permutations through size nine and compares the two series through degree 64 in $q^2$.
+
+\smallskip\noindent D. Drake, \emph{Bijections from Weighted Dyck Paths to Schr\"oder Paths}, Journal of Integer Sequences 13 (2010), Article 10.9.2, Conjecture 15. \href{https://cs.uwaterloo.ca/journals/JIS/VOL13/Drake/drake.pdf}{Journal article}.
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "slug": "drake-path-lengths",
+  "title": "The length distribution of Drake’s permutation-indexed Dyck paths",
+  "short_title": "Counting Drake’s paths by their length",
+  "original_authors": [
+    "Dan Drake"
+  ],
+  "original_paper_title": "Bijections from Weighted Dyck Paths to Schröder Paths",
+  "source_location": "Conjecture 15, equations (15) and (16), Journal of Integer Sequences 13 (2010), Article 10.9.2, p. 19. Conjecture 14 in arXiv:1006.1959v2.",
+  "source_id": "1006.1959",
+  "source_url": "https://arxiv.org/abs/1006.1959v2",
+  "source_version": "1006.1959v2",
+  "result_type": "Proof",
+  "plain_english_summary": "Drake turns every permutation avoiding the pattern 231 into a path. We count exactly how many paths of each length appear at every permutation size and prove his formula for all sizes combined.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "For each positive permutation size, the path lengths have the shifted Narayana distribution specified by Drake. Summing over all sizes gives the square-root generating function of his second equation.",
+  "check_summary": "An independent program tests every permutation through size nine, reconstructs all 6,917 qualifying nonempty paths, and compares 65 generating series coefficients with independent binomial sums.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
