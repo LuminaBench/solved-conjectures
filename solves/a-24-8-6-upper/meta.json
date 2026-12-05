@@ -1,0 +1,41 @@
+{
+  "slug": "a-24-8-6-upper",
+  "title": "An upper bound of 88 for binary constant-weight codes with parameters (24, 8, 6)",
+  "short_title": "Binary constant-weight codes of length 24, distance 8 and weight 6",
+  "original_authors": [
+    "Andries E. Brouwer"
+  ],
+  "original_paper_title": "Bounds for binary constant weight codes",
+  "source_location": "Distance 8 table, length 24 row, weight 6 column, entry 78–92",
+  "source_id": "Brouwer A(24,8,6)",
+  "source_url": "https://aeb.win.tue.nl/codes/Andw.html#d8",
+  "source_version": "sha256:c15b4a52969c5227272a349a92f47cb7c1b74524f436f3e98880a0f90547ea49",
+  "result_type": "Upper bound",
+  "statement_markdown": "Every finite set of binary vectors of length 24, each of Hamming weight 6, whose distinct members have Hamming distance at least 8 has cardinality at most 88.",
+  "plain_english_summary": "Such a code contains at most 88 words. The proof classifies the words through a saturated coordinate and partitions the remaining possibilities into 65 groups of mutually incompatible words.",
+  "check_summary": "The independent checker enumerates all 33,649 five-subsets, recovers both cyclic representatives, and checks both 65-group partitions of 759 admissible six-subsets.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "publisher": "LuminaBench",
+  "paper_number": 109,
+  "release_provenance": {
+    "type": "Stealth-Vault Promotion",
+    "exception": "Historical pre-proof Rule B intake waived by explicit human approval for this frozen target only.",
+    "approved_by": "LuminaBench",
+    "approved_at": "2026-12-05T18:53:08+00:00",
+    "rule_b_review": "prior-art.json",
+    "rule_b_sha256": "d933eecc8b54be53a2601ce94ce8f3f0bde7c06a13a70ad6cadaf460a1bbda6b",
+    "spec_sha256": "d17e5adcef5b3cc0f136ab13902bc7a1394bbea2e6c8943962d4c2829aa37c27",
+    "proof_sha256": "cab6d6ce81c54738180d2ae874785848f75f612e63a4ebb66fe7c5a0543294ae",
+    "gemini_audit_sha256": "cfd784594dd7e8cba5651717f4823e907e606687cf1653334d78a93219269792"
+  }
+}

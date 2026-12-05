@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{An upper bound of 88 for binary constant-weight codes with parameters $(24,8,6)$}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter\special{pdf:docinfo << /Author (\@author) >>}\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A binary code of length 24, weight six and minimum Hamming distance eight has at most 88 words. The upper endpoint in Brouwer's online table on 5 December 2026 was 92, and a code of size 78 is known. We classify the configuration through any coordinate of maximum possible degree and give a 65-clique partition of its possible extensions. The accompanying Lean development connects the finite certificates to the original binary words.
+\end{abstract}
+\section{Reduction to a saturated coordinate}
+Identify each word with its six-element support. Two distinct supports meet in at most two points, since their Hamming distance is twice six minus twice the size of their intersection. A pair of coordinates appears in at most five blocks: the remaining four points of each such block are pairwise disjoint subsets of a 22-set. Each block containing a given point uses five of its 23 possible partners. Its degree is therefore at most 23. If every degree is at most 22, double counting point--block incidences gives $6M\leq24\cdot22$, whence $M\leq88$.
+
+Suppose now that $p$ has degree 23. Equality in the pair count forces every pair containing $p$ to occur five times. Remove $p$ from its 23 blocks. The result is a square incidence matrix $N$ on 23 points and 23 lines with row and column sums five and no all-one rectangle. Let $A$ join pairs of points lying on no common line. Let $B$ analogously join disjoint lines. Both graphs have degree two, since five incident lines cover 20 of the other 22 points. With $J$ denoting the all-ones matrix,
+\[
+ NN^{T}=4I+J-A,\qquad N^{T}N=4I+J-B,\qquad AN=NB .
+\]
+\section{The two leave profiles}
+We specialize Tripodo's cycle-coordinate and moment argument for deficiency-two configurations [2] to these parameters. In the supplied Lean proof, each component gets an actual cycle chart. The equality of the traces of the two permutation step recurrences equates the counts of cycles of each length, so both sides have the same partition of 23. For rows in a point cycle of length $a$, write $u_j$ for the common row sum in a line cycle of length $b_j$ and $v_j$ for the common column sum. The adjacency equation gives the discrete wave equation in each rectangular block. Its periodic integer row and column sums are constant. Counting incidences and multiplying the Gram identity by the cycle indicator give
+\[
+ au_j=b_jv_j,\qquad \sum_j u_j=5,\qquad \sum_j u_jv_j=a+2 .
+\]
+\newpage
+For $0<d<a$, the binary wave equation makes rows $d$ apart identical on each block with $\gcd(a,b_j)\mid d$ [2]. These pairs of rows share at most one column, so the sum of the corresponding $u_j$ is at most one. Enumerating descending partitions into parts of size at least three and applying these integer tests leaves $(23)$ and $(15,5,3)$.
+
+On the 15-cycle the three block row sums are respectively 3, 1 and 1. In an odd square binary block, the wave equation forces entries of the form $g(y+x)$ or $g(y-x)$. Indeed, in the two diagonal coordinates the mixed first difference vanishes, so the entries are a sum of two one-variable functions. Two nonconstant integer functions cannot have every such sum in $\{0,1\}$. In the square 15-block, let $S$ be the three positions in one row. Differences $\pm1$ between rows give disjoint rows. Differences divisible by 3 or 5 already contribute a common column in one of the two smaller blocks. All other nonzero differences contribute at most one common column. Thus the six ordered differences inside $S$ must be exactly $\pm2,\pm4,\pm7$ modulo 15. Traversing the three edges of the triangle would then give a signed sum of $2,4,7$ divisible by 15, which is impossible. The formal check covers both orientations directly.
+
+\section{The 65-clique certificates}
+The remaining point and line cycles have length 23. In cyclic coordinates every line is a shift of one five-set. Neighbouring lines are disjoint and distinct lines meet in at most one point. Index the bits of a mask from zero. Of the $\binom{23}{5}=33{,}649$ masks, precisely 46 satisfy these conditions. They are the translates of masks 17673 and 18513. Reflection $i\mapsto14-i\pmod {23}$ exchanges the representatives. The Lean proof checks both representatives.
+
+For either pencil, an additional block avoids $p$ and contains six of the remaining points. It meets each pencil line in at most two points. Exactly 759 of the $\binom{23}{6}=100{,}947$ six-sets qualify. For each representative the attached certificate partitions these 759 masks into 65 groups. Every pair in a group shares at least three points. Hence at most one member of each group can occur, giving $M\leq23+65=88$. The independent Python checker regenerates the lists and tests all 4,703 within-group pairs per representative. The Lean proof verifies coverage over arbitrary weight-six words and lifts the bound back through the coordinate bijections. The result leaves $78\leq A(24,8,6)\leq88$.
+
+\begin{thebibliography}{2}
+\bibitem{b} A. E. Brouwer, \emph{Bounds for binary constant weight codes}, distance-eight table, row 24 and column 6. \url{https://aeb.win.tue.nl/codes/Andw.html}.
+\bibitem{t} J. Tripodo, \emph{There is no symmetric configuration $93_{10}$}, November 2026. Deficiency-two Lean companion, Apache-2.0. \url{https://hexagonmath.org/2611.01132v1}.
+\end{thebibliography}
+\end{document}

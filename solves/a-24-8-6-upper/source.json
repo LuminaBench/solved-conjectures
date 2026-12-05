@@ -1,0 +1,16 @@
+{
+  "title": "Bounds for binary constant weight codes",
+  "target_id": "private:Brouwer-A(24,8,6)<=88",
+  "locator": "Distance 8 table, length 24 row, weight 6 column, entry 78\u201392",
+  "html_url": "https://aeb.win.tue.nl/codes/Andw.html",
+  "verbatim": "A(n,d,w) is the maximum size of a binary code with word length n, minimum distance d, and constant weight w.",
+  "direction": "upper bound",
+  "examples": {},
+  "raw_object": {
+    "source_quote": "a binary code with word length n, minimum distance d, and constant weight w.",
+    "encoding": "An arbitrary finite set of binary words on 24 positions of weight six and mutual Hamming distance at least eight has cardinality at most 88.",
+    "definitions": {},
+    "reductions_in_spec": []
+  },
+  "intended_improvement": "Improve the published upper bound for the distance-eight, weight-six, length-24 Brouwer cell."
+}

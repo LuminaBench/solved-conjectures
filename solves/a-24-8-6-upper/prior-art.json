@@ -1,0 +1,199 @@
+{
+  "target": "A(24,8,6) <= 88",
+  "reviewed_at": "2026-12-05T18:33:03.962886+00:00",
+  "scope": "final literature verification only",
+  "prior_art_finding": "No publication or preprint proving <=88 or tighter located in the sources inspected. A search cannot exclude unindexed work.",
+  "publication_decision": "hold",
+  "reason": "The actual prior run lacks the dated pre-formalization Rule B intake and native v4.3 raw-object lock. The native publish_release.py dry run rejects the supplied run and spec. These facts are separate from the literature finding.",
+  "primary": {
+    "url": "https://aeb.win.tue.nl/codes/Andw.html#d8",
+    "html_sha256": "c15b4a52969c5227272a349a92f47cb7c1b74524f436f3e98880a0f90547ea49",
+    "distance": 8,
+    "length": 24,
+    "weight": 6,
+    "cell": "78–92",
+    "witness": "https://aeb.win.tue.nl/codes/cwc/d8/a24.8.6.78",
+    "checked_words": 78,
+    "checked_unordered_pairs": 3003,
+    "minimum_distance": 8
+  },
+  "graphs": {
+    "Kim–Toan": {
+      "source": "https://openalex.org/W2064539894",
+      "advertised": 17,
+      "reverse_index_unique": 16,
+      "confirmed_unique": 17,
+      "records": {
+        "https://openalex.org/W7170195884": "New lower bounds for binary constant-weight codes: $A(23,6,10)\\geq 2979$ and $A(24,6,10)\\geq 4214$",
+        "https://openalex.org/W4400197245": "On the size of maximal binary codes with 2, 3, and 4 distances",
+        "https://openalex.org/W2602721884": "Semidefinite Programming Bounds for Constant-Weight Codes",
+        "https://openalex.org/W2974276993": "New Methods in Coding Theory: Error-Correcting Codes and the Shannon Capacity",
+        "https://openalex.org/W2963109481": "New Bounds and Constructions for Multiply Constant-Weight Codes",
+        "https://openalex.org/W4226205776": "Semidefinite programming bounds for binary codes from a split Terwilliger algebra",
+        "https://openalex.org/W2763897809": "Corrected Mean-Field Model for Random Sequential Adsorption on Random Geometric Graphs",
+        "https://openalex.org/W2885777845": "The sextuply shortened binary Golay code is optimal",
+        "https://openalex.org/W4289655262": "Improved semidefinite programming bounds for binary codes by split distance enumerations",
+        "https://openalex.org/W2889133487": "Improved linear programming bound on sizes of doubly constant-weight codes",
+        "https://openalex.org/W3175737355": "A SIMPLE PROOF OF THE IMPROVED JOHNSON BOUND FOR BINARY CODES",
+        "https://openalex.org/W3213385095": "Heuristics for the Generalized Graph Coloring Problem",
+        "https://openalex.org/W2068873309": "New inequalities for $$q$$ q -ary constant-weight codes",
+        "https://openalex.org/W3104615795": "Corrected mean-field model for random sequential adsorption on random geometric graphs",
+        "https://openalex.org/W6998993770": "Bounds on the maximum size of deletion, insertion and substitution correcting codes",
+        "https://openalex.org/W6999340474": "Comparing bounds on binary error-correcting codes",
+        "https://openalex.org/W2560807659": "Improved upper bound on A(18,8)"
+      }
+    },
+    "Gijswijt–Mittelmann–Schrijver": {
+      "source": "https://openalex.org/W2123109473",
+      "advertised": 64,
+      "reverse_index_unique": 63,
+      "confirmed_unique": 65,
+      "records": {
+        "https://openalex.org/W7203904795": "The Honeycomb Framework for Code Bounds",
+        "https://openalex.org/W7165766284": "Semidefinite Lower Bounds for Covering Codes",
+        "https://openalex.org/W7225420330": "TCSExam: Evaluating Frontier LLMs on the Full Range of TCS Research",
+        "https://openalex.org/W4283782673": "Three-point bounds for sphere packing",
+        "https://openalex.org/W2095694172": "A semidefinite programming hierarchy for packing problems in discrete geometry",
+        "https://openalex.org/W4402404191": "SDP bounds on quantum codes",
+        "https://openalex.org/W2029734006": "Three-point bounds for energy minimization",
+        "https://openalex.org/W2267943254": "Semidefinite bounds for nonbinary codes based on quadruples",
+        "https://openalex.org/W1996228128": "Bounds for projective codes from semidefinite programming",
+        "https://openalex.org/W2905003027": "k-Point semidefinite programming bounds for equiangular lines",
+        "https://openalex.org/W3158852179": "One more proof of the first linear programming bound for binary codes and two conjectures",
+        "https://openalex.org/W4400197245": "On the size of maximal binary codes with 2, 3, and 4 distances",
+        "https://openalex.org/W1756100496": "The State-of-the-Art in Conic Optimization Software",
+        "https://openalex.org/W2602721884": "Semidefinite Programming Bounds for Constant-Weight Codes",
+        "https://openalex.org/W2064539894": "Improved Semidefinite Programming Bound on Sizes of Codes",
+        "https://openalex.org/W2561746749": "Optimization over Polynomials: Selected Topics",
+        "https://openalex.org/W4225672244": "A Complete Linear Programming Hierarchy for Linear Codes",
+        "https://openalex.org/W4406271123": "Higher-Order Delsarte Dual LPs: Lifting, Constructions and Completeness",
+        "https://openalex.org/W2974276993": "New Methods in Coding Theory: Error-Correcting Codes and the Shannon Capacity",
+        "https://openalex.org/W4392748341": "Semidefinite Approximations for Bicliques and Bi-Independent Pairs",
+        "https://openalex.org/W4400978993": "Semidefinite Programming Bounds on the Size of Entanglement-Assisted Codeword Stabilized Quantum Codes",
+        "https://openalex.org/W4310514970": "The Lasserre hierarchy for equiangular lines with a fixed angle",
+        "https://openalex.org/W4226205776": "Semidefinite programming bounds for binary codes from a split Terwilliger algebra",
+        "https://openalex.org/W6945721479": "Sum-of-squares representations for copositive matrices and independent sets in graphs",
+        "https://openalex.org/W2896014810": "Semidefinite programming bounds for Lee codes",
+        "https://openalex.org/W3194717452": "Sphere packing bounds via rescaling",
+        "https://openalex.org/W2337702903": "Constructing error-correcting binary codes using transitive permutation groups",
+        "https://openalex.org/W2097687466": "Symmetry in RLT-type relaxations for the quadratic assignment and standard quadratic optimization problems",
+        "https://openalex.org/W2143403934": "Applications of semidefinite programming to coding theory",
+        "https://openalex.org/W2467114759": "Semidefinite bounds for mixed binary/ternary codes",
+        "https://openalex.org/W2763897809": "Corrected Mean-Field Model for Random Sequential Adsorption on Random Geometric Graphs",
+        "https://openalex.org/W7143769083": "Semidefinite programming in combinatorial optimization with applications to coding theory and geometry",
+        "https://openalex.org/W2304760580": "Moment methods in extremal geometry",
+        "https://openalex.org/W2909582792": "The Independence Number of the Orthogonality Graph in Dimension 2k",
+        "https://openalex.org/W3155938658": "Symmetry Reduction to Optimize a Graph-based Polynomial From Queueing Theory",
+        "https://openalex.org/W108641541": "Spherical two-distance sets and related topics in harmonic analysis",
+        "https://openalex.org/W4248537183": null,
+        "https://openalex.org/W4388831336": "New lower bounds on crossing numbers of $$K_{m,n}$$ from semidefinite programming",
+        "https://openalex.org/W2013428639": "On optimal binary codes with unbalanced coordinates",
+        "https://openalex.org/W2912033554": "Semidefinite programming bounds for error-correcting codes",
+        "https://openalex.org/W3164941252": "Optimizing Hypergraph-Based Polynomials Modeling Job-Occupancy in Queuing with Redundancy Scheduling",
+        "https://openalex.org/W4282813840": "On some properties of random and pseudorandom codes",
+        "https://openalex.org/W2885777845": "The sextuply shortened binary Golay code is optimal",
+        "https://openalex.org/W4289655262": "Improved semidefinite programming bounds for binary codes by split distance enumerations",
+        "https://openalex.org/W2752608965": "Uniqueness of codes using semidefinite programming",
+        "https://openalex.org/W2889133487": "Improved linear programming bound on sizes of doubly constant-weight codes",
+        "https://openalex.org/W3175737355": "A SIMPLE PROOF OF THE IMPROVED JOHNSON BOUND FOR BINARY CODES",
+        "https://openalex.org/W2951376766": "Applications of semidefinite programming to coding theory",
+        "https://openalex.org/W2971982775": "Convex Optimization Techniques for Geometric Covering Problems",
+        "https://openalex.org/W2807329975": "Combinatorial Optimization Problems in Engineering Applications",
+        "https://openalex.org/W2922255736": "Applications of representation theory in discrete mathematics",
+        "https://openalex.org/W3100072452": "Three-point bounds for energy minimization",
+        "https://openalex.org/W2068873309": "New inequalities for $$q$$ q -ary constant-weight codes",
+        "https://openalex.org/W2165839005": "Symmetry in RLT cuts for the quadratic assignment and standard quadratic optimization problems",
+        "https://openalex.org/W3104615795": "Corrected mean-field model for random sequential adsorption on random geometric graphs",
+        "https://openalex.org/W4229452312": "Applications of harmonic analysis to discrete geometry",
+        "https://openalex.org/W4401694073": "Upper Bounds on the Size of Entanglement-Assisted Codeword Stabilized Codes Using Semidefinite Programming",
+        "https://openalex.org/W6998993770": "Bounds on the maximum size of deletion, insertion and substitution correcting codes",
+        "https://openalex.org/W6999340474": "Comparing bounds on binary error-correcting codes",
+        "https://openalex.org/W7113063990": "An Algebraic Interplay between Graphs, Codes, and Groups",
+        "https://openalex.org/W7159666120": "Semidefinite and linear programming bounds for sum-rank-metric codes and non-existence results",
+        "https://openalex.org/W7221094379": "Three Improved Lower Bounds for Binary Error-Correcting Codes",
+        "https://openalex.org/W7225189299": "A new upper bound for $A(19,6,8)$",
+        "https://openalex.org/W2560807659": "Improved upper bound on A(18,8)",
+        "https://openalex.org/W4283719652": "Semidefinite programming bounds for few-distance sets in the Hamming and Johnson spaces"
+      }
+    }
+  },
+  "google_scholar": {
+    "url": "https://scholar.google.com/scholar?cites=4389089267743521493&as_ylo=2016&as_yhi=2016&hl=en",
+    "results": [
+      "Wang et al., New bounds and constructions for multiply constant-weight codes",
+      "Dhara et al., Solvable random network model for disordered sphere packing",
+      "Polak, Improved upper bound on A(18,8), arXiv:1612.02178, withdrawn; confirmed OpenAlex forward citation to Kim–Toan."
+    ]
+  },
+  "semantic_scholar": {
+    "focused_query": "\"constant-weight codes\" \"upper bound\" \"weight six\"",
+    "focused_titles": 57,
+    "brouwer_author_papers": 313,
+    "citation_graphs": {
+      "New code upper bounds from the Terwilliger algebra and semidefinite programming": 253,
+      "A new table of constant weight codes": 464,
+      "Upper bounds for constant-weight codes": 188,
+      "Improved Semidefinite Programming Bound on Sizes of Codes": 13,
+      "Semidefinite Code Bounds Based on Quadruple Distances": 56,
+      "Semidefinite Programming Bounds for Constant-Weight Codes": 16,
+      "A new upper bound for $A(19,6,8)$": 0
+    }
+  },
+  "literature": [
+    {
+      "source": "https://homepages.cwi.nl/~lex/files/codes.pdf",
+      "finding": "Schrijver introduces the Terwilliger SDP; the length-24, distance-8 improvements shown have other weights."
+    },
+    {
+      "source": "https://ir.cwi.nl/pub/20724",
+      "finding": "Gijswijt, Mittelmann and Schrijver treat unrestricted code sizes; no matching upper bound located."
+    },
+    {
+      "source": "https://arxiv.org/abs/1703.05171",
+      "finding": "Polak improves e.g. A(24,8,9); the target is absent from the new bounds."
+    },
+    {
+      "source": "https://arxiv.org/abs/1709.02195",
+      "finding": "Brouwer–Polak give different constant-weight parameters."
+    },
+    {
+      "source": "https://arxiv.org/abs/1212.3467",
+      "finding": "No (24,8,6) entry in Table II of the 23 improved constant-weight bounds."
+    },
+    {
+      "source": "https://arxiv.org/abs/2210.07496",
+      "finding": "Barg et al., Appendix A.6(ix), Johnson distances {4,5,6}, gives floor(24*23*22/120)=101."
+    },
+    {
+      "source": "https://repository.tudelft.nl/file/File_68cf023d-7468-426e-af97-a463d63bfa9a#page=60",
+      "finding": "S. L. F. van Alebeek, Table C.3, n=24 and w=6, explicitly gives 92."
+    },
+    {
+      "source": "https://arxiv.org/abs/2611.00173",
+      "finding": "Chang treats A(19,6,8). Late-2026 code constructions and other selected arXiv updates reviewed with no matching upper bound located."
+    },
+    {
+      "source": "https://recensorium.com/papers/rcs_ppr_6zp8745p20rd6cpmgfsj",
+      "finding": "Submission supplies a lower construction. A review assertion of 76 is contradicted by Brouwer’s independently checked 78-word code."
+    }
+  ],
+  "additional_searches": [
+    "arXiv mathematical and late-2026 queries",
+    "OpenAlex",
+    "Semantic Scholar",
+    "zbMATH Open",
+    "Zenodo",
+    "OEIS",
+    "Omega issues, comments and discussions",
+    "Is It Solved claims and registry",
+    "packing-design aliases"
+  ],
+  "raw_audit": {
+    "referee": "gemini-4-neon-high",
+    "time": "2026-12-05T15:46:55.204349+00:00",
+    "spec_sha256": "d17e5adcef5b3cc0f136ab13902bc7a1394bbea2e6c8943962d4c2829aa37c27",
+    "proof_sha256": "cab6d6ce81c54738180d2ae874785848f75f612e63a4ebb66fe7c5a0543294ae",
+    "source_sha256": "c6c1548b2747181b4e118025c2137989d882214bd1e9e5e3dbcfbcda823d98b3"
+  },
+  "earlier_intake": "No matching regular or archived intake for the target found. Original private freeze at 15:02:47 UTC contains the spec and source hashes. The archived comparison note dates from 15:44 UTC."
+}

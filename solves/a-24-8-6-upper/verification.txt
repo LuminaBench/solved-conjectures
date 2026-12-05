@@ -1,0 +1,33 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| A(n,d,w) is the maximum size of a binary code with word length n, minimum distance d, and constant weight w. | **Declarations and commands:** - Import the library modules `Mathlib.InformationTheory.Hamming` and `Mathlib.Data.Finset.Card`. - Set the compiler option `autoImplicit` to `false` (disabling automatic binding of undeclared implicit variables). - Type-check the following expression explicitly typed as a proposition (`Prop`). **Proposition:** For every finite set $C$ whose elements are functions from the 24-element finite type $\mathrm{Fin}\,24$ (indices $0$ through $23$) to the Boolean type $\mathrm{Bool}$ ($\{\mathrm{false}, \mathrm{true}\}$): - **Hypothesis 1:** If, for every element $x \in C$, the cardinality of the set of all indices $i$ in the universal finite set of $\mathrm{Fin}\,24$ satisfying $x(i) = \mathrm{true}$ is equal to $6$; and - **Hypothesis 2:** If, for every element $x \in C$ and every element $y \in C$, whenever $x \neq y$, the number $8$ is less than or equal to the Hamming distance between $x$ and $y$ (i.e., $\mathrm{hammingDist}(x, y) \ge 8$, meaning $x$ and $y$ differ on at least $8$ indices in $\mathrm{Fin}\,24$, inclusive); - **Conclusion:** Then the cardinality of $C$ is less than or equal to $88$ (i.e., $\|C\| \le 88$, inclusive). | gemini-4-neon-high · PASS · The blind translation, frozen specification, literal theorem `result`, proof outline, and Brouwer source definition all align exactly for the proposed improved upper bound A(24,8,6) <= 88 (improving the published Brouwer range 78-92). Quantifiers and domains: `∀ C : Finset (Fin 24 → Bool)` universally quantifies over all subsets of {0,1}^24, accurately encoding an arbitrary binary code of length 24 (since the ambient space is finite and distinct codewords form a finite set). Hypotheses and Hamming encoding: constant weight 6 is faithfully encoded by `(Finset.univ.filter (fun i => x i = true)).card = 6` (with `Finset.univ` forced to `Fin 24`), and minimum Hamming distance at least 8 is faithfully encoded by `∀ x ∈ C, ∀ y ∈ C, x ≠ y → 8 ≤ hammingDist x y`, using Mathlib's `hammingDist` on `Fin 24 → Bool` (counting differing coordinates). Empty and singleton cases: both satisfy the distance hypothesis vacuously because of the `x ≠ y` guard (avoiding vacuous falsehood on `x = y`), and trivially satisfy `C.card ≤ 88`. Inequality direction: the pairwise distance lower bound (`8 ≤ hammingDist x y`) and code-size upper bound (`C.card ≤ 88`) both point in the correct direction for an upper bound on A(24,8,6). Proof link and verification: `theorem result` matches `frozen_spec` verbatim, is proved directly by `Geometry.code_bound`, and depends only on standard Lean axioms `[propext, Classical.choice, Quot.sound]` (no `sorry` or compiler/oracle axioms). The proof outline and module structure confirm that the degree-<=22 counting branch, the degree-23 leave-profile classification ruling out (15,5,3), both reflected cyclic pencil representatives (masks 17673 and 18513, covering all 46 valid 5-subsets of 33,649), and both 65-clique covers of the 759 eligible 6-subsets (out of 100,947) are formally lifted back through coordinate bijections to all eligible binary codes, yielding 23 + 65 = 88. |
+
+Lean 4.33.1, two threads, warningAsError=true, empty output directory.
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Total modules: 72. All dependencies compiled serially.
+Cross-family blind audit: gemini-4-neon-high PASS.
+
+Spec.lean SHA256 d17e5adcef5b3cc0f136ab13902bc7a1394bbea2e6c8943962d4c2829aa37c27
+Proof.lean SHA256 cab6d6ce81c54738180d2ae874785848f75f612e63a4ebb66fe7c5a0543294ae
+verify.py SHA256 ae79c05ed70eed9bdeb0bf76b29c1a63a254c97a80df8c6d44ade72b1d23e67f
+
+Independent certificate replay
+{
+  "five_subsets": 33649,
+  "cyclic_masks": 46,
+  "six_subsets_per_base": 100947,
+  "certificates": [
+    {
+      "base": 17673,
+      "eligible": 759,
+      "groups": 65,
+      "checked_pairs": 4703
+    },
+    {
+      "base": 18513,
+      "eligible": 759,
+      "groups": 65,
+      "checked_pairs": 4703
+    }
+  ]
+}
