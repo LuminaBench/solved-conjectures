@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{Where the standard and canonical silver-mean expansions differ}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Dekking and van Loon conjectured a formula for the positive integers whose standard and canonical silver-mean representations differ. We prove the formula by characterizing the possible prefixes of the exceptional digit pair and constructing the corresponding finite fractional tails.
+\end{abstract}
+Let \(\sigma=1+\sqrt2\) and \(\alpha=\sigma^{-1}=\sqrt2-1\). Dekking and van Loon represent a positive integer by a finite sum \(\sum_i d_i\sigma^i\) with digits in \(\{0,1,2\}\). Digits are read from larger to smaller exponents. In the standard representation, a 2 can only be followed by a 0. In the canonical representation, the same rule holds with one permitted exception. The digits at exponents 1 and 0 may be 21, and the canonical representation uses this choice whenever possible. Zero padding has no effect on the represented word.
+
+\textbf{Theorem.} The two representations differ precisely at the integers
+\[
+       2\lfloor n(2+\sqrt2)\rfloor,\qquad n=1,2,3,\dots.
+\]
+This proves the first conjecture of \S{}7.3 of Michel Dekking and Ad van Loon, \emph{On the representation of the natural numbers by powers of the golden mean}. It appears on printed page 11 of the 2021 preprint and page 117 of the journal article~\cite{dvl}.
+
+\section*{Finite standard words}
+
+Work in \(K=\mathbb Z[\sqrt2]=\mathbb Z[\alpha]\) and write \(z^*\) for Galois conjugation, so \(\alpha^*=-\sigma\) and \(\sigma^*=-\alpha\). Let \(D\) consist of the values of finite standard words using only nonnegative exponents, including the empty word of value zero. We first establish
+\[
+              z\in D\quad\Longleftrightarrow\quad z\in K,\ z\ge0,\ -1<z^*<\sigma.                \tag{1}
+\]
+Appending a low digit \(d\) to the word for \(y\) gives \(z=\sigma y+d\), with \(z^*=d-\alpha y^*\). The three possible last digits 0, 1, and 2 put \(z^*\) in the respective disjoint intervals
+\[
+       (-1,\alpha),\quad (\alpha,1+\alpha),\quad(1+\alpha,\sigma).
+\]
+For digit zero, only the whole interval \(-1<y^*<\sigma\) is needed. For a positive digit, the preceding digit must be at most 1, and the inductive bound becomes \(-1<y^*<1+\alpha\). These calculations also prove the three last-digit assertions by induction from the empty word, taking its padded last digit to be zero.
+
+Conversely, let \(z\) lie in the strip on the right of (1). Neither internal boundary occurs, since the conjugates of \(\alpha\) and \(1+\alpha\) are negative. Choose the digit \(d\) from the three intervals and put \(y=(z-d)/\sigma\). The same interval calculations in reverse yield \(-1<y^*<\sigma\), and \(y^*<1+\alpha\) when \(d>0\). If \(z\ge2\), then \(y\ge0\) and \(y\le z/\sigma<z-1\). In the remaining range \(0\le z<2\), write \(z=a+b\alpha\). Then \(b=(z-z^*)/(\sigma+\alpha)\) lies strictly between \(-1\) and \(3/(2\sqrt2)\). Only \(b=0,1\) are possible there. If \(b=1\), then \(a=0\) or \(1\), which gives \(z^*\le1-\sigma<-1\). The remaining values are 0 and 1. Induction on \(\lfloor z\rfloor\) now gives the required word. The last digit is determined by the strip interval at each step, so the finite word is unique.
+
+Every \(r\in K\cap[0,1)\) has a unique finite standard expansion in strictly negative powers. For existence write \(r=a+b\alpha\) and apply the greedy step \(r\mapsto\sigma r-\lfloor\sigma r\rfloor\). Since \(\sigma r=(2a+b)+a\alpha\), the new coefficient of \(\alpha\) is \(a\). For \(|b|\ge2\) one has \(|a|<1+\alpha|b|<|b|\). If \(|b|\le1\), the only possible residuals are \(0,\alpha,1-\alpha\). The latter two reach zero in one and two steps, respectively. A greedy digit of 2 leaves a residual strictly less than \(\alpha\), forcing the next digit to be zero.
+
+For uniqueness, every finite standard negative-power tail is strictly less than 1. Indeed each adjacent pair contributes at most the corresponding pair 20, and the infinite geometric sum for \(0.2020\dots\) equals 1. After multiplying by \(\sigma\), the floor therefore recovers the first digit. The same observation after shifting a finite full word recovers its digits from the highest exponent down. For any positive integer one obtains its complete standard word by choosing a power \(\sigma^k>N\) and expanding \(N/\sigma^k\) by the preceding argument.
+
+\section*{The exceptional radix digits}
+
+Suppose an exceptional word has higher prefix of value \(u\), interpreted at exponents starting from zero. This prefix lies in \(D\), and its last digit is 0 or 1 because a 2 cannot precede the exceptional 2. The two digits 21 contribute \(2\sigma+1=\sigma^2\). Consequently the exceptional word represents
+\[
+              \sigma^2(u+1)+r,\qquad r\in K\cap[0,1).
+\]
+Conversely every such prefix and residual give a legal word, since the units digit 1 permits every first fractional digit. Put \(v=u+1\). By (1) and the last-digit intervals, every such \(v\) satisfies \(v>0\) and \(0<v^*<\sigma\).
+
+We parameterize this last window before proving the converse. Write \(v=n+m\alpha\), so \(v^*=n-m\sigma\). The identity \(n=(\sigma v+\alpha v^*)/(\sigma+\alpha)\) yields \(n\ge1\). The inequality \(0<n-m\sigma<\sigma\) then forces \(m=\lfloor n/\sigma\rfloor\). Each \(n\ge1\) gives exactly one such \(v\), since \(n/\sigma\) is irrational, \(m\ge0\), and \(v\ge1\). In particular \(u=v-1\ge0\) and \(-1<u^*<\sigma-1=1+\alpha\). Formula (1) gives an admissible higher prefix whose last digit is at most 1.
+
+Thus each \(n\ge1\) contributes the single integer in \([\sigma^2v,\sigma^2v+1)\). Let \(t=n\alpha-m\), so \(0<t<1\). Using \(\sigma=2+\alpha\) and \(\alpha^2=1-2\alpha\), one obtains
+\[
+           \sigma^2v=2\lfloor n(\sigma+1)\rfloor-\alpha t.
+\]
+Since \(0<\alpha t<1\), the indicated integer is \(2\lfloor n(\sigma+1)\rfloor\). The corresponding residual \(\alpha t\) belongs to \(K\cap[0,1)\), so it supplies the required finite fractional suffix. These integers increase strictly with \(n\). The uniqueness already proved for both prefix and suffix makes each exceptional word unique. Outside this sequence the canonical rule selects the standard word, completing the proof.
+
+The first two discrepancies occur at 6 and 12. The respective pairs of standard and canonical words are \(100.01,21.01\) and \(200.02,121.02\), as printed in the source.
+\begin{thebibliography}{9}
+\bibitem{dvl} F. M. Dekking and A. van Loon, \emph{On the representation of the natural numbers by powers of the golden mean},
+\emph{The Fibonacci Quarterly} \textbf{61} (2023), 105--118, \S{}7.3.
+\href{https://arxiv.org/abs/2111.07544v1}{arXiv:2111.07544v1} (2021).
+\end{thebibliography}
+\end{document}

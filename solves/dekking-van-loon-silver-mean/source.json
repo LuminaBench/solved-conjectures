@@ -1,0 +1,42 @@
+{
+  "title": "On the representation of the natural numbers by powers of the golden mean",
+  "target_id": "2111.07544#7.3(a)",
+  "direction": "prove",
+  "locator": "First silver-mean conjecture in section 7.3, arXiv:2111.07544v1 (2021), printed p. 11. Fibonacci Quarterly 61 (2023), p. 117.",
+  "verbatim": "We conjecture that the sequence of natural numbers 6, 12, 20, 26, 34, . . . for which β P (N ) 6= γ P (N ) is equal to the generalized Beatty sequence (with α = σ) V (2, 2, 0) = (2⌊n(σ + 1)⌋).",
+  "pdf_url": "https://arxiv.org/pdf/2111.07544v1",
+  "pages": [
+    10,
+    11
+  ],
+  "examples": {
+    "silverValue": {
+      "assertion": "silverValue [1] [0]=1",
+      "published": "1 1·0 1·0",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "wholeDigits": {
+      "assertion": "wholeDigits [0,0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "fractionalDigits": {
+      "assertion": "fractionalDigits [0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    }
+  },
+  "supporting_quotes": [
+    "We write β P (N ) for the standard expansion of N in base σ, and γ P (N ) for the canonical expansion of N in base σ. This time canonical means that the digits are ci = 0, 1 or 2, and that ci+1 ci = 21 or 22 is not allowed, except that c1 c0 = 21, as soon as this is possible."
+  ],
+  "raw_object": {
+    "source_quote": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+    "encoding": "Finite lists give digits from the radix outwards, so the whole side is least significant first and the fractional side is most significant first. Ordinary checks both sides and the join. The alternative is valid away from the single printed exceptional pair, is chosen whenever possible and violates ordinary admissibility. Both displayed expansions sum to the same positive integer.",
+    "definitions": {
+      "silverValue": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "wholeDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "fractionalDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed."
+    },
+    "reductions_in_spec": []
+  }
+}

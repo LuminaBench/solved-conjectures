@@ -1,0 +1,29 @@
+{
+  "original_authors": [
+    "Michel Dekking",
+    "Ad van Loon"
+  ],
+  "original_paper_title": "On the representation of the natural numbers by powers of the golden mean",
+  "source_id": "2111.07544",
+  "source_url": "https://arxiv.org/abs/2111.07544v1",
+  "source_version": "2111.07544v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "dekking-van-loon-silver-mean",
+  "title": "Where the standard and canonical silver-mean expansions differ",
+  "short_title": "The silver-mean discrepancy sequence",
+  "source_location": "First conjecture in §7.3, arXiv:2111.07544v1 (2021), p. 11. Published in The Fibonacci Quarterly 61 (2023), p. 117.",
+  "result_type": "Proof",
+  "plain_english_summary": "Two ways of writing integers in base one plus the square root of two first disagree at 6, 12, 20, 26 and 34. The proof identifies every disagreement, by showing exactly when the canonical digits 21 can straddle the units and silver-mean positions.",
+  "statement_markdown": "The positive integers with different standard and canonical silver-mean representations are exactly 2⌊n(2+√2)⌋ for n≥1.",
+  "check_summary": "A separate quadratic-integer checker enumerates both digit systems through 50,000, finding exactly 7,322 differences and reproducing both printed representations of 6 and 12. The Lean kernel proves the characterization for all positive integers.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}
