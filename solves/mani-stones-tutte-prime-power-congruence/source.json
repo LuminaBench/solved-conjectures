@@ -1,0 +1,32 @@
+{
+  "title": "The Number of Labeled Connected Graphs Modulo Prime Powers",
+  "target_id": "doi:10.1137/15m1024615#1",
+  "direction": "prove",
+  "locator": "Section 4, Conjecture 1, printed page 1055. Section 1 defines the Tutte polynomial on page 1047. Appendix B Table 2 on page 1057 gives C1(b)=1, with Cn(b)=Tn(1,b). The diagram in the original PDF displays the exponents, the negated congruence, and the two cases.",
+  "verbatim": "Conjecture 1. Let p be an odd prime and let k be a positive integer. If n ≥ pk , a, b ∈ Z, and b \u0005≡ 1 (mod p), then Tn (a, b) (mod pk ) bϕ(p)/2 − 1 if p ≥ 3, n = p and a ≡ 1 (mod p), ≡ k bϕ(p )/2 Tn−ϕ(pk ) (a, b) otherwise.",
+  "pdf_url": "https://nbjl.nankai.edu.cn/_upload/article/files/b8/df/788a01c9442a8597ae8379cb37f1/85ba6a83-80bd-493a-8a14-4ad8a6fb3686.pdf",
+  "pages": [
+    1,
+    2,
+    10,
+    12
+  ],
+  "supporting_quotes": [
+    "Cn (b) is also an evaluation of the Tutte polynomial of Kn at the integer point (1, b)."
+  ],
+  "examples": {
+    "completeTutte": {
+      "assertion": "completeTutte 1 1 2=1",
+      "published": "n Cn (b) 1 1 2 1 3 b+2",
+      "locator": "Appendix B Table 2, rows 1–3. The first row gives 1 at n=1, including b=2."
+    }
+  },
+  "raw_object": {
+    "source_quote": "where Gn is the set of all labeled graphs on the vertex set {1, 2, . . . , n}, and κ(G) is the number of connected components of the graph G.",
+    "definitions": {
+      "completeTutte": "where Gn is the set of all labeled graphs on the vertex set {1, 2, . . . , n}, and κ(G) is the number of connected components of the graph G."
+    },
+    "encoding": "The source sum runs over all labelled simple graphs on n vertices, retaining isolated vertices. Its two exponents use the cardinalities of the connected component type and the edge set of that very graph. Section 4 quantifies over integer evaluations, all odd primes and positive exponents. In the exceptional branch n=p forces k=1.",
+    "reductions_in_spec": []
+  }
+}

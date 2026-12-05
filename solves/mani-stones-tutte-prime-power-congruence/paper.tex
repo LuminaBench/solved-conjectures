@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{A prime-power congruence for Tutte evaluations of complete graphs}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We prove the recurrence modulo odd prime powers conjectured by Mani and
+Stones for the Tutte polynomial of the complete graph when the second
+evaluation coordinate differs from one modulo the prime. The proof fixes
+one vertex color in the Potts expansion. Coloring another vertex acts
+by a sum of commuting shifts. We estimate the resulting finite
+differences by counting marked vertices and edges that cover a labeled set.
+\end{abstract}
+
+Write $T_n(a,b)=T(K_n;a,b)$. Mani and Stones established prime-power
+congruences for connected labeled graphs and weighted versions of their
+counts. Their Conjecture~1 asks for an exact recurrence over a two-parameter
+family of Tutte evaluations \cite[\S4, p.~1055]{ms}. Kotek and Makowsky
+proved eventual periodicity for a range of evaluations and recalled the
+conjecture \cite[Theorem~1.5 and Conjecture~1.12(i)]{km}. Their display
+uses modulus $p$. We take the modulus $p^k$ from the original statement.
+
+\begin{theorem}
+Let $p$ be an odd prime, $k\ge1$, $n\ge p^k$, and $a,b\in\Z$ with
+$b\not\equiv1\pmod p$. Put $H=(p-1)p^{k-1}$. Then, modulo $p^k$,
+\[
+ T_n(a,b)\equiv
+ \begin{cases}
+ b^{(p-1)/2}-1,& n=p,\ a\equiv1\pmod p,\\
+ b^{H/2}T_{n-H}(a,b),&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+\section*{Coloring one vertex at a time}
+Replace $a,b$ by congruent representatives $A,B\ge2$ modulo $p^k$.
+The evaluations retain their residues because $T_n$ has integer
+coefficients. Put $v=B-1$ and $q=(A-1)v$. Give a coloring of $K_n$
+with $q$ colors weight $B$ for each monochromatic edge and weight one
+for each other edge. Let $L_n$ be the sum of these weights over
+colorings with vertex one fixed to color one. Expanding each edge
+factor as $1+v\,\mathbf1_{\rm mono}$, gives
+\[
+ L_n=\sum_{C\subseteq E(K_n)}q^{c(C)-1}v^{|C|}
+     =v^{n-1}T_n(A,B).
+\]
+Here $c(C)$ counts all components of the spanning subgraph, including
+isolated vertices. The fixed color removes one free choice of component
+color. Since $v$ is a unit modulo $p^k$, Euler's theorem gives $v^H=1$
+in that ring.
+
+For $t\ge0$ write $f(t)=B^{\binom t2}$ and
+$F(t_1,\ldots,t_q)=\prod_i f(t_i)$. On functions of the $q$ counts
+let $S_i$ increment argument $i$, and put $S=\sum_i S_i$. For the
+initial counts $e=(1,0,\ldots,0)$ the ordered choices of colors of
+the remaining labeled vertices give
+\[
+                   L_n=(S^{\,n-1}F)(e).
+\]
+
+\section*{Divisibility of the differences}
+Put $h=p-1$, $\beta=B^{h/2}$ and $Q=S^p-\beta S$.
+\begin{lemma}\label{l:diff}
+For $s\ge0$, every value of $Q^sF$ is divisible by
+$p^{\lceil s/2\rceil}$.
+\end{lemma}
+\begin{proof}
+First consider one coordinate with shift $U$. The $j$th term of
+$(U^p-\beta U)^sf(t)$ contains $\beta^{s-j}f(t+s+hj)$.
+If $p\mid B$, the exponent of $B$ in this factor is at least $s$.
+For $j=0$ this follows from $\beta^s$. For $j\ge1$ it follows
+from $\binom{t+s+hj}{2}\ge s$.
+
+Suppose $p\nmid B$. Work in the localization $\Z_{(p)}$ and put
+$t'=t+s$, $u=B^{ht'+\binom h2}/\beta$, $w=B^{h^2}$.
+The difference divided by the unit $\beta^sf(t')$ is
+\[
+   \sum_{j=0}^{s}(-1)^{s-j}\binom{s}{j}u^j w^{\binom j2}.
+\]
+Fermat's theorem gives $u,w\equiv1\pmod p$, since
+$\binom h2-h/2=h(h-2)/2$ is a multiple of $h$.
+For a $j$-element subset of an $s$-element set, expand
+$u^j w^{\binom j2}$ by independently selecting marked vertices
+of weight $u-1$ and unordered pairs of weight $w-1$.
+Inclusion--exclusion over the subsets keeps exactly those selections
+whose marks and pairs cover all $s$ vertices. Each survivor
+contains at least $\lceil s/2\rceil$ factors divisible by $p$.
+This proves the one-coordinate estimate.
+
+The multinomial theorem gives
+\[
+ Q=pM+\sum_i Q_i,\qquad Q_i=S_i^p-\beta S_i,
+\]
+where $M$ is an integral polynomial in the commuting shifts.
+Indeed every mixed multinomial coefficient of total degree $p$ is
+divisible by $p$. In the expansion of $Q^s$, a term with $j$ factors
+$pM$ and $s_i$ factors $Q_i$ has $j+\sum_i s_i=s$. Acting on $F$,
+the coordinate factors separate. The result is divisible by
+$p^{j+\sum_i\lceil s_i/2\rceil}$, since $M$ preserves pointwise
+divisibility. This implies the stated bound.
+\end{proof}
+
+\section*{Prime powers and the first index}
+Set $r=p^{k-1}$, $E=S^{p-1}-\beta$, so $Q=SE$.
+For $k=1$ and $n>p$, the required difference in coloring counts is
+the value of $S^{n-p-1}QF$ at $e$. Lemma~\ref{l:diff} proves the
+congruence. For $k\ge2$ the difference at $n=p^k$ is the value of
+\[
+ S^{r-1}\bigl[(\beta+E)^r-\beta^r\bigr]F.
+\]
+For $1\le i<r$, the $i$th binomial term has scalar coefficient
+divisible by $p^{k-1-\vpp(i)}$. This follows from
+$i\binom ri=r\binom{r-1}{i-1}$. Its operator part is
+$S^{r-1-i}Q^i$. Lemma~\ref{l:diff} supplies the remaining factors
+because $\lceil i/2\rceil\ge1+\vpp(i)$ for odd $p$. If
+$j=\vpp(i)\ge1$, use $i\ge3^j\ge2j+1$.
+
+The term $i=r$ has operator part $EQ^{r-1}$. Here
+$(r-1)/2\ge k$ unless $p=3$ and $k=2$. For $k=2$ the inequality
+holds when $p\ge5$. For $k\ge3$ it follows from $3^{k-1}\ge2k+1$.
+We have proved pointwise divisibility by $p^k$ and can therefore
+apply $S$ repeatedly to obtain the congruence at all later indices.
+
+For $(p,k)=(3,2)$ start instead at $n=10$. The extra factor $S$
+makes the final term $Q^3F$, divisible by $9$ by Lemma~\ref{l:diff}.
+For $n=9$ the table below records the values of $T_9(a,b)$ modulo
+nine, with rows indexed by $a$ and columns by $b$. Computing
+$b^3T_3(a,b)$ gives the same table. It can be reproduced by multiplying
+the pinned-color generating sequences with binomial convolution, as in
+the accompanying integer checker.
+\[
+\begin{array}{c|rrrrrr}
+a\backslash b&0&2&3&5&6&8\\ \hline
+0&0&7&0&4&0&1\\
+1&0&5&0&2&0&8\\
+2&0&1&0&7&0&4\\
+3&0&4&0&1&0&7\\
+4&0&5&0&2&0&8\\
+5&0&4&0&1&0&7\\
+6&0&1&0&7&0&4\\
+7&0&5&0&2&0&8\\
+8&0&7&0&4&0&1\\
+\end{array}
+\]
+For this computation, take $A=a+9,B=b+9,q=(A-1)(B-1)$.
+The sequence for the fixed color is $f(j+1)$, and the $q-1$ other
+colors each contribute $f(j)$. Their binomial convolution at $j=n-1$
+equals $L_n$, since it distributes the labeled vertices among the colors.
+This also gives an independent way to check the displayed entries.
+
+It remains to evaluate $T_p(A,B)$ modulo $p$. A cyclic rotation of
+the $p$ vertices acts on the spanning edge sets. The nonfixed terms
+give multiples of $p$. Each of the $h/2$ edge orbits is itself a
+$p$-cycle. A nonempty union of $j$ such orbits is connected and
+has $pj$ edges. Its Tutte summand is $v^{pj-p+1}\equiv v^j\pmod p$.
+The empty edge set contributes $(A-1)^{p-1}$. Hence
+\[
+ T_p(A,B)\equiv(A-1)^{p-1}+(1+v)^{h/2}-1.
+\]
+This is $\beta-1$ when $A\equiv1\pmod p$ and $\beta T_1(A,B)$
+otherwise, since $T_1=1$. In all the other cases the coloring
+congruence gives the Tutte congruence using $v^H\equiv1\pmod{p^k}$
+and $\beta^r=B^{H/2}$.
+
+\begin{thebibliography}{9}
+\bibitem{ms}
+A.~P.~Mani and R.~J.~Stones, \emph{The number of labeled connected
+graphs modulo prime powers}, SIAM J. Discrete Math. \textbf{30}
+(2016), 1046--1057. \href{https://doi.org/10.1137/15M1024615}{DOI}.
+\bibitem{km}
+T.~Kotek and J.~A.~Makowsky, \emph{On the Tutte and matching
+polynomials for complete graphs}, Fund. Inform. \textbf{186}
+(2022), 155--173. \href{https://doi.org/10.46298/fi.8839}{DOI}.
+\end{thebibliography}
+\end{document}

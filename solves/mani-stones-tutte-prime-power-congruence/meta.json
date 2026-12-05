@@ -1,0 +1,30 @@
+{
+  "slug": "mani-stones-tutte-prime-power-congruence",
+  "title": "A prime-power congruence for Tutte evaluations of complete graphs",
+  "short_title": "The Mani–Stones complete-graph Tutte congruence",
+  "original_authors": [
+    "Arun P. Mani",
+    "Rebecca J. Stones"
+  ],
+  "original_paper_title": "The Number of Labeled Connected Graphs Modulo Prime Powers",
+  "source_url": "https://nbjl.nankai.edu.cn/_upload/article/files/b8/df/788a01c9442a8597ae8379cb37f1/85ba6a83-80bd-493a-8a14-4ad8a6fb3686.pdf",
+  "doi_url": "https://doi.org/10.1137/15M1024615",
+  "source_location": "SIAM Journal on Discrete Mathematics 30 (2016), section 4, Conjecture 1, printed page 1055.",
+  "result_type": "Proof",
+  "statement_markdown": "For odd prime p, k≥1, n≥p^k, integers a,b with b≢1 (mod p), the complete-graph Tutte value T_n(a,b) is congruent modulo p^k to b^{φ(p)/2}−1 when n=p and a≡1 (mod p), and to b^{φ(p^k)/2}T_{n−φ(p^k)}(a,b) otherwise.",
+  "plain_english_summary": "For complete graphs, Mani and Stones predicted exactly how a Tutte-polynomial evaluation changes when the number of vertices drops by the totient of an odd prime power. The proof gives the predicted congruence for every pair of integer evaluation parameters in Conjecture 1, including its exceptional first graph order.",
+  "check_summary": "The checker compares 25 spanning-subgraph expansions with independent sums over pinned vertex colorings. It checks 2,404 instances of the printed congruence and all 54 possibilities at modulus nine and order nine.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-05",
+  "source_id": "doi:10.1137/15m1024615",
+  "source_version": "sha256:835a50a5a5561f47b99bf4fca8acc8ad4559d5100e7aaade698bdd9961f7821a",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}
