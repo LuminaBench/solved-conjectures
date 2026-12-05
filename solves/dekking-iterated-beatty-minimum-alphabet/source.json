@@ -1,0 +1,33 @@
+{
+  "target_id": "doi:10.1016/j.tcs.2019.12.036#intro",
+  "title": "Morphic words, Beatty sequences and integer images of the Fibonacci language",
+  "direction": "prove",
+  "verbatim": "This leads to a morphic word on an alphabet of size 4. We conjecture that this is the smallest size possible, which is equivalent to the conjecture that the difference sequence of A A is not a ﬁxed point of a morphism.",
+  "locator": "Published introduction, p. 407. Section 2 defines first differences. Theorem 18 on p. 416 prints the word. Corollary 19 on p. 417 supplies a four-letter generating morphism and coding.",
+  "pdf_url": "https://repository.tudelft.nl/file/File_35ce5110-126e-43b8-89cd-931806033b20",
+  "pages": [
+    2,
+    3,
+    11,
+    12
+  ],
+  "supporting_quotes": [
+    "the letter-to-letter image of a ﬁxed point of a morphism",
+    "θ : a → adc , b → adc , c → ad, d → bc."
+  ],
+  "examples": {
+    "beattyDifference": {
+      "assertion": "beattyDifference 0=1",
+      "published": "1, 3, 2, 2, 2, 1, 3, 1, 3, 2",
+      "locator": "Theorem 18 and Corollary 19, first entry of the explicitly displayed difference word, physical pp. 11–12."
+    }
+  },
+  "raw_object": {
+    "source_quote": "the difference sequence of A A is not a ﬁxed point of a morphism.",
+    "encoding": "The letter at zero-based index n is the first difference of the twice-composed floor map for positive arguments n+1 and n+2. A candidate uses a morphism on three letters, a prolongable initial letter whose iterates have unbounded lengths, and a letter-to-letter coding. Every coded iterate must be a prefix of the given word. Representations with fewer letters embed by adjoining unused letters. Excluding these representations proves the lower bound of four in the presence of the explicit construction in Corollary 19.",
+    "definitions": {
+      "beattyDifference": "the difference sequence of A A is not a ﬁxed point of a morphism."
+    },
+    "reductions_in_spec": []
+  }
+}

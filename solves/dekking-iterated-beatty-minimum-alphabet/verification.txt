@@ -1,0 +1,70 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| This leads to a morphic word on an alphabet of size 4. We conjecture that this is the smallest size possible, which is equivalent to the conjecture that the difference sequence of A A is not a ﬁxed point of a morphism. | **Definition (`beattyDifference`):** A noncomputable function `beattyDifference` taking a natural number $n \in \mathbb{N}$ (where $\mathbb{N} = \{0, 1, 2, \dots\}$) and returning a natural number in $\mathbb{N}$, defined as follows: - Let $A$ be the function taking a natural number $k \in \mathbb{N}$ to the natural-number floor $\lfloor \sqrt{2} \cdot k \rfloor_{\mathbb{N}}$ of the real product $\sqrt{2} \cdot k$ (the greatest natural number less than or equal to $\sqrt{2} \cdot k$, or $0$ if the real value were negative). - Then $\text{beattyDifference}(n) := A(A(n + 2)) - A(A(n + 1))$, using natural-number (truncated) subtraction on $\mathbb{N}$ (which yields $0$ if $A(A(n + 1)) > A(A(n + 2))$). **Theorem declaration (`check_beattyDifference`):** The value of $\text{beattyDifference}(0)$ is equal to $1$. **Final proposition (`#check` of a `Prop`):** It is **not** the case that there exist: - a function $\sigma : \text{Fin } 3 \to \text{List}(\text{Fin } 3)$ (mapping each element of the 3-element finite type $\{0, 1, 2\}$ of natural numbers strictly less than $3$ to a finite list of elements of $\{0, 1, 2\}$), - an element $a \in \text{Fin } 3$ (a natural number strictly less than $3$), and - a function $\text{code} : \text{Fin } 3 \to \mathbb{N}$ (mapping each element of $\{0, 1, 2\}$ to a natural number in $\{0, 1, 2, \dots\}$), such that all three of the following hold simultaneously: 1. There exists a finite list $\text{tail} \in \text{List}(\text{Fin } 3)$ such that $\sigma(a)$ is equal to the list obtained by prepending $a$ to $\text{tail}$ (i.e., $a :: \text{tail}$). 2. For every natural number $N \in \mathbb{N}$, there exists a natural number $k \in \mathbb{N}$ such that $N$ is less than or equal to the length of the list obtained by applying the operation $\text{List.flatMap } \sigma$ (which replaces each element $x$ in a list by the list $\sigma(x)$ and concatenates the results in order) $k$ times starting from the singleton list $[a]$ (with $k = 0$ yielding $[a]$). 3. For every natural number $k \in \mathbb{N}$, every natural number $i \in \mathbb{N}$, and every proof that $i$ is strictly less than the length of $(\text{List.flatMap } \sigma)^{[k]}([a])$ (i.e., $0 \le i < \text{length}((\text{List.flatMap } \sigma)^{[k]}([a]))$), applying $\text{code}$ to the $i$-th element (using 0-based indexing) of the list $(\text{List.flatMap } \sigma)^{[k]}([a])$ equals $\text{beattyDifference}(i)$. | gemini-4-neon-high · PASS · The literal blind translation matches the locked Lean specification accurately, and the specification faithfully formalizes Dekking's conjecture (TCS 809, 2020, p. 407) in the prove direction. First, `beattyDifference n` defines `A k = ⌊Real.sqrt 2 * k⌋₊` and `A (A (n+2)) - A (A (n+1))`, which accurately encodes the 0-based first-difference sequence `ΔAA` of `AA(n) = A(A(n))` for `n ≥ 1` (Theorem 18, p. 416): `Real.sqrt 2 * k ≥ 0` so `Nat.floor` matches exact floor, `A` is strictly increasing so truncated `ℕ` subtraction never underflows, and the first 10 values reproduce the published sequence `1, 3, 2, 2, 2, 1, 3, 1, 3, 2`, with `check_beattyDifference` verifying the cited first entry `beattyDifference 0 = 1`. Second, the target proposition `¬ ∃ (σ : Fin 3 → List (Fin 3)) (a : Fin 3) (code : Fin 3 → ℕ), ...` faithfully captures the standard definition of a morphic word `λ(σ^∞(a))` (allowing erasing morphisms on non-initial letters and arbitrary letter-to-letter codings `code`): `σ a = a :: tail` ensures monotonic prefix inclusion `σ^k(a) ⪯ σ^{k+1}(a)`, unbounded lengths `∀ N, ∃ k, N ≤ \|σ^k(a)\|` exactly characterize prolongability (and properly exclude trivial non-prolongable fixed points such as the identity or `1 ↦ 13, 3 ↦ ε, 2 ↦ 2`), and pointwise agreement of every coded iterate with `beattyDifference` is equivalent to `code (σ^∞(a)) = beattyDifference`. Using `Fin 3` with an unconstrained `σ` and `code` (so unused letters are permitted) covers all morphic representations on alphabets of size at most 3 (and strictly generalizes fixed points on `{1,2,3}` without pre-reducing `code` away), leaving all mathematical reductions (`decode_impossible`, prefix-closure, incidence/spectral/discrepancy arguments) properly inside the proof. |
+
+Published introduction, p. 407. Section 2 defines first differences. Theorem 18 on p. 416 prints the word. Corollary 19 on p. 417 supplies a four-letter generating morphism and coding.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 488c0b838364f76fe5093032a7f4bca59b60d826ae4e8f6ad7d8603d5269c3c8
+Proof.lean SHA256 26504e1406b4764f22740dbe0242d578c9ffddad069d8d5473eef49e131b8f02
+verify.py SHA256 ca2a8d781df1ef1e3e15c3e8649184a2f462170caf74217cdb9645da3a217ca1
+Independent checker: exit 0
+{
+  "raw_differences": 150000,
+  "raw_sha256": "7d5b403864a2b781069a64e9fddb2cd50e919e1c901d61dd0b054103889b2776",
+  "signed_recurrence_values": 212132,
+  "exact_tile_transfers": 150000,
+  "four_letter_coded_prefix": 150000,
+  "constructive_unboundedness": [
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      20
+    ],
+    [
+      3,
+      119
+    ],
+    [
+      4,
+      696
+    ],
+    [
+      5,
+      4059
+    ],
+    [
+      8,
+      803760
+    ],
+    [
+      16,
+      1070379110496
+    ],
+    [
+      32,
+      1898276868366327454614720
+    ],
+    [
+      64,
+      5970399843885542111408395095857238450147448461696
+    ],
+    [
+      128,
+      59059686933131040742611949808943208796635951201322611220960955215520177150009723402383983029154560
+    ],
+    [
+      160,
+      185752643105720163091154295668589149893362319212762619691915475400731661829650497319733208683636964995122588122408461301696
+    ]
+  ],
+  "cases": 150000,
+  "holds": true,
+  "bound": "150,000 raw Beatty differences, 212,132 signed sums and exact integer witnesses through discrepancy 160",
+  "structure": "The signed summatory recurrence contracts the argument and realizes both parities in every fiber."
+}

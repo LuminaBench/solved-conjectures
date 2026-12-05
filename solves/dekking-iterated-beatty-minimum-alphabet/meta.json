@@ -1,0 +1,28 @@
+{
+  "slug": "dekking-iterated-beatty-minimum-alphabet",
+  "title": "The minimum alphabet for an iterated Beatty word",
+  "short_title": "Why four letters are needed for the Beatty word",
+  "original_authors": [
+    "Michel Dekking"
+  ],
+  "original_paper_title": "Morphic words, Beatty sequences and integer images of the Fibonacci language",
+  "source_location": "Unnumbered conjecture in the introduction, Theoretical Computer Science 809 (2020), p. 407. The four-letter construction appears as Corollary 19 on p. 417.",
+  "source_id": "doi:10.1016/j.tcs.2019.12.036",
+  "source_url": "https://repository.tudelft.nl/file/File_35ce5110-126e-43b8-89cd-931806033b20",
+  "source_version": "sha256:65debd2962069abe7cd3fbf1cb1852d4c9438c544b42594bffd2e15e01a63e65",
+  "result_type": "Proof",
+  "plain_english_summary": "Start by multiplying each positive integer by the square root of two and rounding down. Repeat the operation, then record the differences. A replacement rule using four letters generates the resulting word. A signed count of its letters explains why three cannot suffice.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "statement_markdown": "For A(n)=⌊n√2⌋ and n≥1, no morphism on three letters, iterated from a letter with unbounded word lengths and followed by a letter-to-letter coding, generates the infinite word A(A(n+1))−A(A(n)). Dekking’s published four-letter construction gives the minimum.",
+  "check_summary": "An independent integer square-root checker compares 150,000 raw differences with the four-letter construction, checks 212,132 signed recurrence values, and constructs integer witnesses with signed sum as large as 160.",
+  "verified_date": "2026-12-05",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

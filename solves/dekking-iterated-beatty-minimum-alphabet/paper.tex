@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{The minimum alphabet for an iterated Beatty word}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let $A(n)=\fl{n\sqrt2}$ and take consecutive differences of $A(A(n))$, beginning at $n=1$. Dekking constructed this infinite word by coding a four-letter morphism and conjectured that four letters are necessary. We derive an elementary recurrence for a signed count of Beatty values. The resulting letter-count discrepancy is unbounded and grows at most logarithmically. A three-letter generator would force a real-valued letter weight to scale by a fixed multiplier. Both possible growth regimes contradict the discrepancy bounds.
+\end{abstract}
+
+\section{The word and its generators}
+A morphism replaces each letter by a finite word and acts on a word by concatenation. A coding replaces each letter by one letter. We say that iterating a morphism $h$ on an initial letter $a$ generates an infinite word $x$ under a coding $\pi$ if the lengths $|h^k(a)|$ are unbounded and every $\pi(h^k(a))$ is a prefix of $x$. This includes the usual construction from a morphism prolongable on $a$.
+
+In the introduction to his 2020 paper, Michel Dekking conjectured that four letters are necessary to generate the sequence below. Corollary~19 of that paper gives the morphism
+\[
+ a\mapsto adc,\quad b\mapsto adc,\quad c\mapsto ad,\quad d\mapsto bc,
+ \qquad (a,b,c,d)\mapsto(1,2,2,3).
+\]
+Starting at $a$ gives the sequence recorded as OEIS A332789, the difference sequence of A007069~\cite{Dekking,OEIS}.
+
+\begin{theorem}
+Let $A(n)=\fl{n\sqrt2}$ and $x_n=A(A(n+1))-A(A(n))$ for $n\geq1$. Every morphism generating $x$ under a letter-to-letter coding has at least four letters. The minimum is four.
+\end{theorem}
+
+\section{A signed count}
+Write $\alpha=\sqrt2$, $p=\alpha-1$ and $\beta=1-1/\alpha=p/(1+p)$. Set $S(0)=0$ and
+\[
+ S(N)=\sum_{k=1}^{N}(-1)^{A(k)}.
+\]
+The numbers $A(k)$ and $B(k)=\fl{(2+\alpha)k}=2k+A(k)$ for $k\ge1$ partition the positive integers. Indeed, their counts through $M$ are $\fl{(M+1)/\alpha}$ and $\fl{(M+1)/(2+\alpha)}$. The two arguments are irrational and sum to $M+1$. The counts therefore sum to $M$, and their combined count increases by one at every integer.
+
+Through $A(N)$ there are $N$ values of $A$ and $A(N)-N$ values of $B$. Each $B(k)$ has the parity of $A(k)$. Summing $(-1)^j$ over $1\le j\le A(N)$ gives
+\begin{equation}
+ S(N)=-(A(N)\bmod2)-S(\fl{pN}).
+ \label{eq:recur}
+\end{equation}
+Since $p<1/2$, iteration shows $|S(N)|=O(\log(N+2))$. On the other hand, given $t\geq0$, one can realize $\fl{pN}=t$ with either parity of $A(N)=N+t$. The interval $[t/p,(t+1)/p)$ has length greater than two and contains consecutive integers. For $t=0$ one can take $N=1$ or $2$. Starting from $t$, choose a preimage with odd $A(N)$, then a preimage of that index with even $A(N)$. By~\eqref{eq:recur} these two steps increase the signed count from $S(t)$ to $S(t)+1$. Thus $S$ attains every nonnegative integer.
+
+\section{Letter counts of the difference word}
+Let $f_n$ be the indicator of $\{\alpha n\}>1/\alpha$, where braces denote fractional part. Equality is impossible for positive $n$: it would make $(2n-1)/\alpha$ an integer. Taking floors twice gives
+\[
+ A(A(n))=2n-1-f_n,\qquad x_n=2+f_n-f_{n+1}.
+\]
+If $f_n=1$, the next fractional part is $\{\alpha n\}+p-1<p<1/\alpha$. The marks are therefore isolated. As $f_1=0$, the word begins $132$ and splits uniquely into the blocks $13$ and $2$.
+
+For $Z(R)=\sum_{n=1}^R f_n$, observe that $1-f_n=\fl{2n/\alpha}-\fl{(2n-1)/\alpha}$. This difference counts the $A$-value $2n-1$ if it occurs. The number of $A$-values through $2R-1$ is $\fl{2R/\alpha}=A(R)$. Among them the number of odd terms is $(A(R)-S(A(R)))/2$. Hence
+\begin{equation}
+ 2(Z(R)-\beta R)=\{\alpha R\}+S(A(R)).
+ \label{eq:transfer}
+\end{equation}
+The gaps between successive $A$-values are one or two, and $S$ changes by one in absolute value at each step. The unboundedness of $S$ therefore carries over to $S(A(R))$.
+
+For a finite word $w$ write $P,B,C$ for its counts of $1,2,3$. Define the additive weights
+\[
+  H=P-C,\qquad L=B+C,\qquad D=C-pL .
+\]
+For the length-$R$ prefix $u_R$ each mark $f_n=1$ gives a $3$ at position $n$. Thus $C=Z(R)$ and $H=f_{R+1}\in\{0,1\}$. Since $L=R-C-H$,
+\[
+ D(u_R)=(1+p)(Z(R)-\beta R)+pH(u_R).
+\]
+Equation~\eqref{eq:transfer} shows that these discrepancies are unbounded above and $|D(u_R)|=O(\log(R+2))$. In particular, $C/L\to p$. Each of the three letters has positive frequency: $P/R,C/R\to\beta$ and $B/R\to1-2\beta$.
+
+\section{A weight for a putative generator}
+Since $132$ occurs, a coding from at most three letters would have exactly three letters and be bijective. Relabel them $1,2,3$, with initial letter $1$. Under the resulting morphism $h$, the image of every prefix of $x$ is again a prefix: embed that prefix in some $h^k(1)$ and apply $h$. The image lengths of the prefixes tend to infinity because at least one letter has nonempty image and every letter has positive frequency.
+
+Put $U=h(13)$ and $V=h(2)$. A prefix with letter counts $P,B,C$ has image imbalance
+\[
+ H(h(u_R))=C H(U)+B H(V)+H(u_R)H(h(1)).
+\]
+The left side belongs to $\{0,1\}$. Dividing by $L$ and taking limits gives $pH(U)+(1-p)H(V)=0$. Irrationality of $p$ forces $H(U)=H(V)=0$. For arbitrary words it follows that
+\[
+ H(h(w))=\lambda H(w),\qquad \lambda=H(h(1))\in\{0,1\}.
+\]
+
+Write $d=L(V)$, $c=L(U)-d$, $b=C(V)$ and $a=C(U)-b$. Up to bounded contributions from the last unmatched $1$, the counts $C,L$ in the image of $u_R$ are $aC+bL$ and $cC+dL$. Because the image is a prefix, its discrepancy divided by the input length tends to zero: its raw length is at most $R$ times the largest letter-image length. Thus
+\[
+ ap+b=p(cp+d).
+\]
+Using $p^2=1-2p$ and comparing rational coefficients gives $b=c$ and $a=d-2c$. In particular $c\ge0$. If $c=0$, then $C(U)=L(U)=d$, so $U$ contains no $2$. Consequently $h(1)$ and $h(3)$ contain only $1$ and $3$, as do all $h^k(1)$. This contradicts the third letter of $x$.
+
+Assume $c>0$. The number $\mu=d-(2+p)c$ is irrational, hence $|\mu|\ne1$ and $\mu\ne\lambda$. On both $13$ and $2$, the weight $D$ is multiplied by $\mu$ under $h$. Indeed,
+\[
+ (a-pc)C+(b-pd)L=\mu(C-pL).
+\]
+An additive weight vanishing on $13$ and $2$ is a multiple of $H$. Thus $D(h(w))=\mu D(w)+tH(w)$ for some real $t$. With
+\[
+ E(w)=D(w)+\frac{t}{\mu-\lambda}H(w)
+\]
+we have $E(h(w))=\mu E(w)$ for every finite word. On prefixes, $E-D$ is bounded.
+
+If $|\mu|>1$, use the occurrence of $2$ in the prefix $132$. The factor $h^k(2)$ of the prefix $h^k(132)$ has weight $\mu^k E(2)=-p\mu^k$. For $M$ at least two and at least the largest letter-image length, the latter prefix has length at most $3M^k$. Subtracting the weights of two of its prefixes shows $|E(h^k(2))|=O(k+1)$, a contradiction.
+
+If $|\mu|<1$, choose $K\ge1$ bounding $|E|$ on every single letter and on all prefixes of each of the three letter images. Every prefix of $h(w)$ consists of the image of a prefix of $w$, followed by a prefix of one letter image, possibly empty. Induction gives the uniform bound $K/(1-|\mu|)$ for every prefix of $h^k(1)$, since $|\mu|K/(1-|\mu|)+K=K/(1-|\mu|)$. Such iterates cover all prefixes of $x$, contradicting the unboundedness of $E$. This completes the lower bound. Dekking's construction supplies equality.
+
+\begin{thebibliography}{9}
+\bibitem{Dekking} M. Dekking, Morphic words, Beatty sequences and integer images of the Fibonacci language, \emph{Theoretical Computer Science} \textbf{809} (2020), 407--417. \href{https://doi.org/10.1016/j.tcs.2019.12.036}{doi:10.1016/j.tcs.2019.12.036}. Preprint \href{https://arxiv.org/abs/1909.13208v1}{arXiv:1909.13208v1} (2019).
+\bibitem{OEIS} M. Dekking, First differences of the iterated Beatty sequence A007069, \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A332789}{A332789} (2020).
+\end{thebibliography}
+\end{document}
