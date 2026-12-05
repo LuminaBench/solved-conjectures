@@ -1,0 +1,30 @@
+{
+  "slug": "rumor-array-columns",
+  "title": "Unequal residue frequencies in a column of a rumor array",
+  "short_title": "A rumor-array column with unequal frequencies",
+  "original_authors": [
+    "Bruce Dearden",
+    "Joel Iiams",
+    "Jerry Metzger"
+  ],
+  "original_paper_title": "Rumor Arrays",
+  "source_location": "Conjecture 5, Journal of Integer Sequences 16 (2013), Article 13.9.3, p. 7.",
+  "source_id": "jis:13.9.3",
+  "source_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Dearden/dearden4.pdf",
+  "source_version": "sha256:20471cabcd75011ce8f535be3c26c3b5f75c424f25803636d63c0983e9af8571",
+  "result_type": "Disproof",
+  "plain_english_summary": "In column 2,200 of the rumor array with multiplier 2,183, the counts of entries congruent to zero and one modulo eleven differ by 577 over a reduced period. The discrepancy persists over the full period and for arbitrarily large multipliers.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-05",
+  "statement_markdown": "For every bound on the multiplier there is a larger multiplier for which the transformed diagonal subgroup has two last-coordinate values of different multiplicities. The same column, 2,200, works throughout.",
+  "check_summary": "A carry-free integer transfer computes both frequencies exactly. A separate Boolean transfer verifies the two parities, and two small intervals are checked directly over their entire periods.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

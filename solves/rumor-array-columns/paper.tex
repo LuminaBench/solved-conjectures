@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Unequal residue frequencies in a column of a rumor array}
+\author{Luke Michael Ayre}
+\date{5 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Dearden, Iiams and Metzger asked whether each coordinate on the image of the diagonal subgroup of a rumor array is equidistributed. In column 2200 with multiplier 2183, the frequencies of residues zero and one modulo eleven differ by 577 over a reduced period. The two frequencies have opposite parity. A Chinese remainder calculation certifies the parity discrepancy in Lean, and an independent integer calculation recovers both counts. The discrepancy persists for an unbounded arithmetic progression of multipliers.
+\end{abstract}
+
+\section{From a column to two counts}
+For positive $b$ and nonnegative $c$, put $z_0=0$ and
+\[
+ z_j=(b z_{j-1}+c)\bmod j\qquad(1\le j\le n).
+\]
+Write $L_n=\operatorname{lcm}(1,\ldots,n)$. The transformed diagonal consists of the tuples $(z_1,\ldots,z_n)$ obtained as $c$ runs from zero to $L_n-1$. Conjecture~5 of \cite{rumor} asks for uniform multiplicities in each coordinate of this set.
+\begin{theorem}
+For every $N$ there is a multiplier $b>N$ for which two values of the last coordinate of the transformed diagonal at $n=2200$ have unequal multiplicities.
+\end{theorem}
+Distinct parameters $c$ in one period yield distinct tuples. Indeed, the tuple determines $c\equiv z_j-bz_{j-1}\pmod j$ for every $j$, and these congruences determine $c$ modulo $L_n$. It therefore suffices to count parameters. If all 2200 values in the last coordinate had equal multiplicity, each of the eleven residue classes modulo 11 would collect exactly 200 such multiplicities.
+
+Take $b=2183$. The recursion restarts at column 2183, since $z_{2183}=c\bmod2183$. In the last column we may reduce directly modulo 11 because $11\mid2200$. The list of moduli for the shortened calculation is
+\[
+ 2183,2184,\ldots,2199,11.
+\]
+Its least common multiple is
+$T=25987532241838662781919565600527685776461951440$.
+A period of length $L_{2200}$ contains $L_{2200}/T$ copies of this calculation. We work with parity before multiplying by that positive factor.
+
+\section{Counting the lifts}
+Fix $P=360360$ and condition on the residue $c$ modulo $P$. Let $M$, initially $P$, be the common period incorporated so far. For a new modulus $q$ put $d=\gcd(M,q)$ and $s=q/d$. If the previous state is $v$, the parameters lifting a fixed class modulo $M$ give the $s$ states
+\[
+ ((bv+c)\bmod d)+dt,\qquad 0\le t<s .
+\]
+To see this, increase the parameter by multiples of $M$. The old state stays fixed and the increment $M/d$ permutes the residues modulo $q/d$. Update $M$ to $sM$. For the selected list each $d$ divides $P$, and the final $M$ is $T$. Summing backwards through these transfers counts one full period. The last transfer starts from the indicator of the residue class being counted.
+
+For the opening pair of moduli, 2183 and 2184 are coprime. As $t$ runs through $0,\ldots,2182$, the residues $2183t+c\pmod {2184}$ run through every residue except $c+1\pmod {2184}$. The following transfer depends on this residue only modulo five. Thus the opening contribution is the sum over all 2184 residues with the single omitted term removed. This observation reduces the remaining computation to fifteen array transitions.
+
+\section{The certificate}
+For each terminal residue $r\in\{0,1\}$ we perform the transfers modulo two. A nonnegative integer encodes one Boolean value for each $c\bmod P$, using bit $c$ for the corresponding residue. At a transfer with common divisor $d$, the periodic mask for $c\equiv a\pmod d$ is
+\[
+ 2^a(2^P-1)/(2^d-1),\qquad 0\le a<d .
+\]
+A bitwise exclusive-or adds the parities of possible suffixes. Masking selects the appropriate residue class, and a bitwise union combines the disjoint classes. After the opening correction, exclusive-or over all $P$ bit positions gives one for $r=0$ and zero for $r=1$. The Lean proof checks these identities by kernel reduction and identifies the calculated bits with the parity of the original projected counts.
+
+An independent integer transfer gives
+\begin{align*}
+ N_0&=2362502931076242071083596872775244161496540657,\\
+ N_1&=2362502931076242071083596872775244161496541234.
+\end{align*}
+In particular $N_1-N_0=577$. Repeating the shortened period preserves the inequality. Every multiplier congruent to 2183 modulo $L_{2200}$ gives the same recursion at each column through 2200, which proves the theorem. The parity inequality alone suffices for the formal disproof.
+
+\begin{thebibliography}{9}
+\bibitem{rumor} B. Dearden, J. Iiams and J. Metzger, Rumor Arrays, \emph{Journal of Integer Sequences} \textbf{16} (2013), Article 13.9.3, Conjecture 5.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Dearden/dearden4.pdf}{Journal original}.
+\end{thebibliography}
+\end{document}

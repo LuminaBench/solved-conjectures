@@ -1,0 +1,40 @@
+{
+  "target_id": "jis:13.9.3#5",
+  "title": "Rumor Arrays",
+  "direction": "disprove",
+  "verbatim": "Conjecture 5. For each k = 1, 2, . . . , n, the entries, 0, 1, . . . , k − 1, in the k th coordinate of the n-tuples in sb [K] are equidistributed.",
+  "locator": "Dearden, Iiams and Metzger, JIS 16 (2013) Article 13.9.3: section 3, Conjecture 5, printed p. 7. Recurrence on pp. 1–2; RA2 on p. 3. Section 2, Theorem 2, supplies the common period.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL16/Dearden/dearden4.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    5,
+    7
+  ],
+  "supporting_quotes": [
+    "For each integer k, let e(k) = (k mod 1, k mod 2, . . . , k mod n) ∈ G, and let K be the subgroup {e(k) | 0 ≤ k < 1 Ln } of G.",
+    "The observation that the columns of any rumor array are equidistributed within a period is equivalent to the following conjecture."
+  ],
+  "examples": {
+    "rumorTerm": {
+      "assertion": "rumorTerm 2 1 5 = 3",
+      "published": "1 0 1 0 1 3 1 3 7 6 3 7",
+      "locator": "Page 3, RA2. The second row labelled 1 starts 0,1,0,1,3 in columns 1 through 5; the number before these entries is the row label c."
+    }
+  },
+  "raw_object": {
+    "source_quote": "For n ≥ 1, define zn = (bzn−1 + c) mod n, where the least nonnegative residue modulo n is taken.",
+    "encoding": "rumorTerm b c n is the value obtained by the row recursion from zero at index zero. For c from zero to the least common multiple of 1 through n minus one, the residue tuple is exactly an element of the authors’ diagonal subgroup. Applying their triangular bijection gives the tuple of entries of that rumor row. The formal disproof exhibits arbitrarily large bases with two distinct individual coordinate multiplicities in the image.",
+    "definitions": {
+      "rumorTerm": "For n ≥ 1, define zn = (bzn−1 + c) mod n, where the least nonnegative residue modulo n is taken."
+    },
+    "reductions_in_spec": []
+  },
+  "typographic_transcription": {
+    "authors": "Bruce Dearden, Joel Iiams and Jerry Metzger",
+    "period": "₁Lₙ=lcm(1,2,…,n)",
+    "table": "RA2, row c=1, column n=5 gives 3",
+    "pin": "sha256:20471cabcd75011ce8f535be3c26c3b5f75c424f25803636d63c0983e9af8571"
+  }
+}
