@@ -1,0 +1,28 @@
+{
+  "original_authors": [
+    "Sajed Haque"
+  ],
+  "original_paper_title": "Quadratic sequences with prime power discriminators",
+  "source_id": "2209.03265",
+  "source_url": "https://arxiv.org/abs/2209.03265v2",
+  "source_version": "2209.03265v2",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "haque-half-integer-quadratic-discriminators",
+  "title": "Three short prefixes exclude the powers-of-three discriminator for half-integer quadratics",
+  "short_title": "Half-integer quadratic discriminators",
+  "source_location": "Conjecture 25 of §5.3, arXiv:2209.03265v2 (2022), pp. 20–21. First stated as Conjecture 72 in §5.4.3 of the 2017 Waterloo thesis, p. 74.",
+  "result_type": "Proof",
+  "plain_english_summary": "For a quadratic sequence with odd half-integer coefficient numerators, the smallest modulus separating the first n terms cannot always be the next power of three. A failure already occurs among the first two, three or four terms. In the family singled out by Haque, failures also occur at infinitely many larger prefixes.",
+  "statement_markdown": "For every half-integer quadratic in the domain of Haque’s Conjecture 25, some positive prefix length fails the powers-of-three discriminator law. The conclusion holds for every quadratic with odd numerator coefficients and every integer constant.",
+  "check_summary": "The checker computes least moduli directly for 6,912 signed coefficient and shift triples, verifies 6,912 larger systematic prefix obstructions and checks Sun’s translated integer-coefficient example through 89 prefix lengths.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

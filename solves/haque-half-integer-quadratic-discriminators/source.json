@@ -1,0 +1,25 @@
+{
+  "title": "Quadratic sequences with prime power discriminators",
+  "target_id": "2209.03265#25",
+  "direction": "prove",
+  "locator": "Conjecture 25 in §5.3 (Half-integer quadratic coefficients), arXiv:2209.03265v2, pp. 20–21. The original 2017 Waterloo thesis states Conjecture 72 in §5.4.3, p. 74.",
+  "verbatim": "Conjecture 25. Let b and c be non-zero integers such that 3 ∤ bc. For all sequences of the form (qr(n))n≥0 = ( 3c2 n2 + bc2 n)n≥0 such that b and c are non-zero integers with 3 ∤ bc, there exists at least one value of n ≥ 1 such that Dqr (n) 6= 3⌈log3 n⌉ .",
+  "pdf_url": "https://arxiv.org/pdf/2209.03265v2",
+  "pages": [
+    1,
+    20,
+    21
+  ],
+  "examples": {},
+  "supporting_quotes": [
+    "We briefly discuss the case of (qr(n))n≥0 = n + β2 n + γ α 2 2 for odd α′ and β ′ .",
+    "This covers most cases of (qr(n))n≥0 for odd α′ and β ′ . The only remaining case is when α′ = 3c for some integer c such that c|β ′ and 3 ∤ c. Unlike with integer coefficients, we were unable to find any examples for which Dqr (n) = 3⌈log3 n⌉ .",
+    "Proving this \u0010 conjecture would \u0011 prove that Dqr 6= 3⌈log3 n⌉ for all sequences of the form ′ (qr(n))n≥0 = n + β2 n + γ α′ 2 2 with odd α′ and β ′ . n≥0"
+  ],
+  "raw_object": {
+    "source_quote": "Now let s = (s(i))i≥0 be a sequence of distinct integers. For all integers n ≥ 1, we define Ds (n) to be the least positive integer m that discriminates the set {s(0), s(1), . . . , s(n − 1)}. The function Ds (n) is called the discriminator of the sequence s.",
+    "encoding": "The section defines the half-integer quadratic family by odd numerators. For the displayed residual coefficients, those numerators are 3c and bc. Each integer term is their quadratic numerator divided by two. All positive moduli, all initial indices and the least separating modulus appear in the statement. Nat.clog gives the least power exponent with 3^k at least n. The claim asserts failure of that particular least modulus for some positive n.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}

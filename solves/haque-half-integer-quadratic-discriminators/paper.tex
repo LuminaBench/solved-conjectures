@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{Three short prefixes exclude the powers-of-three discriminator for half-integer quadratics}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For $q(i)=(Ai^2+Bi)/2+C$ with $A,B$ odd, the least separating moduli of the prefixes of lengths two, three and four cannot be $3,3,9$ simultaneously. This settles the half-integer case posed by Haque. In the residual family of Conjecture 25, infinitely many prefixes of length $3^k+1$ already separate modulo $2\cdot3^k$.
+\end{abstract}
+\section*{The first four terms}
+Write $D(n)$ for the least positive modulus under which $q(0),\ldots,q(n-1)$ have distinct residues. For a sequence of distinct integers it exists for each positive $n$.
+\begin{theorem}
+Let $A,B$ be odd integers and $C$ an integer. The proposed powers-of-three discriminator fails for at least one $n\in\{2,3,4\}$ whenever the sequence has distinct terms. More generally, even without a global distinctness assumption, the respective least-modulus assertions at $2,3,4$ cannot all hold.
+\end{theorem}
+\begin{proof}
+The parity of $i^2$ agrees with that of $i$, so all values are integers. If $D(2)=3$, modulus two fails and $q(1)-q(0)$ is even. If also $D(3)=3$, the first three terms occupy distinct classes modulo three. Direct subtraction gives
+\[
+            q(3)-q(0)=3\bigl(q(1)-q(0)\bigr)+3A .
+\]
+Thus $q(3)$ has the residue of $q(0)$ modulo three and the opposite parity. Among the four terms only these two can collide modulo three, and they separate modulo six. Hence $D(4)\le6$, whereas the least power of three at least four is nine.
+\end{proof}
+Haque's Conjecture 25 in Section 5.3 of \cite{haque}, originally Conjecture 72 in the 2017 thesis~\cite{thesis}, singles out $A=3c$, $B=bc$ with $b,c\ne0$, $3\nmid bc$. These are distinct-term sequences: a collision at $i<j$ would force $3(i+j)+b=0$, impossible modulo three. For example, $A=3,B=1,C=0$ gives initial terms $0,2,7,15$ and discriminators $3,3,6$.
+
+The domain restriction matters when reading the numbered display. Section 5.3 introduces $q_r$ with both numerators odd and repeats that convention directly after Conjecture 25. Section 5.2 treats integer coefficients separately. If the displayed expression were extended to even numerators, $A=6$, $B=10$ would give $3j^2+5j$, whose discriminator does equal the next power of three. This is Sun's $k(3k-1)$, indexed from $k=1$, after the change $k=j+1$ and subtraction of two~\cite{sun}.
+
+\section*{Infinitely many longer prefixes}
+For the residual family write $H=3^k$. For $0\le i<j\le H$,
+\[
+        2\bigl(q(j)-q(i)\bigr)= (j-i)c\bigl(3(i+j)+b\bigr).
+\]
+Both factors multiplying $j-i$ are coprime to $H$. If $H$ divides the difference of the two values, then $H$ divides $j-i$. Only $i=0,j=H$ can give such a collision. Now $b,c$ are odd. Choose $k$ even if $b\equiv3\pmod4$, and odd if $b\equiv1\pmod4$. For every such $k$,
+\[
+             3H+b\equiv2\pmod4 .
+\]
+The endpoint difference $cH(3H+b)/2$ is odd. Thus $2H$ separates the $H+1$ terms, while the next power of three is $3H$. Each of the two permitted parities of $b$ therefore supplies arbitrarily large exceptional prefix lengths. Translation by $C$ preserves every comparison.
+
+A separate exact checker tests least moduli on 6,912 signed coefficient and shift triples. The first differing prefix has length two in 4,608 tests, three in 1,536, and four in 768. It also checks 6,912 larger separating moduli in the applicable parity classes and the integer-coefficient comparison for $1\le n\le89$.
+\begin{thebibliography}{9}
+\bibitem{haque} S. Haque, \emph{Quadratic sequences with prime power discriminators}, \S5.3, Conjecture 25. \href{https://arxiv.org/abs/2209.03265v2}{arXiv:2209.03265v2} (2022).
+\bibitem{thesis} S. Haque, \emph{Discriminators of Integer Sequences}, University of Waterloo, 2017, \S5.4.3, Conjecture 72. \href{https://hdl.handle.net/10012/12234}{University repository}.
+\bibitem{sun} Z.-W. Sun, \emph{On functions taking only prime values}, Journal of Number Theory \textbf{133} (2013), Theorem 1.2(ii). \href{https://arxiv.org/abs/1202.6589}{Author's preprint}.
+\end{thebibliography}
+\end{document}
