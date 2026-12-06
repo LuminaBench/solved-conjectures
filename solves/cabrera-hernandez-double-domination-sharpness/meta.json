@@ -1,0 +1,29 @@
+{
+  "original_authors": [
+    "Abel Cabrera-Martínez",
+    "Frank A. Hernández-Mira"
+  ],
+  "original_paper_title": "New Bounds on the Double Total Domination Number of Graphs",
+  "source_id": "doi:10.1007/s40840-021-01200-0",
+  "source_url": "https://link.springer.com/content/pdf/10.1007/s40840-021-01200-0.pdf",
+  "source_version": "sha256:f66532e883d563bf8eccb00c55f0b8b2ec554a5be9ef7c6814a37567b9a7b538",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "cabrera-hernandez-double-domination-sharpness",
+  "title": "Graphs attaining the double total domination bound",
+  "short_title": "Sharpness of the double total domination bound",
+  "source_location": "Section 3(b), printed page 451, the equality question for Theorem 2 on page 446. Published online in 2021 and in volume 45 (2022).",
+  "result_type": "Proof",
+  "plain_english_summary": "The authors asked whether the sum of two domination numbers can exactly equal the double total domination number. A graph on fourteen vertices attains the bound with values 8, 6 and 14. Joining more paths gives connected examples of arbitrarily large order.",
+  "statement_markdown": "Theorem 2 is sharp on a connected family with exact parameters 14r, 8r, and 6r. The Lean theorem proves the requested existence directly by checking the three minima in the 14-vertex instance.",
+  "check_summary": "An independent checker enumerates all 16,384 subsets of the 14-vertex graph, tests all 48 local path masks and checks the family witnesses through 1,400 vertices.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

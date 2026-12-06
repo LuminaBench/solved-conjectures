@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{Graphs attaining the double total domination bound}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+
+\begin{abstract}
+Cabrera-Mart\'inez and Hern\'andez-Mira asked for equality examples for their upper bound on double total domination. We construct connected graphs of order $14r$ whose double total, double and two-domination numbers are $14r$, $8r$ and $6r$. This settles the Theorem~2 part of their open problem~3(b).
+\end{abstract}
+\small\noindent\textbf{The construction.}
+Let $r\ge1$. Take $r$ disjoint triples of paths on five, five and four vertices. Add all missing edges between the $6r$ path endpoints. The resulting graph is connected and has minimum degree two. Index the positions of each path from zero. An interior vertex has precisely its two original path neighbors.
+
+A double total dominating set meets every open neighborhood in at least two vertices. It must contain both neighbors of every interior vertex. These pairs cover the entire vertex set of each path. The whole graph meets the requirement, so its minimum is $14r$.
+
+A double dominating set meets every closed neighborhood in at least two vertices. On a five-vertex path, just two selections would both have to belong to the closed neighborhoods of all three interior vertices. Their common intersection consists only of the middle vertex. Thus at least three selections are needed. Each four-vertex path requires at least two. Take positions $0,2,3$ on each five-vertex path and $1,2$ on each four-vertex path. All interior closed neighborhoods meet the requirement. Each endpoint sees, in its closed neighborhood, the $2r$ selected endpoints. The minimum is therefore $8r$.
+
+A two-dominating set meets the open neighborhood of every vertex outside the set in at least two vertices. Every path needs two selections since it contains at least two interior vertices, and with one selection an omitted interior would see at most one. Take positions $1,3$ on each five-vertex path and $0,2$ on each four-vertex path. Each omitted interior sees two selections. Every omitted endpoint sees its adjacent selected interior and a selected endpoint in the clique. This gives the minimum $6r$, proving equality for every $r$.
+
+\medskip\noindent\textbf{Relation to previous work.}
+Henning and Kazemi used paths on four vertices with a clique on the endpoints in the proof of their Theorem~8. On that family the two interior vertices of each path are the only way to achieve its local closed minimum of two. One further endpoint is needed for global closed domination. Introducing five-vertex paths supplies endpoint selections at the local minimum. The other bounds in problem~3(b) concern distinct equality questions.
+
+\smallskip
+The accompanying Lean proof checks the original existential statement on the fourteen-vertex graph. An independent program inspects every vertex subset of this instance, all local path masks, and larger examples through $1,400$ vertices.
+
+\begin{thebibliography}{9}
+\bibitem{C} A. Cabrera-Mart\'inez and F. A. Hern\'andez-Mira, New bounds on the double total domination number of graphs, \emph{Bull. Malays. Math. Sci. Soc.} 45 (2022), 443--453. DOI 10.1007/s40840-021-01200-0.
+\bibitem{H} M. A. Henning and A. P. Kazemi, {$k$}-tuple total domination in graphs, \emph{Discrete Applied Mathematics} 158 (2010), 1006--1011. DOI 10.1016/j.dam.2010.01.009.
+\end{thebibliography}
+\end{document}

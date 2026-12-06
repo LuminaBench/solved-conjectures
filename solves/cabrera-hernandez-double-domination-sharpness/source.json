@@ -1,0 +1,27 @@
+{
+  "title": "New Bounds on the Double Total Domination Number of Graphs",
+  "target_id": "doi:10.1007/s40840-021-01200-0#3(b)-2",
+  "direction": "prove",
+  "locator": "Section 3(b), p.451, specifically its request for examples attaining Theorem 2 on p.446. Other listed theorems are separate subquestions.",
+  "verbatim": "After numerous attempts, we have not been able to find examples of graphs that reach the bounds given in Theorems 2, 4 and 5 . In this sense, we propose to find examples of graphs for which the equalities are reached, or to improve these bounds.",
+  "pdf_url": "https://link.springer.com/content/pdf/10.1007/s40840-021-01200-0.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    9
+  ],
+  "examples": {},
+  "supporting_quotes": [
+    "Given a graph G, a set D ⊆ V (G) is said to be a double total dominating set if |N (v) ∩ D| ≥ 2 for every v ∈ V (G). The double total domination number of G, denoted by γ×2,t (G), is the minimum cardinality among all double total dominating sets of G.",
+    "A set D ⊆ V (G) is said to be a total dominating set of G if |N (v) ∩ D| ≥ 1 for every vertex v ∈ V (G). The total domination number of G, denoted by γt (G), is the minimum cardinality among all total dominating sets of G. We define a γt (G)-set as a total dominating set of cardinality γt (G) (see [16,20]). Moreover, a set S ⊆ V (G) is said to be a 2-dominating set of G if |N (v) ∩ S| ≥ 2 for every vertex v ∈ V (G)\\S. The 2-domination number of G, denoted by γ2 (G), is the minimum cardinality among all 2-dominating sets of G. We define a γ2 (G)-set as a 2-dominating set of cardinality γ2 (G). Combinations between domination parameters are probably the most used features in different versions of domination invariants. For instance, the double domination is just a combination of the total domination and the 2-domination. A set D ⊆ V (G) is said to be a double dominating set of a graph G with no isolated vertex if |N [v]∩D| ≥ 2 for every vertex v ∈ V (G). The double domination number of G, denoted by γ×2 (G), is the minimum cardinality among all double dominating sets of G. We define a γ×2 (G)-set as a double dominating set of cardinality γ×2 (G).",
+    "Theorem 2 For any graph G with δ(G) ≥ 2, γ×2,t (G) ≤ γ×2 (G) + γ2 (G)."
+  ],
+  "raw_object": {
+    "source_quote": "Throughout this article, we consider G = (V (G), E(G)) as a simple graph of min- imum degree at least two.",
+    "encoding": "Existence of a nonempty finite simple undirected graph with minimum degree at least two and equality in Theorem 2. The three infima range over all qualifying vertex sets, for double total domination, double domination in closed neighborhoods, and two-domination of vertices outside the chosen set. All constructions and witnesses belong in the proof.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}
