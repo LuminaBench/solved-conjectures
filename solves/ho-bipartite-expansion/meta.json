@@ -1,0 +1,28 @@
+{
+  "slug": "ho-bipartite-expansion",
+  "title": "Expandable ultimately bipartite subtraction games",
+  "short_title": "Expandable ultimately bipartite subtraction games",
+  "arxiv_id": "1202.2986v3",
+  "arxiv_url": "https://arxiv.org/abs/1202.2986v3",
+  "original_authors": [
+    "Nhan Bao Ho"
+  ],
+  "original_paper_title": "On the expansion of three-element subtraction sets",
+  "source_location": "Conjecture 1 in Section 4, physical page 15 of arXiv v3, with Remark 1 and Definition 1. Journal version: Theoret. Comput. Sci. 582 (2015), 35–47.",
+  "result_type": "Disproof",
+  "plain_english_summary": "Ho conjectured that when a subtraction game eventually alternates between nim-values 0 and 1, no new move can be added without changing the game. For every k at least 2, the game with moves 3, 6k−1 and 6k+3 eventually alternates from heap size 12k+2, yet the move 9 can be added without changing any nim-value.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "statement_markdown": "Conjecture 1 is false. For every k ≥ 2 the subtraction set {3, 6k−1, 6k+3} has an ultimately bipartite nim-sequence with pre-period length exactly 12k+2 and period length 2, the number 9 can be adjoined, and the set is expandable. The Lean theorem proves the negation of the conjecture and the whole family.",
+  "check_summary": "Lean verifies the closed form of the nim-sequence for every k ≥ 2 and every heap size, the exact pre-period and period, and that 9 can be adjoined. The independent checker computes the games for k = 2..120 directly from the rules and reproduces two published controls.",
+  "lean_signature": "(¬ ∀ S G n0, S.Nonempty → (∀ s ∈ S, 0 < s) → Nim S G → Pre G n0 → NonExp S G n0) ∧ ∀ k ≥ 2, ∃ G, Nim {3, 6k−1, 6k+3} G ∧ Pre G (12k+2) ∧ Adj G 9 ∧ ¬ NonExp {3, 6k−1, 6k+3} G (12k+2)",
+  "driver_model": "claude-fable-5-2",
+  "referee_model": "gemini-4-neon-high",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

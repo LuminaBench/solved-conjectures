@@ -1,0 +1,32 @@
+{
+ "target_id": "1202.2986#1",
+ "title": "On the expansion of three-element subtraction sets",
+ "locator": "Nhan Bao Ho, Conjecture 1, Section 4, physical page 15 of arXiv v3; published as Theoret. Comput. Sci. 582 (2015) 35-47",
+ "direction": "disprove",
+ "pdf_url": "https://arxiv.org/pdf/1202.2986v3",
+ "pages": [
+  1,
+  2,
+  3,
+  15
+ ],
+ "verbatim": "Conjecture 1. The subtraction set of an ultimately bipartite game is non-expandable.",
+ "supporting_quotes": [
+  "finite set S of positive integers called the subtraction set",
+  "there exist integers p ≥ 1 and n0 ≥ 1 such that G(n + p) = G(n) for all n ≥ n0 . The smallest such numbers n0 and p are called the pre-period length and period length respectively",
+  "(resp. ultimately periodic) game is called bipartite (resp. ultimately bipartite) if p = 2.",
+  "if there exists a positive integer s such that G(n + s) 6= G(n) for all nonnegative integers n, then s can be adjoined to the subtraction set S without changing the nim-sequence.",
+  "The set of all such elements, including elements in S, is called the expansion set of S and denoted by S ex .",
+  "S1 containing elements s of S such that s < n0 and S2 = S \\ S1 .",
+  "in which T ∗p = {t + mp|t ∈ T, m ≥ 0}.",
+  "Definition 1. If S ex = {S1 } ∪ {S2 }∗p (equivalently, S1′ ∪ S2′ = ∅), the set S is said to be non-expandable.",
+  "G(n0 − 1) = mex{G(n0 − 1 − si ) : 1 ≤ i ≤ k}."
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "For each nonnegative integer n, denote G(n) the Sprague-Grundy value, or nim- value for short, of the single pile of size n of the subtraction game S.",
+  "encoding": "S is a nonempty Finset of positive naturals and G : Nat -> Nat. Nim S G says G(n) is the minimum excludant of the values G(n-s) over the legal moves s in S, s <= n, which is the Sprague-Grundy recursion; it determines G uniquely. Pre G n0 says G(n+2)=G(n) for all n >= n0, that n0 >= 1 (ultimately but not purely periodic), and that every eventual period p >= 1 starting at any m satisfies n0 <= m and 2 <= p, so the pre-period length is n0 and the period length is 2 under either reading of 'smallest such numbers'. Adj G s is Remark 1: s is positive and G(n+s) differs from G(n) for every n (the PDF text layer prints the not-equal sign as '6='). NonExp is Definition 1 with p=2: the expansion set {s : Adj G s} equals S1 union S2*2, where S1 = {s in S : s < n0} and S2*2 = {t+2m : t in S, t >= n0, m >= 0}. The first conjunct is the exact negation of the conjecture. The second conjunct states the infinite family: for every k >= 2 the set {3, 6k-1, 6k+3} is ultimately bipartite with pre-period length 12k+2, the number 9 can be adjoined, and the set is expandable.",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}

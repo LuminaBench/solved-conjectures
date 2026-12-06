@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Expandable ultimately bipartite subtraction games}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: claude-fable-5-2\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For every integer $k\ge2$ the subtraction game with moves $\{3,\,6k-1,\,6k+3\}$ is ultimately bipartite with pre-period length exactly $12k+2$, and the number $9$ can be adjoined to its subtraction set without changing any nim-value. These sets are therefore expandable. This disproves Conjecture~1 of N.~B.~Ho, which asserts that the subtraction set of an ultimately bipartite game is non-expandable. The smallest member of the family is $\{3,11,15\}$.
+\end{abstract}
+
+\section*{Setting}
+Let $S$ be a finite set of positive integers and let $G(n)$ be the nim-value of a pile of size $n$, so $G(n)$ is the least nonnegative integer not of the form $G(n-s)$ with $s\in S$, $s\le n$. The sequence is ultimately periodic with pre-period length $n_0$ and period length $p$ when these are the smallest numbers with $G(n+p)=G(n)$ for all $n\ge n_0$. The game is ultimately bipartite when $p=2$ and $n_0\ge1$. A positive integer $s$ can be adjoined to $S$ when $G(n+s)\ne G(n)$ for all $n\ge0$, and the expansion set $S^{\mathrm{ex}}$ consists of all such $s$. With $S_1=\{s\in S:s<n_0\}$ and $S_2=S\setminus S_1$, the set $S$ is non-expandable when $S^{\mathrm{ex}}=S_1\cup\{t+mp:t\in S_2,\ m\ge0\}$.
+
+\section*{The nim-sequence}
+Fix $k\ge2$ and put $a=6k-1$, $b=6k+3$, $S=\{3,a,b\}$. Let $(\pi_0,\dots,\pi_5)=(1,2,2,0,3,3)$ and define
+\[
+g(n)=\begin{cases}
+\lfloor n/3\rfloor \bmod 2, & n<a,\\
+\pi_{(n-a)\bmod 6}, & a\le n\le 12k-1,\\
+0, & n=12k,\\
+2, & n=12k+1,\\
+n\bmod 2, & n\ge 12k+2.
+\end{cases}
+\]
+
+\noindent\textbf{Theorem.} \emph{The function $g$ is the nim-sequence of $S$. Its pre-period length is $12k+2$ and its period length is $2$. Moreover $g(n+9)\ne g(n)$ for every $n\ge0$, while $9\notin S$. Hence $S$ is expandable.}
+
+\smallskip\noindent\emph{Proof.} We check that $g(n)$ is the least value excluded by the options $g(n-3)$, $g(n-a)$, $g(n-b)$, each present when its argument is nonnegative.
+
+For $n<a$ only the move $3$ is legal and $g(n-3)=1-g(n)$, so $g(n)$ alternates in blocks of three as claimed.
+
+Let $a\le n\le 12k-2$ and write $n=a+6j+r$ with $0\le j\le k-1$ and $0\le r\le5$. The option $g(n-a)=g(6j+r)$ equals $0$ for $r\le2$ and $1$ for $r\ge3$; here $6j+r<a$ except for $(j,r)=(k-1,5)$, where $g(a)=\pi_0=1$. When $n\ge b$ the option $g(n-b)=g(6j+r-4)$ equals $0,1,1,1,0,0$ for $r=0,\dots,5$. The option $g(n-3)$ equals $\pi_{r-3}$ for $r\ge3$. For $r\le2$ it equals $\pi_{r+3}$ when $j\ge1$, and for $j=0$ it is $g(6k-4+r)$, which is $0,1,1$. The sets of options and the resulting least excluded values are as follows.
+\[
+\begin{array}{c|cccccc}
+r & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+j\ge1 & \{0\} & \{3,0,1\} & \{3,0,1\} & \{1\} & \{2,1,0\} & \{2,1,0\}\\
+j=0 & \{0\} & \{1,0\} & \{1,0\} & \{1\} & \{2,1,0\} & \{2,1,0\}\\\hline
+g(n) & 1 & 2 & 2 & 0 & 3 & 3
+\end{array}
+\]
+For $j=0$ and $r\le3$ the move $b$ is not legal. At $n=12k-1$ the options are $\pi_3=0$, $g(6k)=\pi_1=2$ and $g(6k-4)=0$, so the value is $1=\pi_0$. At $n=12k$ the options are $\pi_4=3$, $\pi_2=2$ and $g(6k-3)=1$, so the value is $0$. At $n=12k+1$ they are $\pi_5=3$, $\pi_3=0$ and $g(6k-2)=1$, so the value is $2$.
+
+Let $n\ge12k+2$. All three moves are odd. An option whose argument is at least $12k+2$ has the parity opposite to $n$. The remaining arguments lie in $[a,12k+1]$. If $n-a$ or $n-b$ lies in $[a,12k-1]$, its index modulo $6$ is congruent to $n$ modulo $2$, and $\pi$ takes the values $1,2,3$ at even indices and $2,0,3$ at odd indices, never $n\bmod2$. The same holds for $n-3=12k-1$, where the option is $\pi_0=1$ and $n$ is even. An argument equal to $12k$ gives the option $0$ with $n$ odd, and an argument equal to $12k+1$ gives the option $2$. So no option equals $n\bmod 2$. For odd $n$ the option $g(n-3)$ is $0$, because $n-3$ is either $12k$ or an even number at least $12k+2$. Thus $g$ satisfies the nim recursion for every $n$, and the recursion determines the sequence.
+
+\emph{Periodicity.} For $n\ge12k+2$ we have $g(n+2)=g(n)$ and $g(n+1)\ne g(n)$. If $g(n+p)=g(n)$ for all $n\ge m$ with some $p\ge1$ and $m\le12k+1$, then $g(12k+1+p)=2$, which is impossible because all values beyond $12k+1$ are at most $1$. Hence the pre-period length is $12k+2$ and the period length is $2$.
+
+\emph{Adjoining $9$.} If $n\ge12k+2$, the parities of $n$ and $n+9$ differ. If $n+9<a$, then $\lfloor (n+9)/3\rfloor=\lfloor n/3\rfloor+3$. If both $n$ and $n+9$ lie in $[a,12k-1]$, the indices differ by $3$ modulo $6$, and $\pi_r\ne\pi_{r+3}$ for every $r$. For $n=a-t$ with $1\le t\le9$ the pairs $(g(n),g(n+9))$ are
+\[
+(1,2),\ (1,2),\ (0,1),\ (0,3),\ (0,3),\ (1,0),\ (1,2),\ (1,2),\ (0,1),
+\]
+where $k\ge2$ ensures $n+9\le 12k-1$. For $n=12k-1-u$ with $0\le u\le8$ they are
+\[
+(1,0),\ (3,1),\ (3,0),\ (0,1),\ (2,0),\ (2,1),\ (1,0),\ (3,2),\ (3,0).
+\]
+Finally $g(12k)=0\ne1=g(12k+9)$ and $g(12k+1)=2\ne g(12k+10)$. So $9\in S^{\mathrm{ex}}$.
+
+Since $k\ge2$, the moves are $3<9<11\le a<b<12k+2$. Thus $S_1=S$, $S_2=\emptyset$ and $9\in S^{\mathrm{ex}}\setminus S_1$, so $S$ is expandable. \hfill$\square$
+
+\section*{Source and reproduction}
+N.~B.~Ho, \emph{On the expansion of three-element subtraction sets}, Conjecture~1, \href{https://arxiv.org/abs/1202.2986v3}{arXiv:1202.2986v3}; Theoret.\ Comput.\ Sci.\ 582 (2015), 35--47. The standalone Lean proof establishes the negation of the conjecture and the statement of the Theorem for every $k\ge2$. The independent Python checker computes the nim-values of the games for $2\le k\le120$ directly from the rules, recovers the pre-period and period from a repeated window, and confirms that adjoining $9$ leaves each sequence unchanged. It also reproduces Example~1 and the case $a=5$ of Theorem~5 of the source.
+\end{document}
