@@ -1,0 +1,158 @@
+| Source Paper Verbatim | Blind Lean Back-Translation | Referee Verdict |
+| --- | --- | --- |
+| In the light of Theorem 3 and the bound obtained in Theorem 2, it is natural to ask whether γ×2,t (G) ≤ γ×2 (G) + α(G). Moreover, it is straightforward that the bound holds whenever γ2 (G) ≤ α(G). However, we conjecture that this inequality is satisfied for every graph G with δ(G) ≥ 2. | **Declarations:** - Import the Mathlib modules for simple graph connectivity (`Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected`), cardinality of finite sets (`Mathlib.Data.Finset.Card`), indexed conditionally complete lattices (`Mathlib.Order.ConditionallyCompleteLattice.Indexed`), and tactics (`Mathlib.Tactic`). - Set the option `autoImplicit` to `false` (disabling automatic binding of unbound identifiers as implicit variables). - Check (`#check`) the following expression explicitly ascribed the type `Prop`. **Final Proposition:** It is **not** the case that: for every type $V : \mathrm{Type}$, equipped with a `Fintype V` instance (making $V$ finite) and a `DecidableEq V` instance (decidable equality on $V$), and for every simple graph $G : \mathrm{SimpleGraph}\ V$, equipped with a `DecidableRel G.Adj` instance (a decidable adjacency relation on $V$), letting $N$ be the function that maps each $v : V$ to the finite set obtained by filtering the universal finite set of $V$ (`Finset.univ`) by the predicate $G.\mathrm{Adj}\ v$ (i.e., the finite set of all vertices $u : V$ such that $G.\mathrm{Adj}\ v\ u$), **if** for every $v : V$, $2$ is less than or equal to the cardinality of $N(v)$ ($2 \le \|N(v)\|$), **then** - the infimum (`sInf`, in $\mathbb{N}$) of the set of all natural numbers $m : \mathbb{N}$ such that there exists a finite set $D : \mathrm{Finset}\ V$ with cardinality equal to $m$ ($\|D\| = m$) and such that for every $v : V$, $2$ is less than or equal to the cardinality of the intersection $N(v) \cap D$ ($2 \le \|N(v) \cap D\|$) is **less than or equal to** ($\le$) the sum ($+$) of: - the infimum (`sInf`, in $\mathbb{N}$) of the set of all natural numbers $m : \mathbb{N}$ such that there exists a finite set $D : \mathrm{Finset}\ V$ with cardinality equal to $m$ ($\|D\| = m$) and such that for every $v : V$, $2$ is less than or equal to the cardinality of the intersection of $\mathrm{insert}\ v\ (N(v))$ (the finite set formed by inserting $v$ into $N(v)$) with $D$ ($2 \le \|(\{v\} \cup N(v)) \cap D\|$), **and** - the supremum (`sSup`, in $\mathbb{N}$) of the set of all natural numbers $m : \mathbb{N}$ such that there exists a finite set $I : \mathrm{Finset}\ V$ with cardinality equal to $m$ ($\|I\| = m$) and such that for every $v \in I$ and every $w \in I$, it is **not** the case that $G.\mathrm{Adj}\ v\ w$ holds. | gemini-4-neon-high · PASS · The locked specification, blind translation, and final theorem (`result`) faithfully formalize the exact negation (matching `direction: disprove`) of Open Problem 3(a) from Cabrera-Martínez and Hernández-Mira (2021), with no pre-reductions in the specification. 1. **Source match and polarity:** The verbatim conjecture asks whether $\gamma_{\times 2, t}(G) \le \gamma_{\times 2}(G) + \alpha(G)$ holds for every simple graph $G$ with $\delta(G) \ge 2$ (no connectivity restriction is imposed in Section 1 or Section 3(a)). The specification states the exact outer negation `¬ (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], ...)` of this universal inequality, and `result` matches `locked_spec` identically. 2. **Literal definitions and encodings:** `SimpleGraph V` with `[Fintype V]` captures finite simple undirected loopless graphs. Open neighborhood `N v := Finset.univ.filter (G.Adj v)` and closed neighborhood `insert v (N v)` match $N(v)$ and $N[v]$ literally. The minimum-degree condition `∀ v, 2 ≤ (N v).card` matches $\delta(G) \ge 2$. The three graph invariants are encoded directly from the paper's definitions: $\gamma_{\times 2, t}(G)$ as `sInf` of cardinalities of sets $D$ with `∀ v, 2 ≤ (N v ∩ D).card`, $\gamma_{\times 2}(G)$ as `sInf` of cardinalities of sets $D$ with `∀ v, 2 ≤ (insert v (N v) ∩ D).card`, and $\alpha(G)$ as `sSup` of cardinalities of sets $I$ with `∀ v ∈ I, ∀ w ∈ I, ¬ G.Adj v w` (directly equivalent to $N(v) \cap I = \emptyset$ for all $v \in I$). The blind translation accurately reflects every declaration, quantifier, set comprehension, and operator. 3. **Boundary cases and `sInf`/`sSup` well-definedness:** Under `∀ v, 2 ≤ (N v).card`, `Finset.univ` is both a double total dominating set and a double dominating set, so both `sInf` sets in `ℕ` are nonempty and `sInf` returns their exact minimum. For `sSup`, `∅` is an independent set and `Fintype.card V` upper-bounds all cardinalities, so `sSup` in `ℕ` returns the exact maximum. On the boundary case `V = ∅`, the degree hypothesis holds vacuously and all three invariants evaluate to `0`, making `0 ≤ 0 + 0` true; thus the empty graph cannot be used as a spurious counterexample to prove the negation. Quantifying over `V : Type` with decidability instances does not weaken the refutation, since a proof of the negation must exhibit a concrete finite simple graph counterexample (and all reductions/constructions reside strictly in the proof). 4. **Coverage of examples:** Open Problem 3(a) cites no counterexamples or witness graphs (the graphs $G_{2,r}$ and $G_2$ on p. 9 pertain to Theorem 9), and all finite simple graphs with $\delta(G) \ge 2$ fall squarely within the quantified domain. |
+
+Section 3, Open Problems, item (a), printed p. 451. Journal version published online on 5 October 2021.
+Driver gpt-6.2-astra
+Referee gemini-4-neon-high
+Lean kernel: exit 0, warningAsError enabled
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec.lean SHA256 d54a2fa0237e4549743c9e6cb80b8743dc124d011d257b48c0612b4f3974f4e3
+Proof.lean SHA256 6be77d0944f1de70d76b6f1389f638153356c30269b3a784a5a34bce6aeed8ad
+verify.py SHA256 4dcb3efa036e787d4215a625a6e646271a69399f117b40c8c7a83036c19625d1
+Independent checker: exit 0
+{
+  "checked": "2026-12-06T00:52:32.516599+00:00",
+  "exhaustive_all_subsets": [
+    {
+      "r": 2,
+      "subsets": 256,
+      "total": 8,
+      "closed": 6,
+      "independence": 4,
+      "gap": -2
+    },
+    {
+      "r": 3,
+      "subsets": 4096,
+      "total": 12,
+      "closed": 8,
+      "independence": 5,
+      "gap": -1
+    },
+    {
+      "r": 4,
+      "subsets": 65536,
+      "total": 16,
+      "closed": 10,
+      "independence": 6,
+      "gap": 0
+    },
+    {
+      "r": 5,
+      "subsets": 1048576,
+      "total": 20,
+      "closed": 12,
+      "independence": 7,
+      "gap": 1
+    }
+  ],
+  "arbitrary_family_witness_sample": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "mutation_remove_edge_fails": true,
+  "older_Henning_Kazemi_single_clique_r3": [
+    12,
+    7,
+    4
+  ],
+  "mathematical_certificate": "forced neighbors of degree-two vertices cover all; closed witness is interior vertices plus one vertex in each clique; partition into two cliques and r interior edges; strict gap r-4. The extant single-clique r3 2010 family is identified separately."
+}

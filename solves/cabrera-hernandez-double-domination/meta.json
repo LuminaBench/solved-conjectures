@@ -1,0 +1,29 @@
+{
+  "original_authors": [
+    "Abel Cabrera-Martínez",
+    "Frank A. Hernández-Mira"
+  ],
+  "original_paper_title": "New Bounds on the Double Total Domination Number of Graphs",
+  "source_id": "doi:10.1007/s40840-021-01200-0",
+  "source_url": "https://link.springer.com/content/pdf/10.1007/s40840-021-01200-0.pdf",
+  "source_version": "sha256:f66532e883d563bf8eccb00c55f0b8b2ec554a5be9ef7c6814a37567b9a7b538",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "cabrera-hernandez-double-domination",
+  "title": "An unbounded gap in double total domination",
+  "short_title": "An unbounded gap in double total domination",
+  "source_location": "Section 3, Open Problems, item (a), printed p. 451. Published online in 2021 and in volume 45 (2022) of the Bulletin of the Malaysian Mathematical Sciences Society.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Two cliques joined by paths give a connected graph in which every vertex is needed for double total domination. The 20-vertex example needs all 20, while its double domination number and independence number add up to 19. The gap grows without bound as the cliques grow.",
+  "statement_markdown": "For each r ≥ 5 there is a connected simple graph on 4r vertices of minimum degree two whose double total domination number exceeds the sum of its double domination number and independence number by r − 4.",
+  "check_summary": "Lean proves that the gap exceeds every prescribed integer for a family of finite simple graphs. An independent checker enumerates all 1,048,576 vertex subsets of the 20-vertex graph, tests orders 8, 12 and 16, and checks family witnesses for clique sizes 2 through 100.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

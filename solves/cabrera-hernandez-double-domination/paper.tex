@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{An unbounded gap in double total domination}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Cabrera-Martínez and Hernández-Mira asked whether the double total domination number of a graph of minimum degree two is at most the sum of its double domination number and its independence number. We construct connected graphs on $4r$ vertices whose three parameters are $4r$, $2r+2$ and $r+2$, respectively. The first strict counterexample in this family has 20 vertices. The excess $r-4$ is unbounded.
+\end{abstract}
+\section*{The question and the graphs}
+For a finite simple graph $G$ write $N(x)$ for the open neighborhood of $x$, and $N[x]=N(x)\cup\{x\}$. A set $D$ double totally dominates $G$ if every $N(x)$ contains at least two elements of $D$. Replacing $N(x)$ by $N[x]$ gives double domination. Write $T(G)$ and $C(G)$ for the respective minimum cardinalities and $\alpha(G)$ for the largest cardinality of an independent set. In Section 3(a), Cabrera-Martínez and Hernández-Mira conjecture $T(G)\le C(G)+\alpha(G)$ for every graph with minimum degree at least two~\cite{ch}.
+
+For $r\ge2$, take disjoint cliques $U=\{u_1,\ldots,u_r\}$ and $V=\{v_1,\ldots,v_r\}$. For each $i$ add two new vertices $a_i,b_i$ and the three edges of the path $u_i a_i b_i v_i$. Call the resulting graph $G_r$. It is connected, its interior vertices have degree two, and its clique vertices have degree $r$.
+
+\begin{theorem}
+For every $r\ge2$ we have $T(G_r)=4r$, $C(G_r)=2r+2$ and $\alpha(G_r)=r+2$. In particular, $G_r$ violates the conjectured inequality for every $r\ge5$.
+\end{theorem}
+\begin{proof}
+The two neighbors of each $a_i$ both belong to every double total dominating set, as do the two neighbors of each $b_i$. Together they account for all $4r$ vertices. Conversely, the full vertex set double totally dominates $G_r$.
+
+All $2r$ interior vertices together with $u_1$ and $v_1$ double dominate $G_r$. Each interior closed neighborhood contains both interiors of its path. Each clique vertex sees its clique representative and its own interior neighbor in its closed neighborhood.
+
+For the matching lower bound, each block $B_i=\{u_i,a_i,b_i,v_i\}$ must contribute at least two vertices to any double dominating set. If it contributes exactly two, they must be $a_i,b_i$, since the two interior closed neighborhoods intersect in precisely that pair. Thus a set of size at most $2r+1$ has at most one exceptional block. Both cliques must contain a selected endpoint, since otherwise a vertex in the empty clique sees at most its own interior neighbor. The exceptional block must therefore contain both endpoints and at most one interior. Its endpoint next to an unselected interior then sees only itself among the selected vertices. This proves $C(G_r)\ge2r+2$.
+
+The two cliques and the $r$ pairs $\{a_i,b_i\}$ partition the graph into $r+2$ cliques, so every independent set has size at most $r+2$. The vertices $u_1,v_2,b_1$ together with $a_i$ for $2\le i\le r$ attain the bound. Substitution gives $T(G_r)-C(G_r)-\alpha(G_r)=r-4$.
+\end{proof}
+\section*{Relation to earlier work}
+Henning and Kazemi used paths of length three in the proof of their Theorem 8 and observed that the interior vertices force all their neighbors into a double total dominating set~\cite{hk}. Their construction puts all path endpoints in a single clique. In fact their three-path graph already answers the later question once the other two parameters are computed: exhaustive enumeration gives $(T,C,\alpha)=(12,7,4)$. The two-clique family above gives exact formulas and an arbitrarily large gap.
+
+The accompanying Lean proof formalizes the open-neighborhood forcing argument, the closed-neighborhood witness and the clique partition. These establish the unbounded gap for every prescribed excess. A separate exact checker enumerates all subsets through $r=5$, including the boundary case $r=4$, and checks the witnesses through $r=100$.
+\begin{thebibliography}{9}
+\bibitem{ch} A. Cabrera-Martínez and F. A. Hernández-Mira, New bounds on the double total domination number of graphs, \emph{Bull. Malays. Math. Sci. Soc.} \textbf{45} (2022), 443--453. \href{https://doi.org/10.1007/s40840-021-01200-0}{doi:10.1007/s40840-021-01200-0}.
+\bibitem{hk} M. A. Henning and A. P. Kazemi, $k$-tuple total domination in graphs, \emph{Discrete Appl. Math.} \textbf{158} (2010), 1006--1011. Theorem 8, p.~1009.
+\end{thebibliography}
+\end{document}
