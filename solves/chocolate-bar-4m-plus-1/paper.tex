@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{P-positions of the triangular chocolate bar game for $k=4m+1$}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: claude-fable-5-2\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Fix $k=4m+1$ with $m\ge0$. In the triangular chocolate bar game of Miyadera, Nakamura and Fukui, a position is a triple $(x,y,z)$ of nonnegative integers with $y\le\lfloor (x+z)/k\rfloor$. Cutting $x$ or $z$ may lower $y$ to the new value of $\lfloor (x+z)/k\rfloor$. We prove that $(x,y,z)$ is a P-position if and only if $(x-1)\oplus y\oplus(z-1)=0$. This is Conjecture~8.1 of the source. When $x=0$ or $z=0$ the exclusive-or is the two's-complement one used by the source's program. In natural numbers the condition says $(x,y,z)=(0,0,0)$, or $x,z\ge1$ and $(x-1)\oplus y\oplus(z-1)=0$. The proof uses a slack function and two lemmas, each proved by induction on the binary length.
+\end{abstract}
+
+\section*{The game}
+Throughout, $m\ge0$ is an integer, $k=4m+1$, and $\oplus$ and $\wedge$ denote bitwise exclusive-or and bitwise and. A \emph{position} is a triple $(x,y,z)\in\mathbb Z_{\ge0}^3$ with $y\le\lfloor (x+z)/k\rfloor$, equivalently $ky\le x+z$. This is the bar of Definition~4.2 of the source, whose positions satisfy $kv\le u+w$. The moves from $(x,y,z)$ are
+\begin{itemize}
+\item[(X)] $(u,\ \min(y,\lfloor (u+z)/k\rfloor),\ z)$ for $0\le u<x$;
+\item[(Y)] $(x,\ v,\ z)$ for $0\le v<y$;
+\item[(Z)] $(x,\ \min(y,\lfloor (x+w)/k\rfloor),\ w)$ for $0\le w<z$.
+\end{itemize}
+Every move leads to a position and lowers $x+y+z$. This is the move set of the program in Subsection~8.3 of the source, which treats the case $k=4m+1$. In that program the cut $x\to t_1$ runs over $t_1<x$ and caps the height at $\lfloor (t_1+z)/k\rfloor$, and the cut $z\to t_3$ is capped in the same way. Definition~4.3 of the source is printed for $k=4m+3$. It lists the uncapped sets $\{(u,y,z):u<x\}$ and $\{(x,y,w):w<z\}$ together with the capped ones, and it writes the range of the capped $x$-cut as ``$u<z$''. The uncapped sets are the cases of the capped sets in which the minimum equals $y$, and the Subsection~8.3 program uses $t_1<x$. So with the range read as $u<x$, Definition~4.3 gives the same move set. The same game, written $\mathrm{CB}(f,x,y,z)$ with $f(x,z)=\lfloor (x+z)/k\rfloor$, appears as Definitions~1.6--1.7 of arXiv:2205.11884.
+
+A \emph{P-position} is one from which the previous player can force a win (Definition~2.1). In the source's terms these are the positions of Grundy value $0$ (Definition~2.4 and Theorem~2.1). Since every move lowers $x+y+z$, induction on $x+y+z$ shows the following. There is exactly one set $\mathcal P$ of positions such that a position lies in $\mathcal P$ if and only if no move leads into $\mathcal P$, and $\mathcal P$ is the set of P-positions.
+
+\section*{The theorem}
+\noindent\textbf{Theorem.} \emph{Let $m\ge0$ and $k=4m+1$. A position $(x,y,z)$ is a P-position if and only if
+\[
+\bigl((x-1)\oplus y\bigr)\oplus(z-1)=0,
+\]
+where $\oplus$ is the exclusive-or of integers in two's complement. Equivalently, a position $(x,y,z)$ is a P-position if and only if either $x=z=0$ (and then $y=0$), or $x\ge1$, $z\ge1$ and $(x-1)\oplus y\oplus(z-1)=0$ in $\mathbb Z_{\ge0}$.}
+
+\smallskip
+\emph{The two forms agree.} In two's complement, $(-1)\oplus n=-n-1<0$ for every $n\ge0$, and the exclusive-or of two nonnegative integers is nonnegative. If $x=z=0$, then $y=0$ by validity and $(-1)\oplus 0\oplus(-1)=0$. If $x=0<z$, the left side is $(-1)\oplus\bigl(y\oplus(z-1)\bigr)<0$. The case $z=0<x$ is the same. If $x,z\ge1$, all three arguments are nonnegative. So the integer condition holds exactly at the origin and at the positions with $x,z\ge1$ and $(x-1)\oplus y\oplus(z-1)=0$.
+
+We prove the natural-number form. Let $\mathcal F$ be the set consisting of the origin and of the positions with $x,z\ge1$ and $(x-1)\oplus y\oplus(z-1)=0$. By the characterisation of $\mathcal P$ above, it suffices to show the following:
+\begin{itemize}
+\item[(A)] no move leads from a position in $\mathcal F$ to a position in $\mathcal F$;
+\item[(B)] every position outside $\mathcal F$ has a move into $\mathcal F$.
+\end{itemize}
+The game is symmetric under exchanging $x$ and $z$, and so is $\mathcal F$.
+
+\section*{The boundary}
+Let $x=0<z$. The move (Z) with $w=0$ leads to $(0,\min(y,\lfloor 0/k\rfloor),0)=(0,0,0)\in\mathcal F$. Symmetrically, if $z=0<x$ the move (X) with $u=0$ leads to the origin. The origin has no moves. A position with $x,z\ge1$ moves to a position with $x\ge1$ or $z\ge1$, so it never reaches the origin. Its moves land either on the boundary, which is outside $\mathcal F$ apart from the origin, or again in the interior $x,z\ge1$. Hence it remains to treat interior positions and interior targets.
+
+For $x,z\ge1$ write $X=x-1$ and $Z=z-1$. Then $x+z=X+Z+2$, so $(x,y,z)$ is a position exactly when
+\[
+ky\le X+Z+2,
+\]
+and $(x,y,z)\in\mathcal F$ exactly when $X\oplus y\oplus Z=0$. We call $(X,y,Z)$ the shifted coordinates. An interior cut of $x$ to $u\ge1$ is a cut of $X$ to $U=u-1<X$, with new height $\min(y,\lfloor (U+Z+2)/k\rfloor)$.
+
+\section*{The slack}
+For integers $a,b\ge0$ we use $a+b=(a\oplus b)+2(a\wedge b)$.
+
+Fix $Z\ge0$. For $t\ge0$ define the \emph{slack}
+\[
+r(t)=r_Z(t)=Z+1-2mt-(Z\wedge t)\in\mathbb Z .
+\]
+Let $U=t\oplus Z$. From $t+Z=(t\oplus Z)+2(t\wedge Z)$ we get $U=t+Z-2(Z\wedge t)$, hence
+\[
+U+Z=t+2\bigl(Z-(Z\wedge t)\bigr),\qquad U+Z+2=t+2\bigl(Z+1-(Z\wedge t)\bigr)=(4m+1)t+2r(t)=kt+2r(t).
+\]
+Two consequences follow. First, $(U,t,Z)$ is a position in shifted coordinates, that is $kt\le U+Z+2$, if and only if $2r(t)\ge0$, that is
+\[
+(U,t,Z)\ \text{is valid}\iff r(t)\ge0 .
+\]
+Second, $\lfloor (U+Z+2)/k\rfloor=t$ if and only if $kt\le kt+2r(t)<k(t+1)$, that is $0\le 2r(t)<4m+1$. Since $2r(t)$ is even, this says $0\le 2r(t)\le 4m$:
+\[
+\Bigl\lfloor \frac{U+Z+2}{k}\Bigr\rfloor=t\iff 0\le r(t)\le 2m .
+\]
+We then say $t$ has \emph{full height} in row $Z$.
+
+\emph{Halving.} Write $t=2t_1+\tau$ and $Z=2Z_1+\zeta$ with $\tau,\zeta\in\{0,1\}$, and let $r_1=r_{Z_1}$. Then $Z\wedge t=2(Z_1\wedge t_1)+\zeta\tau$, and so
+\[
+\begin{aligned}
+r(t)&=2Z_1+\zeta+1-2m(2t_1+\tau)-2(Z_1\wedge t_1)-\zeta\tau\\
+&=2\bigl(Z_1+1-2mt_1-(Z_1\wedge t_1)\bigr)-2+\zeta+1-2m\tau-\zeta\tau\\
+&=2r_1(t_1)-1+\zeta-\tau(2m+\zeta).
+\end{aligned}
+\]
+In particular, for $\tau=0$ and $\tau=1$ respectively,
+\[
+r(2t_1)=2r_1(t_1)-1+\zeta,\qquad r(2t_1+1)=2r_1(t_1)-1-2m .
+\]
+Since $\zeta-\tau(2m+\zeta)$ lies between $-2m$ and $\zeta$, in all cases
+\[
+2r_1(t_1)-1-2m\ \le\ r(t)\ \le\ 2r_1(t_1)-1+\zeta .
+\]
+Also $t\oplus Z=2(t_1\oplus Z_1)+(\tau\oplus\zeta)$.
+
+\section*{Two lemmas}
+\noindent\textbf{Lemma 1 (exists\_cut).} \emph{Let $Z,y\ge0$. If $r_Z(y)\le0$, then some $t<y$ satisfies $1\le r_Z(t)\le 2m$.}
+
+\smallskip\noindent\emph{Proof.} We use strong induction on $y$, for all $Z$ at once. Since $r(0)=Z+1\ge1$, we have $y\ge1$. Write $y=2y_1+\eta$ and $Z=2Z_1+\zeta$. Then $y_1<y$.
+
+\emph{Case $r_1(y_1)\le0$.} By induction, applied to $y_1$ and row $Z_1$, there is $t_1<y_1$ with $1\le r_1(t_1)\le 2m$. If $r_1(t_1)\le m$, take $t=2t_1$. Then $r(t)=2r_1(t_1)-1+\zeta$ lies between $2\cdot1-1+0=1$ and $2m-1+1=2m$. If $m+1\le r_1(t_1)\le 2m$, take $t=2t_1+1$. Then $r(t)=2r_1(t_1)-1-2m$ lies between $2(m+1)-1-2m=1$ and $4m-1-2m=2m-1$. In both cases $t\le 2t_1+1\le 2y_1-1<y$.
+
+\emph{Case $r_1(y_1)\ge1$.} If $\eta=0$, then $r(y)=2r_1(y_1)-1+\zeta\ge1$, contrary to $r(y)\le0$. So $\eta=1$ and $r(y)=2r_1(y_1)-1-2m\le0$. This gives $2r_1(y_1)\le 2m+1$, hence $r_1(y_1)\le m$ because $r_1(y_1)$ is an integer. Take $t=2y_1=y-1$. Then $r(t)=2r_1(y_1)-1+\zeta$ lies between $1$ and $2m-1+1=2m$. \hfill$\square$
+
+\smallskip
+For $m=0$ the conclusion $1\le r(t)\le0$ is impossible, and the lemma says that $r(y)\ge1$ for all $y$. Indeed $r(y)=Z+1-(Z\wedge y)\ge1$ in that case.
+
+\medskip
+\noindent\textbf{Lemma 2 (no\_cut).} \emph{Let $Z\ge0$ and $t'<t$. If $t'\oplus Z<t\oplus Z$ and $r_Z(t')\le 2m$, then $r_Z(t)<0$.}
+
+\smallskip\noindent\emph{Proof.} We use strong induction on $t$, for all $t'$ and $Z$. Write $t=2t_1+\tau$, $t'=2t_1'+\tau'$ and $Z=2Z_1+\zeta$. From $t'<t$ we get $t_1'\le t_1$.
+
+\emph{Case $t_1'=t_1$.} Then $\tau'=0$ and $\tau=1$. The numbers $t'\oplus Z$ and $t\oplus Z$ agree except in the last bit, which is $\zeta$ for $t'\oplus Z$ and $1\oplus\zeta$ for $t\oplus Z$. So $t'\oplus Z<t\oplus Z$ forces $\zeta=0$. Now $r(t')=2r_1(t_1)-1\le 2m$ gives $2r_1(t_1)\le 2m+1$, so $r_1(t_1)\le m$. Hence $r(t)=2r_1(t_1)-1-2m\le-1<0$.
+
+\emph{Case $t_1'<t_1$.} Then $t_1'\oplus Z_1\ne t_1\oplus Z_1$. Suppose $t_1'\oplus Z_1>t_1\oplus Z_1$. Then $t'\oplus Z\ge 2(t_1'\oplus Z_1)\ge 2(t_1\oplus Z_1)+2>t\oplus Z$, a contradiction. So $t_1'\oplus Z_1<t_1\oplus Z_1$. By the lower bound in the halving step, $2r_1(t_1')-1-2m\le r(t')\le 2m$. Hence $2r_1(t_1')\le 4m+1$, and therefore $r_1(t_1')\le 2m$ because $r_1(t_1')$ is an integer. Since $t_1<t$ (as $t\ge1$), induction applied to $t_1'<t_1$ in row $Z_1$ gives $r_1(t_1)\le-1$. By the upper bound in the halving step, $r(t)\le 2r_1(t_1)-1+\zeta\le-2-1+1=-2<0$. \hfill$\square$
+
+\section*{Proof of (A)}
+Let $(x,y,z)\in\mathcal F$. If it is the origin, there is nothing to show. Otherwise $x,z\ge1$, and in shifted coordinates $y=X\oplus Z$, so $X=y\oplus Z$. Validity $ky\le X+Z+2$ means $r_Z(y)\ge0$ by the first consequence of the slack identity, applied with $t=y$ and $U=y\oplus Z=X$.
+
+A move (Y) to $v<y$ gives $X\oplus v\oplus Z\ne X\oplus y\oplus Z=0$. By the boundary section, a move that lands on the boundary is not into $\mathcal F$. Consider an interior move (X), from $X$ to $U<X$. If the height stays $y$, the new value is $U\oplus y\oplus Z=U\oplus X\ne0$. Otherwise the height becomes $t'=\lfloor (U+Z+2)/k\rfloor<y$. Suppose the target $(U,t',Z)$ lay in $\mathcal F$. Then $t'=U\oplus Z$, that is $U=t'\oplus Z$, and since $\lfloor (U+Z+2)/k\rfloor=t'$ the second consequence gives $0\le r_Z(t')\le 2m$. Moreover $t'<y$ and $t'\oplus Z=U<X=y\oplus Z$. Lemma~2 then gives $r_Z(y)<0$, which contradicts validity. Moves (Z) are the same after exchanging the roles of $x$ and $z$, with the slack taken in row $X$. \hfill$\square$
+
+\section*{Proof of (B)}
+Boundary positions other than the origin move to the origin. So let $x,z\ge1$ and let $(X,y,Z)$ be the shifted coordinates, with $ky\le X+Z+2$ and $s=X\oplus y\oplus Z\ne0$. Let $2^j$ be the highest power of $2$ in $s$. An odd number of $X,y,Z$ have bit $j$, so at least one does. For that number $a$ we have $a\oplus s<a$, and $a\oplus s$ is the exclusive-or of the other two numbers. So one of the following three cases holds.
+
+\emph{Case $X\oplus Z<y$.} Move (Y) to $v=X\oplus Z$. Then $X\oplus v\oplus Z=0$.
+
+\emph{Case $T=y\oplus Z<X$.} Suppose first that $r_Z(y)\ge0$, that is $ky\le T+Z+2$. Then the cut of $X$ to $T$, that is $x\to T+1<x$, keeps the height $\min(y,\lfloor (T+Z+2)/k\rfloor)=y$. It lands on $(T,y,Z)$, and $T\oplus y\oplus Z=0$. Otherwise $r_Z(y)<0$. Lemma~1 gives $t<y$ with $1\le r_Z(t)\le 2m$. Let $U=t\oplus Z$. By the second consequence of the slack identity, $\lfloor (U+Z+2)/k\rfloor=t$. Moreover
+\[
+U+Z+2=kt+2r_Z(t)\le kt+4m<kt+k=k(t+1)\le ky\le X+Z+2 ,
+\]
+so $U<X$. The cut $x\to U+1<x$ gives height $\min(y,t)=t$ and lands on the valid position $(U,t,Z)$, with $U\oplus t\oplus Z=0$.
+
+\emph{Case $X\oplus y<Z$.} This is the previous case after exchanging $x$ and $z$. \hfill$\square$
+
+\smallskip
+By (A) and (B), $\mathcal F$ satisfies the defining property of $\mathcal P$, so $\mathcal F=\mathcal P$. This proves the Theorem for every $m\ge0$.
+
+\section*{Where $k=4m+1$ enters}
+The identity $U+Z+2=kt+2r(t)$ with the integer slack $r(t)=Z+1-2mt-(Z\wedge t)$ requires $k-1=4m$, so that $(k-1)t/2=2mt$ is even. The full-height window $0\le 2r(t)<k$ is then exactly $0\le r(t)\le 2m$. The halving formula $r(t)=2r_1(t_1)-1+\zeta-\tau(2m+\zeta)$ and both lemmas use this window. The shift $+2$ comes from $x-1$ and $z-1$. For $k=4m+3$ the source proves instead that the P-positions are given by $x\oplus y\oplus z=0$ (its Theorem~7.3).
+
+\section*{A misprint in a later restatement}
+Conjecture~2 of arXiv:2205.11884 (Miyadera, Manabe and Nakamura) states the case $k=4m+1$ for $\mathrm{CB}(f,x,y,z)$ with $f(x,z)=\lfloor (x+z)/k\rfloor$ as ``$(x+1)\oplus y\oplus(z+1)=0$''. In those coordinates this is false as printed. For $k=5$ the position $(4,2,6)$ is valid, since $2\le\lfloor 10/5\rfloor$, and $5\oplus2\oplus7=0$. But $(x-1)\oplus y\oplus(z-1)=3\oplus2\oplus5=4\ne0$, so it is an N-position. The winning move cuts $z$ from $6$ to $3$. This lowers the height to $\min(2,\lfloor 7/5\rfloor)=1$ and reaches $(4,1,3)$, where $3\oplus1\oplus2=0$. It is the only winning move from $(4,2,6)$. The form proved here, $(x-1)\oplus y\oplus(z-1)$, is the one in the original Conjecture~8.1. We do not claim the misprint as a result.
+
+\section*{Prior work}
+Conjecture~8.1 appears only in the arXiv preprint 1711.04954, which has no journal version. The same authors' journal papers on three-dimensional chocolate bars (Integers 21B (2021) \#A19, Integers 25 (2025) \#G3) characterise bars whose Grundy numbers are Nim-sums and do not address this case. The restatement in arXiv:2205.11884 (May 2022) lists it as open. The journal version of arXiv:2205.11884 (Thai J.\ Math.\ 21 (2023) 717--732) could not be consulted. Two further items could not be read: a chapter in the proceedings of JCDCGGG 2022 (Lecture Notes in Computer Science, doi:10.1007/978-3-032-00281-5\_20), whose abstract concerns sufficient conditions for P-positions of Nim-sum type, and a GCCE 2023 paper on genetic programming that cites arXiv:2205.11884. We found no statement of the $k=4m+1$ case in any source we could read.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states, for every $m$, that a set $P$ with the defining property of $\mathcal P$ exists. It also states that every such $P$ agrees on valid positions with both the integer form \texttt{Int.xor (Int.xor (x-1) y) (z-1) = 0} and the natural-number form. The proof follows this paper. The lemmas \texttt{and\_decomp} and \texttt{xor\_decomp} are the halving identities for $\wedge$ and $\oplus$, and \texttt{add\_eq\_xor} is $a+b=(a\oplus b)+2(a\wedge b)$. \texttt{exists\_cut} is Lemma~1 and \texttt{no\_cut} is Lemma~2. \texttt{coreA} and \texttt{coreB} are the interior parts of (A) and (B). \texttt{formula\_step} is the statement that $\mathcal F$ has the defining property, and \texttt{unique} is the uniqueness of $\mathcal P$. \texttt{int\_form} is the equivalence of the two forms. The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Source and reproduction}
+R.~Miyadera, S.~Nakamura and M.~Fukui, \emph{Impartial Triangular Chocolate Bar Games}, Conjecture~8.1, Subsection~8.3, physical page~31 of \href{https://arxiv.org/abs/1711.04954v1}{arXiv:1711.04954v1}. The independent Python checker computes full Grundy tables directly from the rules for $k=1,5,9,13,17,21$, including the boundary. It confirms that the zero set is the stated set, and it confirms the faster column method used for larger boxes. It checks Lemmas~1 and~2 exhaustively for $m\le6$ and $Z,y,t<256$. It also reproduces two controls: for $k=3$ and $k=7$ the zero set is $x\oplus y\oplus z=0$, and the printed formula of arXiv:2205.11884 fails at $(4,2,6)$ for $k=5$.
+\end{document}

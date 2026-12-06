@@ -1,0 +1,39 @@
+{
+ "target_id": "1711.04954#8.1",
+ "title": "Impartial Triangular Chocolate Bar Games",
+ "locator": "Ryohei Miyadera, Shunsuke Nakamura and Masanori Fukui, Conjecture 8.1, Subsection 8.3, physical page 31 of arXiv v1 (arXiv only, no journal version)",
+ "direction": "prove",
+ "pdf_url": "https://arxiv.org/pdf/1711.04954v1",
+ "pages": [
+  2,
+  3,
+  7,
+  11,
+  22,
+  29,
+  30,
+  31
+ ],
+ "verbatim": "Conjecture 8.1. When k = 4m + 1 for some m ∈ Z≥0 , (x, y, z) is a P-position if and only if (x − 1) ⊕ y ⊕ (z − 1) = 0.",
+ "supporting_quotes": [
+  "Definition 4.2. Let u, v, w ∈ Z≥0 such that kv ≤ u + w.",
+  "Union[Table[{t1,Min[Floor[(1/k)(t1+p[[3]])],p[[2]]],",
+  "Table[{p[[1]],t2,p[[3]]},{t2,0,p[[2]]-1}], Table[{p[[1]],Min[Floor[(1/k)(t3+p[[1]])],p[[2]]],t3},",
+  "(ii) P-positions are positions from which the previous player (the player who will play after the next player) can force a win, as long as he plays correctly at every stage.",
+  "The Grundy number of the end position is 0, and the Grundy number is found recursively for all other positions: G(p) = mex{G(h) : h ∈ move(p)}.",
+  "(i) For any position g of G we have GG (g) = 0 if and only if g is a P-position.",
+  "Let k = 4m + 1. In this subsection, we present computer programs that show",
+  "and (x − 1) ⊕ y ⊕ (z − 1) = 0} is the set of P- positions when k = 4m + 1 for some m ∈ Z≥0 .",
+  "The output shows that the list is empty, which implies that the nim-sum (x − 1) ⊕ y ⊕ (z − 1) = 0 for any P-position (x, y, z).",
+  "By (i) and (ii), (x, y, z) is a P-position if and only if (x − 1) ⊕ y ⊕ (z − 1) = 0.",
+  "Remark 7.1. For k = 4m + 1, a conjecture for the generic formula for P-positions is presented in Subsection 8.3.",
+  "Definition 4.3. Let k be a natural number such that k = 4m + 3 for some m ∈ Z≥0 . For x, y, z ∈ Z≥0 , we define movek((x, y, z)) = {(u, y, z); u < x} ∪ {(x, v, z); v < y} ∪ {(x, y, w); w < z} ∪ {(u, min(y, b u+z"
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "and (x − 1) ⊕ y ⊕ (z − 1) = 0} is the set of P- positions when k = 4m + 1 for some m ∈ Z≥0 .",
+  "encoding": "A position is a triple (x, y, z) of naturals with y <= floor((x+z)/k), written y <= (x + z) / k with natural division (Definition 4.2: kv <= u + w; Subsection 8.3: y <= floor((x+z)/k)), and k = 4m+1 for an arbitrary natural m. Move is the move set of the paper's program for k = 4m+1 in Subsection 8.3: lower x to any x' < x and replace y by min(y, floor((x'+z)/k)); lower y to any y' < y; lower z to any z' < z and replace y by min(y, floor((x+z')/k)). In Definition 4.3 (printed for k = 4m+3, with the misprint 'u < z') the first and third sets are the cases of the capped sets in which the minimum is y, so the move set is the same. IsPSet P says that P is the set of P-positions on valid positions: a position is in P exactly when no move leads to a position in P. This is Grundy number 0 under Definition 2.4 (mex of the options) and Theorem 2.1(i); it determines P on valid positions by induction on x+y+z, and the first conjunct shows such a P exists. The conclusion gives the formula twice. First literally, (x-1) xor y xor (z-1) = 0 over the integers with Int.xor, the two's-complement exclusive-or that the paper's BitXor program uses when x = 0 or z = 0. Second in natural numbers: either x = 0 and z = 0 (then y = 0 by validity), or x, z >= 1 and (x-1) ^^^ y ^^^ (z-1) = 0 with truncated subtraction harmless because x, z >= 1. The statement is universal in m, P and the position, so it is the whole of Conjecture 8.1.",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}
