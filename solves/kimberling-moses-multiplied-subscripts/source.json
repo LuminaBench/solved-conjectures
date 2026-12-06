@@ -1,0 +1,27 @@
+{
+  "title": "Complementary Equations with Advanced Subscripts",
+  "target_id": "jis:21.3.3#6",
+  "direction": "disprove",
+  "locator": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), article 21.3.3, Conjecture 6 and Table 2 on printed page 8.",
+  "pdf_url": "https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf",
+  "pages": [
+    1,
+    8
+  ],
+  "verbatim": "Conjecture 6. Let a = (an ) and b = (bn ) be the strictly increasing complementary sequences determined by the equation an = bhn + bkhn , where h ≥ 2, k ≥ 2, and b0 = 1. Then a is a linear recurrence sequence given by an = an−1 + an−k−1 − an−k−2 with initial terms a0 = 2, a1 = h(k + 1) + 4, a2 = 2h(k + 1) + 5, . . . , ak = kh(k + 1) + k + 3. The sequence a consists of the positive integers congruent modulo (k + 1)(2k + h + 1) to the numbers in {a0 , a1 , . . . , ak }, and the sequence b satisfies the linear recurrence bn = bn−1 + bn−m − bn−m−1 , where m = (k + 2)hk + h − 5.",
+  "examples": {
+    "indexedSum": {
+      "assertion": "indexedSum (List.getD [1] · 0) 2 2 0 = 2",
+      "locator": "Conjecture 6 fixes b₀=1. Table 2, first row, has a₀=2. At n=0 both lookup indices are zero.",
+      "published": "an = b2n + b4n 2 10 17 23 31 38"
+    }
+  },
+  "raw_object": {
+    "source_quote": "Conjecture 6. Let a = (an ) and b = (bn ) be the strictly increasing complementary sequences determined by the equation an = bhn + bkhn , where h ≥ 2, k ≥ 2, and b0 = 1.",
+    "definitions": {
+      "indexedSum": "Conjecture 6. Let a = (an ) and b = (bn ) be the strictly increasing complementary sequences determined by the equation an = bhn + bkhn , where h ≥ 2, k ≥ 2, and b0 = 1."
+    },
+    "encoding": "Natural-number sequences indexed from zero represent the two increasing enumerations. Separate positivity, disjointness, and coverage conditions express complementarity in the positive integers. The displayed sum uses exactly hn and khn. For every admissible h,k the theorem constructs sequences satisfying all source premises. At arbitrarily large valid indices it contradicts the printed b recurrence, written additively on both sides to avoid truncated subtraction of values.",
+    "reductions_in_spec": []
+  }
+}

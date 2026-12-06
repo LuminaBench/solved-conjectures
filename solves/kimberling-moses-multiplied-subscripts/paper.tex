@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Complementary sequences with multiplied subscripts}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We solve the complementary equation $a_n=b_{hn}+b_{khn}$ for every
+$h,k\ge2$. The explicit increasing sequences give the initial terms and
+the recurrence proposed for $a$ in Kimberling and Moses's Conjecture~6.
+The proposed recurrence for $b$ fails at infinitely many indices for
+each parameter pair. The residue-class modulus for $a$ also fails for
+every $h>2$.
+\end{abstract}
+Kimberling and Moses ask for increasing sequences of positive integers,
+indexed from zero, whose ranges partition the positive integers.
+They fix $b_0=1$ and impose $a_n=b_{hn}+b_{khn}$ for every $n$.
+Put $q=k+1$, $S=hq$, $W=S+1$ and
+$e(n)=\mathbf1_{q\nmid n}$. Write $[P]$ for the indicator of $P$.
+\begin{theorem}
+The unique solution is
+\[
+ a_n=Wn+2+e(n),\qquad
+ b_{Sm+d}=Wm+d+1+[d\ge1+e(m)]\quad(0\le d<S).
+\]
+The positive $a$-values occupy precisely the residue classes of
+$a_0,\ldots,a_k$ modulo $qW$. This is the least positive translation
+taking every $a$-value to an $a$-value. The differences of $b$
+are periodic with period $qS$.
+\end{theorem}
+\paragraph{Complementarity and the equation.}
+The $m$th block $Wm+1,\ldots,Wm+W$ contains $a_m$ at position
+$2+e(m)$. The formula for $b$ lists the other $S$ integers in order.
+Both sequences increase, and $b_0=1$. Write $n=q\ell+r$ with
+$0\le r<q$. Then $hn=S\ell+hr$. If $r>0$, the local index $hr$
+is at least two, beyond the omitted position in the formula for $b$.
+Consequently
+\[
+ b_{hn}=hn+\lfloor n/q\rfloor+1+e(n).
+\]
+For $r>0$, $kr=q(r-1)+(q-r)$. This identity and the case $r=0$
+give $e(kn)=e(n)$ and
+$\lfloor n/q\rfloor+\lfloor kn/q\rfloor=n-e(n)$.
+Adding the two $b$-values yields $a_n$.
+\paragraph{Uniqueness.}
+Suppose two solutions agree on $a_0,\ldots,a_{n-1}$. Within each
+solution positivity implies $b_{khn}<a_n$. Compare their increasing
+$b$-values successively through index $khn$. If at the first differing
+index one value is smaller, it lies below the other solution's $a_n$.
+It must be one of that solution's earlier $a$-values or an earlier
+$b$-value. Both possibilities contradict agreement and complementarity.
+This forces agreement on $b_{hn},b_{khn}$ and hence on $a_n$.
+Induction gives identical $a$-values, followed by identical complements.
+\paragraph{The two printed predictions.}
+The formula gives $a_{n+q}=a_n+qW$, so the initial values and
+the first-difference recurrence for $a$ agree with the source.
+Each of $a_0,\ldots,a_k$ lies in $[1,qW]$. To check minimality, suppose
+translation by $P$ takes every $a$-value to another. Both $2+P$ and
+$2+2P$ must occur, and all $a$-values minus two have residues zero
+or one modulo $W$. Since $W\ge3$, the residues of $P$ and $2P$
+can both belong to $\{0,1\}$ only if $W\mid P$. Now $2+P=a_i$
+forces $e(i)=0$ and $P=Wi$, giving $qW\mid P$.
+For $h=2$ the printed modulus equals $qW$. For $h>2$ it is positive
+and strictly smaller, which rules it out. The Lean proof also shows
+directly that at least one of its first two translates of $2$ is missing.
+\par
+The corrected shift $b_{j+qS}=b_j+qW$ follows immediately from the
+block formula. The printed lag is $m=(k+2)hk+h-5=qS-5$.
+Take $t=qN+1$ and $j=St+1$. The gap from $b_j$ to $b_{j+1}$ is two.
+The index $j+m=S(t+q-1)+(S-4)$ lies past the omitted position
+within its block and before its last element, so its gap is one.
+As $N$ increases, these produce violations at arbitrarily large indices.
+For $h=k=2$, the gaps in question are $11-9$ and $26-25$.
+\begin{thebibliography}{1}
+\bibitem{km} C. Kimberling and P. J. C. Moses,
+\emph{Complementary Equations with Advanced Subscripts}, Journal of
+Integer Sequences \textbf{24} (2021), Article 21.3.3, Conjecture 6 and
+Table 2. \href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Journal version}.
+\end{thebibliography}
+\end{document}
