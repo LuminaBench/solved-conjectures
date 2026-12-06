@@ -1,0 +1,29 @@
+{
+  "original_authors": [
+    "Sajed Haque",
+    "Jeffrey Shallit"
+  ],
+  "original_paper_title": "A class of exponential sequences with shift-invariant discriminators",
+  "source_id": "1702.00802",
+  "source_url": "https://arxiv.org/abs/1702.00802v1",
+  "source_version": "1702.00802v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "haque-shallit-shift-discriminator",
+  "title": "A shift-invariant discriminator with quadratic growth",
+  "short_title": "A quadratic shift-invariant discriminator",
+  "source_location": "Two unnumbered final questions in Section 5 of The Fibonacci Quarterly 57 (2019), p. 8. Both questions also occur in the 2017 preprint.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "For a sequence of distinct integers, its discriminator is the smallest positive modulus that gives different remainders for all entries in a window. Here that modulus is exactly the same for every starting position and grows quadratically with window length.",
+  "statement_markdown": "There exists an integer sequence with distinct terms whose discriminator is independent of the starting index and exceeds every linear upper bound at arbitrarily large window lengths.",
+  "check_summary": "The independent checker searches every positive modulus up to the predicted minimum for 4,192 shifted windows in each of two weight constructions. It rejects altered weights and distinguishes the earlier prefix-only construction.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

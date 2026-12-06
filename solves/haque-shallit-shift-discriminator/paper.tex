@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{A shift-invariant discriminator with quadratic growth}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Haque and Shallit asked whether any further integer sequences have shift-invariant discriminators and whether all such discriminators grow linearly. We construct a strictly increasing sequence for which the least modulus separating a window of length $n$ is $2\cdot4^i$ whenever $2^i<n\le 2^{i+1}$, at every starting index. Its discriminator grows quadratically.
+\end{abstract}
+\section*{A sequence and its least moduli}
+For a sequence $s(0),s(1),\ldots$ of distinct integers, let $D_s(c,n)$ be the least positive integer $m$ for which the $n$ terms starting at index $c$ have pairwise different residues modulo $m$. The discriminator is shift-invariant if $D_s(c,n)$ depends only on $n$. In the final section of their paper, Haque and Shallit ask for an example outside the known families, and ask whether all shift-invariant discriminators have linear growth~\cite{hs}.
+
+Put $H_i=4^i$ and $M_i=2H_i$. Define the weight at binary place $i$ by
+\[
+ w_i=H_i\prod_{k=0}^{M_i-1}(2k+1).
+\]
+For $x=\sum_{i\ge 0}\varepsilon_i(x)2^i$, with $\varepsilon_i(x)\in\{0,1\}$, set
+\[
+ s(x)=\sum_{i\ge0}\varepsilon_i(x)w_i .
+\]
+The latter sum is finite. Each $w_{i+1}$ is a multiple of $4w_i$. Consequently every weight exceeds the sum of all preceding weights. At the highest bit where two indices differ, the larger index has the larger weighted sum, so $s$ is strictly increasing.
+
+\begin{theorem}
+For every $c\ge0$, $D_s(c,1)=1$. Whenever $2^i<n\le2^{i+1}$,
+\[
+ D_s(c,n)=2\cdot4^i.
+\]
+\end{theorem}
+\begin{proof}
+Fix $i$. First suppose $1\le m<M_i$ and write $m=2^k t$ with $t$ odd. Then $k\le 2i$, and $t$ occurs in the product defining $w_i$. Hence $m\mid w_i$, and the same argument gives $m\mid w_j$ for every $j\ge i$. Terms at places below $i$ depend only on the index modulo $2^i$. It follows that $s(c)\equiv s(c+2^i)\pmod m$. Every window of length greater than $2^i$ contains both terms.
+
+Next consider $M_i=2^{2i+1}$. Two indices congruent modulo $2^{i+1}$ have the same bits through place $i$, and every higher weight is a multiple of $M_i$. For the converse, suppose these low bits differ, and let $j\le i$ be their first differing position, starting from the units place. The difference at this position is $\pm w_j$, an odd multiple of $2^{2j}$. All higher contributions are divisible by $2^{2j+2}$, and all lower contributions cancel. The total difference is therefore divisible by precisely $2^{2j}$ as a power of two. In particular it is nonzero modulo $M_i$.
+
+Thus $M_i$ distinguishes the entries of every window of length at most $2^{i+1}$, since the corresponding consecutive indices have distinct residues modulo $2^{i+1}$. The two conclusions identify the least modulus in the stated interval. A one-term window is separated by modulus one.
+\end{proof}
+\section*{Growth and the earlier prefix construction}
+The formula gives $n^2/2\le D_s(c,n)<2n^2$ for every $n\ge2$. In particular, at $n=2^{i+1}$ the ratio $D_s(c,n)/n$ equals $2^i$. It exceeds any fixed constant at arbitrarily large window lengths. Since the families listed by Haque and Shallit all have linear discriminator growth, the sequence answers both of their final questions.
+
+Haque's earlier Theorem 20 constructs prescribed nested discriminators for initial segments~\cite{haque}. That hypothesis does not control shifted windows. For example, the construction for the nested discriminator $2^{n-1}$ starts $0,1,7$: the two successive windows of length two have least moduli 2 and 4. Here the binary low-place congruences hold at every starting index.
+
+The Lean proof works with distinct integer terms and the least positive modulus for each actual window. The independent checker searches every competing modulus in the tested windows, then repeats the search after changing one weight. It also tests the alternative weights $\operatorname{lcm}(1,\ldots,M_i-1)$, which have the same divisibility and the same exact power of two.
+\begin{thebibliography}{9}
+\bibitem{hs} S. Haque and J. Shallit, A class of exponential sequences with shift-invariant discriminators, \emph{The Fibonacci Quarterly} \textbf{57} (2019), 3--9, \S5. \href{https://doi.org/10.1080/00150517.2019.12427663}{doi:10.1080/00150517.2019.12427663}.
+\bibitem{haque} S. Haque, \emph{Discriminators of Integer Sequences}, master's thesis, University of Waterloo (2017), \S2.3.1, Theorem 20. \href{https://hdl.handle.net/10012/12234}{hdl:10012/12234}.
+\end{thebibliography}
+\end{document}

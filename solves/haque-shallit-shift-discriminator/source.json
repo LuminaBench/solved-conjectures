@@ -1,0 +1,23 @@
+{
+  "title": "A Class of Exponential Sequences with Shift-Invariant Discriminators",
+  "target_id": "1702.00802#5",
+  "direction": "disprove",
+  "locator": "Haque and Shallit, The Fibonacci Quarterly 57 (2019), Section 5, printed p. 8, final two questions. The abstract and Section 1 on printed p. 3 define the discriminator and its shifts. The arXiv:1702.00802v1 preprint (2017) contains the same questions.",
+  "verbatim": "It is an open problem as to whether there are any sequences, other than those mentioned here, whose discriminators are shift-invariant. Furthermore, all sequences whose discriminators are known to be shift-invariant have discriminators with linear growth, but we do not know if this is true of all shift-invariant discriminators.",
+  "pdf_url": "https://www.fq.math.ca/Papers/57-1/haqueshallit11152018v2.pdf",
+  "pages": [
+    1,
+    6
+  ],
+  "examples": {},
+  "supporting_quotes": [
+    "We say that the discriminator of a sequence is shift-invariant if the discriminator for the sequence does not depend on the starting point of the sequence; that is, for all positive integers c, the discriminator of the sequence (s(n))n≥1 is the same as the discriminator of the shifted sequence (s(n+c))n≥0 .",
+    "Let m be a positive integer. If S is a set of integers that are pairwise incongruent modulo m, we say that m discriminates S. Now let s = (s(i))i≥0 be a sequence of distinct integers. For all integers n ≥ 1, we define Ds (n) to be the least positive integer m that discriminates the set {s(0), s(1), . . . , s(n − 1)}. The function Ds (n) is called the discriminator of the sequence s."
+  ],
+  "raw_object": {
+    "source_quote": "The discriminator of an integer sequence s = (s(i))i≥0 with distinct terms, in- troduced by Arnold, Benkoski, and McCabe in 1985, is the function Ds (n) that sends n to the least integer m such that the n values s(0), s(1), . . ., s(n − 1) are pairwise incongruent modulo m.",
+    "encoding": "The source object is a sequence of distinct integers indexed from zero. For every shift c and positive window length n, D n is the least positive modulus for which all n residues of the actual s values differ in pairs. A single D works for every shift. For each linear coefficient C and every lower cutoff N a larger length has D n greater than C times n. This superlinear example answers both final questions because the known families listed by the authors have linear discriminator growth.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}
