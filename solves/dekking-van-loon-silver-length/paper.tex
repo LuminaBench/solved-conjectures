@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{The lengths of standard and canonical silver-mean expansions}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Dekking and van Loon conjectured that two families of Pell--Lucas intervals describe where the lengths of standard and canonical representations in the silver base are constant. We determine both extreme exponents on every interval. The two families differ at the even-index Pell--Lucas endpoints, where the canonical exception shortens the whole part by one place.
+\end{abstract}
+\section*{Two digit systems}
+Write $s=1+\sqrt2$, $a=s^{-1}=\sqrt2-1$, and $P_0=P_1=2$, $P_{k+2}=2P_{k+1}+P_k$. A standard word has digits $0,1,2$ and contains neither $21$ nor $22$, including across the radix point. A canonical word uses $21$ at exponents $1,0$ whenever this is possible, with the usual constraints elsewhere. Remove exterior zero padding. For a positive integer $N$ write $L$ for the highest nonzero exponent and $r$ for the number of fractional places through the last nonzero digit, taking $r=0$ for an empty fractional part.
+\begin{theorem}
+In each system $(L,r)=(k,k+(k\bmod 2))$ exactly on the following intervals. The interval with index zero is $\{1,2\}$ in both systems. For $k\ge1$, the standard intervals are $[P_k,P_{k+1}]$ when $k$ is even and $(P_k,P_{k+1})$ when $k$ is odd. The canonical intervals are $(P_k,P_{k+1}]$ for every $k\ge1$. All intervals are understood in the positive integers.
+\end{theorem}
+These are the two interval families in the second conjecture of Section 7.3 of Dekking and van Loon~\cite{dvl}. The first conjecture of that section characterizes the integers admitting the exceptional pair~\cite{beatty}.
+
+\section*{The extremes of a standard word}
+For a standard word its leading term gives $s^L\le N$. The value after division by $s^{L+1}$ is a finite admissible fractional word. Every such word is strictly less than one: an initial digit at most one gives a value less than $2/s$, while an initial two forces a zero or the end of the word and gives a value less than $2/s+1/s^2=1$. Induction gives $N<s^{L+1}$. Existence also follows from the finite fractional expansion of every element of $\mathbb Z[\sqrt2]\cap[0,1)$~\cite{beatty}: choose $j$ with $N<s^j$, expand $N/s^j$, shift the radix point back and trim zeros.
+
+Suppose first that $r>0$. Shift the word $r$ places to obtain a whole word of value $Ns^r$. The conjugate $C=N(-a)^r$ is calculated by substituting $-a$ for $s$. For any finite whole word $-1<C<s$, by summing the negative odd or positive even geometric series with digits bounded by two. If its units digit is at most one then $C<1+a$, by applying the lower bound to the remaining word. The shifted word has a nonzero units digit, and its next digit is at most one. Thus
+\[
+                 a=1-a(1+a)<C<s .
+\]
+It follows that $r$ is even and $s^{r-1}<N<s^{r+1}$. When $r=0$, the conjugate of the whole word is $N$ itself, whence $1\le N<s$ and the same strict inequalities hold. Comparing these bounds with $s^L\le N<s^{L+1}$ gives $L\le r\le L+1$. Its even parity fixes $r$.
+
+Both $s$ and $-a$ satisfy $x^2=2x+1$, so $P_k=s^k+(-a)^k$. For $k\ge1$ the ceiling of $s^k$ is $P_k$ at even $k$ and $P_k+1$ at odd $k$. These thresholds give exactly the standard intervals in the theorem.
+
+\section*{Moving the even endpoints}
+Changing the units digit of an exceptional word from one to zero gives a standard word of value $N-1$. The digit two at exponent one preserves its highest place, and the fractional part is unchanged. The exceptional integers are exactly $2\lfloor n(s+1)\rfloor$ for $n\ge1$~\cite{beatty}. In particular all are even and at least six. At an exceptional integer the two extreme places of the canonical word therefore equal those of the standard word at its predecessor. Everywhere else the canonical word is standard.
+
+Every $P_m$ of positive even index is exceptional. Indeed, write $s^m=x+y\sqrt2$ with integers $x,y$. Then $P_m=2x$ and, on putting $n=x-y$, we obtain
+\[
+               n(s+1)-x=s(x-y\sqrt2)=s^{1-m}\in(0,1).
+\]
+Here $x>0$, hence $n>0$ and $x=\lfloor n(s+1)\rfloor$. On the other hand, all $P_m$ are even, so the odd-index standard transition $P_m+1$ is odd and cannot be exceptional. An exceptional integer elsewhere and its predecessor already have the same standard pair. Consequently precisely the positive even-index endpoints move to the interval on their left. This gives the stated canonical intervals. Adjacent intervals have different highest exponents and different total lengths, proving maximality.
+
+At the first differing endpoint, $6$ is $100.01$ in the standard system and $21.01$ in the canonical system. The formally checked statement covers both representations of every positive integer. A separate exact checker reconstructs 21,323 pairs, including neighborhoods of all Pell--Lucas thresholds through index 200.
+\begin{thebibliography}{9}
+\bibitem{dvl} F. M. Dekking and A. van Loon, \emph{On the representation of the natural numbers by powers of the golden mean}, The Fibonacci Quarterly \textbf{61} (2023), 105--118, \S7.3. \href{https://arxiv.org/abs/2111.07544v1}{arXiv:2111.07544v1} (2021).
+\bibitem{beatty} LuminaBench, \emph{Where the standard and canonical silver-mean expansions differ}, paper 113, 2026. \href{https://github.com/LuminaBench/solved-conjectures/tree/main/solves/dekking-van-loon-silver-mean}{Public proof and quadratic-ring lemmas}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,52 @@
+{
+  "title": "On the representation of the natural numbers by powers of the golden mean",
+  "target_id": "2111.07544#7.3(b)",
+  "direction": "prove",
+  "locator": "Second conjecture of Section 7.3 of arXiv:2111.07544v1 (2021), pp. 11–12. The journal edition retains it on p. 117, The Fibonacci Quarterly 61 (2023).",
+  "verbatim": "In the same way as in Section 4 we define the Pell-Lucas intervals and the canonical Pell-Lucas intervals : ΛP0 := {1, 2}, ΛP2n := [LP2n , LP2n+1 ] for n ≥ 1, ΛP2n+1 := [LP2n+1 + 1, LP2n+2 − 1] for n ≥ 0 ΓP0 := {1, 2}, ΓPn := [LPn + 1, LPn+1 ] for n ≥ 1 We conjecture that the ΛPn are the intervals of constant expansion length of the standard silver mean rep- resentation, and that the ΓPn are the intervals of constant expansion length of the canonical silver mean representation.",
+  "pdf_url": "https://arxiv.org/pdf/2111.07544v1",
+  "pages": [
+    4,
+    5,
+    10,
+    11,
+    12
+  ],
+  "examples": {
+    "silverValue": {
+      "assertion": "silverValue [1] [0]=1",
+      "published": "1 1·0 1·0",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "wholeDigits": {
+      "assertion": "wholeDigits [0,0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "fractionalDigits": {
+      "assertion": "fractionalDigits [0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "pellLucas": {
+      "assertion": "pellLucas 2 = 6",
+      "published": "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . .",
+      "locator": "The displayed Pell-Lucas sequence on page 11 starts 2, 2, 6, 14, 34."
+    }
+  },
+  "supporting_quotes": [
+    "We write β P (N ) for the standard expansion of N in base σ, and γ P (N ) for the canonical expansion of N in base σ. This time canonical means that the digits are ci = 0, 1 or 2, and that ci+1 ci = 21 or 22 is not allowed, except that c1 c0 = 21, as soon as this is possible.",
+    "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . ."
+  ],
+  "raw_object": {
+    "source_quote": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+    "encoding": "Two digit lists record finite ordinary or canonical silver-mean representations of each positive integer. Removing leading and trailing zero padding makes their lengths the published extreme nonzero positions. The canonical word uses the exceptional pair 21 at exponents 1 and 0 whenever possible. Interval membership is given directly by the printed Pell-Lucas inequalities. The two word lengths identify the exact maximal intervals for each system.",
+    "definitions": {
+      "silverValue": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "wholeDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "fractionalDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "pellLucas": "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . ."
+    },
+    "reductions_in_spec": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "original_authors": [
+    "Michel Dekking",
+    "Ad van Loon"
+  ],
+  "original_paper_title": "On the representation of the natural numbers by powers of the golden mean",
+  "source_id": "2111.07544",
+  "source_url": "https://arxiv.org/abs/2111.07544v1",
+  "source_version": "2111.07544v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "dekking-van-loon-silver-length",
+  "title": "The lengths of standard and canonical silver-mean expansions",
+  "short_title": "Silver-mean expansion lengths",
+  "source_location": "Second conjecture in §7.3, arXiv:2111.07544v1 (2021), pp. 11–12. The published journal version retains the conjecture on p. 117 of The Fibonacci Quarterly 61 (2023).",
+  "result_type": "Proof",
+  "plain_english_summary": "In base one plus the square root of two, consecutive integers often use the same number of places on each side of the radix point. This proof determines every interval of constant length for the standard digits and for the canonical digits.",
+  "statement_markdown": "On the proposed standard and canonical Pell–Lucas intervals of index k, the highest nonzero exponent is k and the fractional part uses k + (k mod 2) places. Every positive integer has both representations.",
+  "check_summary": "An independent exact checker reconstructs both digit words for 21,323 integers, including 1 through 20,000 and integers near Pell–Lucas thresholds up to index 200. It rejects a forbidden 22 and a deliberately merged boundary at 6.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}
