@@ -1,0 +1,30 @@
+{
+  "original_authors": [
+    "Francine Blanchet-Sadri",
+    "Kun Chen",
+    "Kenneth Hawes"
+  ],
+  "original_paper_title": "Dyck Words, Lattice Paths, and Abelian Borders",
+  "source_id": "1708.06461",
+  "source_url": "https://arxiv.org/abs/1708.06461v1",
+  "source_version": "1708.06461v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "blanchet-sadri-chen-hawes-abelian-borders",
+  "title": "Long minimal abelian borders in binary words with one hole",
+  "short_title": "Counting long abelian borders",
+  "source_location": "Conjecture 1, Section 6 of the AFL 2017 paper, printed p. 69. The expanded 2022 International Journal of Foundations of Computer Science edition retains all four clauses.",
+  "result_type": "Proof",
+  "plain_english_summary": "A binary word with one missing letter can have a prefix and suffix which can be filled and rearranged to match. This proof counts all words whose shortest such match omits only one or two positions. The answer is a count of isolated up steps in dispersed Dyck paths.",
+  "statement_markdown": "All four formulas of Blanchet-Sadri, Chen and Hawes’s Conjecture 1 hold for one-hole binary words and the isolated-ascent count A191386.",
+  "check_summary": "An independent program enumerates 2,818,044 one-hole words over lengths 3–15 and 18, computes their minimal borders from the possible one-counts, enumerates marked dispersed Dyck walks, and checks the separate walk recurrences.",
+  "driver_model": "gpt-6.2-astra",
+  "referee_model": "gemini-4-neon-high"
+}

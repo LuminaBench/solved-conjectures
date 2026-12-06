@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\renewcommand{\ttdefault}{lmr}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{v_p}
+\title{Long minimal abelian borders in binary words with one hole}
+\author{Luke Michael Ayre}
+\date{6 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.2-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We prove the four formulas of Blanchet-Sadri, Chen and Hawes for binary partial words with one hole whose shortest abelian border has length $n-1$ or $n-2$. The proof relates the possible completions of the two ends to a pair of finite walk counts. An endpoint identity for walks with a marked layer yields the same recurrence as the isolated-ascent statistic on dispersed Dyck paths.
+\end{abstract}
+\section*{Borders near the full length}
+In a binary partial word one letter is unspecified. Two factors form an abelian border if they are the prefix and suffix of the same positive proper length and can be completed to permutations of each other. Each factor may fill its own copy of the hole independently, including when the copies occupy the same position in the original word. Let $f(n,k)$ count one-hole words of length $n$ with minimal abelian border of length $k$. Let $a(n)$ count all ascents of length one in dispersed Dyck paths of length $n$, where steps are up, down, or horizontal at height zero.
+\begin{theorem}
+For odd $n\ge3$, $f(n,n-1)=a(n)$; for even $n\ge4$, $f(n,n-1)=2a(n-1)$. For odd $n\ge5$, $f(n,n-2)=2a(n-2)$; for even $n\ge6$, $f(n,n-2)=4a(n-3)$.
+\end{theorem}
+This gives all four cases of Conjecture 1 in the conference and expanded journal versions of \cite{bch}. For a factor $v$ write $l(v)$ for its number of known ones, $u(v)$ for that number plus its holes. Every integer in $[l(v),u(v)]$ occurs as a one-count in a completion. Thus equal-length factors are abelian compatible precisely when the intervals overlap.
+
+Split a word as $xwy$, with equally long ends $x,y$. Suppose the first letter is 0 and the last is 1. Put $g=l(y)-u(x)$. The ends form a short border if their intervals intersect. The complementary long border compares $xw$ and $wy$; their common factor adds its number of holes to the overlap allowance. Whenever $g\ge0$, excluding both borders is equivalent to $g>u(w)-l(w)$. Adding the next pair changes $g$ by at most one, so the required positive orientation persists at every admissible layer. Complementation supplies the opposite orientation.
+\section*{Counting the paired layers}
+For a shortest border of length $n-1$ both end letters are known and distinct. The single hole is internal. These conditions give the long border, since the possible counts of ones at the two ends are one apart. All remaining lengths are tested in complementary pairs. After the first pair put $h=g-1=0$. Before encountering the hole, each ordinary pair contributes a step $-1,0,0,1$ and must end at positive height. Once the hole is encountered the same four ordinary steps can end at height zero. At the layer with the hole, fixing its side leaves two possible changes, $0,-1$, and the new height may be zero.
+
+Let $b_k(h)$ count prefixes having $k$ additional pairs, all ordinary, and $m_k(h)$ those whose hole occurs on the left among those pairs. The initial values are $b_0(0)=1$ and all other entries zero. With negative-height terms set to zero, extension gives
+\begin{align*}
+ b_{k+1}(h)&=b_k(h-1)+2b_k(h)+b_k(h+1) &&(h>0),\\
+ b_{k+1}(0)&=0,\\
+ m_{k+1}(h)&=m_k(h-1)+2m_k(h)+m_k(h+1)+b_k(h)+b_k(h+1).
+\end{align*}
+Both choices of side have the same counts. Write $T_k(h)=\sum_{j>h}b_k(j)$. Then $T_{k+1}(h)=4T_k(h)+b_k(h)-b_k(h+1)$. Substituting in the displayed recurrences and using $T_k(h)-T_k(h+1)=b_k(h+1)$ proves by induction that $m_k(h)=(h+1)T_k(h)$. It also covers $h=0$, where the missing negative term is zero. Put $B_k=\sum_h b_k(h)$ and $M_k=\sum_h m_k(h)$. Summing the marked recurrence and using $m_k(0)=B_k-b_k(0)$ gives
+\[
+ M_0=0,\qquad M_{k+1}=4M_k+B_k .
+\]
+Here $B_0=1$ and $B_{k+1}=\binom{2k+1}{k+1}$. Indeed Pascal's identity gives
+$b_{k+1}(h+1)=\binom{2k}{k+h}-\binom{2k}{k+h+2}$ by induction, with binomial coefficients zero beyond the last column. Summing telescopes. Accounting for the two orientations, two hole sides, and the odd-length central letter gives
+\[
+ f(2k+2,2k+1)=4M_k\ (k\ge1),\quad f(2k+3,2k+2)=2B_k+8M_k.
+\]
+In the second identity an unpaired central hole contributes $2B_k$; when the hole is paired the central bit has two choices.
+
+\section*{Isolated ascents}
+Write $P_t(h)$ for the number of legal paths from height $h$ to zero in $t$ steps. There is an up step and exactly one alternative at each height, down when $h>0$ and horizontal at zero. Thus $P_{t+1}(h)=P_t(h+1)+P_t(\max(0,h-1))$. The initial values are $P_0(h)=[h=0]$. Pascal's identity now gives $P_t(h)=\binom{t}{\lfloor(t-h)/2\rfloor}$ for $h\le t$, and zero above $t$. At height zero the odd-row middle entries coincide.
+
+Let $G_t(h)$ count marked isolated ascents on these paths with no preceding up step. An isolated initial ascent must be an adjacent up--down pair, so forbidding that initial mark subtracts $P_{t-2}(h)$ for $t\ge2$. Splitting at the first step and applying the recurrence for $P$ gives $G_2(h)=P_0(h)$ and, writing $d=\max(0,h-1)$,
+\[
+ G_{t+3}(h)=G_{t+2}(h+1)+G_{t+2}(d)+P_t(d).
+\]
+To solve at the origin set $J_t(h)=2G_{t+2}(h)-(t+1+h)P_t(h)$. Substitution gives $J_{t+1}(h)=J_t(h+1)+J_t(d)+[h=0]P_t(0)$. Initially $J_0=P_0$. Subtracting the equations at adjacent heights proves $J_t(h)-J_t(h+1)=P_t(h)$ inductively. At zero, $J_{t+1}(0)=2J_t(0)$. Consequently
+\[
+ 2a(t+2)=(t+1)\binom{t}{\lfloor t/2\rfloor}+2^t .
+\]
+This also recovers the known isolated-ascent formula~\cite{kangro}. The binomial identities $\binom{2k+2}{k+1}=2\binom{2k+1}{k+1}$ and $(2k+1)\binom{2k}{k}=(k+1)\binom{2k+1}{k+1}$ give $a(2k+1)=2M_k$ and $a(2k)=M_k$ by induction. Substitution proves the two $n-1$ cases.
+
+Finally, suppose the shortest border has length $n-2$, $n\ge5$. Comparing the two disjoint length-two ends, the hole must be in their common middle: otherwise compatibility of the length-$(n-2)$ factors would imply length-two compatibility. The first and last bits differ. The one-count difference across the two ends is nonzero and has magnitude at most one. Hence the second and penultimate bits agree. Delete them. Every length $j+1$ comparison, $1\le j\le n-3$, then becomes exactly the shorter word's length-$j$ comparison after cancelling one equal known bit on each side. The length-one ends stay distinct. Insertion of either equal pair is the inverse, so $f(n,n-2)=2f(n-2,n-3)$, proving both remaining cases.
+\begin{thebibliography}{9}
+\bibitem{bch} F. Blanchet-Sadri, K. Chen and K. Hawes, \emph{Dyck Words, Lattice Paths, and Abelian Borders}, International Journal of Foundations of Computer Science \textbf{33} (2022), 203--226, \S6. \href{https://doi.org/10.1142/S0129054122410027}{Journal version}; \href{https://arxiv.org/abs/1708.06461v1}{2017 conference version}.
+\bibitem{kangro} K. Kangro, M. Pourmoradnasseri and D. O. Theis, \emph{Short note on the number of 1-ascents in dispersed Dyck paths}. \href{https://arxiv.org/abs/1603.01422}{arXiv:1603.01422}.
+\end{thebibliography}
+\end{document}
