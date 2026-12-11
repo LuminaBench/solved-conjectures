@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Five families of Young graphs isomorphic to $Y(11,7)$}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\st}{[[0,0]]}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A $(g,k)$ reverse multiple is a number whose base-$g$ digits reversed give $k$ times the number. Young and Sloane encode all of them in a directed graph $H(g,k)$ on pairs of carries, and Kendrick's Young graph $Y(g,k)$ is the part of $H(g,k)$ that leads to a pivot node. Conjecture~2 of Kendrick (arXiv:1410.0106, 2014) states that for every $n\ge0$ the Young graphs $Y(2(n+2)(n+3)-1,\,2(n+2)^2-1)$, $Y(23+20n,\,13+12n)$, $Y(23+15n,\,17+10n)$, $Y(26+12n,\,10+4n)$ and $Y(11+6n,\,7+3n)$ are all isomorphic to $Y(11,7)$. We prove it. In each family, $H(g,k)$ is an explicit graph on five nodes with nine edges, whose coordinates and labels are polynomials in $n$. In four families an identity $\mu k+1=\nu g$ determines the second digit modulo $g$. In the fifth, $g$ and $k$ are both even and $3k-g=4$ plays the same role. The statement verified in Lean~4 with Mathlib is the isomorphism with $Y(11,7)$ together with the node count $5$, for all five families and all $n\ge0$.
+\end{abstract}
+
+\section*{Setting and statement}
+We follow Section~2 of Kendrick [arXiv:1410.0106v3]. Fix integers $2\le k<g$. The carries $r_i$ and digits $a_i$ of a $(g,k)$ reverse multiple satisfy the pairs of equations~(2) of the source. In graph form: from a node $[p,q]$ there is an edge with label $(A,a)$ to the node $[s,t]$ if and only if $0\le A,a\le g-1$, $0\le s,t\le k-1$ and
+\[
+\text{(E1)}\quad k\,a+q=A+t\,g,\qquad\qquad \text{(E2)}\quad k\,A+s=a+p\,g .
+\]
+There is a separate starting node $\st$. It behaves as $p=q=0$, but its edges must have $A\ne0$ and $a\ne0$ (``no edges leading from the starting node can have labels with 0s''), and no edge ends at it. $H(g,k)$ is the graph of all nodes reachable from $\st$. An \emph{even pivot node} is a node $[x,x]$. An \emph{odd pivot node} is a node $[r,s]$ that is a direct predecessor of $[s,r]$, self-loops included. The starting node is not a pivot. The Young graph $Y(g,k)$ is obtained from $H(g,k)$ by ``removing \ldots\ all nodes that are not pivot nodes and that do not precede any pivot nodes'' (Definition~3). We read ``precede'' as ``has a directed path to'', the source's usage on page~5 (``all nodes in the graph precede both [0, 0] and [8, 8]'' of $Y(10,9)$). Two Young graphs are isomorphic if there is a bijection between their nodes that is an isomorphism of the underlying directed graphs and maps even pivots to even pivots and odd pivots to odd pivots, in both directions (Definition~4). Edge labels play no role in the isomorphism.
+
+\medskip
+\noindent\textbf{Conjecture~2 of the source} (page~21). \emph{For all $n\ge0$, the Young graphs $Y(2(n+2)(n+3)-1,2(n+2)^2-1)$, $Y(23+20n,13+12n)$, $Y(23+15n,17+10n)$, $Y(26+12n,10+4n)$, and $Y(11+6n,7+3n)$ are all isomorphic to $Y(11,7)$.}
+
+\medskip
+\noindent We name the families and a node $P=[p_1,q_1]$ in each, and write $R=[k-1,k-1]$, $P'=[q_1,p_1]$, $O=[0,0]$:
+\[
+\begin{array}{llllll}
+ & g & k & P=[p_1,q_1] & \text{identity} \\\hline
+F_q & 2n^2+10n+11 & 2n^2+8n+7 & [n+1,\ 2n^2+7n+5] & (n+3)k+1=(n+2)g\\
+F_a & 20n+23 & 12n+13 & [3n+3,\ 9n+9] & (5n+7)k+1=(3n+4)g\\
+F_b & 15n+23 & 10n+17 & [2n+2,\ 8n+14] & (3n+4)k+1=(2n+3)g\\
+F_c & 12n+26 & 4n+10 & [n+1,\ 3n+8] & 3k-g=4\\
+F_d & 6n+11 & 3n+7 & [n+1,\ 2n+5] & (2n+3)k+1=(n+2)g
+\end{array}
+\]
+Here $2(n+2)(n+3)-1=2n^2+10n+11$ and $2(n+2)^2-1=2n^2+8n+7$. In every family $2\le k<g<3k$ and $0<p_1<q_1<k-1$, so $\st,P,P',R,O$ are five distinct nodes with coordinates in $[0,k-1]$. At $n=0$, $F_q$ and $F_d$ are $(g,k)=(11,7)$ and $P=[1,5]$.
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For every $n\ge0$ and each family, $H(g,k)$ has exactly the five nodes $\st,P,P',R,O$ and exactly the nine edges}
+\[
+\st\to P,\quad P\to P',\quad P\to R,\quad P'\to O,\quad P'\to P,\quad R\to P',\quad R\to R,\quad O\to O,\quad O\to P,
+\]
+\emph{each with exactly one label $(A,a)$, as follows ($O\to O$ has label $(0,0)$ and $O\to P$ has the label of $\st\to P$):}
+\[
+\begin{array}{lllll}
+ & \st\to P & P\to P' & P\to R & P'\to O\\\hline
+F_q & (1,\,2n^2{+}9n{+}8) & (n{+}1)^{\times2} & (n{+}2,\,2n^2{+}10n{+}9) & (2n^2{+}9n{+}8,\,1)\\
+F_a & (1,\,15n{+}16) & (5n{+}5)^{\times2} & (5n{+}6,\,20n{+}21) & (15n{+}16,\,1)\\
+F_b & (1,\,12n{+}19) & (3n{+}2)^{\times2} & (3n{+}3,\,15n{+}21) & (12n{+}19,\,1)\\
+F_c & (2,\,9n{+}21) & (3n{+}2)^{\times2} & (3n{+}4,\,12n{+}23) & (9n{+}21,\,2)\\
+F_d & (1,\,4n{+}8) & (2n{+}1)^{\times2} & (2n{+}2,\,6n{+}9) & (4n{+}8,\,1)
+\end{array}
+\]
+\[
+\begin{array}{llll}
+ & P'\to P & R\to P' & R\to R\\\hline
+F_q & (2n^2{+}9n{+}9)^{\times2} & (2n^2{+}10n{+}9,\,n{+}2) & (2n^2{+}10n{+}10)^{\times2}\\
+F_a & (15n{+}17)^{\times2} & (20n{+}21,\,5n{+}6) & (20n{+}22)^{\times2}\\
+F_b & (12n{+}20)^{\times2} & (15n{+}21,\,3n{+}3) & (15n{+}22)^{\times2}\\
+F_c & (9n{+}23)^{\times2} & (12n{+}23,\,3n{+}4) & (12n{+}25)^{\times2}\\
+F_d & (4n{+}9)^{\times2} & (6n{+}9,\,2n{+}2) & (6n{+}10)^{\times2}
+\end{array}
+\]
+\emph{($x^{\times2}$ means the label $(x,x)$.) The even pivots are $R,O$ and the odd pivots are $P,P',R,O$. Every node has a path to $O$, so $Y(g,k)=H(g,k)$ has 5 nodes, and the map $\st,P,P',R,O\mapsto\st,[1,5],[5,1],[6,6],[0,0]$ is an isomorphism of Young graphs from $Y(g,k)$ onto $Y(11,7)$.}
+
+\medskip
+The table has the reversal symmetry of equations~(2): $[p,q]\to[s,t]$ with label $(A,a)$ if and only if $[t,s]\to[q,p]$ with label $(a,A)$ (swap (E1) and (E2)). The Lean theorem states the consequences that Conjecture~2 asks for. For every $n\ge0$ and each family: (i) $2\le k<g$; (ii) there is a bijection between the nodes of $Y(g,k)$ and of $Y(11,7)$ under which edges, even pivots and odd pivots correspond in both directions; (iii) $Y(g,k)$ has exactly 5 nodes. In the Lean encoding a node is an element of $\mathrm{Option}(\mathbb N\times\mathbb N)$, with \texttt{none} the starting node. There is an edge $x\to[s,t]$ if \emph{some} label $(A,a)$ satisfies the conditions above, so labels are existentially quantified, as in Definition~4. No information is lost: between two given nodes there is at most one label. Indeed, if $(A,a)$ and $(A',a')$ both label $[p,q]\to[s,t]$, then (E1) and (E2) give $k(a-a')=A-A'$ and $k(A-A')=a-a'$, so $k^2(a-a')=a-a'$; since $k\ge2$, $a=a'$ and then $A=A'$.
+
+\section*{Proof}
+Let $[p,q]\to[s,t]$ be an edge with label $(A,a)$ (for the starting node, $p=q=0$).
+
+\emph{Window.} From (E2), $kA=a+pg-s$ with $0\le a\le g-1$ and $0\le s\le k-1$, so $pg-k<kA<pg+g$. Since $g<3k$, at most four consecutive values of $A$ are possible. In each case below the lowest one, $A_0$, is a polynomial in $n$ with $kA_0\le pg$, and the window has width $w\le4$ with $pg+g\le k(A_0+w)$. (These are the hypotheses of the Lean lemma \texttt{window}.)
+
+\emph{The second digit (families $F_q,F_a,F_b,F_d$).} Multiply (E1) by $\mu$ and use $\mu k=\nu g-1$: $\nu g a-a+\mu q=\mu A+\mu t g$, so
+\[
+a\equiv\mu\,(q-A)\pmod g .
+\]
+So each candidate $A$ determines $a$ in $[0,g-1]$ (Lean lemma \texttt{aval}). Then $s=a+pg-kA$ must lie in $[0,k-1]$, and $t=(ka+q-A)/g$ must be an integer in $[0,k-1]$. Equivalently, eliminating $a$ gives $ks+q+(k^2-1)A=g(t+kp)$, so $A$ also fixes $s$ modulo $g$. The candidates are the same in the four families, in terms of the labels in the table:
+\begin{itemize}
+\item at $\st$ and at $O$: $A\in\{0,1\}$; $A=0$ gives $(a,s,t)=(0,0,0)$, the self-loop of $O$, and is forbidden at $\st$; $A=1$ gives the edge to $P$;
+\item at $P$: $A\in\{c,c+1,c+2\}$ with $c$ the first label of $P\to P'$; the first two give $P'$ and $R$, and for $c+2$ the forced $s$ is $\ge k$;
+\item at $P'$: $A\in\{b-1,b,b+1\}$ with $(1,b)$ the label of $\st\to P$; for $b-1$ the forced $s$ is $\ge k$, and $b$, $b+1$ give $O$ and $P$;
+\item at $R$: two values of $A$, giving $P'$ and $R$.
+\end{itemize}
+Each of these is a polynomial identity or a polynomial inequality valid for all $n\ge0$. For example, in $F_d$ at $P=[n+1,2n+5]$ with $A=2n+1$: $a\equiv(2n+3)\cdot4=8n+12\equiv2n+1$, then $s=(2n+1)+(n+1)(6n+11)-(3n+7)(2n+1)=2n+5$ and $t=\bigl((3n+7)(2n+1)+4\bigr)/(6n+11)=n+1$, so the edge goes to $P'$ with label $(2n+1,2n+1)$.
+
+\emph{The family $F_c$.} Here $g=2(6n+13)$ and $k=2(2n+5)$ are even, so $k$ is not invertible modulo $g$, and the Lean proof uses $3k=g+4$ instead. Multiplying (E1) and (E2) by $3$ gives
+\[
+4a-3A+3q=g\,X,\quad X=3t-a;\qquad 4A-3a+3s=g\,Y,\quad Y=3p-A,
+\]
+and the bounds on $a,A,q,s$ give $|X|,|Y|<7$. For each of the finitely many pairs $(X,Y)$, the equations are linear in $(A,a,s,t)$ with coefficients linear in $n$, and at each node they either determine an edge of the table or are contradictory. In terms of the window: (E1) gives $q-A=tg-ka$, which is even, so only the candidates $A\equiv q\pmod 2$ survive. Since $\gcd(k,g)=2$ and $2k\le g$, each surviving $A$ fixes $s$ modulo $g/2>k-1$. The window then leaves $A\in\{0,2\}$ at $\st$ and $O$ ($A=0$ forbidden at $\st$), $\{3n+2,3n+4\}$ at $P$, $\{9n+21,9n+23\}$ at $P'$ and $\{12n+23,12n+25\}$ at $R$, each giving one edge of the table.
+
+\emph{Closure, reachability and pivots.} In every family the successors found are among the five nodes, so the set is closed, and all are reached: $\st\to P\to P'\to O$ and $P\to R$. The diagonal nodes are $R$ and $O$; the reversed pairs are $P\to P'$, $P'\to P$ and the self-loops of $R$ and $O$, so $P,P',R,O$ are odd pivots. Every node reaches $O$, so nothing is removed and $Y(g,k)=H(g,k)$ has five nodes.
+
+\emph{Isomorphism.} The successor lists and pivot flags are the same in all five families and for all $n$. At $n=0$, $F_d$ (and $F_q$) is $Y(11,7)$ itself, with $P=[1,5]$, $P'=[5,1]$, $R=[6,6]$. Hence the map $\st,P,P',R,O\mapsto\st,[1,5],[5,1],[6,6],[0,0]$ preserves edges, non-edges and both pivot classes. $\square$
+
+\section*{Remarks on the source}
+The conjecture is Conjecture~2 in arXiv v3 (page~21), Conjecture~3 in v1 (page~20) and v2 (page~18), and Conjecture~38 in the version of record, J.~Integer Sequences 18 (2015), Article 15.9.7 (page~25), always with the same five families and range $n\ge0$. v1 and v2 write the range in Definition~1 as $2\le k\le g$; v3 and the journal version have $2\le k<g$, which holds here. The formal statement uses the path reading of ``precede''. Kendrick's other conjectures in the same section are not addressed here.
+
+\section*{Prior work}
+Young graphs were introduced by Young (1992) and developed by Sloane (``2178 And All That'', Fibonacci Quart.\ 52 (2014)), whose isomorphism conjectures on 1089 graphs and complete graphs Kendrick proved in the source. Holt's papers on palintiples and permutiples (Integers 16 (2016) A27, Integers 17 (2017) A20, and arXiv:1410.2356, 1702.04760, 2312.02056, 2411.10859, 2504.17158, 2505.11414) and later work citing the source (Almirantis and Li, arXiv:2410.11784; Panraksa, arXiv:2609.22290) use or cite Young graphs but do not treat these families. The OEIS entries that cite the source (A001232, A008918, A008919, A031877, A169824) concern base-10 reverse multiples. We found no proof or refutation in arXiv, zbMATH, Semantic Scholar or the OEIS.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states (i)--(iii) above for every natural $n$ and each of the five families, with $2(n+2)(n+3)-1$ and $2(n+2)^2-1$ written with natural-number subtraction. The edge relation is \texttt{Step}: there are $p,q,s,t,A,a$ with $x=[p,q]$, or $x$ the starting node with $p=q=0$, $A\ne0$, $a\ne0$, and $y=[s,t]$, $A<g$, $a<g$, $s<k$, $t<k$, (E1) and (E2). $H$ is the reflexive-transitive closure of \texttt{Step} from the starting node, and $Y$ keeps the nodes of $H$ that are pivots or have a \texttt{Relation.TransGen} path to a pivot. The isomorphism is an \texttt{Equiv} between the node subtypes, with ``iff'' conditions for edges and both pivot classes, and the node count is \texttt{Nat.card}. The proof, in the namespace \texttt{YoungGraph} with $m=n$, consists of:
+\begin{itemize}
+\item \texttt{Step}, \texttt{step\_some}, \texttt{step\_none}, \texttt{EvenPivot}, \texttt{OddPivot}, \texttt{InH}, \texttt{InY}, \texttt{not\_even\_none}, \texttt{even\_some}, \texttt{odd\_some}: the definitions;
+\item \texttt{window}, \texttt{aval}, \texttt{eq\_of\_sub\_eq\_mul}, \texttt{bound\_of\_mul}: the window for $A$, the second digit from $\mu k+1=\nu g$, and the bound $|X|,|Y|<7$;
+\item \texttt{IsModel}, \texttt{IsGood}, \texttt{IsModel.step\_nn}, \texttt{IsModel.odd\_node}, \newline\texttt{IsModel.inH\_iff}, \texttt{IsModel.inY\_iff}, \texttt{IsModel.equiv}, \texttt{iso\_of\_models}, \texttt{card\_of\_model}: a symbolic graph on a finite type \texttt{Nd} whose successor lists match \texttt{Step} exactly and whose pivot flags match the definitions determines $Y$, its size and its isomorphism type;
+\item \texttt{Nd}, \texttt{succs}, \texttt{evenB}, \texttt{oddB}, \texttt{good}: the five symbols $n_0,\dots,n_4=\st,P,P',R,O$, their successors and pivot flags;
+\item \texttt{nodeT}, \texttt{arT\_0}--\texttt{arT\_4}, \texttt{scT\_0}--\texttt{scT\_4}, \texttt{modelT}: the instance $Y(11,7)$;
+\item \texttt{nodeFq}, \texttt{nodeFa}, \texttt{nodeFb}, \texttt{nodeFd} with \texttt{arF*\_i}, \texttt{scF*\_i}, \texttt{modelF*}: the families $F_q,F_a,F_b,F_d$ (window and \texttt{aval}); \texttt{nodeFc}, \texttt{arFc\_i}, \texttt{scFc\_i}, \texttt{modelFc}: the family $F_c$ (multiplication by 3, \texttt{interval\_cases} and \texttt{omega});
+\item \texttt{mainFq}, \dots, \texttt{mainFd}, \texttt{result}.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; \texttt{native\_decide} is not used.
+
+\section*{Source and reproduction}
+L.~H.~Kendrick, \emph{Young Graphs: 1089 et al.}, Conjecture~2, physical page~21 of \href{https://arxiv.org/abs/1410.0106v3}{arXiv:1410.0106v3} (definitions on pages~3--8). The independent Python checker uses exact integer arithmetic. It computes $H(g,k)$ from equations~(2) by brute force over all digit pairs for small $n$ ($n\le14$ to $n\le30$, by family) and over the exact window of $A$ (the same equations, no other shortcut) up to $n=150$ for $F_q$ and $n=500$ to $800$ for the linear families. It checks the following:
+\begin{itemize}
+\item the nodes, the nine edges and their unique labels against the table;
+\item on every edge, $ks+q+(k^2-1)A=g(t+kp)$ and the window; $a\equiv\mu(q-A)\pmod g$ in $F_q,F_a,F_b,F_d$; in $F_c$ the two identities with $|X|,|Y|<7$ and $q+A$ even;
+\item the reversal symmetry of the table, the pivot classes and the node count 5;
+\item that the map onto $Y(11,7)$, itself computed by brute force, preserves edges and both pivot classes, and an independent backtracking isomorphism search whenever brute force is used.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
