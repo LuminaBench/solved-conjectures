@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The Young graphs $Y(n^2-1,\,n^2-n-1)$ are all isomorphic to $Y(8,5)$}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\st}{[[0,0]]}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A $(g,k)$ reverse multiple is a number whose base-$g$ digits reversed give $k$ times the number. Young and Sloane encode all of them in a directed graph $H(g,k)$ on pairs of carries, and Kendrick's Young graph $Y(g,k)$ is the part of $H(g,k)$ that leads to a pivot node. Conjecture~3 of Kendrick (arXiv:1410.0106, 2014) states that $Y(n^2-1,n^2-n-1)$ is isomorphic to $Y(8,5)$ for every $n\ge3$. We prove it. For $g=n^2-1$ and $k=n^2-n-1$, the two carry equations combine to $s-nq=g(p-nt-A+(n-1)a)$, so the first carry of every successor of a node $[p,q]$ is $nq\bmod g$; and since $g<2k$, at most two digit values remain. Working through nine nodes gives an explicit graph with 17 edges whose node values are polynomials in $n$. It is the same for every $n\ge3$, and at $n=3$ it is $Y(8,5)$. The statement verified in Lean~4 with Mathlib is the isomorphism together with the node count $9$. It also covers the stricter reading of ``precede'' in Kendrick's definition, under which the isomorphism still holds and $Y$ has $8$ nodes.
+\end{abstract}
+
+\section*{Setting and statement}
+We follow Section~2 of Kendrick [arXiv:1410.0106v3]. Fix integers $2\le k<g$. The carries $r_i$ and digits $a_i$ of a $(g,k)$ reverse multiple satisfy the pairs of equations~(2) of the source. In graph form: from a node $[p,q]$ there is an edge with label $(A,a)$ to the node $[s,t]$ if and only if $0\le A,a\le g-1$, $0\le s,t\le k-1$ and
+\[
+\text{(E1)}\quad k\,a+q=A+t\,g,\qquad\qquad \text{(E2)}\quad k\,A+s=a+p\,g .
+\]
+There is a separate starting node $\st$. It behaves as $p=q=0$, but its edges must have $A\ne0$ and $a\ne0$ (``no edges leading from the starting node can have labels with 0s''), and no edge ends at it. $H(g,k)$ is the graph of all nodes reachable from $\st$. An \emph{even pivot node} is a node $[x,x]$. An \emph{odd pivot node} is a node $[r,s]$ that is a direct predecessor of $[s,r]$, self-loops included. The starting node is not a pivot. The Young graph $Y(g,k)$ is obtained from $H(g,k)$ by ``removing \ldots\ all nodes that are not pivot nodes and that do not precede any pivot nodes'' (Definition~3). Two Young graphs are isomorphic if there is a bijection between their nodes that is an isomorphism of the underlying directed graphs and maps even pivots to even pivots and odd pivots to odd pivots, in both directions (Definition~4). Edge labels play no role in the isomorphism.
+
+The source uses ``precede'' in the sense of ``has a directed path to'': on page~5 it says of $Y(10,9)$ that ``all nodes in the graph precede both [0, 0] and [8, 8]'', which includes nodes that reach these pivots only through other nodes. We prove the result for this reading and also for the stricter reading ``is a direct predecessor of''.
+
+\medskip
+\noindent\textbf{Conjecture~3 of the source} (page~21). \emph{For all $n\ge3$, $Y(n^2-1,n^2-n-1)\cong Y(8,5)$.}
+
+\medskip
+\noindent Throughout, $n\ge3$, $g=n^2-1$, $k=n^2-n-1$, and
+\[
+u=n-2,\qquad v=n(n-2),\qquad w=n^2-n-2=k-1 .
+\]
+Then $1\le u<v<w<k<g$, $k+n=g$, $n^2=g+1$ and $g<2k$ (since $2k-g=n^2-2n-1\ge2$). For $n=3$, $(g,k)=(8,5)$ and $(u,v,w)=(1,3,4)$.
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For every $n\ge3$, $H(g,k)$ has exactly the nine nodes $\st$, $[0,0]$, $[0,v]$, $[v,0]$, $[v,v]$, $[u,u]$, $[u,w]$, $[w,u]$, $[w,w]$, and exactly the following 17 edges, each with exactly one label $(A,a)$:}
+\[
+\begin{array}{lll}
+\st\to[0,v]\ (1,k) & & \\
+{}[0,0]\to[0,0]\ (0,0) & [0,0]\to[0,v]\ (1,k) & \\
+{}[0,v]\to[u,u]\ (0,u) & [0,v]\to[u,w]\ (1,n^2-3) & \\
+{}[v,0]\to[0,0]\ (k,1) & [v,0]\to[0,v]\ (k+1,k+1) & \\
+{}[v,v]\to[u,u]\ (k,n-1) & [v,v]\to[u,w]\ (k+1,g-1) & \\
+{}[w,w]\to[w,w]\ (g-1,g-1) & [w,w]\to[w,u]\ (g-2,n-1) & \\
+{}[w,u]\to[v,0]\ (g-2,1) & [w,u]\to[v,v]\ (g-1,n^2-n) & \\
+{}[u,w]\to[w,u]\ (u,u) & [u,w]\to[w,w]\ (u+1,n^2-3) & \\
+{}[u,u]\to[v,0]\ (u,0) & [u,u]\to[v,v]\ (u+1,k). &
+\end{array}
+\]
+\emph{The even pivots are $[0,0],[u,u],[v,v],[w,w]$ and the odd pivots are $[0,0],[v,0],[w,w],[u,w]$. Under the path reading of ``precede'', $Y(g,k)=H(g,k)$ has 9 nodes; under the direct-predecessor reading, only $\st$ is removed and $Y(g,k)$ has 8 nodes. Under either reading, renaming $0,u,v,w$ to $0,1,3,4$ is an isomorphism of Young graphs from $Y(g,k)$ onto $Y(8,5)$.}
+
+\medskip
+The Lean theorem states the consequences that Conjecture~3 asks for. For every $n\ge3$: (i) $2\le k<g$; (ii) there is a bijection between the nodes of $Y(g,k)$ and of $Y(8,5)$ under which edges, even pivots and odd pivots correspond in both directions; (iii) $Y(g,k)$ has exactly 9 nodes; (iv) the same isomorphism statement under the direct-predecessor reading; (v) exactly 8 nodes under that reading. In the Lean encoding a node is an element of $\mathrm{Option}(\mathbb N\times\mathbb N)$, with \texttt{none} the starting node. There is an edge $x\to[s,t]$ if \emph{some} label $(A,a)$ satisfies the conditions above, so labels are existentially quantified, as in Definition~4. No information is lost: between two given nodes there is at most one label. Indeed, if $(A,a)$ and $(A',a')$ both label $[p,q]\to[s,t]$, then (E1) and (E2) give $k(a-a')=A-A'$ and $k(A-A')=a-a'$, so $k^2(a-a')=a-a'$; since $k\ge2$, $a=a'$ and then $A=A'$.
+
+\section*{Proof}
+\emph{Key congruence.} Let $[p,q]\to[s,t]$ be an edge with label $(A,a)$ (for the starting node, $p=q=0$). Subtract $n$ times (E1) from (E2) and use $k=g-n$ and $n^2=g+1$:
+\[
+s-nq=g\,\bigl(p-nt-A+(n-1)a\bigr).
+\]
+Since $0\le s\le k-1<g$, this says $s=nq\bmod g$. So all successors of $[p,q]$ have the same first coordinate $s_0$, the remainder of $nq$ modulo $g$. With $nu=v$, $nv=ug+u$ and $nw=(n-2)g+w$, the remainder is $0,u,v,w$ for $q=0,v,u,w$ respectively.
+
+\emph{Two-value window.} Given $s=s_0$, (E2) gives $a=kA+s_0-pg$, and $0\le a\le g-1$ means $pg\le kA+s_0\le pg+g-1$. This interval contains $g<2k$ integers, so at most two consecutive values $A_0$, $A_0+1$ of $A$ are possible. Concretely, it suffices to check $kA_0+s_0<pg+k$, which excludes $A\le A_0-1$, and $pg+g\le k(A_0+2)+s_0$, which excludes $A\ge A_0+2$. For each remaining $A$, $a=kA+s_0-pg$ and (E1) forces $t=(ka+q-A)/g$. It remains to check $0\le A,a\le g-1$ and $0\le t\le k-1$.
+
+\emph{Node by node.} The following table gives, for each node, the window $\{A_0,A_0+1\}$ and the resulting $(a,t)$. Every entry is a polynomial in $n$; every equation is a polynomial identity and every inequality holds for $n\ge3$.
+\[
+\begin{array}{lcccc}
+\text{node }[p,q] & s_0 & A_0 & (a,t)\text{ for }A=A_0 & (a,t)\text{ for }A=A_0+1\\\hline
+[0,0] & 0 & 0 & (0,0) & (k,v)\\
+{}[0,v] & u & 0 & (u,u) & (k+u,w)\\
+{}[v,0] & 0 & k & (1,0) & (k+1,v)\\
+{}[v,v] & u & k & (n-1,u) & (g-1,w)\\
+{}[w,w] & w & g-2 & (n-1,u) & (g-1,w)\\
+{}[w,u] & v & g-2 & (1,0) & (k+1,v)\\
+{}[u,w] & w & u & (u,u) & (k+u,w)\\
+{}[u,u] & v & u & (0,0) & (k,v)
+\end{array}
+\]
+For the starting node the window is that of $[0,0]$, and $A=0$ is excluded by the rule on zero labels, leaving $A=1$, $a=k$, $t=v$. Note $k+u=n^2-3$ and $k+1=n^2-n$. As samples of the identities: for $[v,0]$, $k^2=vg+1$, so $A=k$ gives $a=k^2-vg=1$ and $t=(k-k)/g=0$; for $[w,w]$, $A=g-2$ gives $a=k(g-2)+w-wg=g-1-k=n-1$ and $t=(k(n-1)+w-g+2)/g=u$; for $[u,u]$, $ku+v=ug$, so $A=u$ gives $a=0$, $t=0$. The two window inequalities hold in every row; for example for $[v,0]$, $k(k-1)<vg$ and $vg+g\le k(k+2)$, and for $[w,w]$ the first is equivalent to $g-1<2k$ and the second to $w\ge0$.
+
+\emph{Closure and reachability.} Every successor in the table is one of the nine nodes, so the set is closed. All nine are reachable: $\st\to[0,v]\to[u,u]\to[v,0]\to[0,0]$, $[0,v]\to[u,w]\to[w,w]\to[w,u]$, and $[u,u]\to[v,v]$. Hence $H(g,k)$ is exactly the graph of the Theorem. The nine nodes are distinct because $0<u<v<w$.
+
+\emph{Pivots and the two readings.} The even pivots are the diagonal nodes $[0,0],[u,u],[v,v],[w,w]$. Reading off the edges, $[r,s]\to[s,r]$ holds exactly for $[0,0]$, $[v,0]$ (to $[0,v]$), $[w,w]$ and $[u,w]$ (to $[w,u]$). Every node has a path to $[0,0]$, so under the path reading nothing is removed. Under the direct-predecessor reading a node survives if it is a pivot or has an edge to a pivot. This holds for $[0,v]$ (edge to $[u,u]$) and $[w,u]$ (edge to $[v,v]$), and every other non-start node is a pivot. The starting node's only successor $[0,v]$ is not a pivot, so it is removed.
+
+\emph{Isomorphism.} The table, the pivot classes and the pruning are expressed in the symbols $0,u,v,w$ alone, independently of $n$. For $n=3$ they describe $Y(8,5)$. The renaming $0,u,v,w\mapsto0,1,3,4$ (and $\st\mapsto\st$) is a bijection of nodes because $0<u<v<w$, and it maps edges, non-edges, even pivots and odd pivots of $Y(g,k)$ exactly onto those of $Y(8,5)$, under either reading. $\square$
+
+\section*{Remarks on the source}
+The conjecture is stated identically in arXiv v1 and v2 (as Conjecture~4), in v3 (Conjecture~3) and in the version of record, J.~Integer Sequences 18 (2015), Article 15.9.7 (Conjecture~39). v1 and v2 write the range in Definition~1 as $2\le k\le g$; v3 and the journal version have $2\le k<g$, which holds here. The caption of Figure~3 (Y(14,3)) names $[2,1]$ as an odd pivot. Computed with the definitions above, $[2,1]$ has the single successor $[1,0]$, and the odd pivot is $[1,2]$. This does not affect the conjecture. Kendrick's Conjectures 2, 4 and 5 (in the same section) are not addressed here.
+
+\section*{Prior work}
+Young graphs were introduced by Young (1992) and developed by Sloane (``2178 And All That'', Fibonacci Quart.\ 52 (2014)), whose isomorphism conjectures on 1089 graphs and complete graphs Kendrick proved in the source. Holt's papers on palintiples and permutiples (Integers 16 (2016) A27, Integers 17 (2017) A20, and arXiv:1410.2356, 1702.04760, 2312.02056, 2411.10859, 2504.17158, 2505.11414) and later work citing the source (Almirantis and Li, arXiv:2410.11784; Panraksa, arXiv:2609.22290) use or cite Young graphs but do not treat this family; Holt's closing questions (Integers 16 (2016) A27, p.~19) still ask about isomorphism classes of related families. The OEIS entries that cite the source (A001232, A008918, A008919, A031877, A169824) concern base-10 reverse multiples. We found no proof or refutation in arXiv, zbMATH, Semantic Scholar or the OEIS.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states (i)--(v) above for every natural $n\ge3$, with $g=n^2-1$ and $k=n^2-n-1$ written with natural-number subtraction. The edge relation is \texttt{Step}: there are $p,q,s,t,A,a$ with $x=[p,q]$, or $x$ the starting node with $p=q=0$, $A\ne0$, $a\ne0$, and $y=[s,t]$, $A<g$, $a<g$, $s<k$, $t<k$, (E1) and (E2). $H$ is the reflexive-transitive closure of \texttt{Step} from the starting node. The two readings of Definition~3 use \texttt{Relation.TransGen} and a single \texttt{Step}, respectively. The isomorphisms are \texttt{Equiv}s between the node subtypes, with ``iff'' conditions for edges and both pivot classes, and the node counts are \texttt{Nat.card}. The proof follows this paper, in the namespace \texttt{YoungGraph} with $n=m+3$:
+\begin{itemize}
+\item \texttt{Step}, \texttt{step\_some}, \texttt{step\_none}: the edge relation;
+\item \texttt{involutory\_carry\_residue} and \texttt{core}. For any $k^2\equiv1\pmod g$, the edge equations imply $s\equiv-kq\pmod g$. Here $-k\equiv n\pmod g$, giving $s=s_0$. The two-value window then gives both candidates in \texttt{core2}.
+\item \texttt{arith\_o}, \texttt{arith\_ov}, \texttt{arith\_vo}, \texttt{arith\_vv}, \texttt{arith\_ww}, \texttt{arith\_wu}, \texttt{arith\_uw}, \texttt{arith\_uu} and \texttt{succ\_o}, \dots, \texttt{succ\_uu}: the rows of the table, as polynomial identities and inequalities in $m$;
+\item \texttt{Nd}, \texttt{node'}, \texttt{node}, \texttt{succs}, \texttt{G}, \texttt{K}, \texttt{step\_node}, \texttt{node'\_inj}, \texttt{node\_inj}, \texttt{step\_nn}: the nine symbolic nodes and the exact successor relation;
+\item \texttt{EvenPivot}, \texttt{OddPivot}, \texttt{evenB}, \texttt{oddB}, \texttt{even\_node}, \texttt{odd\_node}: the pivot classes depend only on the symbol;
+\item \texttt{InH}, \texttt{InY}, \texttt{InYd}, \texttt{reach}, \texttt{toO}, \texttt{E\_step}, \texttt{inH\_iff}, \texttt{inY\_iff}, \texttt{inYd\_iff}: the node sets of $H$ and of $Y$ under both readings;
+\item \texttt{eY}, \texttt{eYd}, \texttt{main}, \texttt{maind}, \texttt{card\_Y}, \texttt{card\_Yd}, \texttt{main'}: the isomorphisms with the $m=0$ instance $(g,k)=(8,5)$ and the node counts 9 and 8.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; \texttt{native\_decide} is not used.
+
+\section*{Source and reproduction}
+L.~H.~Kendrick, \emph{Young Graphs: 1089 et al.}, Conjecture~3, physical page~21 of \href{https://arxiv.org/abs/1410.0106v3}{arXiv:1410.0106v3} (definitions on pages~3--8). The independent Python checker uses exact integer arithmetic. It computes $H(g,k)$ from equations~(2) by brute force over all digit pairs for $3\le n\le14$, and over the exact window of $A$ (the same equations, no other shortcut) for $14<n\le200$. It checks the following:
+\begin{itemize}
+\item the nodes, the 17 edges and their unique labels against the table;
+\item the key congruence on every edge;
+\item the pivot classes, and the node counts 9 and 8 under the two readings of ``precede'';
+\item that the renaming onto $Y(8,5)$, itself computed by brute force, preserves edges and both pivot classes under both readings, and an independent backtracking isomorphism search for $n\le14$.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
