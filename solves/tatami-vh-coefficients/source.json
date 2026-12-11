@@ -1,0 +1,36 @@
+{
+ "target_id": "1304.0070#1",
+ "title": "Enumerating maximal tatami mat coverings of square grids with v vertical dominoes",
+ "locator": "Alejandro Erickson and Frank Ruskey, Conjecture 1 (a) and (b), physical page 12 of arXiv:1304.0070v1, with Theorem 1, eq. (5) (= eq. (1), page 2) and Table 3 (page 13). Never journal-published; restated as Conjecture 4.3 of A. Erickson, Monomino-Domino Tatami Coverings, PhD thesis, University of Victoria, 2013.",
+ "direction": "prove",
+ "pdf_url": "https://arxiv.org/pdf/1304.0070v1",
+ "pages": [
+  1,
+  2,
+  3,
+  12,
+  13,
+  14
+ ],
+ "verbatim": "Conjecture 1. (a) For k ≤ n − 2, we have hz k iVHn (z) = hz k i m≥0 (1 + z m )2 , the Q number of partitions of k into distinct parts with two types of each part (see A022567 in [6]). (b) For 0 ≤ k < n − 3, we have Y hz deg(VHn (z))−k iVHn (z) = 2hz k i (1 + z m ), m≥0 twice the number of partitions of k into distinct parts (see A000009 in [6]).",
+ "supporting_quotes": [
+  "ENUMERATING MAXIMAL TATAMI MAT COVERINGS OF SQUARE GRIDS WITH v VERTICAL DOMINOES arXiv:1304.0070v1 [math.CO] 30 Mar 2013",
+  "Let H(n, k) be the number of coverings in Tn with exactly k horizontal dominoes, and let QV (n, k) be the number with exactly k vertical dominoes.",
+  "Let Sn (z) = ni=1 (1+z i ). We prove that the polynomial bX2 c n−1 \u0010 \u00112 (1) VHn (z) := 2 Sn−i−2 (z)Si−1 (z)z n−i−1 + Sb n−2 c (z) , 2 i=1 k is equal to k≥0 H(n, k)z k for odd n and is equal to P P k≥0 V (n, k)z for even n.",
+  "We use this to express VHn (z) in terms of Sk (z), the generating polynomial for the number of subsets of {1, 2, . . . , k} whose elements sum to i.",
+  "The degree of VHn (z) is 2 − (n − 1), because this is the largest number of vertical dominoes possible in a covering of Tn , for even n (and horizontal dominoes for odd n).",
+  "The coefficients of VHn (z) are listed in Table 3 up to n = 10, and the following conjecture is true at least up to n = 20.",
+  "If Q(z) is a polynomial, then write hz k iQ(z) to denote the coefficient of z k .",
+  "n\\z k 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 2 1 3 1 2 4 1 2 3 2 5 1 2 3 6 4 2 2 6 1 2 3 6 9 8 7 6 2 2 2 7 1 2 3 6 9 14 15 14 14 10 8 6 4 2 2 2 8 1 2 3 6 9 14 22 24 25 28 25 22 19 14 10 10 9 1 2 3 6 9 14 22 32 37 42 49 48 49 46 38 34 10 1 2 3 6 9 14 22 32 46 56 66 78 84 90 92 88",
+  "Table 3. Table of coefficients of VHn (z) for 2 ≤ n ≤ 10.",
+  "Here is hz k iVHn (z) for 2 ≤ n ≤ 56: 0, 0, 2, 2, 0, 0, 10, 20, 0, 0, 114, 210, 0, 0, 1322, 2460, 0, 0, 16428, 31122, 0, 0, 214660, 410378, 0, 0, 2897424, 5575682, 0, 0, 40046134, 77445152, 0, 0, 563527294, 1093987598, 0, 0, 8042361426, 15660579168, 0, 0, 116083167058, 226608224226, 0, 0, 1691193906828, 3308255447206, 0, 0, 24830916046462, 48658330768786, 0, 0, 366990100477712,",
+  "Let S(n, k) denote the set of subsets of {1, 2, . . . , n} whose elements sum to k; thus |S(n, k)| = S(n, k)."
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "Theorem 1. The generating polynomial for (4a-4b) is bX2 c n−1 \u0010 \u00112 (5) VHn (z) := 2 Sn−i−2 (z)Si−1 (z)z n−i−1 + Sb n−2 c (z) , 2 i=1 where Sn (z) = k∈Z S(n, k)z k . This “generates” V (n, k) for even n, P and H(n, k) for odd n.",
+  "encoding": "The conjecture is about integer polynomials, so the Spec works in Polynomial ℤ and PowerSeries ℤ. S m is let-bound as the finite product over i in Finset.Icc 1 m of (1 + X^i), i.e. S_m(z) = prod_{i=1}^m (1+z^i) (page 2: 'Let Sn (z) = ni=1 (1+z i )'; equivalently the generating polynomial of subsets of {1..m} by their sum, pages 3 and 14), with S 0 = 1 (empty product). VH is let-bound as eq. (5) (= eq. (1)): 2 * sum over i in Icc 1 ((n-1)/2) of S (n-i-2) * S (i-1) * X^(n-i-1) plus S ((n-2)/2)^2, with ℕ floor division and truncated subtraction, which agree with the source's floor((n-1)/2), floor((n-2)/2) and n-i-2 >= 0 on the summation range for n >= 2 (every conjunct that involves VH assumes n >= 2). <z^k>Q(z) is Polynomial.coeff. deg(VH_n(z)) in part (b) is Polynomial.natDegree VH, so the top coefficients are read off the actual polynomial; conjunct (4) separately proves natDegree VH = (n-1)(n-2)/2 = (n^2-n)/2 - (n-1), the source's degree, for n >= 4. The infinite products are tprod over m : ℕ in PowerSeries ℤ with the pi (coefficientwise) topology (open scoped PowerSeries.WithPiTopology), and the coefficient is PowerSeries.coeff k. Part (a) is conjunct (1) with the source's 'k ≤ n − 2' written k + 2 ≤ n; part (b) is conjunct (2) with '0 ≤ k < n − 3' written k + 3 < n (k : ℕ). Conjunct (3) restates (b) with the source's own gloss 'twice the number of partitions of k into distinct parts' as 2 * #(Nat.Partition.distincts k). Index correction: the source writes both products as prod_{m≥0}(1+z^m). The factor m = 0 is 1 + z^0 = 2, so read literally the right-hand sides would be 4 [z^k] prod_{m≥1}(1+z^m)^2 and 4 [z^k] prod_{m≥1}(1+z^m); at k = 0 these are 4 and 4, while Table 3 (page 13) shows [z^0]VH_n = 1 and top coefficient 2 for every n ≤ 10, and the source's glosses and OEIS references say otherwise: 'the number of partitions of k into distinct parts with two types of each part (see A022567)', whose terms 1, 2, 3, 6, 9, 14, 22, 32, 46 are the first columns of Table 3 and whose OEIS definition is Product_{m>=1} (1+x^m)^2, and 'twice the number of partitions of k into distinct parts (see A000009)', whose generating function is prod_{m≥1}(1+z^m). So the product index starts at m = 1, written X^(m+1) with m : ℕ. Conjuncts (6) and (7) state the constant terms of the products exactly as printed, tprod over m : ℕ of (1 + X^m)^2 and of (1 + X^m) (index from m = 0): 4 and 2. With conjunct (5), [z^0]VH_n = 1 for n ≥ 2, the printed part (a) fails at k = 0 for every n ≥ 2 (1 ≠ 4); with conjunct (2) at k = 0, the leading coefficient of VH_n is 2, so the printed part (b) fails at k = 0 for every n ≥ 4 (2 ≠ 2 * 2). So the literal reading is refuted in the Spec itself and the m ≥ 1 reading is the intended one. The same index appears in the thesis restatement (Conjecture 4.3).",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}

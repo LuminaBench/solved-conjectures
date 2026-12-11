@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The low and high coefficients of the Erickson--Ruskey tatami polynomial $\mathrm{VH}_n(z)$}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\co}[1]{[z^{#1}]}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Erickson and Ruskey counted the $n\times n$ tatami coverings with $n$ monominoes by their number of vertical dominoes. The resulting generating polynomial is
+$\mathrm{VH}_n(z)=2\sum_{i=1}^{\lfloor(n-1)/2\rfloor}S_{n-i-2}(z)S_{i-1}(z)z^{n-i-1}+S_{\lfloor(n-2)/2\rfloor}(z)^2$, where $S_m(z)=\prod_{i=1}^m(1+z^i)$.
+Their Conjecture~1 (arXiv:1304.0070, 2013) has two parts. The first $n-1$ coefficients of $\mathrm{VH}_n$ are those of $\prod_{m\ge1}(1+z^m)^2$. The top $n-3$ coefficients are twice those of $\prod_{m\ge1}(1+z^m)$, that is, twice the numbers of partitions into distinct parts. We prove both parts for every $n$. The proof is algebraic. A telescoping identity shows that $z^{n-1}$ divides $S_{n-2}^2-\mathrm{VH}_n$. Degree bounds show that a single summand reaches the top $n-3$ degrees, and that summand is palindromic. The source prints both products from $m\ge0$. Read literally, the conjecture is false at $k=0$: the factor $1+z^0=2$ makes the constant terms $4$ and $2$, while $\co0\mathrm{VH}_n=1$ and the leading coefficient is $2$. We prove this too. The source's own table and its OEIS references show that $m\ge1$ is intended. We also check numerically that neither range can be extended.
+\end{abstract}
+
+\section*{Setting and statement}
+Let $T_n$ be the set of tatami coverings of the $n\times n$ grid (monominoes and dominoes, no four tiles meeting at a point) with the maximum number $n$ of monominoes, oriented with monominoes in the two top corners. Erickson and Ruskey [arXiv:1304.0070v1] put
+\[
+S_m(z)=\prod_{i=1}^m(1+z^i)\qquad(S_0=1),
+\]
+the generating polynomial of the subsets of $\{1,\dots,m\}$ by their sum, and prove (their Theorem~1, eq.~(5), also eq.~(1)) that
+\[
+\mathrm{VH}_n(z)=2\sum_{i=1}^{\lfloor(n-1)/2\rfloor}S_{n-i-2}(z)\,S_{i-1}(z)\,z^{n-i-1}+S_{\lfloor(n-2)/2\rfloor}(z)^2
+\]
+counts the coverings in $T_n$ by their number of vertical dominoes when $n$ is even, and by horizontal dominoes when $n$ is odd. They note that its degree is $\frac{n^2-n}2-(n-1)=\frac{(n-1)(n-2)}2$, list its coefficients for $n\le10$ (Table~3), and state, on physical page~12:
+
+\medskip
+\noindent\textbf{Conjecture~1 of the source.} \emph{(a) For $k\le n-2$, $\co k\mathrm{VH}_n(z)=\co k\prod_{m\ge0}(1+z^m)^2$, the number of partitions of $k$ into distinct parts with two types of each part (A022567). (b) For $0\le k<n-3$, $\co{\deg(\mathrm{VH}_n)-k}\mathrm{VH}_n(z)=2\co k\prod_{m\ge0}(1+z^m)$, twice the number of partitions of $k$ into distinct parts (A000009).}
+
+\medskip
+They report it true up to $n=20$. With the products read from $m=1$ (see below), we prove:
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For all $n,k\ge0$, writing $D(z)=\prod_{m\ge1}(1+z^m)$ and $q(k)$ for the number of partitions of $k$ into distinct parts:}
+\begin{enumerate}
+\item[(1)] \emph{if $k+2\le n$ then $\co k\mathrm{VH}_n=\co k D(z)^2$;}
+\item[(2)] \emph{if $k+3<n$ then $\co{\deg\mathrm{VH}_n-k}\mathrm{VH}_n=2\co kD(z)$;}
+\item[(3)] \emph{if $k+3<n$ then $\co{\deg\mathrm{VH}_n-k}\mathrm{VH}_n=2q(k)$;}
+\item[(4)] \emph{if $n\ge4$ then $\deg\mathrm{VH}_n=(n-1)(n-2)/2$;}
+\item[(5)] \emph{if $n\ge2$ then $\co0\mathrm{VH}_n=1$;}
+\item[(6)] \emph{$\co0\prod_{m\ge0}(1+z^m)^2=4$;}
+\item[(7)] \emph{$\co0\prod_{m\ge0}(1+z^m)=2$.}
+\end{enumerate}
+Parts (1)--(3) are Conjecture~1. Part (4) is the source's degree formula, which makes ``$\deg$'' in (2) explicit. Parts (5)--(7) concern the products exactly as printed, from $m=0$. By (5) and (6), the literal part (a) fails at $k=0$ for every $n\ge2$, since $1\ne4$. By (2) at $k=0$, the leading coefficient of $\mathrm{VH}_n$ is $2\co0D(z)=2$. With (7), the literal part (b) fails at $k=0$ for every $n\ge4$, since $2\ne2\cdot2$.
+
+\section*{Proof}
+Throughout, $n\ge2$, $a=\lfloor(n-2)/2\rfloor$ and $h=\lfloor(n-1)/2\rfloor$, so that $a+h=n-2$. Write $t(m)=m(m+1)/2$.
+
+\emph{Two facts about $S_m$.} Since $S_p=S_{p-1}+z^pS_{p-1}$, induction gives $z^{m+1}\mid S_M-S_m$ for $m\le M$. In particular $\co0S_m=1$. Also $\deg S_m=t(m)$, and $S_m$ is palindromic, $z^{t(m)}S_m(1/z)=S_m(z)$, because each factor $1+z^i$ is.
+
+\emph{Part (1).} Applying $S_p=S_{p-1}+S_{p-1}z^p$ for $p=n-2,n-3,\dots,a+1$ gives the telescoping identity
+\[
+S_{n-2}=S_a+T,\qquad T=\sum_{i=1}^{h}S_{n-i-2}\,z^{n-i-1}.
+\]
+Expanding $S_{n-2}^2=S_a^2+2S_aT+T^2$ and subtracting $\mathrm{VH}_n$ gives
+\[
+S_{n-2}^2-\mathrm{VH}_n=T^2+2\sum_{i=1}^hS_{n-i-2}\,z^{n-i-1}\bigl(S_a-S_{i-1}\bigr).
+\]
+Every summand of $T$ is divisible by $z^{n-h-1}=z^{a+1}$, so $z^{2a+2}\mid T^2$, and $2a+2\ge n-1$. For $1\le i\le h$ we have $i-1\le a$, so $z^i\mid S_a-S_{i-1}$, and $(n-i-1)+i=n-1$. Hence $z^{n-1}\mid S_{n-2}^2-\mathrm{VH}_n$, and $\co k\mathrm{VH}_n=\co kS_{n-2}^2$ for $k\le n-2$. Finally, $\co kS_N^2=\co kD(z)^2$ whenever $N\ge k$, because every factor $1+z^m$ with $m>N$ is $1$ modulo $z^{k+1}$.
+
+\emph{Part (5).} Take $k=0$ in part (1): $\co0\mathrm{VH}_n=(\co0S_{n-2})^2=1$.
+
+\emph{Parts (6) and (7).} If $z^i\mid g_i-1$ for every $i\ge0$, with no condition on $g_0$, then the $k$th coefficient of a partial product is the same for every finite index set containing $\{0,\dots,k\}$. So $\prod_{i\ge0}g_i$ converges coefficientwise, and its constant term is that of $g_0$. For $g_m=1+z^m$ this gives $\co0\prod_{m\ge0}(1+z^m)=\co0(1+z^0)=2$, and for $g_m=(1+z^m)^2$ it gives $4$.
+
+\emph{Parts (2) and (4).} Let $n\ge4$. The summand $i=1$ is $S_{n-3}z^{n-2}$, of degree $t(n-3)+n-2=t(n-2)$. A summand with $2\le i\le h$ has degree at most
+\[
+t(n-i-2)+t(i-1)+(n-i-1)=t(n-2)-(i-1)(n-i-1)\le t(n-2)-(n-3),
+\]
+since $(i-1)(n-i-1)-(n-3)=(i-2)(n-i-2)\ge0$. The square $S_a^2$ has degree $2t(a)$, and $t(n-2)-(n-3)-2t(a)\ge0$. This is checked separately for $n$ even and odd; the difference is $(n-4)^2/4$ for even $n$ and $\bigl((n-3)/2\bigr)^2+1$ for odd $n$. So for $k<n-3$ the only contribution to $\co{t(n-2)-k}\mathrm{VH}_n$ comes from $2S_{n-3}z^{n-2}$:
+\[
+\co{t(n-2)-k}\mathrm{VH}_n=2\,\co{t(n-3)-k}S_{n-3}=2\,\co kS_{n-3},
+\]
+by palindromy. For $k=0$ this is $2\ne0$, while every term has degree at most $t(n-2)$. Hence $\deg\mathrm{VH}_n=t(n-2)=(n-1)(n-2)/2$, which is (4), and then (2) follows because $\co kS_{n-3}=\co kD(z)$ for $k\le n-3$.
+
+\emph{Part (3).} $\co kD(z)$ is the number of sets of distinct positive integers with sum $k$, that is, $q(k)$.
+
+\emph{Infinite products.} The products are formal power series, and $\prod_{m\ge1}g_m$ means the limit in the coefficientwise topology. If $z^{i+1}\mid g_i-1$ for every $i$, then the $k$th coefficient of a finite partial product is the same for every index set containing $\{0,\dots,k-1\}$. So the product converges, and its $k$th coefficient is that of $\prod_{i<N}g_i$ for any $N\ge k$. This applies to $g_i=1+z^{i+1}$ and to $g_i=(1+z^{i+1})^2$, and it is the step ``$\co kS_N^{(2)}=\co kD^{(2)}$ for $N\ge k$'' used above. $\square$
+
+\section*{The misprint $m\ge0$ and why $m\ge1$ is intended}
+The source writes both products with the index $m\ge0$, and so does its restatement as Conjecture~4.3 in Erickson's PhD thesis. The factor $m=0$ is $1+z^0=2$. Read literally, the right-hand sides would be $4\co k\prod_{m\ge1}(1+z^m)^2$ and $4\co k\prod_{m\ge1}(1+z^m)$. At $k=0$ both literal right-hand sides would equal $4$, by parts (6) and (7) (the second is $2\cdot2$). But Table~3 of the source gives $\co0\mathrm{VH}_n=1$ and top coefficient $2$ for every $n\le10$, and parts~(5) and (2) of the Theorem prove $\co0\mathrm{VH}_n=1$ for all $n\ge2$ and leading coefficient $2$ for all $n\ge4$. So the printed statement is false for every $n\ge2$ (part (a)) and every $n\ge4$ (part (b)), already at $k=0$. The conjecture's own glosses also fix the reading. The first is ``the number of partitions of $k$ into distinct parts with two types of each part (see A022567)''. A022567 is $\prod_{m\ge1}(1+x^m)^2=1+2x+3x^2+6x^3+9x^4+14x^5+\cdots$, exactly the opening columns of Table~3. The second is ``twice the number of partitions of $k$ into distinct parts (see A000009)'', and $\prod_{m\ge1}(1+z^m)$ is the generating function of A000009. So the intended products start at $m=1$, and that is the statement proved here.
+
+\section*{Sharpness of both ranges}
+Neither range can be extended uniformly. For every $6\le n\le60$, exact computation shows that $\co{n-1}\mathrm{VH}_n\ne\co{n-1}D(z)^2$ and $\co{\deg\mathrm{VH}_n-(n-3)}\mathrm{VH}_n\ne2q(n-3)$. For example, for $n=6$ we have $\co5\mathrm{VH}_6=8\ne14$ and $\co7\mathrm{VH}_6=6\ne4$. These failures are computed, not proved. In the proof the boundary is visible. The difference $S_{n-2}^2-\mathrm{VH}_n$ is divisible by $z^{n-1}$ but not by $z^n$ in these cases. At $k=n-3$ the summand $i=2$, of degree $\deg\mathrm{VH}_n-(n-3)$, enters the top window.
+
+\section*{Prior work}
+The conjecture appears as Conjecture~1 of Erickson and Ruskey's preprint (arXiv:1304.0070v1, March 2013). It is restated, with the same printed index, as Conjecture~4.3 of A.~Erickson, \emph{Monomino-Domino Tatami Coverings}, PhD thesis, University of Victoria, 2013. The preprint was never published in a journal. zbMATH lists only the preprint, Crossref and Semantic Scholar have no DOI for it, and the authors' later papers (arXiv:1305.6669, arXiv:1403.4776) cite it as ``submitted to a journal''. We found no proof or refutation. The OEIS entries A182110 (the coefficients of $\mathrm{VH}_n$), A182107, A226300--A226304, A022567, A000009 and the works citing the source discuss other properties, such as the balanced coefficients, the ``mysterious'' factor $P_n(z)$, NP-completeness and Monte Carlo estimates. None of them states, proves or refutes Conjecture~1.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states parts (1)--(7) for all $n,k\in\mathbb N$. In it, $S_m$ is the product over \texttt{Finset.Icc 1 m} of $1+X^i$ in $\mathbb Z[X]$, $\mathrm{VH}_n$ is eq.~(5) with natural-number division and subtraction, $\deg$ is \texttt{natDegree}, the infinite products are \texttt{tprod} over $m:\mathbb N$ of $1+X^{m+1}$ in $\mathbb Z[[X]]$ with the coefficientwise topology, and $q(k)$ is the cardinality of \texttt{Nat.Partition.distincts k}. Parts (6) and (7) use \texttt{tprod} over $m:\mathbb N$ of $1+X^m$, i.e.\ the products exactly as printed. The proof follows this paper, in the namespace \texttt{TatamiVH}:
+\begin{itemize}
+\item \texttt{S}, \texttt{VH}, \texttt{S\_zero}, \texttt{S\_succ}, \texttt{dvd\_S\_sub}, \texttt{coeff\_zero\_S}: the definitions and the divisibility $z^{m+1}\mid S_M-S_m$;
+\item \texttt{tele}, \texttt{dvd\_main}, \texttt{coeff\_low}: part (1), the telescoping identity and $z^{n-1}\mid S_{n-2}^2-\mathrm{VH}_n$;
+\item \texttt{tri}, \texttt{two\_tri}, \texttt{tri\_succ}, \texttt{le\_tri}, \texttt{tri\_pred}, \texttt{natDegree\_one\_add\_X\_pow}, \texttt{natDegree\_S}: degrees of $S_m$;
+\item \texttt{reflect\_S}, \texttt{coeff\_S\_symm}: palindromy of $S_m$;
+\item \texttt{natDegree\_term}, \texttt{tri\_sq\_bound}, \texttt{natDegree\_sq}, \texttt{coeff\_first}, \texttt{coeff\_high}, \texttt{natDegree\_VH}: part (2) and the degree, part (4);
+\item \texttt{dvd\_prod\_sub\_one}, \texttt{coeff\_prod\_stable}, \texttt{hasProd\_stable}, \texttt{coeff\_tprod}, \texttt{coe\_S}, \texttt{coeff\_D}, \texttt{coeff\_D2}: the infinite products;
+\item \texttt{coeff\_prod\_stable'}, \texttt{coeff\_zero\_tprod'}, \texttt{literal\_constants}: parts (6) and (7), the products from $m=0$;
+\item \texttt{coeff\_D\_distincts} proves part (3) using Mathlib's two partition identities in the namespace \texttt{Nat.Partition}. These are
+\par\smallskip
+\texttt{powerSeriesMk\_card\_countRestricted\_eq\_tprod}
+\par
+and \texttt{countRestricted\_two}.
+\end{itemize}
+Part (5) is \texttt{coeff\_low} at $k=0$ with \texttt{coeff\_zero\_S}. The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Source and reproduction}
+A.~Erickson and F.~Ruskey, \emph{Enumerating maximal tatami mat coverings of square grids with $v$ vertical dominoes}, Conjecture~1, physical page~12 of \href{https://arxiv.org/abs/1304.0070v1}{arXiv:1304.0070v1} (Theorem~1, eq.~(5), page~12; Table~3, page~13). The independent Python checker uses exact integer arithmetic. It builds $S_m$ by multiplying out the product, and checks it against the source's definition by subset sums for $m\le14$. It builds $\mathrm{VH}_n$ from eq.~(5), and counts the right-hand sides by enumerating sets of distinct parts and partitions with distinct parts. For $2\le n\le60$ it checks the following:
+\begin{itemize}
+\item parts (1)--(7) of the Theorem, with the literal products from $m=0$ counted by enumeration as well;
+\item Table~3 ($n\le10$) and the balanced coefficients printed on page~13 ($n\le56$);
+\item the telescoping identity and $z^{n-1}\mid S_{n-2}^2-\mathrm{VH}_n$;
+\item the degree bounds and palindromy;
+\item the failures at $k=n-1$ and $k=n-3$ for $n\ge6$.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
