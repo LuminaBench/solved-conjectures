@@ -1,0 +1,29 @@
+{
+  "original_authors": [
+    "Michel Dekking",
+    "Ad van Loon"
+  ],
+  "original_paper_title": "On the representation of the natural numbers by powers of the golden mean",
+  "source_id": "2111.07544",
+  "source_url": "https://arxiv.org/abs/2111.07544v1",
+  "source_version": "2111.07544v1",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-11",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "slug": "dekking-van-loon-silver-negative-runs",
+  "title": "A rotation proof of the fractional digit runs in canonical silver-mean expansions",
+  "short_title": "Fractional runs in silver-mean expansions",
+  "source_location": "Negative-column conjecture at the end of Section 7.3, arXiv:2111.07544v1, p. 12. The expansion conventions and examples are on p. 11. Retained in The Fibonacci Quarterly 61 (May 2023), p. 117, doi:10.1080/00150517.2023.12427407.",
+  "result_type": "Proof",
+  "plain_english_summary": "Write the positive integers in canonical base 1+√2. In the first fractional column the only stretches of nonzero digits are 11 and 2211. In the second they are six ones, or six ones followed by six twos. We prove the pattern for every fractional place and explain why the order reverses from one column to the next. Each allowed pattern appears infinitely often.",
+  "statement_markdown": "Let L₀=L₁=2 and Lⱼ₊₂=2Lⱼ₊₁+Lⱼ. For every j ≥ 1, each maximal nonzero block in column −j is Lⱼ ones alone, or Lⱼ ones and Lⱼ twos with the twos last for even j and first for odd j. Both patterns recur arbitrarily far out for every j. This holds for every choice of canonical representative.",
+  "check_summary": "Lean verifies existence, complete coverage with zeros on both sides, and unbounded recurrence of each form. An independent exact program checks 12,495 blocks in the first ten negative columns through N=50,000, plus 1,274 boundary digits in distant examples through column −64.",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}

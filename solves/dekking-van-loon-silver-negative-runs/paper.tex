@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{A rotation proof of the fractional digit runs\\in canonical silver-mean expansions}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\orb}{\rho}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+We prove the negative-column conjecture of Dekking and van Loon. In any fixed fractional place the nonzero blocks are runs of ones, sometimes accompanied by an equal number of twos. The twos come first in odd positions and last in even positions. Both forms recur arbitrarily far down every column. The proof uses a rotation modulo $\sqrt 2$. The possible prefixes at depth $j$ admit an integer index whose direction reverses when the next digit is read.
+\end{abstract}
+
+\section*{Statement}
+Let $B=1+\sqrt2$ and $A=B^{-1}=\sqrt2-1$. In base $B$ the digits belong to $\{0,1,2\}$. From higher to lower places the adjacent pairs $21$ and $22$ are forbidden, except that the canonical word uses $21$ at positions $(1,0)$ whenever this is possible. We pad the finite expansion with zeros. Put
+\[
+ L_0=L_1=2,\qquad L_{j+2}=2L_{j+1}+L_j,\qquad Q_j=L_j/2.
+\]
+Consider the canonical expansions of $N=1,2,3,\ldots$ in order. Column $-j$ is the $j$th place after the radix point.
+
+\noindent\textbf{Theorem.}
+\emph{For every $j\ge1$ the maximal nonzero blocks in column $-j$ have the following forms, where powers denote repetition.}
+\[
+\begin{array}{c|cc}
+ & \text{single} &\text{paired}\\ \hline
+ j\ \text{even}&1^{L_j}&1^{L_j}2^{L_j}\\
+ j\ \text{odd}&1^{L_j}&2^{L_j}1^{L_j}
+\end{array}
+\]
+\emph{Every nonzero entry belongs to one such block, with zeros at both ends outside the block. Both forms occur arbitrarily far out, for every choice of canonical representatives.}
+
+This is the last conjecture of Section~7.3 in [1], with the additional assertion of unbounded recurrence of each form. For instance column $-1$ has $11$ and $2211$, while in column $-2$ the paired form has six ones followed by six twos.
+
+\section*{Two integers per rotation step}
+Write $N=X+d_0+F$, where $X$ is the part in strictly positive places, $d_0$ the units digit and $0\le F<1$ the fractional part. Let $x$ be the conjugate of $X$ under $\sqrt2\mapsto-\sqrt2$. The rank theorem of [2], proved again in the attached Lean file, gives
+\[
+ -1<x<A,\qquad X+x=2m,\qquad N\in\{2m+1,2m+2\}.
+\]
+In fact $X/B=a+bA$ with integers $a,b$, so $X=2a+b+aA$, $x=b-aA$ and $m=a+b$. From now on $\equiv$ denotes equality modulo the real period $1+A=\sqrt2$. Thus
+\[
+                 x\equiv\orb(m):=-mA.
+\]
+As $F-x$ is integral, $F=x$ when $x\ge0$ and $F=x+1$ otherwise. This explains why each rotation index $m\ge0$ supplies two successive rows. It remains to analyze the fractional digits as $m$ varies.
+
+\section*{The index at depth $j$}
+Put $s_j=(-1)^j$. We have
+\[
+                     \orb(s_j Q_j)\equiv A^j.                    \tag{1}
+\]
+This holds for $j=0,1$. The left side at $j+2$ is the value at $j$ minus twice the value at $j+1$, and $A^2=1-2A$ gives the same recurrence on the right.
+
+Set $a_1=-1$ and $a_{j+1}=a_j+s_j(2Q_j-1)$. At depth $j$ consider an integer $p$ and a real $y$ subject to
+\begin{align}
+ -Q_{j-1}\le p<Q_j,\qquad &0\le y<1,\qquad p<0\ \Longrightarrow\ y<A, \tag{2}\\
+ \orb(m)&\equiv\orb(a_j+s_j p)+A^{j-1}y. \tag{3}
+\end{align}
+We claim that solutions exist and every solution gives the same $y$, namely the fractional remainder just before digit $j$ is read. The digit is $d$ when $dA\le y<(d+1)A$.
+
+At $j=1$ the indices $p=-1,0$ correspond to $x=y$ and $x=y-1$, respectively. They give disjoint pieces of $[-1,A)$, a full period, and the rule for $F$ proves the claim. For the induction write
+\[
+                    y=A(d+z),\qquad 0\le z<1 .
+\]
+For an actual fractional word this follows by removing its first remaining digit. The tail is legal, with $z<A$ if $d=2$. A negative $p$ forces $d=0$. Define
+\[
+                    p'=(2-d)Q_j-1-p.                            \tag{4}
+\]
+The ranges in (2) give $-Q_j\le p'<Q_{j+1}$ and $p'<0$ only when $d=2$. Since
+\[
+ a_{j+1}+s_{j+1}p'=a_j+s_jp+s_jdQ_j,
+\]
+(1) proves that (3) at depth $j$ is equivalent to (3) at depth $j+1$ for $(p',z)$.
+
+Conversely take any admissible $(p',z)$ at the next depth. The following table recovers $d,p$.
+\[
+\begin{array}{c|cc}
+ \text{range of }p' &d&p\\ \hline
+ {}[-Q_j,0) &2&-1-p'\\
+ {}[0,Q_j) &1&Q_j-1-p'\\
+ {}[Q_j,Q_{j+1}) &0&2Q_j-1-p'
+\end{array}
+\]
+These choices satisfy (2) for $y=A(d+z)$. In the first row $z<A$ gives $y<2A+A^2=1$. In the last row $y<A$. The induction hypothesis determines $y$, and disjoint digit intervals then determine $d$ and $z$. This proves the claim in both directions. In particular we may read a digit from \emph{any} admissible solution of (2)--(3).
+
+\section*{The ends of a block}
+Fix $j$ and abbreviate $Q=Q_j$, $s=s_j$. Work first in the direction $s$, with the row pair at index $b+sp$. Suppose
+\[
+                \orb(b)\equiv\orb(a_j)+A^{j-1}y,
+                      \qquad A\le y<2A.                         \tag{5}
+\]
+For $0\le p<Q$ the digit is $1$. Advancing by $sQ$ increases the remainder in (5) by $A$, by (1). Consequently the preceding position $b-s$ is the last position of a group with remainder $y-A<A$, hence has digit zero.
+
+If $y+A<1$, the next $Q$ positions have remainder $y+A$ and digit $2$. The next group then begins with remainder $y+2A$. Otherwise we already have $y+A\ge1$. In either case let $v$ be the first of these increased remainders that reaches $1$. Then $1\le v<1+A$, using $3A>1$. The first position with this remainder has digit zero. Indeed, replace $p=0$ by $p=-Q_{j-1}$ and $v$ by $v-1$ in (3). The change cancels modulo $1+A$ by (1) at $j-1$, and $0\le v-1<A$.
+
+For coverage, every nonzero digit comes from an index $0\le p<Q$ in (2). Moving back $sp$ gives a starting index. For digit $1$ this already gives (5). For digit $2$ move back another $sQ$ and subtract $A$ from the remainder to obtain (5). Thus no nonzero digit is missed. These index computations may use signed integers. A resulting nonzero block containing a nonnegative index cannot extend to or across index zero, because $N=1$ has zero fractional digits. Hence both endpoints exist among the positive rows.
+
+Each of these groups of $Q$ positions accounts for $2Q=L_j$ rows. When $j$ is odd, increasing $m$ traverses the groups in reverse order. This gives exactly the claimed alternation.
+
+\section*{Both forms recur}
+Choose an arbitrarily large even $t>j+1$ and put $e=A^{t-j+1}$, so $0<e<A^2$. By (1), $z=a_j+Q_t$ satisfies $\orb(z)\equiv\orb(a_j)+A^{j-1}e$. For a paired block take $b=z+s_jQ_j$. This gives $y=e+A$ and $y+A<1$. For a single block take
+\[
+                  b=z+s_{j-1}Q_{j-1}-s_jQ_j .
+\]
+Now $y=e+1-A$ lies in $[A,2A)$ since $A>2/5$ and $e<1-2A$. Also $y+A>1$. Both choices of $b$ grow without bound, even after adjusting for the direction of traversal. \hfill$\square$
+
+\section*{Verification}
+The Lean statement uses normalized words, their real values, the digit rules and preference for the exceptional pair. It quantifies both bounding zeros and every digit in between. The proof of the rotation model is in \texttt{initial\_word}, \texttt{tracks\_step} and \texttt{tracks}. The lemmas \texttt{make\_strip} and \texttt{locate} establish the two possible patterns and their coverage. The return to positive integer rows uses \texttt{orient}, \texttt{decode} and \texttt{covered}. The lemma \texttt{infinitely} supplies both unbounded families.
+
+An independent program computes digits by exact arithmetic in $\mathbb Z[\sqrt2]$. It checks 12,495 completed blocks in columns $-1$ through $-10$ for $N\le50{,}000$, including both forms in every column. It also verifies 1,274 boundary digits at distant examples of both kinds through column $-64$.
+\begin{enumerate}
+\item M. Dekking and A. van Loon, \emph{On the representation of the natural numbers by powers of the golden mean}, The Fibonacci Quarterly \textbf{61} (2023), p.~117, \href{https://arxiv.org/abs/2111.07544v1}{arXiv:2111.07544v1}, pp.~11--12.
+\item L. M. Ayre, \href{https://github.com/LuminaBench/solved-conjectures/tree/main/solves/dekking-van-loon-silver-positive-runs}{\emph{Vertical runs in the positive columns of canonical silver-mean expansions}}, Paper~132. The rank argument and the required existence lemmas from Paper~118 are included for a standalone replay.
+\end{enumerate}
+\end{document}

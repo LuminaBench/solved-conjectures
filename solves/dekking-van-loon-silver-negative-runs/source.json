@@ -1,0 +1,52 @@
+{
+  "title": "On the representation of the natural numbers by powers of the golden mean",
+  "target_id": "2111.07544#7.3(d)",
+  "direction": "prove",
+  "locator": "Negative-column conjecture at the end of Section 7.3, arXiv:2111.07544v1, p. 12. The expansion conventions and examples are on p. 11. Retained in The Fibonacci Quarterly 61 (May 2023), p. 117, doi:10.1080/00150517.2023.12427407.",
+  "verbatim": "We also conjecture that for i < 0 there are either runs of 1’s of length LP−i or runs of 1’s of length LP−i directly followed by runs of 2’s of length LP−i . In the odd columns the order of the runs of 1’s and runs of 2’s is reversed. So, for example, for i = −1 between 0’s, there are only blocks 11 and 2211.",
+  "pdf_url": "https://arxiv.org/pdf/2111.07544v1",
+  "pages": [
+    4,
+    5,
+    10,
+    11,
+    12
+  ],
+  "examples": {
+    "silverValue": {
+      "assertion": "silverValue [1] [0]=1",
+      "published": "1 1·0 1·0",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "wholeDigits": {
+      "assertion": "wholeDigits [0,0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "fractionalDigits": {
+      "assertion": "fractionalDigits [0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "pellLucas": {
+      "assertion": "pellLucas 2 = 6",
+      "published": "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . .",
+      "locator": "The displayed Pell-Lucas sequence on page 11 starts 2, 2, 6, 14, 34."
+    }
+  },
+  "supporting_quotes": [
+    "We write β P (N ) for the standard expansion of N in base σ, and γ P (N ) for the canonical expansion of N in base σ. This time canonical means that the digits are ci = 0, 1 or 2, and that ci+1 ci = 21 or 22 is not allowed, except that c1 c0 = 21, as soon as this is possible.",
+    "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . ."
+  ],
+  "raw_object": {
+    "source_quote": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+    "encoding": "Finite words have the units and the first fractional digit first in their respective lists. External omitted places have digit zero. Adjacency, normalization, value and the preference for the exceptional word at places (1,0) are direct predicates. The column index j is positive and denotes the position −j. A block is bracketed by zeros and its first and optional second runs have exactly the source lengths. The paired block has ones then twos for even j and twos then ones for odd j. A single block is all ones. The statement explicitly requires existence of canonical words, coverage of every nonzero place for all such words, and unbounded recurrence of both forms in every column. No rotation model or digit extraction algorithm is assumed.",
+    "definitions": {
+      "silverValue": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "wholeDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "fractionalDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "pellLucas": "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . ."
+    },
+    "reductions_in_spec": []
+  }
+}
