@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The Young graphs $Y((n^2+n)t+n,\,n^2t+n-1)$ are all isomorphic to $Y(14,3)$}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\st}{[[0,0]]}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A $(g,k)$ reverse multiple is a number whose base-$g$ digits reversed give $k$ times the number. Young and Sloane encode all of them in a directed graph $H(g,k)$ on pairs of carries, and Kendrick's Young graph $Y(g,k)$ is the part of $H(g,k)$ that leads to a pivot node. Conjecture~4 of Kendrick (arXiv:1410.0106, 2014) states that $Y((n^2+n)t+n,\,n^2t+n-1)$ is isomorphic to $Y(14,3)$ for all $t\ge2$ and $n\ge2$. We prove it. With $g=(n^2+n)t+n$ and $k=n^2t+n-1$ we have $(n+1)k+1=ng$. So each first digit $A$ fixes the second digit, $a\equiv(n+1)(q-A)\pmod g$, and since $g<2k$ at most three values of $A$ are possible. Working through seven nodes gives an explicit graph with 11 edges whose coordinates and labels are polynomials in $n$ and $t$. It is the same for all $t,n\ge2$, and an explicit renaming maps it onto $Y(14,3)$. The statement verified in Lean~4 with Mathlib is the isomorphism together with the node count $7$.
+\end{abstract}
+
+\section*{Setting and statement}
+We follow Section~2 of Kendrick [arXiv:1410.0106v3]. Fix integers $2\le k<g$. The carries $r_i$ and digits $a_i$ of a $(g,k)$ reverse multiple satisfy the pairs of equations~(2) of the source. In graph form: from a node $[p,q]$ there is an edge with label $(A,a)$ to the node $[s,T]$ if and only if $0\le A,a\le g-1$, $0\le s,T\le k-1$ and
+\[
+\text{(E1)}\quad k\,a+q=A+T\,g,\qquad\qquad \text{(E2)}\quad k\,A+s=a+p\,g .
+\]
+(We write $T$ for the second carry because $t$ is the parameter of the conjecture.) There is a separate starting node $\st$. It behaves as $p=q=0$, but its edges must have $A\ne0$ and $a\ne0$ (``no edges leading from the starting node can have labels with 0s''), and no edge ends at it. $H(g,k)$ is the graph of all nodes reachable from $\st$. An \emph{even pivot node} is a node $[x,x]$. An \emph{odd pivot node} is a node $[r,s]$ that is a direct predecessor of $[s,r]$, self-loops included. The starting node is not a pivot. The Young graph $Y(g,k)$ is obtained from $H(g,k)$ by ``removing \ldots\ all nodes that are not pivot nodes and that do not precede any pivot nodes'' (Definition~3). We read ``precede'' as ``has a directed path to'', the source's usage on page~5 (``all nodes in the graph precede both [0, 0] and [8, 8]'' of $Y(10,9)$). Two Young graphs are isomorphic if there is a bijection between their nodes that is an isomorphism of the underlying directed graphs and maps even pivots to even pivots and odd pivots to odd pivots, in both directions (Definition~4). Edge labels play no role in the isomorphism.
+
+\medskip
+\noindent\textbf{Conjecture~4 of the source} (page~21). \emph{For all $t\ge2$ and $n\ge2$, $Y((n^2+n)t+n,\,n^2t+n-1)\cong Y(14,3)$.}
+
+\medskip
+\noindent Throughout, $t,n\ge2$, $g=(n^2+n)t+n$, $k=n^2t+n-1$ and $W=n^2t-nt+2n-2$. Then $(n+1)k+1=ng$ (so $\gcd(g,k)=1$), $g-k=nt+1$, $2\le k<g<2k$ (since $2k-g=n^2t-nt+n-2>0$), and
+\[
+0<n-1<n(t-1)<W<n^2t-1<k-1 .
+\]
+Name the nodes
+\[
+\begin{array}{lll}
+X=[n(t-1),\,n^2t-1], & Q=[n-1,\,W], & Q'=[W,\,n-1],\\
+X'=[n^2t-1,\,n(t-1)], & R=[k-1,\,k-1], & O=[0,0].
+\end{array}
+\]
+By the chain of inequalities they are distinct, with coordinates in $[0,k-1]$. For $(t,n)=(2,2)$, $(g,k)=(14,9)$ and $X,Q,Q',R,X'=[2,7],[1,6],[6,1],[8,8],[7,2]$. The separate graph $Y(14,3)$ serves as the reference for the isomorphism.
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For all $t,n\ge2$, $H(g,k)$ has exactly the seven nodes $\st,X,Q,Q',R,X',O$ and exactly the following 11 edges, each with exactly one label $(A,a)$:}
+\[
+\begin{array}{lll}
+\st\to X\ (1,\,g-n-1) & O\to O\ (0,0) & O\to X\ (1,\,g-n-1)\\
+X\to Q\ (nt-n+t,\,k+n-t) & Q\to Q'\ (n-1,\,n-1) & Q\to R\ (n,\,g-2)\\
+Q'\to X'\ (k+n-t,\,nt-n+t) & R\to Q'\ (g-2,\,n) & R\to R\ (g-1,\,g-1)\\
+X'\to O\ (g-n-1,\,1) & X'\to X\ (g-n,\,g-n). &
+\end{array}
+\]
+\emph{The even pivots are $R,O$ and the odd pivots are $Q,R,X',O$. Every node has a path to $O$, so $Y(g,k)=H(g,k)$ has 7 nodes, and the map}
+\[
+\st,X,Q,Q',R,X',O\ \longmapsto\ \st,[2,1],[1,0],[0,1],[2,2],[1,2],[0,0]
+\]
+\emph{is an isomorphism of Young graphs from $Y(g,k)$ onto $Y(14,3)$.}
+
+\medskip
+The table has the reversal symmetry of equations~(2): $[p,q]\to[s,T]$ with label $(A,a)$ if and only if $[T,s]\to[q,p]$ with label $(a,A)$. The Lean theorem states the consequences that Conjecture~4 asks for. For all $t,n\ge2$: (i) $2\le k<g$; (ii) there is a bijection between the nodes of $Y(g,k)$ and of $Y(14,3)$ under which edges, even pivots and odd pivots correspond in both directions; (iii) $Y(g,k)$ has exactly 7 nodes. In the Lean encoding a node is an element of $\mathrm{Option}(\mathbb N\times\mathbb N)$, with \texttt{none} the starting node. There is an edge $x\to[s,T]$ if \emph{some} label $(A,a)$ satisfies the conditions above, so labels are existentially quantified, as in Definition~4. No information is lost: between two given nodes there is at most one label. Indeed, if $(A,a)$ and $(A',a')$ both label $[p,q]\to[s,T]$, then (E1) and (E2) give $k(a-a')=A-A'$ and $k(A-A')=a-a'$, so $k^2(a-a')=a-a'$; since $k\ge2$, $a=a'$ and then $A=A'$.
+
+\section*{Proof}
+Let $[p,q]\to[s,T]$ be an edge with label $(A,a)$ (for the starting node, $p=q=0$).
+
+\emph{Window.} From (E2), $kA=a+pg-s$ with $0\le a\le g-1$ and $0\le s\le k-1$, so $pg-k<kA<pg+g$. Since $g<2k$, this open interval of length $g+k<3k$ contains at most three multiples of $k$. In each case below the lowest candidate $A_0$ is a polynomial in $n$ and $t$ with $kA_0\le pg$, and $pg+g\le k(A_0+w)$ for the number $w\le3$ of candidates. (These are the hypotheses of the Lean lemma \texttt{window}.)
+
+\emph{The second digit.} Multiply (E1) by $n+1$ and use $(n+1)k=ng-1$: $nga-a+(n+1)q=(n+1)A+(n+1)Tg$, so
+\[
+a\equiv(n+1)(q-A)\pmod g .
+\]
+So each candidate $A$ determines $a$ in $[0,g-1]$ (Lean lemma \texttt{aval}, with $\mu=n+1$, $\nu=n$). Then $s=a+pg-kA$ must lie in $[0,k-1]$ and $T=(ka+q-A)/g$ must be an integer in $[0,k-1]$. Equivalently, eliminating $a$ gives $ks+q+(k^2-1)A=g(T+kp)$, so $A$ also fixes $s$ modulo $g$. The candidates are:
+\[
+\begin{array}{ll}
+\text{node} & \text{candidates for }A\text{ and outcome}\\\hline
+\st & 0\ (\text{zero digit from the start}),\quad 1\to X\\
+O & 0\to O,\quad 1\to X\\
+X & nt-n+t-1\ (s\ge k),\quad nt-n+t\to Q\\
+Q & n-1\to Q',\quad n\to R,\quad n+1\ (s\ge k)\\
+Q' & k+n-t\to X',\quad k+n-t+1\ (s\ge k)\\
+R & g-2\to Q',\quad g-1\to R\\
+X' & g-n-2\ (s\ge k),\quad g-n-1\to O,\quad g-n\to X
+\end{array}
+\]
+Each entry is a polynomial identity or inequality in $(n,t)$, valid for all $t,n\ge2$. For example, at $Q=[n-1,W]$ with $A=n-1$: $(n+1)(W-n+1)=(n+1)(n^2t-nt+n-1)=(n-1)g+(n-1)$ after using $n^2t+nt=g-n$, so $a=n-1$. Then $s=(n-1)+(n-1)g-(n-1)k=(n-1)(nt+2)=W$ and $ka+q-A=(n-1)g$, so $T=n-1$: the edge $Q\to Q'$ with label $(n-1,n-1)$. At $\st$ with $A=1$: $a\equiv-(n+1)$, so $a=g-n-1$, $s=g-n-1-k=n(t-1)$ and $ka-1=(n^2t-1)g$, so $T=n^2t-1$: the edge $\st\to X$.
+
+\emph{Closure, reachability and pivots.} Every successor found is one of the seven nodes, so the set is closed, and all are reachable: $\st\to X\to Q\to Q'\to X'\to O$ and $Q\to R$. The diagonal nodes are $R$ and $O$. Reading off the edges, $[r,s]\to[s,r]$ holds exactly for $Q\to Q'$, $X'\to X$ and the self-loops of $R$ and $O$. Every node reaches $O$ (through $X'$, and $R\to Q'\to X'$), so nothing is removed and $Y(g,k)=H(g,k)$.
+
+\emph{Isomorphism.} The successor lists and pivot classes are expressed in the symbols alone, independently of $(t,n)$. For $Y(14,3)$, try the $14^2$ ordered digit pairs at each of the seven displayed images. Compute $T=(3a+q-A)/14$ and $s=a+14p-3A$, rejecting any pair with either carry outside $\{0,1,2\}$ and enforcing the initial nonzero digits. This gives exactly the same arrows. In the order of the table, read across each row, the corresponding labels are
+\[
+\begin{array}{lll}
+(1,5)&(0,0)&(1,5)\\
+(10,3)&(7,7)&(8,12)\\
+(3,10)&(12,8)&(13,13)\\
+(5,1)&(6,6)&
+\end{array}
+\]
+The coordinate equalities and reversed pairs give the same pivots. Hence the stated map preserves edges, non-edges and both pivot classes. $\square$
+
+\section*{Remarks on the source}
+The conjecture is Conjecture~4 in arXiv v3 (page~21), Conjecture~5 in v1 (page~20) and v2 (page~18), and Conjecture~40 in the version of record, J.~Integer Sequences 18 (2015), Article 15.9.7 (page~25), always with the same statement and range $t,n\ge2$. v1 and v2 write the range in Definition~1 as $2\le k\le g$; v3 and the journal version have $2\le k<g$, which holds here. The caption of Figure~3 ($Y(14,3)$, page~8) names $[1,0]$, $[2,1]$, $[2,2]$ and $[0,0]$ as the odd pivot nodes. Computed with the definitions above, $[2,1]$ has the single successor $[1,0]$, and the odd pivots are $[1,0]$, $[1,2]$, $[2,2]$, $[0,0]$. The conjecture concerns the graph defined in Section~2, and the isomorphism above uses the computed pivot classes. The formal statement uses the path reading of ``precede''. Kendrick's other conjectures in the same section are not addressed here.
+
+\section*{Prior work}
+Young graphs were introduced by Young (1992) and developed by Sloane (``2178 And All That'', Fibonacci Quart.\ 52 (2014)), whose isomorphism conjectures on 1089 graphs and complete graphs Kendrick proved in the source. Holt's papers on palintiples and permutiples (Integers 16 (2016) A27, Integers 17 (2017) A20, and arXiv:1410.2356, 1702.04760, 2312.02056, 2411.10859, 2504.17158, 2505.11414) and later work citing the source (Almirantis and Li, arXiv:2410.11784; Panraksa, arXiv:2609.22290) use or cite Young graphs but do not treat this family. The OEIS entries that cite the source (A001232, A008918, A008919, A031877, A169824) concern base-10 reverse multiples. We found no proof or refutation in arXiv, zbMATH, Semantic Scholar or the OEIS.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states (i)--(iii) above for all natural $t,n\ge2$, with $n^2t+n-1$ written with natural-number subtraction. The edge relation is \texttt{Step}: there are $p,q,s,T,A,a$ with $x=[p,q]$, or $x$ the starting node with $p=q=0$, $A\ne0$, $a\ne0$, and $y=[s,T]$, $A<g$, $a<g$, $s<k$, $T<k$, (E1) and (E2). $H$ is the reflexive-transitive closure of \texttt{Step} from the starting node, and $Y$ keeps the nodes of $H$ that are pivots or have a \texttt{Relation.TransGen} path to a pivot. The isomorphism is an \texttt{Equiv} between the node subtypes, with ``iff'' conditions for edges and both pivot classes, and the node count is \texttt{Nat.card}. The proof, in the namespace \texttt{YoungGraph} with $n=u+2$ and $t=v+2$, consists of:
+\begin{itemize}
+\item \texttt{Step}, \texttt{step\_some}, \texttt{step\_none}, \texttt{EvenPivot}, \texttt{OddPivot}, \texttt{InH}, \texttt{InY}, \texttt{not\_even\_none}, \texttt{even\_some}, \texttt{odd\_some}: the definitions;
+\item \texttt{window}, \texttt{aval} and \texttt{Nat.modEq\_iff\_dvd}: the window for $A$ and the second digit from $(n+1)k+1=ng$;
+\item \texttt{IsModel}, \texttt{IsGood}, \texttt{IsModel.step\_nn}, \texttt{IsModel.odd\_node}, \texttt{IsModel.inH\_iff}, \texttt{IsModel.inY\_iff}, \texttt{IsModel.equiv}, \texttt{iso\_of\_models}, \texttt{card\_of\_model}: a symbolic graph on a finite type \texttt{Nd} whose successor lists match \texttt{Step} exactly and whose pivot flags match the definitions determines $Y$, its size and its isomorphism type;
+\item \texttt{Nd}, \texttt{succs}, \texttt{evenB}, \texttt{oddB}, \texttt{good}: the seven symbols $n_0,\dots,n_6=\st,X,Q,Q',R,X',O$, their successors and pivot flags;
+\item \texttt{nodeT}, \texttt{arT\_0}--\texttt{arT\_6}, \texttt{scT\_0}--\texttt{scT\_6}, \texttt{modelT}: the instance $Y(14,3)$ (\texttt{interval\_cases} and \texttt{omega});
+\item \texttt{nodeF}, \texttt{arF\_0}--\texttt{arF\_6}, \texttt{scF\_0}--\texttt{scF\_6}, \texttt{modelF}: the family, by \texttt{window} and \texttt{aval} with polynomial identities in $(u,v)$; the converse direction by explicit labels and \texttt{ring};
+\item \texttt{main'}, \texttt{result}.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; \texttt{native\_decide} is not used.
+
+\section*{Source and reproduction}
+L.~H.~Kendrick, \emph{Young Graphs: 1089 et al.}, Conjecture~4, physical page~21 of \href{https://arxiv.org/abs/1410.0106v3}{arXiv:1410.0106v3} (definitions on pages~3--8, Figure~3 on page~8). The independent Python checker uses exact integer arithmetic. It computes $H(g,k)$ from equations~(2) on 590 pairs $(t,n)$: all $2\le t\le25$, $2\le n\le12$; $n=2$ with $t\le200$; $n=3$ with $t\le100$; $t=2$ with $n\le60$; and $t=3$ with $n\le40$. It uses brute force over all digit pairs when $g\le300$ (109 pairs) and the exact window of $A$ (the same equations, no other shortcut) otherwise. It checks the following:
+\begin{itemize}
+\item the nodes, the 11 edges and their unique labels against the table;
+\item on every edge, $a\equiv(n+1)(q-A)\pmod g$, $ks+q+(k^2-1)A=g(T+kp)$ and the window;
+\item the reversal symmetry of the table, the pivot classes and the node count 7;
+\item that the map onto $Y(14,3)$, itself computed by brute force, preserves edges and both pivot classes, and an independent backtracking isomorphism search whenever brute force is used;
+\item the odd pivots of $Y(14,3)$, against the Figure~3 caption.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
