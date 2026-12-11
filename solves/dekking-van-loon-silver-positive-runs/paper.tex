@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Vertical runs in the positive columns\\of canonical silver-mean expansions}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\wdth}{\operatorname{width}}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+In the canonical silver-mean expansions of the positive integers, fix a position $i\ge1$ to the left of the units. We prove that every maximal nonzero block in this column consists of $L_i$ ones immediately followed by $L_{i-1}$ twos, where $L_i$ are the Pell--Lucas numbers. Such blocks occur arbitrarily far out. The key is an exact rank formula. The trace of the positive part of the canonical expansion of $N$ is the largest even integer strictly below $N$.
+\end{abstract}
+
+\section*{Statement and convention}
+Put $B=1+\sqrt2$ and $A=B^{-1}=\sqrt2-1$. Write
+\[
+ N=\sum_{i\ge1} d_i B^i+d_0+\sum_{i\ge1}d_{-i} B^{-i}
+\]
+with finitely many nonzero digits in $\{0,1,2\}$. An ordinary word forbids adjacent $21$ and $22$ when read from higher to lower positions. A canonical word allows $21$ at positions $(1,0)$ and uses this exception whenever a representation with it exists. Pad with zeros outside the word. Put $L_0=L_1=2$ and $L_{i+2}=2L_{i+1}+L_i$.
+
+\noindent\textbf{Theorem.}
+\emph{Fix $i>0$. For positive integers $N$ in increasing order, the nonzero blocks in column $i$ of the canonical expansion are exactly of the form}
+\[
+ \underbrace{1\cdots1}_{L_i}\underbrace{2\cdots2}_{L_{i-1}}.
+\]
+\emph{Each is flanked by zeros. There are infinitely many, and every nonzero entry belongs to one, for every choice of canonical representatives.}
+
+This proves the positive-column conjecture at the end of Section~7.3 of Dekking and van Loon [1]. The run paragraph follows the discussion of two conventions. Only the canonical reading can give the indicated lengths. For instance the standard expansions of $4,5,6$ are
+\[
+ 11.11,\quad 20.01,\quad 100.01.
+\]
+Their column $1$ reads $1,2,0$, leaving a single $2$ where $L_0=2$ copies are required. For $6$ the canonical expansion is $21.01$. The negative columns form a separate question.
+
+\section*{The rank of the positive part}
+Let $X=\sum_{i\ge1}d_i B^i$ and let $x$ be its algebraic conjugate, so $B$ becomes $-A$. The fractional value $F=\sum_{i\ge1}d_{-i}B^{-i}$ satisfies $0\le F<1$, with $F<A$ if $d_{-1}=0$. This follows by reading the digits recursively, using the forced zero after a $2$ and $2A+A^2=1$.
+
+We use the elementary window for ordinary whole words proved in [2]. If $W$ is the nonnegative value of such a word and $C$ its conjugate, then
+\[
+ -1<C<B,\qquad C>1+A\ \Longleftrightarrow\
+ \text{the units digit of the word is }2 .
+\]
+In the complementary case $C<1+A$. Conversely any nonnegative element of $\mathbb Z[\sqrt2]$ with conjugate in this window has an ordinary whole word. The supplied formal proof includes the window in both directions and the existence of canonical expansions, so it has no dependency on a previously compiled proof.
+
+Apply this to $W=X/B$. The exception at the units does not affect this whole word. Thus $x=-AC$ lies in $(-1,A)$. Since $L_i=B^i+(-A)^i$, the positive trace
+\[
+ T=X+x=\sum_{i\ge1} d_i L_i
+\]
+is an even integer. We claim that
+\[
+                        T<N\le T+2.                           \tag{1}
+\]
+Indeed $N-T=d_0+F-x>-1$. If $d_0\le1$ this difference is strictly below $3$. If $d_0=2$, then $d_1\ne2$, so $x>A-1$ and $F<A$. This again gives $N-T<3$.
+
+Only equality $N=T$ remains to be excluded. It would force $d_0=0$ and $F=x\ge0$. Here $x$ is positive, since vanishing under conjugation would give $X=0$ and hence $N=0$. Thus $-1<C<0$. Now $W-A$ is nonnegative since $W$ is a nonzero whole word. Its conjugate is $C+B$, strictly between $1+A$ and $B$. By the window, $W-A$ has an ordinary whole word ending in $2$. Use that word above the units, put $1$ at the units and keep the fractional digits. Its value is
+\[
+ B(W-A)+1+F=BW+F=N .
+\]
+This exhibits the preferred exception, contradicting canonicity of the word with $d_0=0$. This proves (1), including the strict lower endpoint.
+
+\section*{Intervals attached to digit strings}
+For a finite word $u$ starting at place $j\ge1$, written with its lowest digit first, let $w_j(u)$ be its weighted sum with successive weights $L_j,L_{j+1},\ldots$. Let $d(u)$ be its lowest digit, with $d(\varnothing)=0$. Define the integer interval
+\[
+ I_j(u)=(w_j(u),w_j(u)+s_j(u)],\qquad
+ s_j(u)=\begin{cases}L_{j-1}&d(u)=2,\\L_j&d(u)\ne2.\end{cases}
+\]
+If $u$ is the part of a canonical word at places $j,j+1,\ldots$, then $N\in I_j(u)$. For $j=1$ this is (1). To pass to the next place, write $u=dv$ with low digit $d$. The three possible subintervals relative to $w_{j+1}(v)$ are
+\[
+\begin{array}{c|ccc}
+d&0&1&2\\ \hline
+\text{interval}&(0,L_j]&(L_j,2L_j]&(2L_j,2L_j+L_{j-1}]
+\end{array}
+\]
+when $d(v)\ne2$. They partition the parent interval. When $d(v)=2$, only $d=0$ is permitted and the first interval fills the parent. This also handles a word padded with leading zeros.
+
+At every fixed level two admissible intervals are either disjoint or have the same left endpoint and lowest digit. To see this, pad the words to equal length and descend from their common empty prefix. At each step the indicated partition gives disjoint children or the same child. In particular a chosen legal high word $v$ determines the subdivision for every integer in its interval, whether or not one has constructed its lower digits in advance.
+
+\section*{Both ends of a run}
+Fix $i>0$ and an admissible word $v$ starting at $i+1$ with $d(v)\ne2$. Write $P=w_{i+1}(v)$. In the interval $(P,P+L_{i+1}]$ the digit at $i$ therefore reads
+\[
+               0^{L_i}\,1^{L_i}\,2^{L_{i-1}}.
+\]
+At $N=P+L_{i+1}+1$ the parent interval of an actual representation must have left endpoint exactly $P+L_{i+1}$. Disjointness gives the lower bound on this endpoint and integrality gives the upper bound. The first digit of its subdivision is zero, even if the new parent forces a zero. This proves both flanking zeros.
+
+Conversely any nonzero entry in column $i$ has a higher word whose lowest digit differs from $2$. Hence it lies in one of the blocks just described. Taking a higher word with a single $1$ arbitrarily far to the left makes $P$ arbitrarily large. This proves the infinitude assertion. \hfill$\square$
+
+\section*{Checks and sources}
+The Lean theorem \texttt{result} quantifies over the actual whole and fractional words. The proof of (1) is in \texttt{weight\_trace}, \texttt{at\_trace\_extra} and \texttt{rank\_fit}. The interval arguments are in \texttt{separate}, \texttt{band\_at}, \texttt{complete} and \texttt{cover}. The proof also verifies the three ordinary words above.
+
+The independent program uses integer pairs to compute exact digits in $\mathbb Z[\sqrt2]$. Through $N=50{,}000$ it compares every positive digit with greedy division of $\lfloor(N-1)/2\rfloor$ by the weights $L_i/2$. It checks 12,496 complete blocks in the first eleven positive columns, including the lengths and order of their two parts, and 1,440 endpoint tests through column 80.
+\begin{enumerate}
+\item M. Dekking and A. van Loon, \emph{On the representation of the natural numbers by powers of the golden mean}, The Fibonacci Quarterly \textbf{61} (2023), p.~117, \href{https://arxiv.org/abs/2111.07544v1}{arXiv:2111.07544v1}, pp.~11--12.
+\item L. M. Ayre, \href{https://github.com/LuminaBench/solved-conjectures/tree/main/solves/dekking-van-loon-silver-length}{\emph{The lengths of standard and canonical silver-mean expansions}}, Paper~118 in the accompanying catalogue. Its auxiliary Lean results, including \texttt{whole\_sound}, \texttt{addigit} and \texttt{lengths}, are reproduced in the proof file.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,52 @@
+{
+  "title": "On the representation of the natural numbers by powers of the golden mean",
+  "target_id": "2111.07544#7.3(c)",
+  "direction": "prove",
+  "locator": "Positive-column conjecture of Section 7.3, arXiv:2111.07544v1, p. 12, definitions and digit table on p. 11. Retained in The Fibonacci Quarterly 61 (May 2023), p. 117, doi:10.1080/00150517.2023.12427407.",
+  "verbatim": "We next consider vertical runs. Here there are runs of 1’s and runs 2’s. We conjecture that in the column of digit i > 0 there are only runs of 1’s of length LPi , followed directly by runs of 2’s of length LPi−1 .",
+  "pdf_url": "https://arxiv.org/pdf/2111.07544v1",
+  "pages": [
+    4,
+    5,
+    10,
+    11,
+    12
+  ],
+  "examples": {
+    "silverValue": {
+      "assertion": "silverValue [1] [0]=1",
+      "published": "1 1·0 1·0",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "wholeDigits": {
+      "assertion": "wholeDigits [0,0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "fractionalDigits": {
+      "assertion": "fractionalDigits [0,1]",
+      "published": "6 100·01 21·01",
+      "locator": "Section 7.3, displayed standard and canonical table on p. 11."
+    },
+    "pellLucas": {
+      "assertion": "pellLucas 2 = 6",
+      "published": "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . .",
+      "locator": "The displayed Pell-Lucas sequence on page 11 starts 2, 2, 6, 14, 34."
+    }
+  },
+  "supporting_quotes": [
+    "We write β P (N ) for the standard expansion of N in base σ, and γ P (N ) for the canonical expansion of N in base σ. This time canonical means that the digits are ci = 0, 1 or 2, and that ci+1 ci = 21 or 22 is not allowed, except that c1 c0 = 21, as soon as this is possible.",
+    "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . ."
+  ],
+  "raw_object": {
+    "source_quote": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+    "encoding": "The finite digit lists are written units first and first fractional place first. Empty tails give digit zero. Whole and fractional validity test exactly the forbidden adjacencies in the paper. Normalization excludes external padding. The canonical predicate prefers a word with the allowed exception at positions 1 and 0 whenever any such representation of N exists. A column entry is asserted for every canonical representation. Existence for each N≥1 is a separate conjunct. A block starts immediately after position b and has zero on both sides. Every nonzero entry in every positive column must be in such a block, and blocks occur arbitrarily far out in each column. This proves the canonical conjecture. The run paragraph does not repeat the representation name. The last conjunct exhibits three consecutive standard expansions with digits 1,2,0 at position 1, ruling out the same claim for ordinary words. The negative-column conjecture is separate.",
+    "definitions": {
+      "silverValue": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "wholeDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "fractionalDigits": "The standard representation of the natural numbers in base σ is given by X ∞ N= di σ i , i=−∞ with digits di = 0, 1 or 2, and where di+1 di = 21 or 22 is not allowed.",
+      "pellLucas": "The role of the Lucas numbers (Ln ) is now taken over by the Pell-Lucas numbers (LPn ) = 2, 2, 6, 14, 34, . . . , defined by LP0 = 2, LP1 = 2, LPn+2 = 2LPn+1 + LPn , for n = 0, 1, 2, . . ."
+    },
+    "reductions_in_spec": []
+  }
+}
