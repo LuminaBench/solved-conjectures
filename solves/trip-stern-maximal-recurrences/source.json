@@ -1,0 +1,41 @@
+{
+ "target_id": "1509.05239#15",
+ "title": "Stern Sequences for a Family of Multidimensional Continued Fractions: TRIP-Stern Sequences",
+ "locator": "I. Amburg, K. Dasaratha, L. Flapan, T. Garrity, C. Lee, C. Mihaila, N. Neumann-Chun, S. Peluse and M. Stoffregen, Conjecture 15 and Table 2, physical pages 23-24 of arXiv:1509.05239v2, with A0, A1 (page 9), Definition 1 and the permutation matrices (page 10), Definitions 5-6 (pages 11-12), Table 1 (page 15), Definition 8 (page 19) and Lemma 9 (page 20). Version of record: J. Integer Sequences 20 (2017), Article 17.1.7, Conjecture 15; arXiv v1 numbers it Conjecture 5.8.",
+ "direction": "prove",
+ "pdf_url": "https://arxiv.org/pdf/1509.05239v2",
+ "pages": [
+  9,
+  10,
+  12,
+  15,
+  19,
+  20,
+  23,
+  24
+ ],
+ "verbatim": "Conjecture 15. The following table presents some numerical results and conjectured re- currence relations for TRIP-Stern maximal terms corresponding to the above-mentioned 96 maps.",
+ "supporting_quotes": [
+  "Now consider the matrices     0 0 1 1 0 1 A0 =  1 0 0  and A1 =  0 1 0  . 0 1 1 0 0 1 Applying A0 and A1 to (v1 v2 v3 ) yields (v1 v2 v3 )A0 = (v2 v3 v1 + v3 ) and (v1 v2 v3 )A1 = (v1 v2 v1 + v3 ).",
+  "Definition 1. For every (σ, τ0 , τ1 ) ∈ S33 , define F0 = σA0 τ0 and F1 = σA1 τ1 by thinking of σ, τ0 , and τ1 as column permutation matrices.   1 0 0 In particular, we define the permutation matrices as follows: e =  0 1 0  , (12) =       0 0 1   0 1 0 0 0 1 1 0 0 0 1 0  1 0 0  , (13) =  0 1 0  , (23) =  0 0 1  , (123) =  0 0 1  , and 0 0 1 1 0 0 0 1 0 1 0 0   0 0 1 (132) =  1 0 0 . 0 1 0",
+  "a2n = an · F0 ; a2n+1 = an · F1 . The nth level of the TRIP-Stern sequence is the set of am with 2n−1 ≤ m < 2n .",
+  "Definition 6. For each n-tuple v = (i1 , . . . , in ) of 0’s and 1’s, define △(v) = (1, 1, 1)Fi1 Fi2 · · · Fin .",
+  "(e, 13, 12) (a + c, c, b) (b, a, a + c)",
+  "(e, 23, 23) (b, a + c, c) (a, a + c, b)",
+  "(e, 23, 132) (b, a + c, c) (b, a + c, a)",
+  "(e, 123, e) (a + c, b, c) (a, b, a + c)",
+  "(e, 132, 23) (c, a + c, b) (a, a + c, b)",
+  "(e, 132, 132) (c, a + c, b) (b, a + c, a)",
+  "Table 1: Behavior of F0 and F1",
+  "Lemma 9. Let (σ, τ0 , τ1 ) ∈ S33 have row maxima sequence (mn )n≥0 and suppose κ ∈ S3 . Then (κσ, τ0 κ−1 , τ1 κ−1 ) also has row maxima sequence (mn )n≥0 . Proof. This follows by direct calculation, since for any v = (i1 , . . . , in ), △(κσ,τ0 κ−1 ,τ1 κ−1 ) (v) = (1, 1, 1) · κσAi1 τi1 κ−1 · κσAi2 τi2 κ−1 · · · κσAin τin κ−1 = (1, 1, 1) · σAi1 τi1 · σAi2 τi2 · · · σAin τin κ−1 = △(σ,τ0 ,τ1 ) (v)κ−1 . Since κ−1 is just a permutation, it follows that the maximal component of △(κσ,τ0 κ−1 ,τ1 κ−1 ) (v) is the same as that of △(σ,τ0 ,τ1 ) (v).",
+  "First 11 maximal terms Conjectured recurrence relation mn = (e, τ0 , τ1 ) A-number 1, 2, 3, 5, 7, 11, 16, 25, 36, 56, 81 unknown (e, 13, e), (e, 123, 12) A271485 1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60 mn−1 + mn−3 (e, 13, 12) A000930 1, 2, 3, 4, 6, 8, 11, 16, 22, 30, 43 unknown (e, 13, 23), (e, 23, 12) A271486 1, 2, 3, 4, 6, 8, 11, 17, 23, 32, 48 unknown (e, 13, 132), (e, 132, 12) A271487 1, 2, 3, 4, 6, 8, 11, 15, 21, 30, 41 unknown (e, 23, e), (e, 123, 23) A271488 (e, 23, 23), (e, 23, 132) 1, 2, 3, 4, 5, 7, 9, 12, 16, 21 mn−2 + mn−3 A000931 (e, 132, 23), (e, 132, 132) 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144 mn−1 + mn−2 (e, 123, e) A000045 1, 2, 3, 4, 5, 7, 10, 13, 18, 25, 34 unknown (e, 123, 132), (e, 132, e) A271489 Table 2: Conjectured recurrence relations for maximal terms",
+  "Note that in the above table we only included maps of the form (e, τ0 , τ1 ); as before, Lemma 9 brings the total up to 16 · 6 = 96 maps."
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "Recall for an n-tuple v = (i1 , . . . , in ) of 0’s and 1’s that △(v) = (1, 1, 1)Fi1 Fi2 · · · Fin , which can be written as △(v) = (b1 (v), b2 (v), b3 (v)). Let |v| denote the number of entries in v. Definition 8. The maximum entry on level n of a TRIP-Stern sequence is mn = max max bi (v). |v|=n i∈{1,2,3} Thus, for example, the sequence (mn )n≥0 for the TRIP-Stern sequence for (e, e, e) begins (1, 2, 3, 4, 6, 9, 13, 19, 28, . . .).",
+  "encoding": "A0, A1 and the permutation matrices e, (12), (13), (23), (123), (132) are let-bound as 3x3 matrices over ℕ with the printed entries (pages 9-10). For a triple (σ, τ0, τ1), F0 = σ * A0 * τ0 and F1 = σ * A1 * τ1 (Definition 1, matrix products as printed). A word v = (i1, ..., in) is a List Bool (true = 1), and △(v) = (1,1,1) F_{i1} ... F_{in} (Definition 6) is Delta F0 F1 v, the left fold of Matrix.vecMul (row vector times matrix) over the word starting from the constant vector 1. Level n is the set of △(v) with v.length = n, which is the source's nth level of the TRIP-Stern sequence (a_1 = (1,1,1), a_2n = a_n F0, a_2n+1 = a_n F1, Definition 5). The row maximum m_n of Definition 8 is encoded by IsRowMax σ τ0 τ1 m: for every n, m n is IsGreatest of {x | ∃ v, v.length = n ∧ ∃ i : Fin 3, x = △(v) i}; IsGreatest determines m n, and m 0 = 1 is the source's (m_n)_{n≥0} starting value. Conjecture 15 claims the recurrences of Table 2 for the 16 printed maps (e, τ0, τ1) and, via Lemma 9, for the conjugates (κσ, τ0 κ^{-1}, τ1 κ^{-1}), 96 maps in all; only three rows state a recurrence, the other five say 'unknown'. The Spec quantifies over κ in [e, (12), (13), (23), (123), (132)] and every κ' with κ * κ' = 1 (so κ' = κ^{-1}), and states for (κ e, (13) κ', (12) κ'): m 0, m 1, m 2 = 1, 2, 3 and m n = m (n-1) + m (n-3) for n ≥ 3; for (κ e, τ0 κ', τ1 κ') with τ0, τ1 ∈ [(23), (132)]: m 0, m 1, m 2 = 1, 2, 2 and m n = m (n-2) + m (n-3) for n ≥ 3; for (κ e, (123) κ', e κ'): m 0, m 1 = 1, 2 and m n = m (n-1) + m (n-2) for n ≥ 2. These are the 6 x 6 = 36 maps of the three rows with a conjectured recurrence. The initial values are stated because a recurrence alone would not pin down the printed rows. The Padovan row prints 1, 2, 3, 4, 5, 7, 9, 12, 16, 21 (ten terms under 'First 11 maximal terms'); the true maxima are 1, 2, 2, 3, 4, 5, 7, 9, 12, 16, 21, so the Spec's m 2 = 2 refutes the printed third term (data misprint; the cited A000931 has the true values). The five 'unknown' rows (60 maps) are not addressed.",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}

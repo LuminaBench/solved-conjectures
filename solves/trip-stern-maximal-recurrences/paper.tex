@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The conjectured recurrences for the row maxima of TRIP-Stern sequences}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\tr}[3]{(#1,#2,#3)}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A TRIP-Stern sequence is generated from $(1,1,1)$ by two $3\times3$ matrices $F_0=\sigma A_0\tau_0$ and $F_1=\sigma A_1\tau_1$, where $\sigma,\tau_0,\tau_1$ are permutation matrices. Its row maximum $m_n$ is the largest entry of $(1,1,1)F_{i_1}\cdots F_{i_n}$ over all words of length $n$. Conjecture~15 of Amburg et al.\ (arXiv:1509.05239, 2015) is a table of row maxima for 96 maps. Three of its rows state a recurrence; the other five say ``unknown''. We prove the three stated recurrences for all 36 maps they cover. For every permutation $\kappa$, with inverse $\kappa'$: the map $(\kappa,(13)\kappa',(12)\kappa')$ has $m_0,m_1,m_2=1,2,3$ and $m_n=m_{n-1}+m_{n-3}$ for $n\ge3$; the four maps $(\kappa,\tau_0\kappa',\tau_1\kappa')$ with $\tau_0,\tau_1\in\{(23),(132)\}$ have $m_0,m_1,m_2=1,2,2$ and $m_n=m_{n-2}+m_{n-3}$ for $n\ge3$; and $(\kappa,(123)\kappa',\kappa')$ has $m_0,m_1=1,2$ and $m_n=m_{n-1}+m_{n-2}$ for $n\ge2$. The proof finds, at each level, one or two vectors that occur on the level and dominate every vector on it. The five ``unknown'' rows (60 maps) are not addressed. The printed data of the Padovan row omit $m_2=2$; the theorem has $m_2=2$, as the cited OEIS entry does. The result is verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\section*{Setting and statement}
+Amburg, Dasaratha, Flapan, Garrity, Lee, Mihaila, Neumann-Chun, Peluse and Stoffregen [arXiv:1509.05239v2] use the matrices
+\[
+A_0=\begin{pmatrix}0&0&1\\1&0&0\\0&1&1\end{pmatrix},\qquad A_1=\begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix}
+\]
+(page~9) and the permutation matrices
+\[
+e=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\ (12)=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\ (13)=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\]
+\[(23)=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},\ (123)=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},\ (132)=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}
+\]
+(page~10). For a triple $(\sigma,\tau_0,\tau_1)$ of these, Definition~1 puts $F_0=\sigma A_0\tau_0$ and $F_1=\sigma A_1\tau_1$. For a word $v=(i_1,\dots,i_n)\in\{0,1\}^n$, Definition~6 puts $\triangle(v)=(1,1,1)F_{i_1}F_{i_2}\cdots F_{i_n}$, a row vector $(b_1(v),b_2(v),b_3(v))$. Level $n$ is the set of these vectors for $|v|=n$; level $0$ is $\{(1,1,1)\}$. Definition~8 defines the row maximum
+\[
+m_n=\max_{|v|=n}\ \max_{i\in\{1,2,3\}} b_i(v).
+\]
+Lemma~9 of the source states that $(\kappa\sigma,\tau_0\kappa^{-1},\tau_1\kappa^{-1})$ has the same row maxima as $(\sigma,\tau_0,\tau_1)$ for every permutation $\kappa$. Conjecture~15 (page~23) introduces Table~2 (page~24), which lists 16 maps of the form $(e,\tau_0,\tau_1)$ in eight rows, ``as before, Lemma 9 brings the total up to $16\cdot6=96$ maps''. Each row gives the first terms of $m_n$, a conjectured recurrence or ``unknown'', and an A-number. Three rows state a recurrence:
+
+\medskip
+\noindent\begingroup\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lll}
+printed first terms & conjectured $m_n=$ & maps\\\hline
+$1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 6,\allowbreak 9,\allowbreak 13,\allowbreak 19,\allowbreak 28,\allowbreak 41,\allowbreak 60$ & $m_{n-1}+m_{n-3}$ & $(e,13,12)$\\
+$1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 7,\allowbreak 9,\allowbreak 12,\allowbreak 16,\allowbreak 21$ & $m_{n-2}+m_{n-3}$ & $(e,23,23),(e,23,132),(e,132,23),(e,132,132)$\\
+$1,\allowbreak 2,\allowbreak 3,\allowbreak 5,\allowbreak 8,\allowbreak 13,\allowbreak 21,\allowbreak 34,\allowbreak 55,\allowbreak 89,\allowbreak 144$ & $m_{n-1}+m_{n-2}$ & $(e,123,e)$
+\end{tabular}\endgroup
+\medskip
+
+\noindent With Lemma~9 these rows cover $6\cdot6=36$ maps. We prove:
+
+\medskip
+\noindent\textbf{Theorem.} \emph{Let $\kappa\in\{e,(12),(13),(23),(123),(132)\}$ and let $\kappa'$ satisfy $\kappa\kappa'=1$. Write $m_n$ for the row maximum of a map.}
+\begin{enumerate}
+\item[(1)] \emph{For $(\kappa,(13)\kappa',(12)\kappa')$: $m_0,m_1,m_2=1,2,3$ and $m_n=m_{n-1}+m_{n-3}$ for all $n\ge3$.}
+\item[(2)] \emph{For $(\kappa,\tau_0\kappa',\tau_1\kappa')$ with $\tau_0,\tau_1\in\{(23),(132)\}$: $m_0,m_1,m_2=1,2,2$ and $m_n=m_{n-2}+m_{n-3}$ for all $n\ge3$.}
+\item[(3)] \emph{For $(\kappa,(123)\kappa',\kappa')$: $m_0,m_1=1,2$ and $m_n=m_{n-1}+m_{n-2}$ for all $n\ge2$.}
+\end{enumerate}
+Taking $\kappa=e$ gives the six maps printed in Table~2. The general $\kappa$ gives the conjugates $(\kappa e,\tau_0\kappa^{-1},\tau_1\kappa^{-1})$ of Lemma~9. The initial values are part of the theorem, so the recurrences determine $m_n$ completely. In closed form, $m_n=F_{n+2}$ (Fibonacci numbers) in case (3). In case (1), $m_n=N_n$, where $N_{-2}=N_{-1}=N_0=1$ and $N_n=N_{n-1}+N_{n-3}$; this is $1,1,1,2,3,4,6,9,\dots$, i.e.\ A000930. In case (2), $m_n=P_n$, where $P_{-3},P_{-2},P_{-1}=0,1,1$ and $P_n=P_{n-2}+P_{n-3}$; this is $1,2,2,3,4,5,7,9,12,\dots$ for $n\ge0$, i.e.\ A000931 shifted.
+
+The other five rows of Table~2 (ten maps of the form $(e,\tau_0,\tau_1)$, 60 maps in all) say ``unknown'' and state no recurrence. They are not part of the conjecture's claims, and this paper says nothing about them.
+
+\section*{Proof}
+By Lemma~9 it suffices to treat $\kappa=e$; the reduction is proved at the end. For $\sigma=e$ the source's Table~1 (page~15) lists the actions $x\mapsto xF_0$, $x\mapsto xF_1$ on $x=(a,b,c)$. Those we need are
+
+\medskip
+\noindent\begingroup\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lll}
+map & $xF_0$ & $xF_1$\\\hline
+$(e,123,e)$ & $(a+c,b,c)$ & $(a,b,a+c)$\\
+$(e,13,12)$ & $(a+c,c,b)$ & $(b,a,a+c)$\\
+$(e,23,23)$ & $(b,a+c,c)$ & $(a,a+c,b)$\\
+$(e,23,132)$ & $(b,a+c,c)$ & $(b,a+c,a)$\\
+$(e,132,23)$ & $(c,a+c,b)$ & $(a,a+c,b)$\\
+$(e,132,132)$ & $(c,a+c,b)$ & $(b,a+c,a)$
+\end{tabular}\endgroup
+\medskip
+
+\noindent and they follow by multiplying out the matrices.
+
+\emph{Monotonicity.} Order $\mathbb N^3$ componentwise. The maps $x\mapsto xF_0$ and $x\mapsto xF_1$ are monotone, because $F_0$ and $F_1$ have nonnegative entries.
+
+\emph{Frontier lemma.} Suppose that for each $n$ we have vectors $U_n,L_n\in\mathbb N^3$ such that
+(a) $U_0=L_0=(1,1,1)$;
+(b) each of $U_nF_0,U_nF_1,L_nF_0,L_nF_1$ is $\le U_{n+1}$ or $\le L_{n+1}$;
+(c) each of $U_{n+1}$ and $L_{n+1}$ equals one of $U_nF_0,U_nF_1,L_nF_0,L_nF_1$.
+Then for every $n$, both $U_n$ and $L_n$ lie on level $n$, and every vector on level $n$ is $\le U_n$ or $\le L_n$. This is an induction on $n$. For the domination, a vector on level $n+1$ is $xF_i$ with $x$ on level $n$; by induction $x\le U_n$ or $x\le L_n$, so by monotonicity $xF_i$ is dominated by one of the four children of $U_n,L_n$, and by (b) by $U_{n+1}$ or $L_{n+1}$. For the attainment, (c) appends one letter to a word for $U_n$ or $L_n$. Consequently, if $M_n$ is an entry of $U_n$ and every entry of $U_n$ and $L_n$ is at most $M_n$, then $m_n=M_n$.
+
+\emph{Case (3), $(e,123,e)$.} Take $U_n=(F_{n+2},1,F_{n+1})$ and $L_n=(F_{n+1},1,F_{n+2})$. Then
+$U_nF_0=(F_{n+3},1,F_{n+1})\le U_{n+1}$, $U_nF_1=(F_{n+2},1,F_{n+3})=L_{n+1}$, $L_nF_0=(F_{n+3},1,F_{n+2})=U_{n+1}$ and $L_nF_1=(F_{n+1},1,F_{n+3})\le L_{n+1}$. Since $1\le F_{n+1}\le F_{n+2}$, the row maximum is $m_n=F_{n+2}$.
+
+\emph{Case (1), $(e,13,12)$.} Take $U_n=(N_n,N_{n-1},N_{n-2})$ and $L_n=(N_{n-2},N_{n-1},N_n)$. Using $N_{n+1}=N_n+N_{n-2}$:
+$U_nF_0=(N_{n+1},N_{n-2},N_{n-1})\le U_{n+1}$, $U_nF_1=(N_{n-1},N_n,N_{n+1})=L_{n+1}$, $L_nF_0=(N_{n+1},N_n,N_{n-1})=U_{n+1}$ and $L_nF_1=(N_{n-1},N_{n-2},N_{n+1})\le L_{n+1}$. The dominations use that $N$ is nondecreasing from index $-2$. Hence $m_n=N_n$.
+
+\emph{Case (2).} Put $A_n=(P_{n-2},P_n,P_{n-1})$ and $B_n=(P_{n-1},P_n,P_{n-2})$, so $A_0=B_0=(1,1,1)$. We use $P_{n+1}=P_{n-1}+P_{n-2}$ and that $P$ is nondecreasing from index $-2$ ($1,1,1,2,2,3,\dots$).
+\begin{itemize}
+\item $(e,23,132)$, with $U_n=L_n=B_n$: $B_nF_0=(P_n,P_{n+1},P_{n-2})\le B_{n+1}$ and $B_nF_1=(P_n,P_{n+1},P_{n-1})=B_{n+1}$.
+\item $(e,132,23)$, with $U_n=L_n=A_n$: $A_nF_0=(P_{n-1},P_{n+1},P_n)=A_{n+1}$ and $A_nF_1=(P_{n-2},P_{n+1},P_n)\le A_{n+1}$.
+\item $(e,23,23)$, with $U_n=A_n$, $L_n=B_n$: $A_nF_0=(P_n,P_{n+1},P_{n-1})=B_{n+1}$, $A_nF_1=(P_{n-2},P_{n+1},P_n)\le A_{n+1}$, $B_nF_0=(P_n,P_{n+1},P_{n-2})\le B_{n+1}$ and $B_nF_1=(P_{n-1},P_{n+1},P_n)=A_{n+1}$.
+\item $(e,132,132)$, with $U_n=A_n$, $L_n=B_n$: $A_nF_0=(P_{n-1},P_{n+1},P_n)=A_{n+1}$, $A_nF_1=(P_n,P_{n+1},P_{n-2})\le B_{n+1}$, $B_nF_0=(P_{n-2},P_{n+1},P_n)\le A_{n+1}$ and $B_nF_1=(P_n,P_{n+1},P_{n-1})=B_{n+1}$.
+\end{itemize}
+In each case the largest entry of $A_n$ and $B_n$ is the middle one, so $m_n=P_n$.
+
+\emph{Recurrences.} $m_n=F_{n+2}$, $N_n$, $P_n$ satisfy the stated recurrences by definition, with initial values $1,2$; $1,2,3$; and $1,2,2$.
+
+\emph{Lemma~9.} Let $\kappa$ be a permutation matrix and $\kappa\kappa'=1$. Then $\kappa'=\kappa^{T}$ is again a permutation matrix, $\kappa'\kappa=1$, and $(1,1,1)\kappa'=(1,1,1)$. For the map $(\kappa\sigma,\tau_0\kappa',\tau_1\kappa')$ the matrices are $\kappa F_i\kappa'$, and the products telescope:
+\[
+(1,1,1)\,\kappa F_{i_1}\kappa'\,\kappa F_{i_2}\kappa'\cdots\kappa F_{i_n}\kappa'=(1,1,1)\kappa\,F_{i_1}\cdots F_{i_n}\,\kappa'=\triangle(v)\,\kappa',
+\]
+because $(1,1,1)\kappa=(1,1,1)$. Right multiplication by $\kappa'$ permutes the entries. So each level has the same set of entries as for $(\sigma,\tau_0,\tau_1)$, and the row maxima agree. $\square$
+
+\section*{The printed Padovan row}
+Table~2 prints the first maximal terms of the four maps in case~(2) as $1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 7,\allowbreak 9,\allowbreak 12,\allowbreak 16,\allowbreak 21$. That is ten numbers under the heading ``First 11 maximal terms''. The true values are $1,\allowbreak 2,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 7,\allowbreak 9,\allowbreak 12,\allowbreak 16,\allowbreak 21$: the printed list omits $m_2=2$. For $(e,23,23)$, for example, level~1 is $\{(1,2,1)\}$ and level~2 is $\{(2,2,1),(1,2,2)\}$, whose largest entry is $2$. Read literally, the printed list would contradict its own recurrence at its fourth term ($4\ne1+2$). The theorem states $m_2=2$, and so refutes the printed third term. The cited OEIS entry A000931 contains $\dots,1,1,1,2,2,3,4,5,7,9,12,\dots$, the true values. The misprint is in the data only; the conjectured recurrence is correct. Separately, the ``unknown'' row for $(e,23,e),(e,123,23)$ prints $m_4=6$, while the true value is $5$ (as in A271488); that row is outside the theorem.
+
+\section*{Prior work}
+The conjecture is Conjecture~15 of arXiv:1509.05239v2 (2017) and of its version of record, J.~Integer Sequences 20 (2017), Article 17.1.7, with the same Table~2. arXiv v1 (2015) states it as Conjecture~5.8. The papers citing the source (Amburg and Garrity's functional analysis of TRIP maps, arXiv:1703.01589 and arXiv:2008.07938; the TRIP Minkowski question mark function, arXiv:1701.09070; factor complexity, arXiv:2410.02032; the slow triangle map, arXiv:1904.07095; Barry, arXiv:2104.01644) use TRIP maps or matrix powers and do not treat the maxima. The OEIS entries A000930 and A164001 mention the conjecture without proof; A164001 reproduces the printed Padovan row. A271485--A271489 record the ``unknown'' rows. We found no proof or refutation in arXiv, zbMATH, Semantic Scholar or the OEIS.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states the Theorem. It quantifies over $\kappa$ in the list of the six printed permutation matrices and over every $\kappa'$ with $\kappa\kappa'=1$, as $3\times3$ matrices over $\mathbb N$. A word is a \texttt{List Bool}, and $\triangle(v)$ is the left fold of \texttt{Matrix.vecMul} over the word, starting from the constant vector $1$. For each map it asserts the existence of $m:\mathbb N\to\mathbb N$ such that, for every $n$, $m(n)$ is \texttt{IsGreatest} of the set of entries of $\triangle(v)$ over words of length $n$, together with the initial values and the recurrence. Since \texttt{IsGreatest} determines its value, $m$ is the row maximum. The proof follows this paper, in the namespace \texttt{TripStern}:
+\begin{itemize}
+\item \texttt{Del}, \texttt{Del\_nil}, \texttt{Del\_concat}, \texttt{Ent}, \texttt{vecMul\_mono}: words, levels and monotonicity;
+\item \texttt{frontier}, \texttt{greatest\_of\_frontier}: the frontier lemma and the row maximum from a frontier;
+\item \texttt{vecMul3}, \texttt{a123\_0}, \texttt{ae\_1}, \texttt{a13\_0}, \texttt{a12\_1}, \texttt{a23\_0}, \texttt{a132\_0}, \texttt{a23\_1}, \texttt{a132\_1}, \texttt{vle}, \texttt{vext}: the actions of Table~1;
+\item \texttt{Ns}, \texttt{Ns\_rec}, \texttt{Ns\_mono}, \texttt{Ps}, \texttt{Ps\_rec}, \texttt{Ps\_le}, \texttt{Ps\_mono}: the sequences $N_{k-2}$ and $P_{k-3}$ and their monotonicity; Fibonacci numbers are Mathlib's \texttt{Nat.fib};
+\item \texttt{base\_fib}, \texttt{base\_N}, \texttt{base\_P\_23\_132}, \texttt{base\_P\_132\_23}, \texttt{base\_P\_23\_23}, \texttt{base\_P\_132\_132}: the row maxima $F_{n+2}$, $N_n$, $P_n$ for $\kappa=e$;
+\item \texttt{Del\_conj}, \texttt{perm\_inv}, \texttt{ex3}, \texttt{vm\_pe}, \dots, \texttt{pent\_p132}, \texttt{perm\_entries}, \texttt{Ent\_conj}, \texttt{foldl\_eq}, \texttt{rowmax\_conj}: Lemma~9.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; \texttt{native\_decide} is not used.
+
+\section*{Source and reproduction}
+I.~Amburg, K.~Dasaratha, L.~Flapan, T.~Garrity, C.~Lee, C.~Mihaila, N.~Neumann-Chun, S.~Peluse and M.~Stoffregen, \emph{Stern sequences for a family of multidimensional continued fractions: TRIP-Stern sequences}, Conjecture~15 and Table~2, physical pages~23--24 of \href{https://arxiv.org/abs/1509.05239v2}{arXiv:1509.05239v2} (definitions on pages 9--12, Table~1 on page~15, Definition~8 on page~19, Lemma~9 on page~20). The independent Python checker uses exact integer arithmetic. It builds $A_0$, $A_1$, the permutation matrices and $F_0,F_1$ from the printed definitions, and computes $m_n$ by enumerating all $2^n$ words for $n\le16$, for each of the 36 maps $(\kappa,\tau_0\kappa',\tau_1\kappa')$. It checks the following:
+\begin{itemize}
+\item the initial values and recurrences of the Theorem, and the closed forms $F_{n+2}$, $N_n$, $P_n$;
+\item that all six conjugates of each map have the same maxima (Lemma~9), and that the 36 maps are distinct;
+\item the actions of Table~1, and that the frontier vectors of the proof lie on level $n$ and dominate it, for $n\le16$;
+\item the printed Table~2 against the computed maxima of all 16 maps: exactly the Padovan row (missing $m_2=2$) and the ``unknown'' row for $(e,23,e),(e,123,23)$ ($m_4$ printed as $6$, true value $5$) differ.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
