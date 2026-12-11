@@ -1,0 +1,40 @@
+{
+  "target_id": "1410.0106#6",
+  "title": "Young Graphs: 1089 et al.",
+  "locator": "L. H. Kendrick, arXiv:1410.0106v3, Section 6.1, Conjecture 6, p.21 and construction immediately before it. See also the conventions on pp.2-5 and Definition 4 on p.7. Published as Conjecture 42, Journal of Integer Sequences 18 (2015), Article 15.9.7, pp.25-26.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/1410.0106v3",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    21
+  ],
+  "verbatim": "Grimm and Ballew found an algorithm for generating three-digit reverse multiples, which goes as follows: take d1 , d2 ∈ Z+ such that gcd(d1 , d2 ) = 1, and then take some m ∈ Z such that d22 − d21 ≡ 0 (mod (m − 1)), m ≥ d2 + 1, m > d1 + 1, and gcd(m + 1, d2 ) = 1. Then let k = (d22 − md21 )/(m − 1), and let the pair (M, N ) be an integer solution to d1 (m + 1)M − d2 N = 1. Then (d2 t + kM, d1 (m + 1)t + kN, md2 t + mkM + d1 )g is a (g, m) reverse multiple for g = (m2 − 1)t − mN d1 + d2 M (m + 1), for any t such that g > m. Note that d1 is r1 and d2 is r0 . From examination of some of these multiples, we make Conjecture 6. Conjecture 6. If g1 and g2 are different bases obtained by performing the Grimm-Ballew procedure for the same d1 , d2 , and m, then Y (g1 , m) ∼ = Y (g2 , m).",
+  "supporting_quotes": [
+    "Young Graphs: 1089 et Al. L. H. Kendrick August 24, 2018 arXiv:1410.0106v3 [math.NT] 22 Aug 2015",
+    "for given integers g and k with 2 ≤ k < g, the base-g digits of kN appear in reverse order from those of N .",
+    "kai + ri−1 = an−1−i + ri g. (1)",
+    "we take the above equations (1) in pairs kai + ri−1 = an−1−i + ri g (2) kan−1−i + rn−2−i = ai + rn−1−i g and solve recursively for the pairs [rn−2−i , ri ]: given a pair [rn−1−i , ri−1 ], we can check",
+    "that give integer values for rn−2−i and ri between 0 and k − 1 inclusive.",
+    "no edges leading from the starting node can have labels with 0s,",
+    "An even pivot node is a node of the form [a, a]; an odd pivot node is a node of the form [r, s] that is a direct predecessor of the node [s, r] (including even pivot nodes with self-loops). The starting node is",
+    "The Young graph for g and k, denoted Y (g, k), is the labeled directed graph obtained by removing from H(g, k) all nodes that are not pivot nodes and that do not precede any pivot nodes, along with all edges starting or ending at these nodes.",
+    "all nodes in the graph precede both [0, 0] and [8, 8].",
+    "Definition 4 (Isomorphism). Two Young graphs Y and Y ′ are isomorphic as Young graphs, written Y ≃ Y ′ , if there is a function φ from the nodes of Y to those of Y ′ such that, if G and G′ are respectively the directed graphs4 obtained by removing the edge and node labels from Y and Y ′ , φ acts as an isomorphism of G and G′ , and furthermore such that x is an even pivot node in Y if and only if φ(x) is an",
+    "odd pivot node in Y ′ (that is, φ is a pivot node-preserving isomorphism of the underlying directed graphs).",
+    "Figure 3: Y (14, 3). The nodes [1, 0], [2, 1], [2, 2] and [0, 0] are odd pivot nodes,",
+    "Grimm and Ballew also differ from other sources by allowing reverse multiples to have leading zeroes."
+  ],
+  "examples": {},
+  "raw_object": {
+    "source_quote": "The Young graph for g and k, denoted Y (g, k), is the labeled directed graph obtained by removing from H(g, k) all nodes that are not pivot nodes and that do not precede any pivot nodes, along with all edges starting or ending at these nodes.",
+    "encoding": "All digits, parameters and carries use integers with their printed bounds. The distinct starting node is none. Ordinary vertices are some (p,q). The two equations with leading and trailing digits A,a give exactly a transition to (s,t), with nonzero digits at the starting node. Reachability and paths to either kind of pivot implement the pruning. Equivalences of the surviving vertex subtypes preserve directed edges and both kinds of pivot, ignoring digit labels. The two Bézout solutions and the two construction parameters can be chosen independently. The auxiliary (possibly negative) k is specified by its defining equation. The base and the three output digits are those printed on p.21. The leading digit is d2 t + k M. The paper describes both the permissive Grimm–Ballew convention and the stricter starting-edge rule. The theorem gives the exact isomorphism criterion on the full stated domain, proves the requested isomorphism for all genuine three-digit outputs, and includes a failure of the unqualified reading.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}

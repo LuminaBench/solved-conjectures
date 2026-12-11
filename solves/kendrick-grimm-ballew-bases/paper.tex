@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{When Grimm--Ballew bases give the same Young graph}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\linespread{0.98}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Kendrick asked whether varying the base in a construction of reverse
+multiples preserves the Young graph. We prove that every genuine
+three-digit output of a fixed construction has the same graph, by
+identifying the carry pairs themselves. The construction also admits
+leading zeroes, which the graph forbids at its starting vertex.
+On the full parameter domain, two graphs are isomorphic precisely when
+their constructed leading digits are both positive or both zero.
+For example, the graphs at multiplier 4 in bases 8 and 23 differ.
+\end{abstract}
+
+\section{The two conventions}
+A base-$g$ reverse multiple becomes its digit reversal when multiplied
+by $m$, where $2\le m<g$. In Kendrick's graph $H(g,m)$, the ordinary
+vertices are pairs $[p,q]$ of carries in $\{0,\ldots,m-1\}$ reachable
+from a separate start $*$. An edge to $[s,t]$ has a pair of digits
+$L,R\in\{0,\ldots,g-1\}$ with
+\begin{equation}\label{edges}
+ mR+q=L+tg,\qquad mL+s=R+pg .
+\end{equation}
+At $*$ use $p=q=0$ and require $L,R>0$. Edges cannot end at $*$.
+An even pivot has equal carries. An odd pivot has an edge to its
+transposed pair. A vertex can have both properties.
+The Young graph $Y(g,m)$ keeps just the pivots and the vertices from
+which one can reach a pivot. Isomorphism preserves directed adjacency
+and both pivot predicates. It need not preserve the digits on edges.
+
+Kendrick's Conjecture~42 concerns the following procedure.
+Take positive coprime integers $u,v$ and an integer $m$ with
+\[
+ m\ge v+1,\quad m>u+1,\quad
+ (m-1)\mid(v^2-u^2),\quad \gcd(m+1,v)=1.
+\]
+Write $D=m^2-1$ and $k=(v^2-mu^2)/(m-1)$. Choose integers $M,N,i$
+with $u(m+1)M-vN=1$ and
+\[
+ g=Di-mNu+vM(m+1)>m.
+\]
+The constructed digits are
+\[
+ A=vi+kM,\qquad b=u(m+1)i+kN,\qquad a=mA+u .
+\]
+Here $u,v,i$ are the source's $d_1,d_2,t$. Kendrick notes explicitly
+that Grimm and Ballew allow leading zeroes, while the starting edges of
+$H$ exclude them. We keep both conventions in their respective places.
+
+\begin{theorem}\label{main}
+Fix $u,v,m$ as above. For bases $g,h$ from independent choices of
+$M,N,i$, write $A,B$ for the respective leading digits. Then
+\[
+ Y(g,m)\cong Y(h,m)\quad\Longleftrightarrow\quad
+ (A>0\ \Longleftrightarrow\ B>0).
+\]
+In the positive case the identity on carry pairs and on the start
+gives the isomorphism. A zero leading digit gives the empty Young graph.
+\end{theorem}
+
+\section{Transporting the edges}
+Call a base $g$ admissible for the following argument if some integers
+$C,c,v'$ satisfy $0<C$, $mC<g$ and $mc=C+v'g$. Any legal
+edge from the start gives such a triple, by \eqref{edges}.
+
+\begin{lemma}\label{obstruction}
+At an admissible base the equations $ma'=tg$ and $0<a'<m$ have
+no simultaneous integer solution.
+\end{lemma}
+\begin{proof}
+Multiplying $mc=C+v'g$ by $a'$ gives
+$Ca'=g(ct-v'a')$. But $0<Ca'<mC<g$.
+\end{proof}
+
+\begin{lemma}\label{transfer}
+If $g$ and $h$ are admissible, $g,h>m\ge2$ and $h=g+Dw$ with
+$w\in\mathbb Z$, the two transition relations coincide.
+\end{lemma}
+\begin{proof}
+Eliminate opposite digits from \eqref{edges} to get
+\[
+ DL=g(mp+t)-(ms+q),\qquad
+ DR=g(mt+p)-(mq+s).
+\]
+Each has form $Dz=gX-Y$ with $0\le X,Y\le D$.
+Replace $z$ by $z'=z+Xw$, so $Dz'=hX-Y$.
+If $X>0$ then $Dz'>-D$, while $X=0$ gives $z'=z$.
+For the upper bound, $X<D$ gives $Dz'<hD$, while $X=D$
+gives $z'=z+h-g<h$. Thus $0\le z'<h$, even for a negative shift.
+
+In particular the digits $L'=L+(mp+t)w$ and $R'=R+(mt+p)w$
+satisfy \eqref{edges} in base $h$ by substitution. At the start,
+if $L'=0$, the equations imply $R'=s<m$ and $mR'=th$.
+If also $R'=0$, then $t=0$, forcing $L=L'=0$, impossible.
+Otherwise Lemma~\ref{obstruction} at $h$ gives a contradiction.
+Hence $L'>0$, and $R'=mL'+s>0$ as well. Interchanging $g,h$
+proves the reverse inclusion. The graph construction from this relation
+uses only reachability, the two pivot predicates and pruning, so it
+preserves the identity on vertices.
+\end{proof}
+
+\section{The classification}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Substitution of the construction and the B\'ezout identity gives
+\[
+ DA=gv-mu,\qquad Da=gmv-u,\qquad (m-1)b=gu-v.
+\]
+Each equality has the form $dz=gX-Y$ with $0<X,Y\le d$.
+Thus $-d<dz<gd$ and the three quantities are digits.
+In particular $a=mA+u$ is positive, and $ma=A+vg$.
+For $A>0$ these give an admissible base and an edge
+$*\to [u,v]$. The equation $mb+v=b+ug$ gives the next edge
+$[u,v]\to[v,u]$ with label $(b,b)$. Therefore $[u,v]$ is an
+odd pivot and survives pruning. For $A=0$, we have $mu=vg$ and
+$0<u<m$. Lemma~\ref{obstruction} rules out admissibility, so
+there is no edge from $*$. The start itself is not a pivot, and the
+pruned graph is empty.
+
+It remains to compare positive cases. If $P,Q,j$ are the choices
+for $h$, put $r=MQ-PN$. The two B\'ezout identities give
+$P-M=vr$ and $Q-N=u(m+1)r$. Consequently
+\[
+ h-g=D(j-i)+(m+1)(v^2-mu^2)r=D(j-i+kr).
+\]
+Lemma~\ref{transfer} applies. Two empty graphs are isomorphic, and
+an empty graph cannot be isomorphic to one containing a pivot.
+\end{proof}
+
+For the literal unrestricted assertion take $u=2,v=1,m=4$,
+$k=-5$, $M=0,N=-1$. With $i=0$ and $1$ the outputs are
+$(0,5,2)_8$ and $(1,15,6)_{23}$ respectively. Both bases exceed
+the multiplier. The first graph is empty, and the second contains the
+odd pivot $[2,1]$. Restricting the procedure to actual three-digit
+numbers gives an affirmative answer for every multiplier.
+
+\paragraph{Verification.}
+The standalone Lean theorem \texttt{result} establishes the positive
+case, the equivalence and the negation of the unrestricted assertion.
+The independent checker enumerates digit transitions for the first
+four bases of every legal triple through $m=20$. It compares 870 pairs
+and tests three changes of B\'ezout solution per base.
+\paragraph{Source.} L.~H. Kendrick,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Kendrick/ken1.html}{Young graphs: 1089 et al.},
+\emph{J. Integer Sequences} \textbf{18} (2015), Article 15.9.7,
+Sections 2 and 6.1, Conjecture 42. See also
+\href{https://arxiv.org/abs/1410.0106v3}{arXiv:1410.0106v3}, Conjecture 6.
+
+\end{document}
