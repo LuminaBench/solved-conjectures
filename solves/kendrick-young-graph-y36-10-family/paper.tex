@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The Young graphs $Y(17+30n,\,14+25n)$ are all isomorphic to $Y(36,10)$}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\st}{[[0,0]]}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A $(g,k)$ reverse multiple is a number whose base-$g$ digits reversed give $k$ times the number. Young and Sloane encode all of them in a directed graph $H(g,k)$ on pairs of carries, and Kendrick's Young graph $Y(g,k)$ is the part of $H(g,k)$ that leads to a pivot node. Conjecture~5 of Kendrick (arXiv:1410.0106, 2014) states that $Y(17+30n,14+25n)$ is isomorphic to $Y(36,10)$ for every $n\ge2$. We prove it. For $g=30n+17$ and $k=25n+14$ we have $5g-6k=1$. This leaves at most three possible digits $A$ on each edge out of a given node, and fixes the next carry modulo $g$. Working through eleven nodes gives an explicit graph with 15 edges whose node coordinates and edge labels are linear in $n$. It is the same for every $n\ge2$, and an explicit renaming maps it onto $Y(36,10)$. The statement verified in Lean~4 with Mathlib is the isomorphism together with the node count $11$.
+\end{abstract}
+
+\section*{Setting and statement}
+We follow Section~2 of Kendrick [arXiv:1410.0106v3]. Fix integers $2\le k<g$. The carries $r_i$ and digits $a_i$ of a $(g,k)$ reverse multiple satisfy the pairs of equations~(2) of the source. In graph form: from a node $[p,q]$ there is an edge with label $(A,a)$ to the node $[s,t]$ if and only if $0\le A,a\le g-1$, $0\le s,t\le k-1$ and
+\[
+\text{(E1)}\quad k\,a+q=A+t\,g,\qquad\qquad \text{(E2)}\quad k\,A+s=a+p\,g .
+\]
+There is a separate starting node $\st$. It behaves as $p=q=0$, but its edges must have $A\ne0$ and $a\ne0$ (``no edges leading from the starting node can have labels with 0s''), and no edge ends at it. $H(g,k)$ is the graph of all nodes reachable from $\st$. An \emph{even pivot node} is a node $[x,x]$. An \emph{odd pivot node} is a node $[r,s]$ that is a direct predecessor of $[s,r]$, self-loops included. The starting node is not a pivot. The Young graph $Y(g,k)$ is obtained from $H(g,k)$ by ``removing \ldots\ all nodes that are not pivot nodes and that do not precede any pivot nodes'' (Definition~3). We read ``precede'' as ``has a directed path to'', the source's usage on page~5 (``all nodes in the graph precede both [0, 0] and [8, 8]'' of $Y(10,9)$). Two Young graphs are isomorphic if there is a bijection between their nodes that is an isomorphism of the underlying directed graphs and maps even pivots to even pivots and odd pivots to odd pivots, in both directions (Definition~4). Edge labels play no role in the isomorphism.
+
+\medskip
+\noindent\textbf{Conjecture~5 of the source} (page~21). \emph{For all $n\ge2$, $Y(17+30n,14+25n)\cong Y(36,10)$.}
+
+\medskip
+\noindent Throughout, $n\ge2$, $g=30n+17$ and $k=25n+14$. Then $2\le k<g$, $5g-6k=1$ (so $\gcd(g,k)=1$ and $6k\equiv-1\pmod g$), and $g-2<2k$. Name the following nodes:
+\[
+\begin{array}{lll}
+O=[0,0], & X=[5n-3,\,25n+9], & X'=[25n+9,\,5n-3],\\
+K=[25n+13,\,25n+13], & Z=[10n+12,\,20n+18], & Z'=[20n+18,\,10n+12],\\
+ & C=[5n-5,\,15n+1], & C'=[15n+1,\,5n-5],\\
+ & F=[4,\,20n+16], & F'=[20n+16,\,4].
+\end{array}
+\]
+They are distinct for $n\ge2$, and all coordinates lie in $[0,k-1]$ (note $5n-5\ge5$ and $25n+13=k-1$).
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For every $n\ge2$, $H(g,k)$ has exactly the eleven nodes $\st,O,X,Z,C,F,$ $F',C',Z',X',K$ and exactly the following 15 edges, each with exactly one label $(A,a)$:}
+\[
+\begin{array}{lll}
+\st\to X\ (1,\,30n+11) & O\to O\ (0,0) & O\to X\ (1,\,30n+11)\\
+X\to Z\ (6n-3,\,24n+21) & Z\to C\ (12n+15,\,18n+1) & C\to F\ (6n-5,\,24n+19)\\
+F\to F'\ (4,4) & F\to K\ (5,\,30n+15) & F'\to C'\ (24n+19,\,6n-5)\\
+C'\to Z'\ (18n+1,\,12n+15) & Z'\to X'\ (24n+21,\,6n-3) & X'\to O\ (30n+11,\,1)\\
+X'\to X\ (30n+12,\,30n+12) & K\to F'\ (30n+15,\,5) & K\to K\ (30n+16,\,30n+16).
+\end{array}
+\]
+\emph{The even pivots are $O,K$ and the odd pivots are $O,F,X',K$. Every node has a path to $O$, so $Y(g,k)=H(g,k)$ has 11 nodes. The map}
+\[
+\begin{aligned}
+ \st,O,X,Z,C,F &\longmapsto \st,[0,0],[9,8],[1,4],[5,8],[1,0],\\
+ F',C',Z',X',K &\longmapsto [0,1],[8,5],[4,1],[8,9],[9,9]
+\end{aligned}
+\]
+\emph{is an isomorphism of Young graphs from $Y(g,k)$ onto $Y(36,10)$.}
+
+\medskip
+The Lean theorem states the consequences that Conjecture~5 asks for. For every $n\ge2$: (i) $2\le k<g$; (ii) there is a bijection between the nodes of $Y(g,k)$ and of $Y(36,10)$ under which edges, even pivots and odd pivots correspond in both directions; (iii) $Y(g,k)$ has exactly 11 nodes. In the Lean encoding a node is an element of $\mathrm{Option}(\mathbb N\times\mathbb N)$, with \texttt{none} the starting node. There is an edge $x\to[s,t]$ if \emph{some} label $(A,a)$ satisfies the conditions above, so labels are existentially quantified, as in Definition~4. No information is lost: between two given nodes there is at most one label. Indeed, if $(A,a)$ and $(A',a')$ both label $[p,q]\to[s,t]$, then (E1) and (E2) give $k(a-a')=A-A'$ and $k(A-A')=a-a'$, so $k^2(a-a')=a-a'$; since $k\ge2$, $a=a'$ and then $A=A'$.
+
+\section*{Proof}
+Let $[p,q]\to[s,t]$ be an edge with label $(A,a)$ (for the starting node, $p=q=0$). We give two ways to find all successors of a node. The first is the one in our search; the second is the one in the Lean proof. Both are uniform in $n$.
+
+\emph{Method 1: residue and window.} Substituting $a=kA+s-pg$ from (E2) into (E1) gives
+\[
+k\,s+q+(k^2-1)A=g\,(t+kp).
+\]
+Since $6k\equiv-1\pmod g$, multiplying by $-6$ gives $s\equiv6q-(k+6)A\pmod g$. So each digit $A$ determines $s$ in $[0,k-1]\subset[0,g-1]$, or rules out an edge (if the residue is $\ge k$). Next, $0\le a\le g-1$ and $0\le s\le k-1$ in (E2) give $pg-k<kA<pg+g$, an open interval of length $g+k<3k$, so at most three values of $A$ are possible. For a node with $p=5\gamma n+\beta$, these values have the form $A=6\gamma n+c$, so $kA-pg$ is linear in $n$, and every check below is a linear inequality or identity in $n$. Then $a=kA+s-pg$, and $t=(ka+q-A)/g$ must be an integer in $[0,k-1]$. The candidates are:
+\[
+\begin{array}{ll}
+\text{node} & \text{candidates for }A\text{ and outcome}\\\hline
+\st & 0\ (\text{zero digit from the start}),\quad 1\to X\\
+O & 0\to O,\quad 1\to X\\
+X & 6n-4\ (a\notin[0,g-1]),\quad 6n-3\to Z\\
+Z & 12n+14\ (\text{residue}\ge k),\quad 12n+15\to C\\
+C & 6n-6\ (\text{residue}\ge k),\quad 6n-5\to F\\
+F & 4\to F',\quad 5\to K,\quad 6\ (\text{residue}\ge k)\\
+F' & 24n+19\to C',\quad 24n+20\ (a\notin[0,g-1])\\
+C' & 18n+1\to Z',\quad 18n+2\ (\text{residue}\ge k)\\
+Z' & 24n+21\to X',\quad 24n+22\ (\text{residue}\ge k)\\
+X' & 30n+10\ (\text{residue}\ge k),\quad 30n+11\to O,\quad 30n+12\to X\\
+K & 30n+15\to F',\quad 30n+16\to K
+\end{array}
+\]
+For example, at $\st$ with $A=1$: $s\equiv-(k+6)\equiv g-k-6=5n-3$, then $a=k+5n-3=30n+11$ and $ka=(25n+14)(30n+11)=1+(25n+9)g$, so $t=25n+9$. At $X'$ with $A=30n+12=g-5$: $s\equiv6(5n-3)+5(k+6)=155n+82=5g+(5n-3)$, so $s=5n-3$; then $a=(25n+14)(30n+12)+5n-3-(25n+9)g=30n+12$ and $ka+q-A=(25n+9)g$, so $t=25n+9$: the edge $X'\to X$.
+
+\emph{Method 2: multiply by 6 (the Lean proof).} Multiply (E1) and (E2) by 6 and use $6k=5g-1$:
+\[
+-a-6A+6q=g\,X,\quad X=6t-5a;\qquad -A-6a+6s=g\,Y,\quad Y=6p-5A .
+\]
+Since $0\le a,A<g$ and $0\le q,s<k<g$, both left sides lie strictly between $-7g$ and $6g$, so $|X|,|Y|<7$. For each of the at most $13\times13$ pairs $(X,Y)$, the two equations together with $X=6t-5a$, $Y=6p-5A$ and the bounds are linear in $(A,a,s,t)$ with coefficients linear in $n$. At a given node $(p,q)$ they determine $A=(6p-Y)/5$, then $a$, $s$, $t$, or they are contradictory. In Lean each case is closed by \texttt{omega} after \texttt{interval\_cases} on $Y$ and then $X$. The converse direction (each listed edge exists) is checked by giving the label and verifying (E1), (E2) as polynomial identities (\texttt{ring}).
+
+\emph{Closure, reachability and pivots.} Every successor found is one of the eleven nodes, so the set is closed, and all are reachable: $\st\to X\to Z\to C\to F\to F'\to C'\to Z'\to X'\to O$ and $F\to K$. The diagonal nodes are $O$ and $K$. Reading off the edges, $[r,s]\to[s,r]$ holds exactly for $O$ (self-loop), $F\to F'$, $X'\to X$ and $K$ (self-loop). Every node reaches $O$ (through $X'$, and $K\to F'\to\dots\to X'\to O$), so nothing is removed and $Y(g,k)=H(g,k)$.
+
+\emph{Isomorphism.} $Y(36,10)$, computed from the definitions, has the eleven nodes $\st$, $[0,0]$, $[9,8]$, $[1,4]$, $[5,8]$, $[1,0]$, $[0,1]$, $[8,5]$, $[4,1]$, $[8,9]$, $[9,9]$ and the edges obtained from the table above by the stated map, with even pivots $[0,0],[9,9]$ and odd pivots $[0,0],[1,0],[8,9],[9,9]$. (In Lean this is the instance \texttt{nodeT}, proved by \texttt{interval\_cases} on $t$ and \texttt{omega}.) Hence the map preserves edges, non-edges and both pivot classes. $\square$
+
+The range $n\ge2$ is needed: $Y(17,14)$ ($n=0$) has no nodes and $Y(47,39)$ ($n=1$) has 21.
+
+\section*{Remarks on the source}
+The conjecture is Conjecture~5 in arXiv v3 (page~21), Conjecture~6 in v1 (page~20) and v2 (page~18), and Conjecture~41 in the version of record, J.~Integer Sequences 18 (2015), Article 15.9.7 (page~25), always with the same statement and range $n\ge2$. v1 and v2 write the range in Definition~1 as $2\le k\le g$; v3 and the journal version have $2\le k<g$, which holds here. The formal statement uses the path reading of ``precede'' only. Kendrick's other conjectures in the same section are not addressed here.
+
+\section*{Prior work}
+Young graphs were introduced by Young (1992) and developed by Sloane (``2178 And All That'', Fibonacci Quart.\ 52 (2014)), whose isomorphism conjectures on 1089 graphs and complete graphs Kendrick proved in the source. Holt's papers on palintiples and permutiples (Integers 16 (2016) A27, Integers 17 (2017) A20, and arXiv:1410.2356, 1702.04760, 2312.02056, 2411.10859, 2504.17158, 2505.11414) and later work citing the source (Almirantis and Li, arXiv:2410.11784; Panraksa, arXiv:2609.22290) use or cite Young graphs but do not treat this family. The OEIS entries that cite the source (A001232, A008918, A008919, A031877, A169824) concern base-10 reverse multiples. We found no proof or refutation in arXiv, zbMATH, Semantic Scholar or the OEIS.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states (i)--(iii) above for every natural $n\ge2$. The edge relation is \texttt{Step}: there are $p,q,s,t,A,a$ with $x=[p,q]$, or $x$ the starting node with $p=q=0$, $A\ne0$, $a\ne0$, and $y=[s,t]$, $A<g$, $a<g$, $s<k$, $t<k$, (E1) and (E2). $H$ is the reflexive-transitive closure of \texttt{Step} from the starting node, and $Y$ keeps the nodes of $H$ that are pivots or have a \texttt{Relation.TransGen} path to a pivot. The isomorphism is an \texttt{Equiv} between the node subtypes, with ``iff'' conditions for edges and both pivot classes, and the node count is \texttt{Nat.card}. The proof, in the namespace \texttt{YoungGraph} with $n=m+2$ (so $g=30m+77$, $k=25m+64$), consists of:
+\begin{itemize}
+\item \texttt{Step}, \texttt{step\_some}, \texttt{step\_none}, \texttt{EvenPivot}, \texttt{OddPivot}, \texttt{InH}, \texttt{InY}: the definitions;
+\item \texttt{IsModel}, \texttt{IsGood}, \texttt{IsModel.step\_nn}, \texttt{IsModel.odd\_node}, \texttt{IsModel.inH\_iff}, \texttt{IsModel.inY\_iff}, \texttt{IsModel.equiv}, \texttt{iso\_of\_models}, \texttt{card\_of\_model}: a symbolic graph on a finite type \texttt{Nd} whose successor lists match \texttt{Step} exactly and whose pivot flags match the definitions determines $Y$, its size and its isomorphism type;
+\item \texttt{Nd}, \texttt{succs}, \texttt{evenB}, \texttt{oddB}, \texttt{good}: the eleven symbols, their successors and pivot flags (every symbol reachable, every symbol a pivot or preceding one);
+\item \texttt{nodeT}, \texttt{arT\_0}--\texttt{arT\_10}, \texttt{scT\_0}--\texttt{scT\_10}, \texttt{modelT}: the instance $Y(36,10)$;
+\item \texttt{nodeF}, \texttt{arF\_0}--\texttt{arF\_10}, \texttt{scF\_0}--\texttt{scF\_10}, \texttt{modelF}: the family, by Method~2. The lemma \texttt{inverse\_digit\_quotient} gives $|X|,|Y|<7$;
+\item \texttt{main'}, \texttt{result}.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; \texttt{native\_decide} is not used.
+
+\section*{Source and reproduction}
+L.~H.~Kendrick, \emph{Young Graphs: 1089 et al.}, Conjecture~5, physical page~21 of \href{https://arxiv.org/abs/1410.0106v3}{arXiv:1410.0106v3} (definitions on pages~3--8). The independent Python checker uses exact integer arithmetic. It computes $H(g,k)$ from equations~(2) by brute force over all digit pairs for $2\le n\le14$, and over the exact window of $A$ (the same equations, no other shortcut) for $14<n\le300$. It checks the following:
+\begin{itemize}
+\item the nodes, the 15 edges and their unique labels against the table;
+\item on every edge, the identities of both methods, the window and $|X|,|Y|<7$;
+\item the pivot classes and the node count 11;
+\item that the map onto $Y(36,10)$, itself computed by brute force, preserves edges and both pivot classes, and an independent backtracking isomorphism search for $n\le14$;
+\item the sizes of $Y(17,14)$ and $Y(47,39)$ for $n=0,1$.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
