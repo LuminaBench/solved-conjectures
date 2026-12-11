@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{Cyclic Young graphs of odd order\\and a sharp parameter threshold}
+\author{Luke Michael Ayre}
+\date{11 December 2026}
+\newcommand{\st}{\ast}
+
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+For every $n\ge2$ we construct a family of reverse-multiple graphs with a directed cycle of length $2n-1$. The cycle grows with $n$. A comparison of two labels from a common source gives a lattice of possible changes in their digits and carries. Digit bounds eliminate every additional arrow for $t\ge3$. At $t=2$ one new arrow reaches a diagonal pivot and forces branching for every $n$. This proves Kendrick's conjecture and shows why the hypothesis on $t$ is needed.
+\end{abstract}
+
+\section*{The graph and the result}
+Fix integers $2\le k<g$. Multiplication by $k$ can reverse a string of digits in base $g$. Working inwards from both ends, one records carry pairs $[p,q]$. In Kendrick's graph an arrow from $[p,q]$ to $[s,T]$ with digit label $(A,a)$ exists precisely when
+\[
+ ka+q=A+Tg,\qquad kA+s=a+pg,\qquad
+ 0\le A,a<g,\quad 0\le s,T<k.                    \tag{1}
+\]
+The start $\st$ uses $p=q=0$ and requires $A,a\ne0$. It differs from $Z=[0,0]$, where zero digits are allowed. The graph $H(g,k)$ consists of the nodes reachable from $\st$. A diagonal pair is an even pivot. A pair with an arrow to its reversal is an odd pivot. Keep the pivots and every node with a directed path to one of them to obtain $Y(g,k)$. This uses the path meaning of precedence in Kendrick's construction.
+
+Kendrick calls the graph cyclic of order $m$ when removing $\st$ and $Z$ leaves just a directed $m$-cycle, with consecutive nodes $N_1,N_2$ such that the sole incoming neighbour of $Z$ besides itself is $N_1$, and the sole outgoing neighbour of $Z$ besides itself and the sole successor of $\st$ are both $N_2$.
+
+\medskip\noindent\textbf{Theorem.}
+\emph{For integers $n\ge2$ and $t\ge3$, set}
+\[
+ g=(n^2+n)t-n^2+n+1,\qquad k=n^2t-(n-1)^2.
+\]
+\emph{Then $2\le k<g$ and $Y(g,k)$ is cyclic of order $2n-1$. With the same formulas at $t=2$, the graph is not cyclic of any order.}
+
+\medskip
+The positive statement is Conjecture~1 in L.~H. Kendrick, \emph{Young Graphs: 1089 et al.}, \href{https://arxiv.org/abs/1410.0106v3}{arXiv:1410.0106v3}, p.~16. It appears as Conjecture~35, following Definition~34, in \emph{Journal of Integer Sequences} \textbf{18} (2015), Article~15.9.7, p.~20. The assertion at $t=2$ is an additional result.
+
+\section*{A cycle with explicit labels}
+Put $u=t-1$, $c=nu+2$, $b=c+u$ and $L=g-n-2$. Then
+\[
+ k=nc-1,\qquad g=(n+1)c-1,\qquad (n+1)k+1=ng.
+\]
+In particular $2\le k<g<2k$. For $1\le i\le n$ define
+\[
+ E_i=[ic-n-1,(n+1-i)c-n-1],
+\]
+and for $1\le i<n$ define
+\[
+ O_i=[ic+n,(n-i)c+n].
+\]
+For $u\ge2$ these are distinct positive pairs with coordinates less than $k$. Within each list the first coordinate strictly increases. Between lists the residues of that coordinate are $c-n-1$ and $n$, which differ since $c\ge2n+2$.
+
+The following arrows satisfy (1), as one checks by substitution. In the first two rows $1\le i<n$. The two digits in each of these rows sum to $g$, since $nb=g-1$. Their minimum is at least $b-n-1>0$. The remaining labels are in range since $0<L<L+1<g$.
+\[
+\begin{array}{c|cc}
+ \text{arrow} & A & a\\ \hline
+ E_i\to O_i & ib-n-1 & (n-i)b+n+2\\
+ O_i\to E_{i+1} & ib+n+2 & (n-i)b-n-1\\
+ E_n\to Z &L&1\\
+ E_n\to E_1 & L+1&L+1\\
+ Z\to Z&0&0\\
+ Z\to E_1,\quad \st\to E_1&1&L
+\end{array}
+\]
+Thus all the displayed nodes are reachable. They all reach $Z$, an even pivot, so they survive the pruning. It remains to rule out extra arrows.
+
+\section*{Exhausting the possibilities}
+Fix $[p,q]$ and subtract one listed solution of (1), denoted by subscript $0$, from an arbitrary solution. Write $\delta=A-A_0$ and $h=n(a-a_0)-(n+1)(T-T_0)$. The identity $(n+1)k+1=ng$ gives
+\begin{align*}
+ a-a_0 &= gh-(n+1)\delta,\\
+ s-s_0 &= gh-(k+n+1)\delta,\\
+ T-T_0 &= kh-n\delta .
+\end{align*}
+Indeed, multiply the difference of the first equations by $n+1$ for the first identity and by $n$ for the third. The second follows by subtracting $k\delta$ from the first.
+Since $|k\delta|<g+k<3k$, we have $|\delta|\le2$. Also $|kh|<k+2n<2k$, so $|h|\le1$. A zero value of $\delta$ forces $h=0$ by the digit bound. For $\delta\ne0$ the bound $|s-s_0|<k$ forces $h$ to have the same sign as $\delta$ and to be nonzero.
+
+For an interior row of the table, $A_0+a_0=g$ and each digit is at least $b-n-1$. If $|\delta|=1$ then $|a-a_0|=g-(n+1)$, impossible since $b-n-1>n+1$ and $a_0$ is at least this far from both $0$ and $g$. If $|\delta|=2$ and $u\ge3$, the same argument works with $2(n+1)$ in place of $n+1$. For $u=2$ we have $c=2n+2$, so $|\delta|=2$ would give $|s-s_0|=k$.
+
+For $E_n$ and $Z$ take the listed solution ending at $Z$. Here $s_0=T_0=0$. Negative $\delta$ would give $T<0$ since $k>2n$. The choice $\delta=2$ gives $s=g-2(k+n+1)<0$. What remains is $\delta=1,h=1$, which gives exactly the second arrow in each case. At $\st$ the initial digit requirement removes the loop option. This exhausts all possibilities, so $Y=H$ and the required cyclic ordering is
+\[
+ E_1,O_1,E_2,O_2,\ldots,E_{n-1},O_{n-1},E_n
+\]
+with $N_1=E_n$ and $N_2=E_1$.
+
+\section*{Sharpness}
+Take $u=1$, so $c=n+2$ and $g=n^2+3n+1$. The listed path from $\st$ through $O_{n-1}$ to $E_n$ and then $Z$ still satisfies (1) with admissible digits and carries. In addition,
+\[
+ O_{n-1}=[n^2+2n-2,2n+2]\ \longrightarrow\
+ P=[n(n+1),n(n+1)]
+ \qquad (A,a)=(g-1,g-n+1).
+\]
+Substitution verifies both equations, and $k-n(n+1)=n-1>0$. The node $P$ is an even pivot, and $E_n=[n^2+n-1,1]$ reaches $Z$. Hence both successors survive. They are distinct and neither is $Z$ or $\st$. The induced graph after removing $\st,Z$ has a vertex of outdegree at least two. This also covers $n=2$, when one of the arrows is a loop. \hfill$\square$
+
+\section*{Verification}
+The Lean statement uses the two carry equations with existential digit labels. The start and ordinary zero are different elements of the node type. In the conclusion a function enumerates the cycle, with distinctness and adjacency required on the indicated range. No particular formula for that function is assumed.
+\begin{itemize}
+\item \texttt{lat} proves the difference identities and the bounds on $\delta,h$. The four local calculations \texttt{T1} through \texttt{T4} test the resulting fifteen possibilities by integer inequalities. The proof above groups these cases by the size of $\delta$.
+\item \texttt{cyc}, \texttt{cyc\_inj}, \texttt{inY\_iff} and \texttt{main} construct the enumeration, establish reachability and verify every incidence required in the definition.
+\item \texttt{Sharp.advance}, \texttt{Sharp.reached} and \texttt{Sharp.fork} prove the obstruction at $t=2$. The final theorem \texttt{result} combines both directions. In particular the second assertion rules out every possible reordering of the vertices.
+\end{itemize}
+
+The independent program \texttt{verify.py} enumerates digit pairs for all 149 parameter pairs in the range of the conjecture with $g\le400$. This checks 1,539 labelled edges. A second search uses the interval for $A$ from (1) and recovers $a$ modulo $g$. It verifies the graph and the lattice calculation for all 1,482 pairs with $2\le n\le40$, $3\le t\le40$. At $t=2$ it confirms the branching obstruction for $2\le n\le100$, with exhaustive digit comparisons through $n=12$.
+
+\medskip
+\noindent The conjecture appears unchanged in the three arXiv versions and the published article. Kendrick's two examples of fixed orders in the same section concern other parameters. The fixed-graph isomorphisms in Section~6 concern separate questions.
+
+\par\smallskip An earlier proof draft of the positive statement was prepared with \texttt{claude-fable-5-2}.
+\end{document}

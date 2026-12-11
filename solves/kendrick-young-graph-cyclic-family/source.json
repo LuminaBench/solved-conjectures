@@ -1,0 +1,36 @@
+{
+  "target_id": "1410.0106#1",
+  "title": "Young Graphs: 1089 et al.",
+  "locator": "Kendrick, Young Graphs: 1089 et al., Conjecture 1 and Definition 7 on p.16 throughout v1, v2 and v3. Retained as Conjecture 35, Definition 34, JIS 18 (2015), Article 15.9.7, p.20.",
+  "direction": "prove",
+  "pdf_url": "https://arxiv.org/pdf/1410.0106v3",
+  "pages": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    16
+  ],
+  "verbatim": "Conjecture 1. For t ≥ 3 and n ≥ 2, the Young graph Y ((n2 + n)t − n2 + n + 1, n2 t − (n − 1)2 ) is in Z2n−1 .",
+  "supporting_quotes": [
+    "Young Graphs: 1089 et Al. L. H. Kendrick August 24, 2018 arXiv:1410.0106v3 [math.NT] 22 Aug 2015",
+    "for given integers g and k with 2 ≤ k < g, the base-g digits of kN appear in reverse order from those of N .",
+    "kai + ri−1 = an−1−i + ri g. (1)",
+    "we take the above equations (1) in pairs kai + ri−1 = an−1−i + ri g (2) kan−1−i + rn−2−i = ai + rn−1−i g and solve recursively for the pairs [rn−2−i , ri ]: given a pair [rn−1−i , ri−1 ], we can check",
+    "that give integer values for rn−2−i and ri between 0 and k − 1 inclusive.",
+    "no edges leading from the starting node can have labels with 0s,",
+    "An even pivot node is a node of the form [a, a]; an odd pivot node is a node of the form [r, s] that is a direct predecessor of the node [s, r] (including even pivot nodes with self-loops). The starting node is",
+    "The Young graph for g and k, denoted Y (g, k), is the labeled directed graph obtained by removing from H(g, k) all nodes that are not pivot nodes and that do not precede any pivot nodes, along with all edges starting or ending at these nodes.",
+    "all nodes in the graph precede both [0, 0] and [8, 8].",
+    "Definition 7 (Cyclic Graph). A Young graph Y is called a cyclic Young graph on n nodes if the nodes of Y that are neither the starting node nor [0, 0] form the cyclic directed graph on n nodes, and there exist two nodes N1 and N2 6= [0, 0] such that N1 directly precedes N2 , the only direct predecessor of [0, 0] (other that itself ) is N1 , and the only direct successor of [0, 0] (other than itself) and starting node is N2 . The equivalence class of cyclic Young graphs on n nodes is denoted Zn ."
+  ],
+  "examples": {},
+  "raw_object": {
+    "source_quote": "The Young graph for g and k, denoted Y (g, k), is the labeled directed graph obtained by removing from H(g, k) all nodes that are not pivot nodes and that do not precede any pivot nodes, along with all edges starting or ending at these nodes.",
+    "encoding": "Nodes are Option (ℕ × ℕ), with none the starting node and some (p,q) a pair of carries. Step is the existence of two allowed digits satisfying (2), with nonzero outer digits on the first step. InH is reachability from the start. InY retains pivots and their predecessors by a nonempty directed path, using both the even and odd conditions. This is the path convention of Section 2 and Figure 3. Cyclic quantifies an enumeration of all the remaining nodes after the start and ordinary zero are set aside. It is injective on indices less than m, its directed adjacency is exactly the cycle, and the last and first nodes play the roles of N1 and N2 respectively. The three final clauses specify the incoming and outgoing edges at ordinary zero and the outgoing edge from the start. No formula for the enumeration or any digit label is assumed. The first conjunct proves exactly Conjecture 1. The second is a new sharpness claim beyond Kendrick’s statement: for t=2 and every n≥2, the graph is not cyclic of any order under the same definition.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}

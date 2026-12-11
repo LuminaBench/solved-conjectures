@@ -1,0 +1,29 @@
+{
+  "slug": "kendrick-young-graph-cyclic-family",
+  "title": "Cyclic Young graphs of odd order and a sharp parameter threshold",
+  "short_title": "A sharp threshold for cyclic Young graphs",
+  "arxiv_id": "1410.0106v3",
+  "arxiv_url": "https://arxiv.org/abs/1410.0106v3",
+  "original_authors": [
+    "L. H. Kendrick"
+  ],
+  "original_paper_title": "Young Graphs: 1089 et al.",
+  "source_location": "Kendrick, Young Graphs: 1089 et al., Conjecture 1 and Definition 7 on p.16 throughout v1, v2 and v3. Retained as Conjecture 35, Definition 34, JIS 18 (2015), Article 15.9.7, p.20.",
+  "result_type": "Proof",
+  "plain_english_summary": "Multiplying a number by a fixed integer can reverse its base-g digits. A Young graph records the pairs of carries that can occur. Kendrick predicted a family in which the ordinary carry pairs form a cycle of length 2n−1 after two special vertices are set aside. We give every carry pair and edge label explicitly. The hypothesis t ≥ 3 is sharp. At t = 2 an extra arrow goes to a diagonal pair, giving one vertex two surviving successors for every n ≥ 2.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-11",
+  "statement_markdown": "Let g = (n²+n)t − n² + n + 1 and k = n²t − (n−1)². For all n ≥ 2 and t ≥ 3, we have 2 ≤ k < g and Y(g,k) belongs to Z_{2n−1} under Kendrick’s Definition 7. The 2n−1 nodes count the directed cycle, excluding the start and [0,0]. For all n ≥ 2 at t = 2, Y(g,k) is not cyclic of any order.",
+  "check_summary": "Lean verifies both universal assertions. The independent checker enumerates all digit pairs for 149 parameter pairs with g ≤ 400. It reconstructs all labelled edges, pivots and graph conditions and checks the lattice calculation over 1,482 pairs with 2 ≤ n ≤ 40 and 3 ≤ t ≤ 40. At t = 2 it verifies the two surviving outgoing edges for 2 ≤ n ≤ 100, with a second brute-force check up to n = 12.",
+  "lean_signature": "(∀ t n : ℕ, 3 ≤ t → 2 ≤ n → (2 ≤ n ^ 2 * t - (n - 1) ^ 2 ∧ n ^ 2 * t - (n - 1) ^ 2 < (n ^ 2 + n) * t - n ^ 2 + n + 1) ∧ Cyclic ((n ^ 2 + n) * t - n ^ 2 + n + 1) (n ^ 2 * t - (n - 1) ^ 2) (2 * n - 1)) ∧ (∀ n m : ℕ, 2 ≤ n → ¬ Cyclic ((n ^ 2 + n) * 2 - n ^ 2 + n + 1) (n ^ 2 * 2 - (n - 1) ^ 2) m)",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "draft_model": "claude-fable-5-2",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}
