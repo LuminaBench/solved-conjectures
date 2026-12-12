@@ -1,0 +1,29 @@
+{
+  "slug": "orozco-autonomous-3a-subdiagonal",
+  "title": "The third coefficients of the autonomous polynomials of order 3: Orozco López's Conjecture 3 holds after an index correction",
+  "short_title": "Orozco López Conjecture 3 (order 3, coefficient of x^(n-2)), index-corrected: 3a C(n,4)",
+  "arxiv_id": "2103.13478v2",
+  "arxiv_url": "https://arxiv.org/abs/2103.13478v2",
+  "original_authors": [
+    "Ronald Orozco López"
+  ],
+  "original_paper_title": "Solution of the Differential Equation y^(k) = e^(ay), Special Values of Bell Polynomials and (k,a)-Autonomous Coefficients",
+  "source_location": "Conjecture 3, eq. (66) and list (67), physical page 21 of arXiv v2, with Theorems 2 and 4, Definitions 3, 5, 13, 14, the listed polynomials A_3..A_10 and Table 2 (p. 20). Version of record: J. Integer Sequences 24 (2021), Article 21.8.6, Conjecture 29 (p. 24). arXiv v1: Conjecture 3, eqs. (88)-(89).",
+  "result_type": "Proof",
+  "plain_english_summary": "Orozco López studied polynomials built from complete Bell polynomials that come from power-series solutions of y''' = e^(ay). He conjectured that their third-highest coefficient is a·C(C(n,2),2), and listed its values 0, 0, 3, 15, 45, 105, … for a = 1. The formula and the list disagree by one step in n: the list, and the paper's own table, match a·C(C(n−1,2),2) = 3a·C(n,4). We prove this corrected formula for every n ≥ 2, and show that the printed formula is too large by exactly 3a·C(n,3). The proof tracks the three leading coefficients through the recurrence for Bell polynomials; combinatorially, the coefficient counts the ways to choose two disjoint pairs from n points.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-12",
+  "statement_markdown": "Conjecture 3 is true after correcting an index misprint, and false as printed. Let A_1 = A_2 = x, A_3 = a and A_{n+3} = a·B_n(A_1, …, A_n) for n ≥ 1, with B_n the complete exponential Bell polynomial, over any commutative ring. Then for every n ≥ 2 the coefficient of x^{n−2} in A_{n+3}, the (3,a)-autonomous coefficient [[n, n−2]]_(3,a), equals a·C(C(n−1,2),2) = 3a·C(n,4). The formula printed in the source, a·C(C(n,2),2), exceeds it by exactly 3a·C(n,3). The source's own list (67), (0, 0, 3, 15, 45, 105, …) from n = 2, and its Table 2 fix the corrected reading.",
+  "check_summary": "Lean verifies the statement for every commutative ring, every a and every n ≥ 2: the corrected formula, its closed form 3a·C(n,4), and the discrepancy 3a·C(n,3) of the printed formula, together with the existence of the sequence. The independent checker builds Bell polynomials from the explicit partition formula in exact arithmetic over Z[a][x]. It confirms all three parts for 2 ≤ n ≤ 22 and every step of the proof, and counts e(m,t) by enumerating set partitions. It also reproduces Table 2 (rows 0–7), the listed polynomials A_3…A_10 and the list (67), which equals A050534(n − 1).",
+  "lean_signature": "∀ (R : Type) [CommRing R] (a : R), (∃ A, IsAutonomous A) ∧ ∀ A, IsAutonomous A → ∀ n ≥ 2, (A (n+3)).coeff (n−2) = a * (C(C(n−1,2),2) : ℕ) ∧ (A (n+3)).coeff (n−2) = 3 * a * C(n,4) ∧ a * (C(C(n,2),2) : ℕ) − (A (n+3)).coeff (n−2) = 3 * a * C(n,3), where IsAutonomous A := A 1 = X ∧ A 2 = X ∧ A 3 = C a ∧ ∀ n ≥ 1, A (n+3) = C a * Bell n A and Bell n y = ∑ p : Nat.Partition n, p.parts.bell * (p.parts.map y).prod",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "draft_model": "claude-fable-5-2",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}

@@ -1,0 +1,38 @@
+{
+ "target_id": "2103.13478#3",
+ "title": "Solution of the Differential Equation y^(k) = e^(ay), Special Values of Bell Polynomials and (k,a)-Autonomous Coefficients",
+ "locator": "Ronald Orozco López, Conjecture 3, eq. (66) and list (67), physical page 21 of arXiv v2 (Table 2 and the polynomials A_3..A_10 on page 20); version of record J. Integer Sequences 24 (2021), Article 21.8.6, Conjecture 29 (p. 24); arXiv v1 Conjecture 3, eqs. (88)-(89)",
+ "direction": "prove",
+ "pdf_url": "https://arxiv.org/pdf/2103.13478v2",
+ "pages": [
+  2,
+  3,
+  4,
+  5,
+  13,
+  20,
+  21
+ ],
+ "verbatim": "Conjecture 3. s { \u0012 n\u0001\u0013 n =a 2 (66) n − 2 (3,a) 2 q n y The numbers n−2 (3,1) are the triangular numbers (0, 0, 3, 15, 45, 105, 210, 378, 630, 990, 1485, . . .) (67) (A050534 in OEIS).",
+ "supporting_quotes": [
+  "Theorem 2. The partial or incomplete exponential Bell polynomials are given by",
+  "where the summation takes place over all integers c1 , c2 , ..., cn−k+1 ≥ 0, such that c1 + 2c2 + · · · + (n − k + 1)cn−k+1 = n c1 + c2 + · · · + cn−k+1 = k",
+  "Definition 3. The sum n X Bn (x1 , x2 , ..., xn ) = Bn,k (x1 , x2 , ..., xn−k+1 ) (11) k=1",
+  "Theorem 4. The complete Bell polynomials Bn satisfy the identity",
+  "Definition 5. Take a ∈ C. Suppose x = (x1 , ..., xk ). Let fn (x, a) denote the complete exponential autonomous functions of order k, k ≥ 1, recursively defined as f0 (x, a) = x1 , (19) f1 (x, a) = x2 , (20) .. . fk−1 (x, a) = xk , (21) fk (x, a) = aex1 , (22) fn+k (x, a) = aex1 Bn (f1 (x, a), ..., fn (x, a)), n ≥ 1, (23)",
+  "When x1 = 0, we define the exponential autonomous polynomials as qn (x2 , ..., xk ) = fn (0, x2 , ..., xk ), for n ≥ 1.",
+  "Definition 13. Let An (x, a) = qn (0, x, ..., x, a) denote the autonomous polynomi- als of degree n − k for all n ≥ k.",
+  "Definition 14. We define the (k, a)-autonomous coefficients, denoted by",
+  "as the coefficients of the autonomous polynomials An+k (x, a), i.e.,",
+  "On the other hand, the autonomous polynomials for the equation (63) are (3) A3 (x, a) = a, (3) A4 (x, a) = ax, (3) A5 (x, a) = a(x + x2 ), (3) A6 (x, a) = a(a + 3x2 + x3 ), (3) A7 (x, a) = a(5ax + 3x2 + 6x3 + x4 ), (3) A8 (x, a) = a(11ax + 16ax2 + 15x3 + 10x4 + x5 ), (3) A9 (x, a) = a(11a2 + 84ax2 + (42a + 15)x3 + 45x4 + 15x5 + x6 ), (3) A10 (x, a) = a(117a2 x + 129ax2 + 384ax3 + (99a + 105)x4 + 105x5 + 21x6 + x7 )",
+  "and from here we obtain the following table with the first (3, a)-autonomous coefficients i 0 1 2 3 4 5 6 7 n 0 a 1 0 a 2 0 a a 3 a2 0 3a a 4 0 5a2 3a 6a a 5 0 11a2 16a2 15a 10a a 6 11a3 0 84a2 2 42a + 15a 45a 15a a 7 0 117a3 129a2 384a2 2 99a + 105a 105a 21a a Table 2: (3, a)-autonomous coefficients",
+  "Theorem 21. Some values of (3, a)-autonomous coefficients are s { n = a, n (3,a) s { \u0012 \u0013 n n =a . n − 1 (3,a) 2"
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "Using (23) we note that (k) (k) An+k (x, a) = aBn (A1 (x, a), ..., A(k) n (x, a)) (39) for all n ≥ 1.",
+  "encoding": "R is an arbitrary commutative ring and a an arbitrary element of it; the paper's case is R = C (Definition 5: a in C). Polynomials in x are elements of Polynomial R. Bell n y is the complete Bell polynomial B_n(y 1, ..., y n) of Definition 3, the sum over k of the partial Bell polynomials, written with the explicit formula of Theorem 2: a tuple (c_1, c_2, ...) with c_1 + 2 c_2 + ... = n is a partition p of n (Mathlib's Nat.Partition n, c_j being the multiplicity of j), its coefficient n!/(c_1! c_2! ... (1!)^c_1 (2!)^c_2 ...) is Multiset.bell p.parts (Multiset.bell_eq), and the monomial is the product of y j over the parts j. IsAutonomous A says that A 1, A 2, ... are the autonomous polynomials of order k = 3: by Definition 5 with x_1 = 0 and x_2 = x_3 = x (Definition 13: A_n = q_n(0, x, ..., x, a)), f_1 = f_2 = x and f_3 = a e^0 = a, so A 1 = A 2 = x and A 3 = a (the paper lists A_3 = a, A_4 = ax, A_5 = a(x + x^2), ... on p. 20), and equation (39) with k = 3 gives A (n+3) = a B_n(A 1, ..., A n) for n >= 1. A 0 is never used. The (3,a)-autonomous coefficient with upper index n and lower index i is the coefficient of x^i in A (n+3) (Definition 14, eq. (40)), so (66) concerns (A (n+3)).coeff (n-2), for n >= 2 so that the lower index n-2 is a natural number. Index correction: (66) prints a C(C(n,2),2) (as do JIS Conjecture 29 and v1 eq. (88)), but the conjecture's own list (67) of [[n, n-2]]_(3,1), (0, 0, 3, 15, 45, 105, 210, ...), starts at n = 2 (the first n with n-2 >= 0): Table 2 on p. 20 gives [[2,0]] = 0, [[3,1]] = 0, [[4,2]] = 3a, [[5,3]] = 15a, [[6,4]] = 45a, [[7,5]] = 105a, and the listed polynomials agree (A_6 = a(a + 3x^2 + x^3) has no x term; A_7 = a(5ax + 3x^2 + ...)). The printed formula gives 0, 3a, 15a, 45a, ... for n = 2, 3, 4, 5, one step early; OEIS A050534, cited for the list, is C(C(n,2),2) with offset 0, so the list is A050534(n-1). The intended formula is therefore [[n, n-2]]_(3,a) = a C(C(n-1,2),2). The Spec states, for every commutative ring R, every a in R, every sequence A with IsAutonomous A and every n >= 2, three conjuncts: (A (n+3)).coeff (n-2) = a * C(C(n-1,2),2) (the corrected formula, with the double binomial computed in ℕ and cast), the same coefficient = 3 * a * C(n,4) (its closed form), and a * C(C(n,2),2) - (A (n+3)).coeff (n-2) = 3 * a * C(n,3), the exact amount by which the printed formula is wrong, nonzero for n >= 3 whenever 3a != 0. Natural subtraction n - 1, n - 2 is harmless for n >= 2. The first conjunct of the outer statement shows that a sequence satisfying the recursion exists, so the statement is not vacuous.",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}
