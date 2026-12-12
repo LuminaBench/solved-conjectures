@@ -1,0 +1,39 @@
+{
+ "target_id": "2103.13478#4",
+ "title": "Solution of the Differential Equation y^(k) = e^(ay), Special Values of Bell Polynomials and (k,a)-Autonomous Coefficients",
+ "locator": "Ronald Orozco López, Conjecture 4, eq. (74), physical page 23 of arXiv v2; version of record J. Integer Sequences 24 (2021), Article 21.8.6, Conjecture 34",
+ "direction": "prove",
+ "pdf_url": "https://arxiv.org/pdf/2103.13478v2",
+ "pages": [
+  2,
+  3,
+  4,
+  5,
+  13,
+  22,
+  23
+ ],
+ "verbatim": "Conjecture 4. s { \u0012 \u0013 n 5a n = (n − 1) , n≥5 (74) n − 3 (4,a) 2 5",
+ "supporting_quotes": [
+  "Theorem 2. The partial or incomplete exponential Bell polynomials are given by",
+  "where the summation takes place over all integers c1 , c2 , ..., cn−k+1 ≥ 0, such that c1 + 2c2 + · · · + (n − k + 1)cn−k+1 = n c1 + c2 + · · · + cn−k+1 = k",
+  "Definition 3. The sum n X Bn (x1 , x2 , ..., xn ) = Bn,k (x1 , x2 , ..., xn−k+1 ) (11) k=1",
+  "Theorem 4. The complete Bell polynomials Bn satisfy the identity",
+  "Definition 5. Take a ∈ C. Suppose x = (x1 , ..., xk ). Let fn (x, a) denote the complete exponential autonomous functions of order k, k ≥ 1, recursively defined as f0 (x, a) = x1 , (19) f1 (x, a) = x2 , (20) .. . fk−1 (x, a) = xk , (21) fk (x, a) = aex1 , (22) fn+k (x, a) = aex1 Bn (f1 (x, a), ..., fn (x, a)), n ≥ 1, (23)",
+  "When x1 = 0, we define the exponential autonomous polynomials as qn (x2 , ..., xk ) = fn (0, x2 , ..., xk ), for n ≥ 1.",
+  "Definition 13. Let An (x, a) = qn (0, x, ..., x, a) denote the autonomous polynomi- als of degree n − k for all n ≥ k.",
+  "Definition 14. We define the (k, a)-autonomous coefficients, denoted by",
+  "as the coefficients of the autonomous polynomials An+k (x, a), i.e.,",
+  "The autonomous polynomials associated with the equation (69) are (4) (4) (4) A1 (x, a) = A2 (x, a) = A3 (x, a) = x, (4) A4 (x, a) = a, (4) A5 (x, a) = ax, (4) A6 (x, a) = a(x + x2 ), (4) A7 (x, a) = a(x + 3x2 + x3 ), (4) A8 (x, a) = a(a + 7x2 + 6x3 + x4 ),",
+  "(4) A10 (x, a) = a(16ax + 32ax2 + 75x3 + 65x4 + 15x5 + x6 ),",
+  "(4) A11 (x, a) = a(36ax + 136ax2 + (64a + 175)x3 + 315x4 + 140x5 + 21x6 + x7 ).",
+  "The following is a table of the first (4, a)-autonomous coefficients i 0 1 2 3 4 5 6 7 n 0 a 1 0 a 2 0 a a 3 0 a 3a a 4 a2 0 7a 6a a 5 0 6a2 10a 25a 10a a 6 0 16a2 32a2 75a 65a 15a a 7 0 36a2 136a2 64a + 175 315a 140a 21a a Table 3: (4, a)-autonomous coefficients"
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "Using (23) we note that (k) (k) An+k (x, a) = aBn (A1 (x, a), ..., A(k) n (x, a)) (39) for all n ≥ 1.",
+  "encoding": "R is an arbitrary commutative ring and a an arbitrary element of it; the paper's case is R = C (Definition 5: a in C). Polynomials in x are elements of Polynomial R. Bell n y is the complete Bell polynomial B_n(y 1, ..., y n) of Definition 3, the sum over k of the partial Bell polynomials, written with the explicit formula of Theorem 2: a tuple (c_1, c_2, ...) with c_1 + 2 c_2 + ... = n is a partition p of n (Mathlib's Nat.Partition n, a multiset of positive parts with sum n, c_j being the multiplicity of j), its coefficient n!/(c_1! c_2! ... (1!)^c_1 (2!)^c_2 ...) is Multiset.bell p.parts (Mathlib's theorem Multiset.bell_eq), and the monomial is the product of y j over the parts j. IsAutonomous A says that A 1, A 2, ... are the autonomous polynomials of order k = 4: by Definition 5 with x_1 = 0 and x_2 = x_3 = x_4 = x (Definition 13: A_n = q_n(0, x, ..., x, a)), f_0 = 0, f_1 = f_2 = f_3 = x and f_4 = a e^0 = a, so A 1 = A 2 = A 3 = x and A 4 = a (the paper lists A_1 = A_2 = A_3 = x, A_4 = a on p. 22), and equation (39) with k = 4 gives A (n+4) = a B_n(A 1, ..., A n) for all n >= 1. The value A 0 is never used. The (4,a)-autonomous coefficient with upper index n and lower index i is the coefficient of x^i in A (n+4) (Definition 14, equation (40)), so the conjectured identity (74), [[n, n-3]]_(4,a) = (5a/2)(n-1) C(n,5) for n >= 5, concerns (A (n+4)).coeff (n-3); for n >= 5 the lower index n-3 is a natural number. The Spec states it as two conjuncts. The first, 2 * (A (n+4)).coeff (n-3) = 5 * a * ((n : R) - 1) * C(n,5), is the identity multiplied by 2 and computed in R, with n - 1 taken in R; it avoids dividing by 2, which need not be possible in R, but on its own it would be weaker than the conjecture when 2 is a zero divisor in R (for example in characteristic 2). The second, (A (n+4)).coeff (n-3) = a * ((5 * (n - 1) * C(n,5) / 2 : ℕ) : R), states the value itself: the quotient is natural-number division, and it is exact because 5 (n-1) C(n,5) = 2 (10 C(n,5) + 15 C(n,6)) is even for every n >= 5 (the proof establishes this identity as e_three), so the cast of the quotient is the integer (5/2)(n-1) C(n,5) of the conjecture and the conjunct is the conjecture verbatim in every commutative ring; over C (the paper's setting) the two conjuncts are equivalent. Natural subtraction n - 1 is harmless since n >= 5. The first conjunct of the outer statement shows that a sequence satisfying the recursion exists, so the statement is not vacuous. The statement is universal in R, a, the sequence and n, so it is the whole of Conjecture 4.",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}
