@@ -1,0 +1,35 @@
+{
+ "target_id": "2103.13478#2",
+ "title": "Solution of the Differential Equation y^(k) = e^(ay), Special Values of Bell Polynomials and (k,a)-Autonomous Coefficients",
+ "locator": "Ronald Orozco López, Conjecture 2, eq. (62), physical page 19 of arXiv v2; version of record J. Integer Sequences 24 (2021), Article 21.8.6, Conjecture 26",
+ "direction": "prove",
+ "pdf_url": "https://arxiv.org/pdf/2103.13478v2",
+ "pages": [
+  2,
+  3,
+  4,
+  5,
+  13,
+  19
+ ],
+ "verbatim": "Conjecture 2. s { n = a2 (2n − n − 1) (62) n − 2 (2,a)",
+ "supporting_quotes": [
+  "Theorem 2. The partial or incomplete exponential Bell polynomials are given by",
+  "where the summation takes place over all integers c1 , c2 , ..., cn−k+1 ≥ 0, such that c1 + 2c2 + · · · + (n − k + 1)cn−k+1 = n c1 + c2 + · · · + cn−k+1 = k",
+  "Definition 3. The sum n X Bn (x1 , x2 , ..., xn ) = Bn,k (x1 , x2 , ..., xn−k+1 ) (11) k=1",
+  "Theorem 4. The complete Bell polynomials Bn satisfy the identity",
+  "fn+k (x, a) = aex1 Bn (f1 (x, a), ..., fn (x, a)), n ≥ 1, (23) where Bn (y1 , ..., yn ) are the complete Bell polynomials. When x1 = 0, we define the exponential autonomous polynomials as qn (x2 , ..., xk ) = fn (0, x2 , ..., xk ), for n ≥ 1.",
+  "Definition 13. Let An (x, a) = qn (0, x, ..., x, a) denote the autonomous polynomi- als of degree n − k for all n ≥ k.",
+  "Definition 14. We define the (k, a)-autonomous coefficients, denoted by",
+  "as the coefficients of the autonomous polynomials An+k (x, a), i.e.,",
+  "When k = 2 the exponential autonomous polynomials and the autonomous polynomials match.",
+  "q1 (y, a) = y, q2 (y, a) = a, q3 (y, a) = ay, q4 (y, a) = a(a + y 2 ), q5 (y, a) = a(4ay + y 3),"
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "Using (23) we note that (k) (k) An+k (x, a) = aBn (A1 (x, a), ..., A(k) n (x, a)) (39) for all n ≥ 1.",
+  "encoding": "R is an arbitrary commutative ring and a an arbitrary element of it; the paper's case is R = C (Definition 5: a in C). Polynomials in x are elements of Polynomial R. Bell n y is the complete Bell polynomial B_n(y 1, ..., y n) of Definition 3, the sum over k of the partial Bell polynomials, written with the explicit formula of Theorem 2: a tuple (c_1, c_2, ...) with c_1 + 2 c_2 + ... = n is a partition p of n (Mathlib's Nat.Partition n, a multiset of positive parts with sum n, c_j being the multiplicity of j), its coefficient n!/(c_1! c_2! ... (1!)^c_1 (2!)^c_2 ...) is Multiset.bell p.parts (Mathlib's theorem Multiset.bell_eq), and the monomial is the product of y j over the parts j. IsAutonomous A says that A 1, A 2, ... are the autonomous polynomials of order k = 2: by Definition 5 with x_1 = 0 and x_2 = x, f_0 = 0, f_1 = x, f_2 = a e^0 = a, so A 1 = x and A 2 = a (the paper lists q_1 = y, q_2 = a), and equation (39) with k = 2 gives A (n+2) = a B_n(A 1, ..., A n) for all n >= 1. The value A 0 is never used. The (2,a)-autonomous coefficient with upper index n and lower index i is the coefficient of x^i in A (n+2) (Definition 14, equation (40)), so the conjectured identity (62) is (A (n+2)).coeff (n-2) = a^2 (2^n - n - 1); it is stated for n >= 2, where the lower index n-2 is a natural number. The first conjunct shows that a sequence satisfying the recursion exists, so the statement is not vacuous. The statement is universal in R, a, the sequence and n, so it is the whole of Conjecture 2.",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}

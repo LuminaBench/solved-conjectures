@@ -1,0 +1,29 @@
+{
+  "slug": "orozco-autonomous-2a-subdiagonal",
+  "title": "The second coefficients of the autonomous polynomials of order 2",
+  "short_title": "Autonomous polynomials of order 2, coefficient of x^(n-2)",
+  "arxiv_id": "2103.13478v2",
+  "arxiv_url": "https://arxiv.org/abs/2103.13478v2",
+  "original_authors": [
+    "Ronald Orozco López"
+  ],
+  "original_paper_title": "Solution of the Differential Equation y^(k) = e^(ay), Special Values of Bell Polynomials and (k,a)-Autonomous Coefficients",
+  "source_location": "Conjecture 2, eq. (62), physical page 19 of arXiv v2, with Theorems 2 and 4, Definitions 3, 5, 13, 14 and Table 1. Version of record: J. Integer Sequences 24 (2021), Article 21.8.6, Conjecture 26.",
+  "result_type": "Proof",
+  "plain_english_summary": "Orozco López studied polynomials built from complete Bell polynomials that arise from power-series solutions of the differential equation y'' = e^(ay). From the first few cases he conjectured a formula for their second-highest coefficient: a^2 times (2^n − n − 1). The formula holds for every n. The proof is short and elementary: one standard recurrence for Bell polynomials and an induction.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-12",
+  "statement_markdown": "Conjecture 2 is true. Let A_1 = x, A_2 = a and A_{n+2} = a·B_n(A_1, …, A_n) for n ≥ 1, with B_n the complete exponential Bell polynomial. Then the coefficient of x^{n−2} in A_{n+2}, the (2,a)-autonomous coefficient [[n, n−2]]_(2,a), equals a²(2ⁿ − n − 1) for every n ≥ 2. This holds over any commutative ring. The Lean theorem also proves that such a sequence exists.",
+  "check_summary": "Lean verifies the statement for every commutative ring, every a and every n ≥ 2. The independent checker builds Bell polynomials from the explicit partition formula in exact arithmetic over Z[a][x]. It confirms the formula for n ≤ 22, the Bell recurrence, the three induction claims, rows 0–6 of the source's Table 1 and q_8. As a control, it shows that the k = 3 sibling conjecture fails as printed.",
+  "lean_signature": "∀ (R : Type) [CommRing R] (a : R), (∃ A, IsAutonomous A) ∧ ∀ A, IsAutonomous A → ∀ n ≥ 2, (A (n+2)).coeff (n−2) = a^2 * (2^n − n − 1), where IsAutonomous A := A 1 = X ∧ A 2 = C a ∧ ∀ n ≥ 1, A (n+2) = C a * Bell n A and Bell n y = ∑ p : Nat.Partition n, p.parts.bell * (p.parts.map y).prod",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "draft_model": "claude-fable-5-2",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}

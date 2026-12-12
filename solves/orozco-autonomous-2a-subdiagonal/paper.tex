@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The second coefficients of the autonomous polynomials of order 2}
+\author{Luke Michael Ayre}
+\date{12 December 2026}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Let $A_1=x$, $A_2=a$ and $A_{n+2}=a\,B_n(A_1,\dots,A_n)$ for $n\ge1$, where $B_n$ is the complete exponential Bell polynomial. These are the autonomous polynomials of order~$2$ of R.~Orozco L\'opez, introduced in his study of the differential equation $y^{(k)}=e^{ay}$ (here $k=2$). We prove that the coefficient of $x^{n-2}$ in $A_{n+2}$ equals $a^2(2^n-n-1)$ for every $n\ge2$. This is Conjecture~2 of arXiv:2103.13478v2, Conjecture~26 of the published version. The proof is short and elementary: one application of the standard recurrence for complete Bell polynomials and a strong induction on~$n$.
+\end{abstract}
+
+\section*{Setting and statement}
+Let $R$ be a commutative ring and $a\in R$. The source works over $R=\mathbb C$ (Definition~5), and nothing below depends on that choice. For a sequence $y_1,y_2,\dots$ in $R[x]$, the complete exponential Bell polynomial is
+\[
+B_n(y_1,\dots,y_n)=\sum \frac{n!}{c_1!\,c_2!\cdots c_n!\,(1!)^{c_1}(2!)^{c_2}\cdots(n!)^{c_n}}\;y_1^{c_1}y_2^{c_2}\cdots y_n^{c_n},
+\]
+where the sum runs over all tuples of nonnegative integers with $c_1+2c_2+\dots+nc_n=n$, and $B_0=1$. This is the explicit formula of Theorem~2 of the source, summed over $k$ as in Definition~3. Equivalently, $B_n$ is the sum, over all set partitions of $\{1,\dots,n\}$, of the product of $y_{|b|}$ over the blocks~$b$.
+
+The autonomous polynomials of order $2$ are defined in Definitions~5 and~13 of the source with $x_1=0$ and $x_2=x$, and satisfy its eq.~(39). They are
+\[
+A_1=x,\qquad A_2=a,\qquad A_{n+2}=a\,B_n(A_1,\dots,A_n)\quad(n\ge1).
+\]
+Since $B_n$ involves only $A_1,\dots,A_n$, these equations define a unique sequence. The $(2,a)$-autonomous coefficients of Definition~14 are the coefficients $[\![n,i]\!]_{(2,a)}$ of $A_{n+2}=\sum_i [\![n,i]\!]_{(2,a)}\,x^i$. The source lists
+\[
+q_1=y,\ q_2=a,\ q_3=ay,\ q_4=a(a+y^2),\ \dots,\ q_8=a(34a^3+180a^2y^2+57ay^4+y^6),
+\]
+noting that for $k=2$ the exponential autonomous polynomials and the autonomous polynomials match.
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For every commutative ring $R$, every $a\in R$ and every $n\ge2$,}
+\[
+[\![n,n-2]\!]_{(2,a)}=[x^{n-2}]\,A_{n+2}=a^2\,(2^n-n-1).
+\]
+
+\noindent This is Conjecture~2, eq.~(62), on physical page~19 of arXiv:2103.13478v2. In the version of record, J.~Integer Sequences~24 (2021), Article~21.8.6, it is Conjecture~26.
+
+\section*{The recurrence}
+For every sequence $y$ and every $n\ge0$,
+\[
+B_{n+1}(y_1,\dots,y_{n+1})=\sum_{i=0}^{n}\binom{n}{i}\,B_{n-i}(y_1,\dots,y_{n-i})\,y_{i+1}.
+\]
+This is Theorem~4, eq.~(13), of the source. In terms of set partitions of $\{1,\dots,n+1\}$, let $i+1$ be the size of the block containing $n+1$. There are $\binom{n}{i}$ choices for its other elements, and the remaining $n-i$ elements form an arbitrary set partition.
+
+Put $P_n=B_n(A_1,\dots,A_n)\in R[x]$, so $P_0=1$ and $A_{j+2}=a\,P_j$ for every $j\ge0$ (for $j=0$ this is $A_2=a$). Apply the recurrence with $y=A$. The term $i=0$ is $P_n\,A_1=xP_n$. For $i=j+1$ with $0\le j\le n-1$, the factor $A_{j+2}$ equals $aP_j$. Hence
+\[
+P_{n+1}=x\,P_n+a\sum_{j=0}^{n-1}\binom{n}{j+1}\,P_{n-1-j}\,P_j .\tag{$*$}
+\]
+
+\section*{The induction}
+We prove, by strong induction on $n\ge0$:
+\begin{itemize}
+\item[(a)] $\deg P_n\le n$;
+\item[(b)] $[x^n]\,P_n=1$;
+\item[(c)] $[x^n]\,(x^2P_n)=a\,(2^n-n-1)$.
+\end{itemize}
+Claim (c) says $[x^{n-2}]\,P_n=a(2^n-n-1)$ for $n\ge2$. For $n=0,1$ both sides of (c) are $0$.
+
+\emph{Base.} $P_0=1$ has degree $0$ and leading coefficient $1$, and $[x^0](x^2)=0=a(2^0-0-1)$.
+
+\emph{Step.} Assume (a)--(c) for $0,\dots,n$. For $0\le j\le n-1$ put $Q_j=P_{n-1-j}P_j$. By (a) and (b) for the indices $n-1-j$ and $j$, $Q_j$ has degree at most $(n-1-j)+j=n-1$. Its coefficient of $x^{n-1}$ is the product of the leading coefficients, which is $1\cdot1=1$.
+
+(a) In $(*)$, $xP_n$ has degree at most $n+1$ and each $Q_j$ has degree at most $n-1$, so $\deg P_{n+1}\le n+1$.
+
+(b) The coefficient of $x^{n+1}$ in $(*)$ comes only from $xP_n$. So $[x^{n+1}]P_{n+1}=[x^n]P_n=1$.
+
+(c) Taking the coefficient of $x^{n-1}$ in $(*)$,
+\[
+[x^{n+1}](x^2P_{n+1})=[x^{n-1}]P_{n+1}=[x^{n-2}]P_n+a\sum_{j=0}^{n-1}\binom{n}{j+1}[x^{n-1}]Q_j .
+\]
+Here $[x^{n-2}]P_n=[x^n](x^2P_n)=a(2^n-n-1)$ by (c) for $n$, and each $[x^{n-1}]Q_j$ equals $1$. Since $\sum_{j=0}^{n-1}\binom{n}{j+1}=\sum_{i=1}^{n}\binom{n}{i}=2^n-1$,
+\[
+[x^{n+1}](x^2P_{n+1})=a(2^n-n-1)+a(2^n-1)=a\bigl(2^{n+1}-(n+1)-1\bigr).
+\]
+This completes the induction.
+
+\emph{Conclusion.} For $n\ge2$ we have $A_{n+2}=aP_n$, so by (c)
+\[
+[x^{n-2}]A_{n+2}=a\cdot[x^{n-2}]P_n=a\cdot a(2^n-n-1)=a^2(2^n-n-1).\qquad\square
+\]
+
+\section*{Existence}
+The statement verified in Lean has two parts. A sequence satisfying the three defining equations exists, and every such sequence satisfies the Theorem. Existence holds because $A_{n+2}$ is defined by recursion on the index from $A_1,\dots,A_n$: every part of a partition of $n$ is at most $n$. The defining equations then determine the sequence.
+
+\section*{A combinatorial reading}
+By (a) and (b), $\deg A_1=1$, and for $j\ge2$ the polynomial $A_j=aP_{j-2}$ has degree $j-2$ and leading coefficient~$a$. In the set-partition form of $B_n(A_1,\dots,A_n)$, a singleton block contributes $A_1=x$, of degree~$1$. A block of size $s\ge2$ contributes degree at most $s-2$, two less than its size. The coefficient of $x^{n-2}$ therefore comes from the set partitions with exactly one block of size at least $2$, each contributing $a\,x^{n-2}$. There are $\sum_{s=2}^{n}\binom ns=2^n-n-1$ of them, and the outer factor $a$ gives $a^2(2^n-n-1)$. This is the same argument as above without the recurrence.
+
+\section*{Consistency with the source}
+Table~1 of the source lists $[\![n,n-2]\!]_{(2,a)}=a^2,\ 4a^2,\ 11a^2,\ 26a^2,\ 57a^2$ for $n=2,\dots,6$. These agree with $a^2(2^n-n-1)$. The independent checker recomputes rows $0$ to $6$ of Table~1 and the polynomial $q_8$ exactly.
+
+\section*{Sibling conjectures}
+The source states two analogous conjectures for $k=3$ and $k=4$, and we make no claim about either. Conjecture~3 (Conjecture~29 of the published version) asserts $[\![n,n-2]\!]_{(3,a)}=a\binom{\binom n2}{2}$. As printed this does not match the source's own Table~2. For example $[\![3,1]\!]_{(3,a)}=0$ there, while the formula gives $3a$, and $[\![4,2]\!]_{(3,a)}=3a$ there, while the formula gives $15a$. The tabulated values fit $a\binom{\binom{n-1}2}{2}=3a\binom n4$, which suggests an index typo; the checker confirms $3a\binom n4$ for $n\le22$. We do not present this as a result. Conjecture~4 (Conjecture~34 of the published version), about $[\![n,n-3]\!]_{(4,a)}$, is not addressed here.
+
+\section*{Prior work}
+We found no later paper on the $(k,a)$-autonomous coefficients. The works citing the source that we found, through OpenAlex, Semantic Scholar and zbMATH, use Bell polynomials for Laplace transforms of composite functions or for moments of distributions, and do not treat these coefficients. The OEIS entries that link the source, such as A000295, do not state or prove the conjecture. No later paper by the author returns to the topic.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states the Theorem for an arbitrary commutative ring $R$ and $a\in R$, with $B_n$ written as the sum over \texttt{Nat.Partition n} of \texttt{Multiset.bell} times the product of the $y_j$ over the parts. It asserts that a sequence with the three defining equations exists, and that every such sequence satisfies $[x^{n-2}]A_{n+2}=a^2(2^n-n-1)$ for $n\ge2$. The proof follows this paper, in the namespace \texttt{OrozcoBell}:
+\begin{itemize}
+\item \texttt{Bell}, \texttt{Bell\_zero}, \texttt{Bell\_def}: the partition formula for $B_n$ and $B_0=1$;
+\item \texttt{Bell\_succ}: the recurrence (Theorem~4 of the source), derived from the partition formula, with the auxiliary \texttt{G} and \texttt{sigmaEquiv};
+\item \texttt{sum\_choose\_succ}: $\sum_{j<n}\binom{n}{j+1}=2^n-1$;
+\item \texttt{main}: claims (a), (b) and (c);
+\item \texttt{aut}, \texttt{aut\_rec}: existence.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Source and reproduction}
+R.~Orozco L\'opez, \emph{Solution of the Differential Equation $y^{(k)}=e^{ay}$, Special Values of Bell Polynomials and $(k,a)$-Autonomous Coefficients}, Conjecture~2, eq.~(62), physical page~19 of \href{https://arxiv.org/abs/2103.13478v2}{arXiv:2103.13478v2}; J.~Integer Sequences 24 (2021), Article~21.8.6, Conjecture~26. The independent Python checker works in exact integer arithmetic over $\mathbb Z[a][x]$. It builds $B_n$ from the explicit partition formula, not from the recurrence. It computes $A_1,\dots,A_{24}$ and checks the following: the Theorem for $2\le n\le22$; the recurrence of Theorem~4 on these values; claims (a)--(c); rows $0$ to $6$ of Table~1 and $q_8$; and that Conjecture~3 as printed fails at $n=3,4$ while $3a\binom n4$ holds.
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
