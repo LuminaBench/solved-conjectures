@@ -1,0 +1,42 @@
+{
+ "target_id": "2103.13478#1",
+ "title": "Solution of the Differential Equation y^(k) = e^(ay), Special Values of Bell Polynomials and (k,a)-Autonomous Coefficients",
+ "locator": "Ronald Orozco López, Conjecture 1, eqs. (47)-(49), physical page 15 of arXiv v2; version of record J. Integer Sequences 24 (2021), Article 21.8.6, Conjecture 22 (p. 17, eq. (20))",
+ "direction": "disprove",
+ "pdf_url": "https://arxiv.org/pdf/2103.13478v2",
+ "pages": [
+  2,
+  3,
+  4,
+  5,
+  13,
+  15,
+  21,
+  23
+ ],
+ "verbatim": "Conjecture 1. Suppose that A1 (1, 1) = · · · = Ak (1, 1) = 1. Then n \u001a \u001b (k) X n (k) Bn (A1 (1, 1), ..., A(k) n (1, 1)) = Ai (1, 1), n ≥ 1 (47) i=1 i",
+ "supporting_quotes": [
+  "Theorem 2. The partial or incomplete exponential Bell polynomials are given by",
+  "where the summation takes place over all integers c1 , c2 , ..., cn−k+1 ≥ 0, such that c1 + 2c2 + · · · + (n − k + 1)cn−k+1 = n c1 + c2 + · · · + cn−k+1 = k",
+  "Definition 3. The sum n X Bn (x1 , x2 , ..., xn ) = Bn,k (x1 , x2 , ..., xn−k+1 ) (11) k=1",
+  "Bn,k (1, 1, ..., 1) = (Stirling number of second kind)",
+  "Theorem 4. The complete Bell polynomials Bn satisfy the identity",
+  "Definition 5. Take a ∈ C. Suppose x = (x1 , ..., xk ). Let fn (x, a) denote the complete exponential autonomous functions of order k, k ≥ 1, recursively defined as f0 (x, a) = x1 , (19) f1 (x, a) = x2 , (20) .. . fk−1 (x, a) = xk , (21) fk (x, a) = aex1 , (22) fn+k (x, a) = aex1 Bn (f1 (x, a), ..., fn (x, a)), n ≥ 1, (23)",
+  "When x1 = 0, we define the exponential autonomous polynomials as qn (x2 , ..., xk ) = fn (0, x2 , ..., xk ), for n ≥ 1.",
+  "Definition 13. Let An (x, a) = qn (0, x, ..., x, a) denote the autonomous polynomi- als of degree n − k for all n ≥ k.",
+  "Finally, we show without proof the relationship between the (k, 1)-autonomous coefficients and the Stirling numbers of second kind.",
+  "Then, n \u001a \u001b (k) X n (k) An+k (1, 1) = Ai (1, 1), n ≥ 1 (48)",
+  "Equation (48) corresponds to the number of shifts left k −1 places under Stirling transform.",
+  "Theorem 22. Let (en )n≥1 = (A(3) n (1, 1))n≥1 = (1, 1, 1, 1, 2, 5, 15, 53, 213, . . .). (68)",
+  "3. en+3 = ni=1 ni ei , n ≥ 1.",
+  "(dn )n≥1 = (A(4) n (1, 1))n≥1 = (1, 1, 1, 1, 1, 2, 5, 15, 53, 222, 1115, 6698, . . .) (70)",
+  "3. dn+4 = ni=1 ni di , n ≥ 1."
+ ],
+ "examples": {},
+ "raw_object": {
+  "source_quote": "Using (23) we note that (k) (k) An+k (x, a) = aBn (A1 (x, a), ..., A(k) n (x, a)) (39) for all n ≥ 1.",
+  "encoding": "The conjecture is about integers, so the Spec works over ℤ. Bell n y is the complete Bell polynomial B_n(y 1, ..., y n) of Definition 3 (the sum over k of the partial Bell polynomials), written with the explicit formula of Theorem 2: a tuple (c_1, c_2, ...) with c_1 + 2 c_2 + ... = n is a partition p of n (Mathlib's Nat.Partition n, c_j the multiplicity of j), its coefficient n!/(c_1! c_2! ... (1!)^c_1 (2!)^c_2 ...) is Multiset.bell p.parts (Multiset.bell_eq), and the monomial is the product of y j over the parts j. The numbers A_i^(k)(1,1) of the conjecture are the autonomous polynomials of order k (Definition 5 with x_1 = 0 and x_2 = ... = x_k = x, Definition 13) at x = a = 1: f_1 = ... = f_{k-1} = x = 1, f_k = a e^0 = 1, and equation (39) at x = a = 1 gives A_{n+k}(1,1) = B_n(A_1(1,1), ..., A_n(1,1)) for n >= 1; the conjecture's own hypothesis is A_1^(k)(1,1) = ... = A_k^(k)(1,1) = 1. IsUnitAutonomous d encodes exactly these equations: d i = 1 for 1 <= i <= k and d (n+k) = Bell n d for n >= 1 (d 0 is never used, and the equations determine d i for every i >= 1, so d i = A_i^(k)(1,1)). The bracket in (47)-(49) is the Stirling number of the second kind (the same symbol as in B_{n,k}(1,...,1) = Stirling number of second kind on p. 3, and \\stirlingsk in the LaTeX source of the published version), encoded as Mathlib's Nat.stirlingSecond n i, the number of partitions of an n-set into i nonempty blocks. Claim d n is equation (47) at n: Bell n d = sum over i in [1, n] of S(n,i) d i. Conjecture 1 asserts Claim d n for every k >= 1 and every n >= 1. The Spec states, for every k >= 1: such a sequence exists (so nothing is vacuous), and every such sequence satisfies Claim d n for 1 <= n <= k+2, has 2 (sum_{i=1}^{k+3} S(k+3,i) d i - Bell (k+3) d) = k (k+3), and satisfies not Claim d (k+3). The last conjunct refutes (47) for every order k at n = k+3, inside the range n >= 1 of the conjecture; because d (2k+3) = Bell (k+3) d, it refutes eq. (48) at the same n. The first two conjuncts record that k+3 is the first failure and the exact gap k(k+3)/2 (stated multiplied by 2 to stay in ℤ).",
+  "definitions": {},
+  "reductions_in_spec": []
+ }
+}

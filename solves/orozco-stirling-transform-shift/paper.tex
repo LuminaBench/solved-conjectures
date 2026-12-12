@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\title{The Bell-polynomial and Stirling-transform recursions for the autonomous numbers $A^{(k)}_n(1,1)$ differ for every order}
+\author{Luke Michael Ayre}
+\date{12 December 2026}
+\newcommand{\stirling}[2]{\genfrac{\{}{\}}{0pt}{}{#1}{#2}}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Author (\@author) >>}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Fix $k\ge1$ and let $d_1=\dots=d_k=1$ and $d_{n+k}=B_n(d_1,\dots,d_n)$ for $n\ge1$, where $B_n$ is the complete exponential Bell polynomial. These are the values $A^{(k)}_n(1,1)$ of the autonomous polynomials of R.~Orozco L\'opez, attached to the differential equation $y^{(k)}=e^{ay}$. His Conjecture~1 of arXiv:2103.13478v2 (Conjecture~22 of the published version) asserts that $B_n(d_1,\dots,d_n)=\sum_{i=1}^n\stirling ni d_i$ for every $n\ge1$, with Stirling numbers of the second kind. Its consequence (48) says that $d_{n+k}$ is the $n$th term of the Stirling transform of $(d_i)$. We show that for every $k\ge1$ the identity holds for $1\le n\le k+2$ and fails at $n=k+3$. There the Stirling sum exceeds the Bell polynomial by exactly $k(k+3)/2$. So the conjecture is false for every order~$k$. As consequences, one item of a theorem for $k=3$ in the source is false, and the sequence printed for $k=4$ is a different OEIS sequence. We also record which other readings of the statement we tested; all of them are false as well.
+\end{abstract}
+
+\section*{Setting and statement}
+For a sequence $y_1,y_2,\dots$ of integers, the complete exponential Bell polynomial is
+\[
+B_n(y_1,\dots,y_n)=\sum \frac{n!}{c_1!\,c_2!\cdots c_n!\,(1!)^{c_1}(2!)^{c_2}\cdots(n!)^{c_n}}\;y_1^{c_1}y_2^{c_2}\cdots y_n^{c_n},
+\]
+where the sum runs over all tuples of nonnegative integers with $c_1+2c_2+\dots+nc_n=n$, and $B_0=1$. This is the explicit formula of Theorem~2 of the source, summed over $k$ as in Definition~3. Equivalently,
+\[
+B_n(y_1,\dots,y_n)=\sum_{\pi}\ \prod_{b\in\pi}y_{|b|},
+\]
+the sum over all set partitions $\pi$ of $\{1,\dots,n\}$. We write $\stirling ni$ for the Stirling numbers of the second kind, the number of set partitions of $\{1,\dots,n\}$ into $i$ blocks, and $\beta(n)=\sum_i\stirling ni$ for the Bell numbers. Then
+\[
+\sum_{i=1}^n\stirling ni\,y_i=\sum_{\pi}\ y_{\#\pi}\qquad(n\ge1),
+\]
+where $\#\pi$ is the number of blocks.
+
+The autonomous polynomials of order $k$ (Definitions~5 and~13 of the source, eq.~(39)) are $A_1=\dots=A_{k-1}=x$, $A_k=a$ and $A_{n+k}=a\,B_n(A_1,\dots,A_n)$ for $n\ge1$. At $x=a=1$ they give the integers $d_i=A^{(k)}_i(1,1)$:
+\[
+d_1=\dots=d_k=1,\qquad d_{n+k}=B_n(d_1,\dots,d_n)\quad(n\ge1).
+\]
+The conjecture concerns this sequence. It is stated on physical page~15 of arXiv:2103.13478v2, and as Conjecture~22 on page~17 of the published version, J.~Integer Sequences~24 (2021), Article~21.8.6:
+
+\medskip
+\noindent\textbf{Conjecture~1 of the source.} \emph{Suppose that $A^{(k)}_1(1,1)=\dots=A^{(k)}_k(1,1)=1$. Then}
+\[
+B_n\bigl(A^{(k)}_1(1,1),\dots,A^{(k)}_n(1,1)\bigr)=\sum_{i=1}^n\stirling ni A^{(k)}_i(1,1),\qquad n\ge1. \tag{47}
+\]
+\emph{Then $A^{(k)}_{n+k}(1,1)=\sum_{i=1}^n\stirling ni A^{(k)}_i(1,1)$ for $n\ge1$} (eq.~(48); eq.~(20) of the published version)\emph{, and a third identity (49) for row sums of the $(k,1)$-autonomous coefficients follows.}
+
+\medskip
+The source introduces the conjecture as the relationship between the $(k,1)$-autonomous coefficients ``and the Stirling numbers of second kind''. It adds that (48) ``corresponds to the number of shifts left $k-1$ places under Stirling transform''. The bracket in (47)--(49) is the same symbol that the source uses for $B_{n,k}(1,1,\dots,1)$, ``Stirling number of second kind'' (page~3), and differs from its binomial coefficients. The \LaTeX{} source of the published version typesets it with the same macro, \verb|\stirlingsk|, as that definition.
+
+\medskip
+\noindent\textbf{Theorem.} \emph{Let $k\ge1$. A sequence with $d_1=\dots=d_k=1$ and $d_{n+k}=B_n(d_1,\dots,d_n)$ for $n\ge1$ exists, and for every such sequence:}
+\begin{enumerate}
+\item[(1)] \emph{$B_n(d_1,\dots,d_n)=\sum_{i=1}^n\stirling ni d_i$ for $1\le n\le k+2$;}
+\item[(2)] \emph{$\sum_{i=1}^{k+3}\stirling{k+3}{i}d_i-B_{k+3}(d_1,\dots,d_{k+3})=\dfrac{k(k+3)}2>0$;}
+\item[(3)] \emph{in particular (47) fails at $n=k+3$, and so does (48).}
+\end{enumerate}
+\emph{Hence Conjecture~1 is false for every order $k\ge1$.}
+
+\section*{Three tools}
+\noindent\textbf{(T1)} If $y_1=\dots=y_n=1$ then $B_n(y)=\beta(n)$. This is the partition formula with every weight equal to~$1$.
+
+\noindent\textbf{(T2)} For every sequence $y$ and $m\ge0$, $B_{m+1}(y)=\sum_{i=0}^m\binom mi B_{m-i}(y)\,y_{i+1}$ (Theorem~4, eq.~(13), of the source). Taking $y\equiv1$ gives $\beta(m+1)=\sum_i\binom mi\beta(m-i)$, and subtracting,
+\[
+B_{m+1}(d)-\beta(m+1)=\sum_{i=0}^m\binom mi\bigl(B_{m-i}(d)\,d_{i+1}-\beta(m-i)\bigr).
+\]
+
+\noindent\textbf{(T3)} $\sum_{i=0}^n\stirling ni=\beta(n)$. Since $\stirling n0=0$ for $n\ge1$, this gives, for $n\ge1$,
+\[
+\sum_{i=1}^n\stirling ni d_i-\beta(n)=\sum_{i=1}^n\stirling ni(d_i-1).
+\]
+The Lean proof derives (T3) from $\stirling{n+1}{j+1}=\sum_m\binom nm\stirling mj$ and $\beta(n+1)=\sum_m\binom nm\beta(m)$.
+
+\section*{Proof}
+\emph{The first values.} We have $d_i=1$ for $1\le i\le k$. Also $d_{k+1}=B_1(d)=d_1=1$ and $d_{k+2}=B_2(d)=d_1^2+d_2$. Here $d_2=1$ if $k\ge2$, and $d_2=d_{k+1}=1$ if $k=1$, so $d_{k+2}=2$. Thus $d_i=1$ for $1\le i\le k+1$ and $d_{k+2}=2$.
+
+\emph{Bell side.} By (T1), $B_j(d)=\beta(j)$ for $j\le k+1$. In (T2) with $m=k+1$, every term with $i\le k$ vanishes. For such a term $B_{m-i}(d)=\beta(m-i)$ and $d_{i+1}=1$. Only $i=k+1$ survives, and it equals $B_0\,d_{k+2}-\beta(0)=1$. So $B_{k+2}(d)=\beta(k+2)+1$.
+
+With $m=k+2$, the terms $1\le i\le k$ vanish for the same reason. The term $i=0$ is $B_{k+2}(d)\,d_1-\beta(k+2)=1$. The term $i=k+1$ is $\binom{k+2}{k+1}\bigl(B_1(d)\,d_{k+2}-\beta(1)\bigr)=k+2$. The term $i=k+2$ is $d_{k+3}-1$. Hence
+\[
+B_{k+3}(d)=\beta(k+3)+1+(k+2)+(d_{k+3}-1).
+\]
+
+\emph{Stirling side.} By (T3), for $1\le n\le k+1$ every $d_i-1$ with $i\le n$ vanishes, so the Stirling sum is $\beta(n)=B_n(d)$. For $n=k+2$ only $i=k+2$ contributes, with $\stirling{k+2}{k+2}(2-1)=1$, so the sum is $\beta(k+2)+1=B_{k+2}(d)$. This proves~(1). For $n=k+3$, the term $i=k+2$ gives $\stirling{k+3}{k+2}=\binom{k+3}2$ and the term $i=k+3$ gives $d_{k+3}-1$:
+\[
+\sum_{i=1}^{k+3}\stirling{k+3}{i}d_i=\beta(k+3)+\binom{k+3}2+(d_{k+3}-1).
+\]
+
+\emph{The gap.} Subtracting,
+\[
+\sum_{i=1}^{k+3}\stirling{k+3}{i}d_i-B_{k+3}(d)=\binom{k+3}2-(k+3)=\frac{(k+3)(k+2)}2-(k+3)=\frac{k(k+3)}2 ,
+\]
+which is positive for $k\ge1$. This proves (2) and (3), since $B_{k+3}(d)=d_{2k+3}$ by definition. $\square$
+
+\emph{Existence.} The sequence is defined by recursion on the index, because $B_n$ involves only $d_1,\dots,d_n$ and $n<n+k$.
+
+\section*{A combinatorial reading}
+Both sides sum over the set partitions of $\{1,\dots,n\}$. The Bell side weights a partition by $\prod_b d_{|b|}$, and the Stirling side weights it by $d_{\#\pi}$. When $n=k+3$ the only weights different from $1$ are $d_{k+2}=2$ and $d_{k+3}$. The Bell side gains $1$ for each of the $n$ partitions with a block of size $k+2$. The Stirling side gains $1$ for each of the $\binom n2$ partitions with $k+2$ blocks. The single partition into one block (Bell side) and the single partition into singletons (Stirling side) each contribute $d_{k+3}-1$. So the two sides differ by $\binom n2-n$.
+
+\section*{Numerical values}
+\begin{center}
+\begin{tabular}{rrrrr}
+$k$ & $n=k+3$ & $B_n(d)=d_{n+k}$ & $\sum_i\stirling ni d_i$ & gap $k(k+3)/2$\\ \hline
+1 & 4 & 24 & 26 & 2\\
+2 & 5 & 61 & 66 & 5\\
+3 & 6 & 213 & 222 & 9\\
+4 & 7 & 888 & 902 & 14\\
+5 & 8 & 4152 & 4172 & 20\\
+6 & 9 & 21160 & 21187 & 27\\
+7 & 10 & 115989 & 116024 & 35
+\end{tabular}
+\end{center}
+For $k=1$ the sequence is $d_{n+1}=n!$. For $k=2$ it is the sequence $1,1,1,2,5,16,61,272,\dots$ of Euler zigzag numbers, as in the source. In every case checked ($k\le12$, $n\le k+9$), the Stirling side remains strictly larger for all $n\ge k+3$. We do not prove this.
+
+\section*{Consequences for the source}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Eq.~(48)} (eq.~(20) of the published version) is (47) with $B_n(d)$ replaced by $d_{n+k}$, so it fails at $n=k+3$ by the same amount.
+\item \emph{Eq.~(49).} Put $x=1$. The row sum $\sum_i[\![n,i]\!]_{(k,1)}$ is $A^{(k)}_{n+k}(1,1)=d_{n+k}$. If the inner sum is read as $\sum_{i=0}^{j-k}[\![j-k,i]\!]_{(k,1)}=d_j$, then (49) is equivalent to (48) and fails at $n=k+3$. As printed, with inner sum $\sum_{i=0}^{j-k}[\![n,i]\!]_{(k,1)}$, it already fails at $n=k+1$ (checked for $k\le5$).
+\item \emph{Order $3$.} Theorem~22 of arXiv v2 (Theorem~30 of the published version) lists $e_n=A^{(3)}_n(1,1)=1,1,1,1,2,5,15,53,213,\dots$, which is OEIS A007548 and agrees with our $d$ for $k=3$. Its item~3 asserts $e_{n+3}=\sum_{i=1}^n\stirling ni e_i$, which is (48) for $k=3$. It fails at $n=6$: $e_9=213$, but $\sum_i\stirling 6i e_i=1+31+90+65+15\cdot2+5=222$.
+\item \emph{Order $4$.} Theorem~24 of arXiv v2 (Theorem~32 of the published version) lists $A^{(4)}_n(1,1)$ as $1,1,1,1,1,2,5,15,53,222,1115,6698,\dots$, ``the number of shifts left 3 places under Stirling transform'' (OEIS A336020). The true values are $1,1,1,1,1,2,5,15,52,204,888,\dots$. The printed list is A336020, defined by $a(n)=\sum_{j}\stirling{n-3}{j}a(j)$ with offset~$0$, which is a different sequence from $A^{(4)}_n(1,1)$ from its ninth term on. Item~3 of that theorem is (48) for $k=4$ and fails at $n=7$.
+\item \emph{Order $2$.} Item~4 of Theorem~18 of arXiv v2 (Theorem~24 of the published version) states $A_{n+2}=\sum_{i=1}^n\stirling ni A_i$ for the Euler zigzag numbers indexed from $A_0$. With that indexing it already fails at $n=1$ ($A_3=2\ne A_1=1$). The source derives it from (48), and (48) itself for $k=2$, with $d_i=A_{i-1}$, fails at $n=5$ ($d_7=61$, but $\sum_i\stirling 5i d_i=66$).
+\end{itemize}
+
+\section*{Readings of the statement that we tested}
+The independent checker also tests several plausible readings, through their first failure for each $1\le k\le 12$. Replacing the Stirling numbers with binomial coefficients or signed Stirling numbers of the first kind fails at $n=2$. Unsigned Stirling numbers of the first kind fail at $n=3$. Starting the original sum at $i=0$ makes no difference for $n\ge 1$, since $\stirling n0=0$. Moving the left side of~(48) to $d_{n+k-1}$ fails at $n=2$. Shifting the right side to $\sum_{i=0}^n\stirling ni d_{i+1}$, as suggested by the offset in OEIS A336020, fails at $n=k+1$.
+
+\section*{Prior work}
+We found no earlier report of this error. The OEIS entries A007548 and A336020 link the source, but neither states or questions the identity. The zbMATH review of the published version (Zbl 7406469) remarks on a missing sign in formula~(9) and on the proof of Theorem~6, but not on Conjecture~22. The works citing the source that we found, through Semantic Scholar and zbMATH, use Bell polynomials for other purposes. The journal's article page lists no erratum.
+
+\section*{Formal verification}
+The Lean theorem \texttt{result} (Lean 4.33.1 with Mathlib) states, for every $k\ge1$, with $B_n$ written as the sum over \texttt{Nat.Partition n} of \texttt{Multiset.bell} times the product of the $d_j$ over the parts and with Mathlib's \texttt{Nat.stirlingSecond}:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item a sequence $d:\mathbb N\to\mathbb Z$ with $d_i=1$ for $1\le i\le k$ and $d_{n+k}=B_n(d)$ for $n\ge1$ exists;
+\item for every such sequence, (1) holds;
+\item $2\bigl(\sum_{i=1}^{k+3}\stirling{k+3}id_i-B_{k+3}(d)\bigr)=k(k+3)$;
+\item the claimed identity fails at $n=k+3$.
+\end{itemize}
+The proof follows this paper, in the namespace \texttt{OrozcoStirling}:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{Bell}, \texttt{Bell\_def}, \texttt{Bell\_zero}, \texttt{Bell\_succ} (with \texttt{G}, \texttt{sigmaEquiv}): the partition formula and (T2);
+\item \texttt{Bell\_congr}, \texttt{Bell\_ones}, \texttt{Bell\_one}: (T1) and $B_1(y)=y_1$;
+\item \texttt{stirling\_binom}, \texttt{bell\_succ\_symm}, \texttt{sum\_stirling}, \texttt{St\_diff}: (T3);
+\item \texttt{Bell\_diff}: the subtracted form of (T2);
+\item \texttt{d\_one}, \texttt{d\_two}: the first values;
+\item \texttt{B\_le}, \texttt{B\_k2}, \texttt{B\_k3}: the Bell side;
+\item \texttt{St\_le}, \texttt{St\_k2}, \texttt{St\_k3}: the Stirling side;
+\item \texttt{dseq}, \texttt{dseq\_le}, \texttt{dseq\_rec}: existence.
+\end{itemize}
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Source and reproduction}
+R.~Orozco L\'opez, \emph{Solution of the Differential Equation $y^{(k)}=e^{ay}$, Special Values of Bell Polynomials and $(k,a)$-Autonomous Coefficients}, Conjecture~1, eqs.~(47)--(49), physical page~15 of \href{https://arxiv.org/abs/2103.13478v2}{arXiv:2103.13478v2}; J.~Integer Sequences 24 (2021), Article~21.8.6, Conjecture~22. The independent Python checker uses exact integer arithmetic and builds $B_n$ from the partition formula, not from a recurrence. It checks the following:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the Theorem for $k\le12$ and $n\le k+9$;
+\item every step of the proof;
+\item both sides by enumerating set partitions for $n\le10$;
+\item the failure of (48), of (49) in both readings, and of the alternative readings listed above;
+\item the values printed in the source for $k=2,3$;
+\item the recomputation of OEIS A336020 from its definition, which shows that it differs from $A^{(4)}_n(1,1)$.
+\end{itemize}
+\par\smallskip{\normalsize An earlier proof draft was prepared with \texttt{claude-fable-5-2}.}\par
+\end{document}
