@@ -1,0 +1,28 @@
+{
+  "target_id": "2401.08299#3.3",
+  "title": "Towards a Complete Local-Global Principle",
+  "locator": "Conjecture 3.3 on physical and printed page 5, with the definitions on pages 1–2. In the journal version this is Conjecture 4.3, page 835.",
+  "direction": "disprove",
+  "pdf_url": "https://arxiv.org/pdf/2401.08299v1",
+  "pages": [
+    1,
+    2,
+    5
+  ],
+  "pdf_sha256": "0fa97fc5b30db7727724d8c6d6b8964580a59b49fcc7f71dd15e900cbc4b6c8a",
+  "verbatim": "Conjecture 3.3 (Harper [17], 2004). If G and G2 have NS then so does Gd for all d ≥ 3.",
+  "scan_note": "The PDF text extraction flattens the superscripts in the conclusion. G2 is the Cartesian square and Gd is the dth Cartesian power, as defined on physical page 2.",
+  "examples": {},
+  "supporting_quotes": [
+    "All graphs are simple.",
+    "The Induced Edges Problem: for m ∈ [|VG |], find A ⊆ VG with |A| = m and |I(A)| = I(m).",
+    "with the vertex set VH × VG , whose two vertices (x, y) and (u, v) are adjacent iff either x = u and {y, v} ∈ EG , or {x, u} ∈ EH and y = v.",
+    "is called the dth Cartesian power of G."
+  ],
+  "raw_object": {
+    "source_quote": "We say that G has nested solutions (NS) if there are sets A1 ⊆ A2 ⊆ · · · ⊆ A|V | , such that for all i ∈ {1, . . . , |V |} we have that |Ai | = i and Ai is optimal in the induced edges problem.",
+    "encoding": "Quantify over arbitrary finite simple graphs. Each induced edge is an unordered adjacent pair inside the chosen vertex set. The count sums adjacency over the ordered pairs and divides by two, since adjacency is symmetric and irreflexive. The chain has an optimal set at every positive size up to the vertex count. Auxiliary values at other indices are unrestricted. The Cartesian product uses the two adjacency clauses verbatim. The recursive type starts with one copy and adds a factor at each step, so d−1 steps give d copies. There is no regularity assumption, and no prescribed vertex order. The source defines nestedness for the induced edge objective.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}

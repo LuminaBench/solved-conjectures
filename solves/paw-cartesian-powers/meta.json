@@ -1,0 +1,27 @@
+{
+  "slug": "paw-cartesian-powers",
+  "title": "A four-vertex counterexample to the local-global conjecture for induced edges",
+  "short_title": "Nested in the square, incompatible in the cube",
+  "original_authors": [
+    "Nikola Kuzmanovski"
+  ],
+  "original_paper_title": "Towards a Complete Local-Global Principle",
+  "arxiv_id": "2401.08299v1",
+  "arxiv_url": "https://arxiv.org/abs/2401.08299v1",
+  "source_location": "Conjecture 3.3, p. 5 of the preprint, attributed to Harper (2004). Conjecture 4.3, p. 835 of the journal article, Order 42 (2025).",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Take a triangle with one extra vertex attached to a corner. Its vertices can be ordered so that the first k always induce as many edges as possible for their size. The same holds for its Cartesian square. In its cube, no optimal set of 50 vertices lies inside an optimal set of 52. Thus checking the first two powers cannot certify all higher powers.",
+  "statement_markdown": "For the paw graph P with edges 01, 02, 12 and 03, P and its Cartesian square have nested solutions to the induced edges problem. Its Cartesian cube has no nested solution. This refutes Kuzmanovski’s Conjecture 3.3 (journal Conjecture 4.3), the powers version of Harper’s question. The witness is irregular and the objective is induced-edge maximization.",
+  "main_theorem_name": "result",
+  "check_summary": "Lean derives the layer identity, verifies both complete optimal chains, and rules out every optimal inclusion at sizes 50 and 52. Independent enumeration covers all 65,536 subsets of the square and 1,135 feasible labelled cube row counts. Lowering the edge threshold by one invalidates the test.",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-25",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}

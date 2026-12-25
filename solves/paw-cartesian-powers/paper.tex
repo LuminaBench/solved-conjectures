@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,top=19mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\edgebox}[1]{\vcenter{\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{#1}\rule{#1}{0pt}}}}}
+\newcommand{\cartbox}{\mathchoice{\edgebox{5pt}}{\edgebox{5pt}}{\edgebox{3.7pt}}{\edgebox{2.7pt}}}
+\newcommand{\pr}{\mathbin{\cartbox}}
+\newcommand{\Ps}{P^{\cartbox 2}}
+\newcommand{\Pc}{P^{\cartbox 3}}
+\newcommand{\smhead}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\title{A four-vertex counterexample to the\\local-global conjecture for induced edges}
+\author{Luke Michael Ayre}
+\date{25 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (A four-vertex counterexample to the local-global conjecture for induced edges) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\bfseries\@title\par}\vspace{9pt}{\large\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+A triangle with one pendant edge admits a vertex order whose every prefix maximizes the number of induced edges. Its Cartesian square also admits such an order. In the cube, no optimal set of 50 vertices lies in any optimal set of 52. This refutes the powers conjecture attributed to Harper in Kuzmanovski's \emph{Towards a Complete Local-Global Principle}. We give a counting proof and a separate Lean verification.
+\end{abstract}
+
+\smhead{1\quad The question and the graph}
+\noindent
+For a finite simple graph $H$, let $e_H(A)$ count the edges with both ends in $A$ and put
+\[
+ F_H(k)=\max\{e_H(A): A\subseteq V(H),\ |A|=k\}.
+\]
+A set attaining this maximum is \emph{optimal}. A graph has \emph{nested solutions} if there is a vertex order in which every prefix is optimal. Equivalently, there is an inclusion chain of optimal sets, one of each size. In the Cartesian product $G\pr H$, adjacent vertices agree in one coordinate and are adjacent in the other. Write $G^{\cartbox d}$ for the product of $d$ copies of $G$.
+
+Harper asked a local-to-global question about families of graphs \cite[\S6.5]{harper}. Kuzmanovski \cite[Conjecture~4.3]{kuz} states its induced-edge powers version. If $G$ and $G^{\cartbox 2}$ have nested solutions, must every higher power have them?
+
+\paragraph{Theorem.}
+Let $P$ have edges $01,02,12,03$. Both $P$ and $\Ps$ have nested solutions. No optimal $50$-set in $\Pc$ is contained in an optimal $52$-set. In particular $\Pc$ has no nested solutions.
+
+\begin{center}
+\begin{minipage}[c]{.40\linewidth}\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(125,95)
+\linethickness{.9pt}
+\put(62,50){\line(0,1){32}}
+\qbezier[80](62,50)(80,32)(98,14)
+\qbezier[80](62,50)(44,32)(26,14)
+\put(26,14){\line(1,0){72}}
+\put(62,50){\makebox(0,0){$\bullet$}}\put(75,53){\makebox(0,0){$0$}}
+\put(62,82){\makebox(0,0){$\bullet$}}\put(75,82){\makebox(0,0){$3$}}
+\put(26,14){\makebox(0,0){$\bullet$}}\put(14,13){\makebox(0,0){$1$}}
+\put(98,14){\makebox(0,0){$\bullet$}}\put(110,13){\makebox(0,0){$2$}}
+\end{picture}\par
+\small The paw graph $P$
+\end{minipage}
+\hspace{12pt}
+\begin{minipage}[c]{.46\linewidth}\centering
+\renewcommand{\arraystretch}{1.32}
+$\begin{array}{c|rrrr}
+ &0&1&2&3\\ \hline
+0&\mathbf{1}&\mathbf{2}&\mathbf{3}&10\\
+1&\mathbf{4}&\mathbf{5}&\mathbf{6}&11\\
+2&\mathbf{7}&\mathbf{8}&\mathbf{9}&12\\
+3&13&14&15&16
+\end{array}$\par\vspace{8pt}
+\small Position of each pair in the square order
+\end{minipage}
+\end{center}
+
+The order $0,1,2,3$ gives $F_P=(0,0,1,3,4)$, starting at size zero. The square order fills the triangle square first. An ordinary lexicographic order has four cells in one row and one in another at size five, giving at most five edges. The displayed order already gives six. Thus the lexicographic hypothesis in the theorem of Ahlswede and Cai \cite{ac} is essential to that implication. Since $P$ is irregular, this result leaves the edge-boundary formulation and the regular-graph restriction separate.
+
+\newpage
+\smhead{2\quad A row bound that is always attained}
+\noindent
+Suppose $H$ has a nested solution. For a set of $k$ vertices in $P\pr H$, write $A_i$ for its four rows, indexed by vertices of $P$. The exact edge count is
+\[
+  \sum_{i=0}^3 e_H(A_i)+
+  |A_0\cap A_1|+|A_0\cap A_2|+|A_1\cap A_2|+|A_0\cap A_3|.
+\]
+The first sum counts edges within rows. Between adjacent rows, an edge occurs precisely when the second coordinates agree.
+
+Replace each row by the prefix of the same size in an optimal order of $H$. This maximizes internal edge counts and simultaneously makes every displayed intersection as large as possible. Now place the rows in decreasing order of size along $0,1,2,3$. Internal edges are unchanged. Each column keeps its size and becomes an optimal prefix of $P$, so this rearrangement cannot decrease the number of cross edges.
+
+Thus for row sizes $a\ge b\ge c\ge d$ in decreasing order, the best count over every arrangement of those sizes is
+\begin{equation}
+   F_H(a)+F_H(b)+F_H(c)+F_H(d)+b+2c+d.
+   \label{row}
+\end{equation}
+The prefix construction in this order attains the bound. The largest and smallest row sizes of the original set are preserved. We will use only these two sizes to test inclusion.
+
+\smhead{3\quad The optimal order in the square}
+\noindent
+First take $H=P$. Measure the loss of a $k$-set by $2k$ minus its edge count. Inside the $3$-by-$3$ triangle square, which we call the core, the minimum losses at sizes $0$ through $9$ are
+\[
+    H(s)=(0,2,3,3,4,4,3,3,2,0)_s .
+\]
+To see this, the core is $4$-regular, so complementary sets have equal loss. Up to size three, a row attains the clique bound. Four cells span at most four edges, since five edges on four vertices would give an adjacent pair with two common neighbors. In the core each adjacent pair has just one. One row and the next cell attain four edges. The row order therefore attains the displayed losses, using reversal of both coordinate orders for the complementary sizes.
+
+By Section~2 we can arrange rows in decreasing order and fill them from the left. For $k<16$ this leaves the bottom-right corner empty. Let $s$ cells lie in the core, $p$ in the last column and $q$ in the last row. The latter two groups have no edges between them. Each group of size $t$ induces $\binom{t}{2}$ edges and has exactly $t$ edges back to the core, since vertex 3 is adjacent only to 0. Its contribution to loss is $u(t)=t-\binom{t}{2}$, with values $0,1,1,0$. Total loss is at least $H(s)+u(p)+u(q)$.
+
+\paragraph{For $k\leq9$.}
+A single cell outside the core requires a full core line, so $s\geq3$ and $H(s+1)\leq H(s)+1$. Two or more outside cells require two full lines, giving $s\geq5$. On sizes five through nine $H$ is nonincreasing. Thus the loss is at least $H(k)$, achieved by the given order.
+
+\paragraph{For $9<k<16$.}
+An incomplete core costs at least two units here. With the core full, loss zero requires both $p$ and $q$ to be multiples of three. The order on page 1 gives loss zero at multiples of three and one otherwise. Finally the full square has 32 edges. This proves optimality at all sizes, with
+\begin{equation}
+ h(t)=2t-F_{\Ps}(t)=(0,2,3,3,4,4,3,3,2,0,1,1,0,1,1,0,0)_t.
+ \label{loss}
+\end{equation}
+
+\newpage
+\smhead{4\quad An obstruction to inclusion in the cube}
+\noindent
+Apply \eqref{row} with $H=\Ps$. Since $k=a+b+c+d$, the loss of the best arrangement from $3k$ is
+\begin{equation}
+ D=a-c+h(a)+h(b)+h(c)+h(d).
+ \label{cube}
+\end{equation}
+For $k=50$ the shape $(16,16,16,2)$ gives $D=3$, and for $k=52$ the shape $(15,15,15,7)$ gives $D=3$. In particular every optimal set at either size must have $D\leq3$.
+
+Consider the following property of an arbitrary set in the cube.
+\begin{center}
+\emph{Some row is full or every row contains at least twelve vertices.}
+\end{center}
+This property survives adding vertices, regardless of how the rows are labelled. We show that all optimal $50$-sets have the property and all optimal $52$-sets lack it. Suppose to the contrary that $D\leq3$ in one of the two cases
+\[
+  k=50,\ a\leq15,\ d\leq11
+  \qquad\text{or}\qquad
+  k=52,\ (a=16\ \text{or}\ d\geq12).
+\]
+In either case $d\geq4$ by the sum. For $4\leq d\leq7$ we have $h(d)\geq3$, which forces $a=b=c$ and $h(a)=0$. At size 50 this would give $a=15,d=5$. At size 52 the assumed property forces $a=16,d=4$. In both cases $h(d)=4$. Hence $d\geq8$.
+
+\paragraph{Size 52.}
+If $a=16$, then $b+c+d=36$ implies $c\leq14$. For $8\leq c\leq13$, \eqref{loss} gives $16-c+h(c)\geq4$. For $c=14$ we must have $d=8$, and $16-c+h(c)+h(d)=5$. If $a\leq15$ we need $d\geq12$. Subtracting 12 from all four sizes leaves one of
+\[
+ (3,1,0,0),\quad (2,2,0,0),\quad (2,1,1,0),\quad (1,1,1,1).
+\]
+Each gives $D=4$.
+
+\paragraph{Size 50.}
+Here $8\leq d\leq11$, so $39\leq s=a+b+c\leq42$. Put $R=a-c\leq3$. If $R=3$, all four losses $h$ vanish. Within the range $8$ through $15$ this forces every size to be divisible by three, impossible at total 50. Thus $R\leq2$. If none of $a,b,c$ is a multiple of three then each costs at least one, forcing $R=0$ and $h(d)=0$. This gives $d=9$ and $3a=41$, also impossible.
+
+Choose a multiple of three $m$ among $a,b,c$. Any of $a,b,c$ that differs from $m$ is within $R$ of it, so cannot be divisible by three and costs at least one. At most $3-R$ entries differ from $m$. It follows that $|s-3m|\leq R(3-R)\leq2$. Yet $39,\ldots,42$ are all at distance at least three from every multiple of nine. This final contradiction proves the theorem.
+\hfill$\cartbox$
+
+\paragraph{Verification.}
+Lean proves the row identity and checks the inequalities on labelled sizes, avoiding the sorting step. At a fixed cube cardinality the first three sizes determine the fourth. The independent checker also enumerates the $65\,536$ square subsets and all $680+455$ feasible labelled cube tuples. The two maxima are 147 and 153 edges. Enforcing the opposite property costs at least one edge in either case.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{harper} L. H. Harper. \textit{Global Methods for Combinatorial Isoperimetric Problems}. Cambridge University Press, 2004, p.~125.
+\bibitem{kuz} N. Kuzmanovski. Towards a complete local-global principle. \textit{Order} \textbf{42} (2025), 829--836. Conjecture 4.3, p.~835. Preprint arXiv:2401.08299v1, Conjecture 3.3.
+\bibitem{ac} R. Ahlswede and N. Cai. General edge-isoperimetric inequalities. II. A local-global principle for lexicographical solutions. \textit{European Journal of Combinatorics} \textbf{18} (1997), 479--489.
+\end{thebibliography}
+\endgroup
+\end{document}
