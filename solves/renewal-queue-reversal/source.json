@@ -1,0 +1,62 @@
+{
+  "target_id": "doi:10.1016/0167-6377(83)90026-3#1.3",
+  "title": "Comparison conjectures about the M/G/s queue",
+  "locator": "Whitt (1983), Conjecture 1.3, printed page 204, right column. Model and comparisons on pp. 203, 205–206.",
+  "direction": "disprove",
+  "pdf_url": "https://www.columbia.edu/~ww2040/comparisonConjectures1983.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "pdf_sha256": "2430b3f33abe0fee1bafa01fba8940af4c515110d98ab522e03970622c3f3692",
+  "pdf_text_mode": "raw",
+  "printed_lines": [
+    {
+      "page": 2,
+      "box": [
+        2520,
+        2108,
+        545,
+        99
+      ],
+      "pgm_sha256": "0bafabb90f554e6636a8c831d3a9acdb656d785e044659333907f4c3e18d6495"
+    },
+    {
+      "page": 2,
+      "box": [
+        2395,
+        2212,
+        858,
+        97
+      ],
+      "pgm_sha256": "eaef6dc972fc33a4de676d0dd2808de2352f02e4f902fbd57593991051e4060b"
+    },
+    {
+      "page": 2,
+      "box": [
+        1948,
+        2390,
+        663,
+        109
+      ],
+      "pgm_sha256": "185b6905513053ec711630207ae6ba99d339e9753dca6c5dbfd345d1bbdc71b2"
+    }
+  ],
+  "verbatim": "Conjecture 1.3. Suppose that F <~cM, where M is an exponential cdf. If G' <~ cG\" with G' ~ G\" in a GI/G/s queue with interarrival-time cdf F, then EW(6')<",
+  "printed_reading": "Conjecture 1.3. Suppose that F ≤_c M, where M is an exponential cdf. If G′ ≤_c G″ with G′ ≠ G″ in a GI/G/s queue with interarrival-time cdf F, then EW(G′) ⪇ EW(G″).",
+  "scan_note": "The primary PDF is an old two-column scan. The verbatim text layer damages several symbols and truncates the conclusion. Consult the attached printed pixels. The inequality in the conclusion is a less-than sign over a crossed equality, read as strictly less than. Independent Vision OCR recovered both sides but read the comparison weakly. The numerical order tested in the proof is a strict reversal, which also contradicts the weak inequality.",
+  "examples": {},
+  "supporting_quotes": [
+    "To make comparisons, we use several stochastic order relations. We say one random variable X or its cdf F' is less than or equal to another X\" or its cdf F\" in the sense of stochastic order (denoted by ~<st), increasing convex order (denoted by ~i~), and convex order (denoted by ~<~),respectively, if Eg(X) ~<Eg(X\") holds for all nondecreasing, all nondecreasing and convex, and all convex real-val- ued functions g for which the expectations are well defined; see Chapter 1 of Stoyan [24]or Whitt [27] and references there. Convex order expresses greater variability and implies equal means. With equal means, increasing convex order coincides with convex order. Let W(G) denote the equi- librium waiting time (until beginning service) as a function of the service-time cdf G, assuming throughout that there is a fixed arrival process with nonzero rate and that the system is stable.",
+    "the stationary-excess cdf Ge associated with the service-time cdf G with mean/~-!, defined by Ge(t)--l~fot[1-G(u)]du, t>_.O; (2.1)",
+    "Since G' ~<cG\" if and only if G~< stG\", Conjec- ture 2.1 is valid in light traffic. It is important to realize that we have used the condition of equal means."
+  ],
+  "raw_object": {
+    "source_quote": "We consider the standard GI/G/s queueing model with s homogeneous servers in parallel, unlimited waiting room, the first-come first-served discipline and lid (independent and identically distributed) service times (with a gen- eral distribution) tha~ are independent of a re- newal arrival process.",
+    "definitions": {},
+    "reductions_in_spec": [],
+    "encoding": "The probability laws are on nonnegative real times with finite first moments. Comparison ranges over all convex real functions with well-defined expectations, including one-sided infinite expectations. The positive and negative integrals represent their difference, with the negative integrals moved across the inequality. M is Mathlib's exponential measure at an arbitrary positive rate. For a customer indexed by zero, coordinate i gives the gap and service from customer −1−i, counting into the past. The product of independent copies supplies exactly the renewal and independence assumptions. FCFS assigns an arrival to the earliest free server, drains the gap and sorts the workloads. Starting empty n customers in the past gives the tagged arrival's delay. W is the limiting random waiting time from the infinite past, expressed by a lower limit on extended nonnegative reals. EW integrates the random variable over all histories. The stability condition is the strict traffic inequality for each service law. The strict comparison is stated for finite waiting-time means. This explicitly rules out an infinite-mean artifact. A finite-mean counterexample refutes the proposed comparison also under the broader extended-real reading. The proof establishes convergence for the exhibited queues. No rate, load, time horizon, support or service law is fixed in the assertion."
+  }
+}

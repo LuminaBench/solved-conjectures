@@ -1,0 +1,28 @@
+{
+  "slug": "renewal-queue-reversal",
+  "title": "More variable service can reduce the mean wait in a two-server queue",
+  "short_title": "A reversal of mean waiting times in a two-server queue",
+  "original_authors": [
+    "Ward Whitt"
+  ],
+  "original_paper_title": "Comparison conjectures about the M/G/s queue",
+  "source_id": "doi:10.1016/0167-6377(83)90026-3",
+  "source_url": "https://www.columbia.edu/~ww2040/comparisonConjectures1983.pdf",
+  "source_version": "sha256:2430b3f33abe0fee1bafa01fba8940af4c515110d98ab522e03970622c3f3692",
+  "source_location": "Conjecture 1.3, printed page 204 (physical page 2). Model and stochastic orders on page 203.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "A queue with two servers can have a smaller average wait when jobs take either half a unit or one and a half units with equal chances than when every job takes one unit. The arrival law is the same in both systems and satisfies Whitt’s comparison with exponential gaps. Both waits are small. The guaranteed relative reduction is at least 20.25 percent.",
+  "statement_markdown": "Whitt’s Conjecture 1.3 fails for a stable first-come, first-served GI/G/2 queue. Gaps are 1/10 or 6 with probabilities 1/1000 and 999/1000. With service fixed at 1 the stationary mean wait is at least 1/1250000. With equally likely service times 1/2 and 3/2 it is at most 319/500000000. The proof establishes the strict reversal for finite means under the full convex-order hypotheses. The Poisson-input question is separate.",
+  "main_theorem_name": "result",
+  "check_summary": "Lean verifies convex order for arbitrary convex tests, stationarity, convergence from the empty past and the strict comparison with both means finite. Exact independent propagation checks both service laws through 20 arrivals. A labelled-server simulation enumerates all histories through five arrivals. The robustness extension in the paper is analytical.",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-25",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}

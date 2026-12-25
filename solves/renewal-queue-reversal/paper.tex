@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,top=19mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cx}{\leq_{\mathrm{cx}}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\smhead}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\title{More variable service can reduce the mean wait\\in a two-server queue}
+\author{Luke Michael Ayre}
+\date{25 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (More variable service can reduce the mean wait in a two-server queue) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\bfseries\@title\par}\vspace{8pt}{\large\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Whitt's 1983 Conjecture 1.3 asks whether spreading the service law at fixed mean increases the equilibrium mean wait when renewal gaps lie below an exponential law in convex order. A two-server example gives a strict reversal. The mean wait falls by at least $20.25\%$, although both waits are very small. The proof isolates two recent arrivals and bounds the contribution of all longer histories. The reversal survives smoothing of both the arrival and service laws.
+\end{abstract}
+
+\smhead{1\quad A renewal input and two service laws}
+\noindent
+Consider a single first-come, first-served line with unlimited waiting room and two identical servers. The interarrival times are independent copies of $T$. Service times are independent and identically distributed, independently of the arrival process. Write $W_G$ for the equilibrium delay from arrival to the beginning of service under service law $G$. For laws $U,V$, write $U\cx V$ when $\E g(U)\leq\E g(V)$ for every real convex $g$ for which both expectations are well defined.
+
+Whitt \cite[p.~204]{whitt} conjectured that for any stable GI/G/$s$ queue with interarrival law below an exponential law in this order, distinct laws $G\cx H$ with finite mean waits give $\E W_G<\E W_H$. Take
+\[
+ q=\frac1{1000},\qquad
+ \Prb(T=1/10)=q,\quad \Prb(T=6)=1-q,\qquad
+ G=\delta_1,\quad H=\tfrac12\delta_{1/2}+\tfrac12\delta_{3/2}.
+\]
+Both service means are one, $G\cx H$ by convexity, and $\mu=\E T=59941/10000$ gives traffic intensity $1/(2\mu)<1$. We will prove
+\begin{equation}
+  \E W_H\ \leq\ \frac{319}{500\,000\,000}
+  \ <\ \frac{400}{500\,000\,000}\ \leq\ \E W_G\ <\ \infty .
+  \label{bounds}
+\end{equation}
+
+\smhead{2\quad Why the gaps satisfy the exponential comparison}
+\noindent
+Let $M$ be exponential with mean $\mu$. Integration of its survival probability gives
+$\E\pos{M-z}=\mu\ee^{-z/\mu}$ for $z\geq0$. Here $u_+=\max(u,0)$.
+For $0\leq z\leq1/10$, $\E\pos{T-z}=\mu-z\leq\mu\ee^{-z/\mu}$, and for $z\geq6$ the left side vanishes. In between,
+\[
+ \E\pos{T-z}=\mu-z+q(z-1/10)
+ \ \leq\ \mu-z+\frac{z^2}{4\mu}
+ \ \leq\ \mu\ee^{-z/\mu}.
+\]
+The first bound uses $4\mu q\leq1/10\leq z$. For the second, square
+$\ee^{-z/(2\mu)}\geq1-z/(2\mu)\geq0$.
+
+Given a convex $g$, choose supporting lines at the two atoms of $T$. Their maximum $h$ lies below $g$ and agrees with it at both atoms. It is affine or has the form $a+bx+d\pos{x-z}$ with $d\geq0$ and $z$ between the atoms. Equal means and the preceding bounds give
+$\E g(T)=\E h(T)\leq\E h(M)\leq\E g(M)$. This proves $T\cx M$ even when the last expectation is infinite.
+
+The gaps satisfy a stronger restriction, often called new better than used in expectation. For $t\geq0$ with $\Prb(T>t)>0$, the residual mean $\E[T-t\mid T>t]$ is at most $\mu$. Below $1/10$ it equals $\mu-t$, and from $1/10$ onwards it is at most $6-1/10<\mu$.
+
+\newpage
+\smhead{3\quad From two arrivals to equilibrium}
+\noindent
+Just before an arrival let $0\leq x\leq y$ be the sorted times until the two servers would be free if no further customers arrived. The customer waits $x$. With service $b$ and following gap $a$, the state just before the next arrival is
+\begin{equation}
+  \Phi_{a,b}(x,y)=\operatorname{sort}\big(\pos{x+b-a},\,\pos{y-a}\big).
+  \label{step}
+\end{equation}
+This is the ordered workload recursion \cite[p.~653]{embedded}. Use a common, independent past and start empty just before the $n$th preceding customer. The delay at the tagged arrival increases weakly with $n$, since \eqref{step} preserves coordinatewise order and one extra earlier step leaves nonnegative workloads. The limit is the stationary empty-past construction \cite{loynes,embedded}. Shifting the tagged index shifts an i.i.d.\ sequence, preserving the joint law. Monotone convergence identifies its mean with the supremum of the finite-history means. We now bound that supremum.
+
+\paragraph{Two arrivals.}
+Starting empty, both earlier customers start service immediately. A long gap among the two leaves the tagged customer an idle server. With two short gaps, the delay is
+$\min(b_1-2/10,b_2-1/10)$ for the possible services here. For $G$ this gives $4/5$. Under $H$ the four possibilities are
+\[
+\begin{array}{c|rrrr}
+ (b_1,b_2)&(1/2,1/2)&(1/2,3/2)&(3/2,1/2)&(3/2,3/2)\\ \hline
+ \text{delay}&3/10&3/10&4/10&13/10 .
+\end{array}
+\]
+Thus $\E W_G\geq(4/5)q^2$. The corresponding two-step mean for $H$ is
+$B=(23/40)q^2$. The difference arises because the first server to finish determines the delay. A short job on either server can release the customer early.
+
+\paragraph{Controlling the earlier past.}
+Say the state has level bound $k\in\{0,1,\ldots\}$ if $y\leq Ck$, with $C=3/2$. For both laws a short step permits the new bound $k+1$ and a long step permits $(k-3)_+$. Write $K_j$ for these bounds updated along the input, starting at $K_0=0$. With $R=500$,
+\[
+ \E[R^{K_{j+1}}\mid K_j=k]\leq
+ 1+\big(qR+(1-q)R^{-3}\big)R^k\leq 1+\tfrac23 R^k.
+\]
+Induction gives $\E R^{K_j}\leq3$. In particular the mean delays for both laws are uniformly finite since $Ck\leq R^k$.
+
+Under $H$, condition on the state two arrivals before the tagged one. At level zero the conditional mean is $B$. At level $k\geq1$, two short gaps give delay at most $C(k+2)$. With a long gap in either position, the final level is at most $(k-2)_+$ if the long gap comes second. If it comes first, the final delay cannot exceed the larger workload just after that gap, at most $C(k-3)_+$. Consequently the conditional mean is at most
+\[
+ Cq^2(k+2)+C(k-2)_+
+ \ \leq\ \left(\frac{9q^2}{2R}+\frac{3}{2R^3}\right)R^k
+ \ =\ 21q^3R^k .
+\]
+Here $k+2\leq3k$, $k\leq R^{k-1}$ and $(k-2)_+\leq R^{k-3}$. The unconditional mean is at most $B+63q^3$ at every horizon of at least two steps. The two shorter horizons give zero. Taking the limit proves \eqref{bounds}. The two bounds differ by $81/500\,000\,000$.
+
+
+\paragraph{Numerical refinement.}
+In the same finite history, delete all but the last $m$ arrivals. A nonzero difference requires that the level process never hit zero from the deletion point through the tagged arrival, since a zero couples the queues. With $Z=1$ on a short gap and $Z=-3$ otherwise, the final level on this event is a positive sum of the last $k$ increments for some $k>m$, starting at the last zero. For integers $u$, $u_+\leq8^{u-1}$, and $\E 8^Z<1/100$. Summing the bounds on all such suffixes gives mean error at most $(3/16)\sum_{k>m}100^{-k}$, also in the limit. At $m=10$ exact enumeration then puts the relative reduction between $28.08438\%$ and $28.08439\%$.
+
+\newpage
+\smhead{4\quad A quantitative robustness check}
+\noindent
+The same argument gives a family with smooth densities. In this section allow
+$0<q\leq1/800$ and add a fresh, independent, mean-zero perturbation bounded in absolute value by $\epsilon=1/1000$ to each gap and to each service. Use a common perturbation law for the two service models. All times remain strictly positive. Convex ordering of the services follows by conditioning on the perturbation, and the laws are still distinct. For smooth densities one may take independent symmetric smooth bumps supported on $[-\epsilon,\epsilon]$.
+
+The new gaps have mean $\mu=6-5.9q$ and lie in $[a,b]=[0.099,6.001]$. A random variable with this mean and support interval lies below the law on the two endpoints with the same mean in convex order, by the chord inequality. The latter assigns mass
+\[
+   p=\frac{5.9q+0.001}{5.902}
+\]
+to $a$. Since $4\mu p<a$ and $b<2\mu$, the proof in Section~2 applies to those endpoints. This establishes the required exponential comparison for the perturbed gaps.
+
+Use $C=1.45$ and $R=1/(2q)\geq400$ in the level bound. A short step increases the larger workload by at most $1.501-0.099=1.402<C$. A long step reduces it by at least $5.999-1.501=4.498>3C$ or clears it. Thus the same drift inequality holds. For $k\geq1$ the two-step bound $21q^3 R^k$ follows as before since $C<3/2$.
+
+From the empty state, a long gap still forces the two-step delay to vanish. Conditional on two short gaps, each application of \eqref{step} increases the error by at most $2\epsilon$, because sorting and taking positive parts are nonexpansive in the maximum norm. Denoting the new equilibrium waits by $\widetilde W_G,\widetilde W_H$, we obtain
+\[
+ \E\widetilde W_G-\E\widetilde W_H
+ \ \geq\ \left(\frac45-\frac{23}{40}-8\epsilon-63q\right)q^2
+ \ >\ \frac{q^2}{8}.
+\]
+
+\smhead{5\quad Scope and verification}
+\noindent
+Clustered arrivals provide a precedent. The examples on p.~445 of the correction \cite{correction} allow simultaneous arrivals. An atom of mass $p_0>0$ at zero would give $\E\pos{z-T}\geq p_0z$ near zero, while an exponential law gives $O(z^2)$. Thus it would violate the arrival condition here. Bondi and Whitt \cite[p.~222]{bondi} also discuss a comparison for inputs less variable than Poisson. The example above concerns renewal input. Whitt's separate Poisson-input Conjecture~1.2 remains outside its scope.
+
+The Lean proof establishes \eqref{bounds} and the counterexample. It constructs the infinite-past random wait, proves convergence and joint stationarity, and checks the full convex tests against the exponential measure. The numerical refinement and Section~4 are analytical extensions outside the formal theorem. The Python checker verifies the finite calculations and constants with exact fractions.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}
+\bibitem{whitt} W. Whitt. Comparison conjectures about the M/G/s queue. \textit{Operations Research Letters} \textbf{2} (1983), 203--209. DOI 10.1016/0167-6377(83)90026-3.
+\bibitem{embedded} W. Whitt. Embedded renewal processes in the GI/G/s queue. \textit{Journal of Applied Probability} \textbf{9} (1972), 650--658. DOI 10.2307/3212333.
+\bibitem{loynes} R. M. Loynes. The stability of a queue with non-independent inter-arrival and service times. \textit{Proceedings of the Cambridge Philosophical Society} \textbf{58} (1962), 497--520.
+\bibitem{correction} Correction. \textit{Journal of Applied Probability} \textbf{21} (1984), 445--446. DOI 10.1017/S0021900200024840.
+\bibitem{bondi} A. B. Bondi and W. Whitt. The influence of service-time variability in a closed network of queues. \textit{Performance Evaluation} \textbf{6} (1986), 219--234.
+\end{thebibliography}
+\endgroup
+\end{document}
