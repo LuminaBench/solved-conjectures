@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,top=19mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\smhead}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\newcommand{\ee}{\mathrm e}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\title{The midpoint error in Gautschi's inequality\\can increase}
+\author{Luke Michael Ayre}
+\date{25 December 2026}
+\begin{document}
+\makeatletter
+\special{pdf:docinfo << /Title (The midpoint error in Gautschi's inequality can increase) /Author (\@author) >>}
+\renewcommand{\@maketitle}{\begin{center}{\LARGE\bfseries\@title\par}\vspace{8pt}{\large\@author\par}\vspace{3pt}{\@date\par}\end{center}}
+\makeatother
+\maketitle
+% LAB-MODEL-CREDITS
+\noindent\textit{Driver: gpt-6.3-astra\quad Referee: gemini-4-neon-high}\par
+\begin{abstract}
+Open Problem 1 of Elezovi\'c, Giordano and Pe\v{c}ari\'c (2000) asks whether an upper bound for a powered gamma ratio has a convex, decreasing additive error. For shifts separated by $1/2$, three positive arguments disprove both properties. We give exact inequalities verified in Lean. A separate argument identifies $d=1$ as the critical spacing on the full natural domain.
+\end{abstract}
+
+\smhead{1\quad The difference in question}
+\noindent
+Let $\psi=(\log\Gamma)'$. For distinct $s,t>0$ and $x>-\min(s,t)$, the error in \cite[p.~251, (30)]{egp} is
+\[
+ Z_{s,t}(x)=
+ \exp\!\left(\psi\!\left(x+\frac{s+t}{2}\right)\right)
+ -\left(\frac{\Gamma(x+t)}{\Gamma(x+s)}\right)^{1/(t-s)}.
+\]
+Interchanging $s$ and $t$ leaves this expression unchanged. With $d=|t-s|$ and $y=x+\min(s,t)$, write
+\[
+ A_d(y)=\exp(\psi(y+d/2)),\qquad
+ W_d(y)=\left(\frac{\Gamma(y+d)}{\Gamma(y)}\right)^{1/d},
+ \qquad F_d(y)=A_d(y)-W_d(y).
+\]
+Theorem 5 of \cite{egp} gives complete monotonicity of $\log(A_d/W_d)$. An additive error also depends on the size of the quantity being approximated. Here $W_d$ grows fast enough to allow the absolute gap to widen even as the relative error shrinks.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(381,125)
+\linethickness{.45pt}
+\put(35,20){\line(1,0){331}}
+\put(35,20){\line(0,1){94}}
+\put(375,20){\makebox(0,0){$y$}}
+\put(25,20){\makebox(0,0)[r]{\small $0$}}
+\put(32,50){\line(1,0){3}}\put(27,50){\makebox(0,0)[r]{\small $.01$}}
+\put(32,80){\line(1,0){3}}\put(27,80){\makebox(0,0)[r]{\small $.02$}}
+\put(32,110){\line(1,0){3}}\put(27,110){\makebox(0,0)[r]{\small $.03$}}
+\put(35,9){\makebox(0,0){\small $0$}}
+\put(115,17){\line(0,1){3}}\put(115,7){\makebox(0,0){\small $.25$}}
+\put(195,17){\line(0,1){3}}\put(195,7){\makebox(0,0){\small $.50$}}
+\put(275,17){\line(0,1){3}}\put(275,7){\makebox(0,0){\small $.75$}}
+\put(355,17){\line(0,1){3}}\put(355,7){\makebox(0,0){\small $1$}}
+\put(211,93){\makebox(0,0)[l]{$F_{1/2}(y)$}}
+\put(42,78.3){\rule{2pt}{2pt}}
+\put(50,88.7){\rule{2pt}{2pt}}
+\put(58,95.3){\rule{2pt}{2pt}}
+\put(66,99.2){\rule{2pt}{2pt}}
+\put(74,101.3){\rule{2pt}{2pt}}
+\put(82,101.9){\rule{2pt}{2pt}}
+\put(90,101.6){\rule{2pt}{2pt}}
+\put(98,100.6){\rule{2pt}{2pt}}
+\put(106,99.2){\rule{2pt}{2pt}}
+\put(114,97.4){\rule{2pt}{2pt}}
+\put(122,95.4){\rule{2pt}{2pt}}
+\put(130,93.3){\rule{2pt}{2pt}}
+\put(138,91.2){\rule{2pt}{2pt}}
+\put(146,89.0){\rule{2pt}{2pt}}
+\put(154,86.9){\rule{2pt}{2pt}}
+\put(162,84.8){\rule{2pt}{2pt}}
+\put(170,82.7){\rule{2pt}{2pt}}
+\put(178,80.7){\rule{2pt}{2pt}}
+\put(186,78.8){\rule{2pt}{2pt}}
+\put(194,76.9){\rule{2pt}{2pt}}
+\put(202,75.1){\rule{2pt}{2pt}}
+\put(210,73.4){\rule{2pt}{2pt}}
+\put(218,71.7){\rule{2pt}{2pt}}
+\put(226,70.2){\rule{2pt}{2pt}}
+\put(234,68.7){\rule{2pt}{2pt}}
+\put(242,67.2){\rule{2pt}{2pt}}
+\put(250,65.8){\rule{2pt}{2pt}}
+\put(258,64.5){\rule{2pt}{2pt}}
+\put(266,63.3){\rule{2pt}{2pt}}
+\put(274,62.0){\rule{2pt}{2pt}}
+\put(282,60.9){\rule{2pt}{2pt}}
+\put(290,59.8){\rule{2pt}{2pt}}
+\put(298,58.7){\rule{2pt}{2pt}}
+\put(306,57.7){\rule{2pt}{2pt}}
+\put(314,56.8){\rule{2pt}{2pt}}
+\put(322,55.8){\rule{2pt}{2pt}}
+\put(330,54.9){\rule{2pt}{2pt}}
+\put(338,54.1){\rule{2pt}{2pt}}
+\put(346,53.3){\rule{2pt}{2pt}}
+\put(354,52.5){\rule{2pt}{2pt}}
+\end{picture}\par
+\small Figure 1. Each mark encloses a value at $y=j/40$, $1\leq j\leq40$.\par
+The exact counterexample below uses three different arguments.
+\end{center}
+
+\paragraph{Theorem.}
+Take $s=1/2000$, $t=1001/2000$ and
+\[
+ x_1=1/2000,\qquad x_2=3/2000,\qquad x_3=399999/2000.
+\]
+Writing $Z=Z_{s,t}$, we have
+\[
+ \frac{Z(x_2)-Z(x_1)}{x_2-x_1}>\frac1{100}>
+ \frac{Z(x_3)-Z(x_2)}{x_3-x_2}.
+\]
+The first secant rules out decrease. The drop in secant slope rules out convexity. Both failures occur even on the positive half-line.
+
+\newpage
+\smhead{2\quad Exact bounds at three positive arguments}
+\noindent
+Put $h=1/1000$. At our three points $y=x+s$ equals $h$, $2h$ and $200$, respectively. Write $F=F_{1/2}$ and $Q=W_{1/2}$. We need only log-convexity of the gamma function, its recurrence and elementary exponential estimates.
+
+\paragraph{Controlling the exponential.}
+For $u>0$, the unit secant of the convex function $L=\log\Gamma$ lies between its two endpoint derivatives. Since $L(u+1)-L(u)=\log u$, this gives
+\begin{equation}
+ \psi(u)\leq \log u\leq \psi(u+1),\qquad
+ \psi(u+1)=\psi(u)+1/u,
+ \label{psi}
+\end{equation}
+where the last identity follows by differentiation. Now take $u=1/4+h$ and $v=1/4+2h$. Monotonicity of $\psi$ and \eqref{psi} give
+\[
+ \psi(v)-\psi(u)
+ \ \geq\ \frac1u-\frac1v=\frac{h}{uv}>9h,
+\]
+since $u,v<1/3$. Also $\psi(u)\geq\log u-1/u$, so
+\[
+ \ee^{\psi(u)}\ \geq\ u\ee^{-1/u}>
+ \tfrac14\ee^{-4}>\frac1{324}
+\]
+by $\ee<3$. Applying $\ee^z\geq1+z$ at $z=\psi(v)-\psi(u)$ yields
+\begin{equation}
+ A_{1/2}(2h)-A_{1/2}(h)
+   =\ee^{\psi(u)}\bigl(\ee^{\psi(v)-\psi(u)}-1\bigr)
+   >\frac{9h}{324}=\frac{h}{36}.
+ \label{rise}
+\end{equation}
+
+\paragraph{Controlling the powered ratio.}
+For $y>0$, the midpoint form of log-convexity on the two intervals $[y+1/2,y+3/2]$ and $[y+1,y+2]$ gives
+\[
+ \Gamma(y+1)^2\leq \Gamma(y+1/2)\Gamma(y+3/2),\qquad
+ \Gamma(y+3/2)^2\leq \Gamma(y+1)\Gamma(y+2).
+\]
+Substitute $\Gamma(z+1)=z\Gamma(z)$ in each inequality. Dividing by positive factors gives
+\begin{equation}
+ \frac{y^2}{y+1/2}\ \leq\
+ Q(y)=\left(\frac{\Gamma(y+1/2)}{\Gamma(y)}\right)^2
+ \ \leq\ \frac{y^2(y+1)}{(y+1/2)^2}\ \leq\ 4y^2 .
+ \label{wallis}
+\end{equation}
+
+\paragraph{The secants.}
+By \eqref{rise}, \eqref{wallis} and $Q(h)>0$,
+\[
+ F(2h)-F(h)>h/36-16h^2>h/100 .
+\]
+This proves the first strict inequality in the theorem. In particular,
+$F(2h)>F(h)>-4h^2>-1/4$. For the distant argument, \eqref{psi} and \eqref{wallis} imply
+\[
+ F(y)\leq y+\tfrac14-\frac{y^2}{y+1/2}
+       =\tfrac34-\frac{1}{4(y+1/2)}<\tfrac34.
+\]
+Consequently $(F(200)-F(2h))/(200-2h)<1/(200-2h)<1/100$. This proves the second strict inequality and completes the counterexample.
+
+\newpage
+\smhead{3\quad What changes at unit spacing}
+\noindent
+The counterexample in Section 2 suffices for the open problem. The following additional argument classifies the two properties on the full natural domain $y>0$.
+
+\paragraph{When $0<d<1$.}
+The gamma recurrence factors the powered ratio as
+\[
+ W_d(y)=y^{1/d}\left(\frac{\Gamma(y+d)}{\Gamma(y+1)}\right)^{1/d}.
+\]
+The factor multiplying $y^{1/d}$ is positive and smooth near zero. Since $1/d>1$, we have $W'_d(y)\to0$ as $y\downarrow0$. On the other hand,
+\[
+ A'_d(y)\ \longrightarrow\ \exp(\psi(d/2))\,\psi'(d/2)>0 .
+\]
+Indeed $\psi'\geq0$ by log-convexity, and differentiating \eqref{psi} gives $\psi'(z)=\psi'(z+1)+1/z^2$. Thus $F_d$ increases on an interval next to zero.
+
+It is also bounded above. Interpolating between $y+d$ and $y+d+1$ by log-convexity gives
+\[
+ y\Gamma(y)=\Gamma(y+1)\leq
+ \Gamma(y+d)^d\Gamma(y+d+1)^{1-d}
+ =\Gamma(y+d)(y+d)^{1-d}.
+\]
+Hence $W_d(y)\geq y(1+d/y)^{-(1-d)/d}\geq y-(1-d)$ by the tangent inequality at zero for the negative power of $1+z$. Since $A_d(y)\leq y+d/2$, we obtain $F_d(y)\leq1-d/2$. A convex function with a positive secant slope on a half-line is unbounded above there. This excludes convexity for each $0<d<1$.
+
+\paragraph{When $d\geq1$.}
+Theorem 1 of \cite{egp} gives convexity and decrease of $W_\epsilon(z)-z$ for $0<\epsilon<1$. With $z=y+d/2$ let $\epsilon\downarrow0$. The definition of $\psi$ gives pointwise convergence of $W_\epsilon(z)$ to $\exp(\psi(z))$. Both inequalities pass to the limit, so $A_d(y)-y$ is decreasing and convex. For $d>1$, the same theorem makes $W_d(y)-y$ increasing and concave. For $d=1$ it vanishes. Subtracting gives both properties of $F_d$, with decrease understood weakly.
+
+\paragraph{Scope and checks.}
+Lean verifies the two failures in Section 2 directly on the original interval and on $x>0$. The classification on this page is a separate argument. The independent checker shifts by 32,768, uses \eqref{psi} and \eqref{wallis}, then transports rational enclosures back by recurrence. It encloses the first slope in $[0.24472035,0.24563422]$ and the second in $[-0.00009789,-0.00005243]$. Figure 1 uses the same procedure.
+
+Qi, Guo and Chen \cite[pp.~433--434]{qgc} recall the question and propose complete monotonicity. The stronger assertion already fails at $d=1$ by the high-derivative result in \cite{omega}, since $F_1(y)=Q_*(y-1/2)-1/2$ with $Q_*(u)=\exp(\psi(u+1))-u$. The first two signs hold at that spacing.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{egp} N. Elezovi\'c, C. Giordano and J. Pe\v{c}ari\'c. The best bounds in Gautschi's inequality. \textit{Math. Inequal. Appl.} \textbf{3} (2000), 239--252.
+\bibitem{qgc} F. Qi, B.-N. Guo and C.-P. Chen. The best bounds in Gautschi--Kershaw inequalities. \textit{Math. Inequal. Appl.} \textbf{9} (2006), 427--436.
+\bibitem{omega} The Omega Institute. Qi--Mortici, \S1.1, on complete monotonicity of the exponential digamma defect. \texttt{trureturing}, issue 40335 and accompanying proof, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

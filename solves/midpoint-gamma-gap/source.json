@@ -1,0 +1,81 @@
+{
+  "target_id": "doi:10.7153/mia-03-26#1",
+  "title": "The best bounds in Gautschi's inequality",
+  "locator": "Elezović, Giordano and Pečarić (2000), Open Problem 1, equation (30) on printed page 251, physical page 13. Wallis function on p. 240, digamma on p. 241 and Theorem 5 on p. 250.",
+  "direction": "disprove",
+  "pdf_url": "https://files.ele-math.com/articles/mia-03-26.pdf",
+  "pages": [
+    2,
+    3,
+    12,
+    13
+  ],
+  "pdf_sha256": "3bd0097a863256664c4552a6816063f4ed99f9da6463734850e3750486f76d2d",
+  "pdf_text_mode": "raw",
+  "printed_lines": [
+    {
+      "page": 13,
+      "box": [
+        455,
+        995,
+        1120,
+        135
+      ],
+      "pgm_sha256": "03e4494b5f5c7283a48acc6aa2e29bafa39c9138c7cb2447bd85eb90507b7f13"
+    },
+    {
+      "page": 13,
+      "box": [
+        1155,
+        1130,
+        1220,
+        275
+      ],
+      "pgm_sha256": "4ca37c5771a0eae40f8dd5f28ccf618a85bf1566c89725bd65d8221c22cce309"
+    },
+    {
+      "page": 13,
+      "box": [
+        320,
+        1410,
+        980,
+        150
+      ],
+      "pgm_sha256": "45a6cb223239238653d7c74bc9a12e579339f0d3c762bbf8bcf29ba4dea01ed9"
+    },
+    {
+      "page": 2,
+      "box": [
+        460,
+        2490,
+        1920,
+        250
+      ],
+      "pgm_sha256": "ee9c983d17fd620fd6d72bf37e02de276d01f8c218dfe47f52f6d98ff690a095"
+    },
+    {
+      "page": 12,
+      "box": [
+        470,
+        2010,
+        2070,
+        580
+      ],
+      "pgm_sha256": "665aea617aead8ca2ba0269bc795a66e1a71cbc7b8ca518bc3fc9e9e6766a788"
+    }
+  ],
+  "verbatim": "OPEN PROBLEM 1. Function exp ψ \u0002 x + s + t 2 \u0003\u000e − W(x) 1 t−s (30) is convex and decreasing.",
+  "printed_reading": "Open Problem 1. Function exp[ψ(x + (s + t)/2)] − W(x)^{1/(t−s)} is convex and decreasing. Equation (30).",
+  "scan_note": "The PDF text layer flattens fractions, brackets and exponents. The printed formula places 1/(t−s) as the exponent on the Wallis function, outside the exponential term. Read the pinned page regions and the definition of W on p. 240. Open Problem 1 follows the proof of Theorem 5, whose variables give the natural domain.",
+  "examples": {},
+  "supporting_quotes": [
+    "COROLLARY 1. Let ψ be digamma (psi) function, s,t > 0 and r = min(s,t).",
+    "THEOREM 5. Let s,t > 0, r = min(s,t). Function v(x) = ψ \u0006 x + s + t 2 \u0007 − 1 t − s log Γ(x + t) Γ(x + s) is completely monotonic on (−r,+∞)."
+  ],
+  "raw_object": {
+    "source_quote": "Let us denote the Wallis function by W(x) := Γ(x + t) Γ(x + s)",
+    "encoding": "The function ψ is the real logarithmic derivative of the gamma function on positive arguments. The Wallis function is the displayed quotient Γ(x+t)/Γ(x+s). The power is a real power of that quotient. The parameters s and t are positive, with s ≠ t required by the printed exponent. The domain x > −min(s,t) is the interval in Theorem 5, immediately before Open Problem 1. Convexity and nonincrease are on that entire interval. Failure of weak decrease also excludes strict decrease. The formula is used directly, without substituting shifts, taking a limit or imposing a discrete domain.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}

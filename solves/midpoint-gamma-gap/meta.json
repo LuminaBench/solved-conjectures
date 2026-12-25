@@ -1,0 +1,30 @@
+{
+  "slug": "midpoint-gamma-gap",
+  "title": "The midpoint error in Gautschi's inequality can increase",
+  "short_title": "An increasing error in a gamma-ratio bound",
+  "original_authors": [
+    "Neven Elezović",
+    "Carla Giordano",
+    "Josip Pečarić"
+  ],
+  "original_paper_title": "The best bounds in Gautschi's inequality",
+  "source_id": "doi:10.7153/mia-03-26",
+  "source_url": "https://files.ele-math.com/articles/mia-03-26.pdf",
+  "source_version": "sha256:3bd0097a863256664c4552a6816063f4ed99f9da6463734850e3750486f76d2d",
+  "source_location": "Open Problem 1, formula (30), p. 251 of Mathematical Inequalities & Applications 3 (2000), 239–252. The Wallis function is defined on p. 240.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "A classical upper bound approximates a power of a ratio of gamma functions. The authors asked whether its additive error always decreases and is convex. At parameter spacing one half the error first grows and the secant slope then drops. Three strictly positive arguments disprove both assertions.",
+  "statement_markdown": "For s = 1/2000 and t = 1001/2000, the midpoint exponential of the digamma minus the Wallis power in equation (30) fails both convexity and decrease. Its first adjacent slope at x = 1/2000, 3/2000 and 399999/2000 is greater than 1/100, and the second is less than 1/100.",
+  "main_theorem_name": "result",
+  "check_summary": "Lean proves both strict secant inequalities using log-convexity and the gamma recurrence. The independent rational checker encloses the two slopes with opposite signs. The paper also explains the critical spacing on the natural domain in a separate argument outside the Lean proof.",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-25",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}
