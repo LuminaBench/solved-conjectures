@@ -1,0 +1,29 @@
+{
+  "slug": "joined-triangles",
+  "title": "An obstruction to nested optimal sets in powers of a graph join",
+  "short_title": "Six vertices cannot grow to twenty-five",
+  "original_authors": [
+    "Nikola Kuzmanovski"
+  ],
+  "original_paper_title": "Towards a Complete Local-Global Principle",
+  "source_id": "2401.08299",
+  "source_version": "2401.08299v1",
+  "source_url": "https://arxiv.org/abs/2401.08299v1",
+  "source_location": "Conjecture 4.2, Order 42 (2025), p. 835, with the join defined on p. 834. Preprint Conjecture 3.2 on p. 5.",
+  "result_type": "Counterexample",
+  "plain_english_summary": "Join two disjoint paths to two disjoint triangles by adding all edges between the two groups. In the Cartesian square of this 11-vertex network, every best choice of six vertices sticks out of a five-by-five box. Every best choice of 25 fits inside one. A placement that is optimal at every size is therefore impossible.",
+  "statement_markdown": "Let X be the disjoint union of paths on three and two vertices, and Y a disjoint union of two triangles. In the Cartesian square of their join Z₂, no induced-edge maximizing 6-set lies inside a maximizing 25-set. This refutes Kuzmanovski’s Conjecture 4.2 (preprint 3.2) at n = 2 and d = 2. The published calculation for Z₃ concerns a different graph.",
+  "main_theorem_name": "result",
+  "check_summary": "Lean proves the counterexample at n = d = 2 from the journal’s graph definition. The independent checker covers all 2,048 base subsets and 1,232 square shapes at the two sizes. The additional argument for all higher powers in the paper uses a separate 8,008-partition calculation outside the Lean theorem.",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-25",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "journal_url": "https://d-nb.info/1387026992/34",
+  "driver_model": "gpt-6.3-astra",
+  "referee_model": "gemini-4-neon-high"
+}

@@ -1,0 +1,30 @@
+{
+  "target_id": "2401.08299#3.2",
+  "title": "Towards a Complete Local-Global Principle",
+  "locator": "Order 42 (2025), Conjecture 4.2 on page 835 (physical page 7), definitions on pages 830 and 834. The corresponding conjecture in arXiv:2401.08299v1 is numbered 3.2.",
+  "direction": "disprove",
+  "pdf_url": "https://d-nb.info/1387026992/34",
+  "pages": [
+    2,
+    6,
+    7
+  ],
+  "pdf_sha256": "3b1f93d90a7f15ecaccb35ac97646b80f3331bd41a6bbf49d409f961489f2293",
+  "verbatim": "Conjecture 4.2 For all n ≥ 1 we have that Z nd has NS.",
+  "scan_note": "The text layer flattens subscripts and superscripts. The formula in Conjecture 4.2 denotes the dth Cartesian power of Z_n. The published example of order 17 on page 834 has index 3. The publication and preprint both use n−1 copies of Y.",
+  "examples": {},
+  "supporting_quotes": [
+    "All graphs are simple.",
+    "The Induced Edges Problem: for m ∈ [|VG |], find A ⊆ VG with |A| = m and |I (A)| = I (m).",
+    "with the vertex set V H × VG , whose two vertices (x, y) and (u, v) are adjacent iff either x = u and {y, v} ∈ E G , or {x, u} ∈ E H and y = v.",
+    "is called the d th Cartesian power of G.",
+    "X = ({x0 , x1 , x2 , x3 , x4 }, {{x0 , x1 }, {x1 , x2 }, {x3 , x4 }}), two disjoint paths of sizes 3 and 2, Y = ({y0 , y1 , y2 , y3 , y4 , y5 }, {{y0 , y1 }, {y0 , y2 }, {y1 , y2 }, {y3 , y4 }, {y3 , y5 }, {y4 , y5 }}), two disjoint cliques of size 3.",
+    "Let Y1 , . . . , Yn−1 be disjoint copies of Y . For graph G and H we define the graph join G ∗ H , by taking copies of VG and V H that are disjoint, connecting all the vertices in the copy of VG as in G, connecting all the vertices in the copy of V H as in H , and then connecting any two vertices between the copy of VG and V H . Then for all n ∈ N define Z n = X ∗ Y1 ∗ · · · ∗ Yn−1 ."
+  ],
+  "raw_object": {
+    "source_quote": "We say that G has nested solutions (NS) if there are sets A1 ⊆ A2 ⊆ · · · ⊆ A|V | , such that for all i ∈ {1, . . . , |V |} we have that |Ai | = i and Ai is optimal in the induced edges problem.",
+    "encoding": "Use vertices 0 through 4 for X, with both orientations of each path edge. The remaining labels form n−1 consecutive blocks of six for the copies of Y. Two different blocks are completely joined. Within one Y block each consecutive triple forms a clique. Each X vertex is adjacent to all Y vertices. The first coordinate test and the second coordinate test give the two clauses of Cartesian adjacency. The recursion starts at one factor, so d−1 steps give d factors. Both n and d range over all positive integers. The adjacency count over ordered pairs of selected vertices is divided by two to count induced edges. For every positive size up to the number of vertices the chain needs an optimal set of that size, with all required inclusions.",
+    "definitions": {},
+    "reductions_in_spec": []
+  }
+}
